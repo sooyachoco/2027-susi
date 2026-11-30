@@ -61,6 +61,8 @@ export type RegularAdmission = {
   calculationMode?: "weighted-average" | "weighted-sum-with-additive-bonuses" | "normalized-standard-sum";
   subjectScoreMultiplier?: number;
   finalScoreMultiplier?: number;
+  /** Maximum final converted score after all bonuses and deductions. */
+  finalScoreCap?: number;
   /** Fixed base points added after the normalized weighted component. */
   fixedBaseScore?: number;
   /** Some universities subtract English/history deductions after scaling the raw CSAT subtotal. */
