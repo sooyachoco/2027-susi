@@ -1015,6 +1015,32 @@ const normFixture = {
   koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -1, 6: -1.75, 7: -3, 8: -4.25, 9: -5 },
   gradeAdjustmentsAfterFinalMultiplier: true, schoolViolencePenaltyRequired: false, calculationVerified: true,
 };
+const bestSingleLanguageMath = calculateRegularAdmission({
+  ...normFixture,
+  scoreMetric: "백분위",
+  subjectMetrics: { korean:"백분위", math:"백분위", inquiry:"백분위" },
+  subjectMaximumScores: { korean:100, math:100, inquiry:100 },
+  koreanWeight: 16.7,
+  mathWeight: 16.7,
+  englishWeight: 33.3,
+  inquiryWeight: 33.3,
+  inquirySubjects: 1,
+  inquiryAggregation: "best",
+  languageMathBestSubjectOnly: true,
+  mathScoreBonusRate: 0.10,
+  finalScoreMultiplier: 5,
+  englishGradeTable: { 1:100, 2:97, 3:93, 4:86, 5:77, 6:66, 7:53, 8:38, 9:21 },
+  koreanHistoryGradePoints: { 1:5, 2:5, 3:5, 4:4.5, 5:4, 6:3.5, 7:3, 8:2.5, 9:2 },
+}, sampleScore);
+const expectedBestSingleLanguageMath = (
+  (Math.max(99, Math.min(98 * 1.1, 100)) * 33.4 / 100)
+  + (97 * 33.3 / 100)
+  + (99 * 33.3 / 100)
+) * 5 + 4;
+assert.ok(Math.abs(bestSingleLanguageMath.totalScore - expectedBestSingleLanguageMath) < 0.000001,
+  "best single Korean/Math selection and Math bonus must match the official scoring formula");
+assert.ok(bestSingleLanguageMath.appliedComponents.includes("국어·수학 중 고득점 1개 영역 선택 및 수학 가산"));
+
 const incompletePercentileInput = calculateRegularAdmission({
   ...normFixture,
   scoreMetric: "백분위",
@@ -1816,7 +1842,21 @@ const admissionDataFiles = [
   "../lib/regular/data2027-samyuk.ts",
   "../lib/regular/data2027-hufs.ts",
   "../lib/regular/data2027-seoul-batch.ts",
+  "../lib/regular/data2027-skhu.ts",
 ];
+const skhuSource = readFileSync(new URL("../lib/regular/data2027-skhu.ts", import.meta.url), "utf8");
+const skhuRowsMatch = skhuSource.match(/const SKHU_ROWS = (\\[[\\s\\S]*?\\]) as const;/);
+assert.ok(skhuRowsMatch, "Success University rows must remain auditable");
+const skhuRows = [...skhuRowsMatch[1].matchAll(/group:"([가나다])", count:(\\d+)/g)];
+assert.equal(skhuRows.length, 7);
+assert.deepEqual(skhuRows.reduce((totals, match) => {
+  totals[match[1]] += Number(match[2]);
+  totals.total += Number(match[2]);
+  return totals;
+}, { 가:0, 나:0, 다:0, total:0 }), { 가:19, 나:25, 다:31, total:75 });
+assert.match(skhuSource, /SKHU_ENGLISH = \\{ 1:100, 2:97, 3:93, 4:86, 5:77, 6:66, 7:53, 8:38, 9:21 \}/);
+assert.match(skhuSource, /SKHU_HISTORY = \\{ 1:5, 2:5, 3:5, 4:4\\.5, 5:4, 6:3\\.5, 7:3, 8:2\\.5, 9:2 \}/);
+
 const repositoryRegistrationSource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 const registeredDataFiles = [...new Set(
   [...repositoryRegistrationSource.matchAll(/from "\.\/(data2027[^"]*)"/g)]
