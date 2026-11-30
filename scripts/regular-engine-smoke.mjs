@@ -1858,9 +1858,9 @@ const admissionDataFiles = [
   "../lib/regular/data2027-skhu.ts",
 ];
 const skhuSource = readFileSync(new URL("../lib/regular/data2027-skhu.ts", import.meta.url), "utf8");
-const skhuRowsMatch = skhuSource.match(/const SKHU_ROWS = (\\[[\\s\\S]*?\\]) as const;/);
+const skhuRowsMatch = skhuSource.match(/const SKHU_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(skhuRowsMatch, "Success University rows must remain auditable");
-const skhuRows = [...skhuRowsMatch[1].matchAll(/group:"([가나다])", count:(\\d+)/g)];
+const skhuRows = [...skhuRowsMatch[1].matchAll(/group:"([가나다])", count:(\d+)/g)];
 assert.equal(skhuRows.length, 7);
 assert.deepEqual(skhuRows.reduce((totals, match) => {
   totals[match[1]] += Number(match[2]);
