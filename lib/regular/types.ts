@@ -98,6 +98,10 @@ export type RegularAdmission = {
   /** Official Korean-history additive points on the final 100-point pre-scale. */
   koreanHistoryGradePoints?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
   languageMathMode?: "고득점 우선";
+  /** Select exactly one higher normalized score from Korean and Math, then apply their combined weight. */
+  languageMathBestSubjectOnly?: boolean;
+  /** Additive proportional bonus applied to the normalized Math score before Korean/Math selection. */
+  mathScoreBonusRate?: number;
   englishInquiryMode?: "고득점 우선";
   mathInquiryMode?: "고득점 우선";
   alternateWeighting?: { koreanWeight: number; mathWeight: number; englishWeight: number; inquiryWeight: number };
