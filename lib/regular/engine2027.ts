@@ -576,7 +576,10 @@ export function calculateRegularAdmission(
   baseScore *= finalMultiplier;
   baseScore += admission.fixedBaseScore ?? 0;
   if (!admission.gradeAdjustmentsAfterFinalMultiplier) bonusScore *= finalMultiplier;
-  const totalScore = baseScore + bonusScore + postMultiplierBonus;
+  const uncappedTotalScore = baseScore + bonusScore + postMultiplierBonus;
+  const totalScore = admission.finalScoreCap != null
+    ? Math.min(uncappedTotalScore, admission.finalScoreCap)
+    : uncappedTotalScore;
   const calculationVerified =
     admission.calculationVerified === true &&
     missingRules.length === 0 &&
