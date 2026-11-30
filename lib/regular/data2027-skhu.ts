@@ -38,6 +38,7 @@ export const skhuAdmissions2027: RegularAdmission[] = SKHU_ROWS.map((row) => ({
   languageMathBestSubjectOnly: true,
   mathScoreBonusRate: row.mathBonus ? 0.10 : undefined,
   finalScoreMultiplier: 5,
+  finalScoreCap: 500,
   gradeAdjustmentsAfterFinalMultiplier: true,
   englishGradeTable: SKHU_ENGLISH,
   koreanHistoryRequired: true,
