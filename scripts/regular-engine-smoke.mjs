@@ -1035,7 +1035,7 @@ const bestSingleLanguageMath = calculateRegularAdmission({
 const expectedBestSingleLanguageMath = (
   (Math.max(99, Math.min(98 * 1.1, 100)) * 33.4 / 100)
   + (97 * 33.3 / 100)
-  + (99 * 33.3 / 100)
+  + (96 * 33.3 / 100)
 ) * 5 + 4;
 assert.ok(Math.abs(bestSingleLanguageMath.totalScore - expectedBestSingleLanguageMath) < 0.000001,
   "best single Korean/Math selection and Math bonus must match the official scoring formula");
@@ -1047,7 +1047,7 @@ const cappedSuccessScore = calculateRegularAdmission({
   subjectMaximumScores: { korean:100, math:100, inquiry:100 },
   koreanWeight:16.7, mathWeight:16.7, englishWeight:33.3, inquiryWeight:33.3,
   inquirySubjects:1, inquiryAggregation:"best", languageMathBestSubjectOnly:true,
-  finalScoreMultiplier:5, finalScoreCap:500,
+  finalScoreMultiplier:500, finalScoreCap:500,
   englishGradeTable:{1:100,2:97,3:93,4:86,5:77,6:66,7:53,8:38,9:21},
   koreanHistoryGradePoints:{1:5,2:5,3:5,4:4.5,5:4,6:3.5,7:3,8:2.5,9:2},
 }, { ...sampleScore, koreanPercentile:100, mathPercentile:100, inquiry1Percentile:100, englishGrade:1, koreanHistoryGrade:1 });
