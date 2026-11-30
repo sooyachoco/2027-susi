@@ -264,7 +264,14 @@ export function calculateRegularAdmission(
     }
     let normalized = 0;
     if (typeof koreanMax === "number" && koreanMax > 0 && typeof mathMax === "number" && mathMax > 0) {
-      if (admission.languageMathMode === "고득점 우선") {
+      if (admission.languageMathBestSubjectOnly) {
+        const koreanRatio = korean / koreanMax;
+        const mathRatio = Math.min(1, (math / mathMax) * (1 + (admission.mathScoreBonusRate ?? 0)));
+        normalized += Math.max(koreanRatio, mathRatio) * (admission.koreanWeight + admission.mathWeight) / 100;
+        appliedComponents.push(admission.mathScoreBonusRate
+          ? "국어·수학 중 고득점 1개 영역 선택 및 수학 가산"
+          : "국어·수학 중 고득점 1개 영역 선택");
+      } else if (admission.languageMathMode === "고득점 우선") {
         const a = korean / koreanMax * admission.koreanWeight + math / mathMax * admission.mathWeight;
         const b = korean / koreanMax * admission.mathWeight + math / mathMax * admission.koreanWeight;
         normalized += Math.max(a, b) / 100;
