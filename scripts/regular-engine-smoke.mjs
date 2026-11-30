@@ -1867,8 +1867,8 @@ assert.deepEqual(skhuRows.reduce((totals, match) => {
   totals.total += Number(match[2]);
   return totals;
 }, { 가:0, 나:0, 다:0, total:0 }), { 가:19, 나:25, 다:31, total:75 });
-assert.match(skhuSource, /SKHU_ENGLISH = \\{ 1:100, 2:97, 3:93, 4:86, 5:77, 6:66, 7:53, 8:38, 9:21 \}/);
-assert.match(skhuSource, /SKHU_HISTORY = \\{ 1:5, 2:5, 3:5, 4:4\\.5, 5:4, 6:3\\.5, 7:3, 8:2\\.5, 9:2 \}/);
+assert.match(skhuSource, /SKHU_ENGLISH = \{ 1:100, 2:97, 3:93, 4:86, 5:77, 6:66, 7:53, 8:38, 9:21 \}/);
+assert.match(skhuSource, /SKHU_HISTORY = \{ 1:5, 2:5, 3:5, 4:4\.5, 5:4, 6:3\.5, 7:3, 8:2\.5, 9:2 \}/);
 
 const repositoryRegistrationSource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 const registeredDataFiles = [...new Set(
