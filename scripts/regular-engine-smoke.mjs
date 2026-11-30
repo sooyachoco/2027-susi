@@ -1055,6 +1055,24 @@ assert.ok(incompleteHistoryGrade.missingRules.includes("한국사 등급 입력 
 assert.ok(!incompleteHistoryGrade.missingRules.includes("대학별 한국사 등급 가산점표 미등록"),
   "missing input must not be misreported as a missing university conversion table");
 
+for (const invalidGrade of [0, 10, 1.5, Number.NaN]) {
+  const invalidEnglish = calculateRegularAdmission(
+    { ...normFixture },
+    { ...sampleScore, englishGrade: invalidGrade },
+  );
+  assert.equal(invalidEnglish.calculationVerified, false,
+    `invalid English grade ${invalidGrade} must never produce a verified calculation`);
+  assert.ok(invalidEnglish.missingRules.includes("영어 등급 입력 필요"));
+
+  const invalidHistory = calculateRegularAdmission(
+    { ...normFixture },
+    { ...sampleScore, koreanHistoryGrade: invalidGrade },
+  );
+  assert.equal(invalidHistory.calculationVerified, false,
+    `invalid Korean history grade ${invalidGrade} must never produce a verified calculation`);
+  assert.ok(invalidHistory.missingRules.includes("한국사 등급 입력 필요"));
+}
+
 
 const konkukA = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 const konkukB = calculateRegularAdmission({ ...normFixture, koreanWeight: 30, mathWeight: 40 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
