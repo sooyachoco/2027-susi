@@ -1901,6 +1901,7 @@ const admissionDataFiles = [
   "../lib/regular/data2027-dongguk.ts",
   "../lib/regular/data2027-konkuk.ts",
   "../lib/regular/data2027-khu-international.ts",
+  "../lib/regular/data2027-khu-seoul.ts",
   "../lib/regular/data2027-ewha.ts",
   "../lib/regular/data2027-sookmyung.ts",
   "../lib/regular/data2027-snue.ts",
