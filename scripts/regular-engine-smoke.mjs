@@ -1356,6 +1356,19 @@ const soongsilNatural = calculateRegularAdmission({
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(soongsilNatural.calculationVerified, true);
 
+const soongsilDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
+const soongsilRowsBlock = soongsilDataSource.slice(soongsilDataSource.indexOf("const SOONGSIL_ROWS = ["), soongsilDataSource.indexOf("] as const;", soongsilDataSource.indexOf("const SOONGSIL_ROWS = [")));
+const soongsilRows = [...soongsilRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\\d+), field:"([^"]+)"/g)];
+assert.equal(soongsilRows.length, 43, "숭실대 정시 일반전형 모집단위 원본 행 43개(0명 이월 조건 포함)");
+assert.equal(soongsilRows.reduce((sum,row)=>sum+Number(row[4]),0), 1168, "숭실대 수능 일반전형 1,168명");
+assert.deepEqual(soongsilRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);return totals;},{가:0,나:0,다:0}),{가:433,나:323,다:412},"숭실대 일반전형 군별 인원");
+assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(인문)" && row[4]==="165" && row[5]==="freeHumanities"));
+assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(자연)" && row[4]==="192" && row[5]==="freeNatural"));
+assert.ok(soongsilDataSource.includes('"미적분": natural1 ? 0.07 : 0.05'), "숭실대 자연1·자연2 수학 가산율 분리");
+assert.ok(soongsilDataSource.includes('inquiryTypeBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 }'), "숭실대 자연계 과탐 과목별 3% 가산");
+assert.ok(soongsilDataSource.includes("calculationVerified:false"), "숭실대 환산 최고점·탐구 변환표 확인 전 최종 판정 보류");
+
+
 const dankookNatural = calculateRegularAdmission({
   ...normFixture, scoreMetric: "백분위", subjectMetrics: { korean: "백분위", math: "백분위", inquiry: "백분위" },
   koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
