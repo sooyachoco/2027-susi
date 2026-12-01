@@ -107,7 +107,7 @@ export const duksungAdmissions2027: RegularAdmission[] = [
 // 2027학년도 광운대학교 정시 일반학생전형: 모집요강 p.7 모집단위·인원, p.4~5 수능 반영방법
 const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";
 const KWANGWOON_ENGLISH = { 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 } as const;
-const KWANGWOON_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
+const KWANGWOON_HISTORY = { 1:1, 2:1, 3:1, 4:1, 5:0.98, 6:0.96, 7:0.94, 8:0.92, 9:0.9 } as const;
 const KWANGWOON_ROWS = [
   {
     "key": "ga-electronic",
@@ -388,9 +388,9 @@ if (kwangwoonAdmissions2027.length !== 31 || kwangwoonTotals.가 !== 164 || kwan
 }
 
 // 2027학년도 상명대학교 서울캠퍼스 정시 수능전형: 모집요강 p.6 모집단위·인원, p.31~33 수능 반영방법
-const SANGMYUNG_SOURCE = "https://admission.smu.ac.kr/bbs/fileview.php?bbsid=seoul_mojib&file_seq=8635";
+const SANGMYUNG_SOURCE = "https://admission.smu.ac.kr/_seoul/board/bbs.html?bbsid=seoul_notice&bltn_seq=62349&ctg_cd=jungsi&mode=view&page=1";
 const SANGMYUNG_ENGLISH = { 1:100, 2:98, 3:96, 4:94, 5:90, 6:80, 7:60, 8:40, 9:0 } as const;
-const SANGMYUNG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
+const SANGMYUNG_HISTORY = { 1:1, 2:1, 3:1, 4:1, 5:0.98, 6:0.96, 7:0.94, 8:0.92, 9:0.9 } as const;
 const SANGMYUNG_ROWS = [
   {
     "key": "free-humanities",
@@ -598,7 +598,7 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     universityName: "상명대학교",
     region: "서울",
     department: row.department,
-    majorGroup: natural ? "자연·공학" : row.key === "free-arts" ? "자율전공·예체능" : "인문·사회",
+    majorGroup: row.key === "math-education" || row.key.includes("education") ? "사범·교육" : natural ? "자연·공학" : row.key === "free-arts" ? "자율전공·예체능" : "인문·사회",
     group: "나",
     recruitmentCount: row.recruitmentCount,
     scoreMetric: "백분위",
@@ -607,7 +607,7 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     mathWeight: natural ? 35 : 25,
     englishWeight: 20,
     inquiryWeight: 20,
-    inquirySubjects: 1,
+    inquirySubjects: 2,
     inquiryAggregation: "best",
     calculationMode: "normalized-standard-sum",
     subjectMaximumScores: { korean:100, math:100, inquiry:100 },
@@ -616,15 +616,15 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     englishGradeTable: SANGMYUNG_ENGLISH,
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: SANGMYUNG_HISTORY,
-    mathChoiceBonusRequired: natural && !animation,
-    mathChoiceBonusRate: natural && !animation ? { "미적분":0.10, "기하":0.10 } : undefined,
-    inquiryTypeBonusRequired: natural && !animation,
-    inquiryTypeBonusRate: natural && !animation ? { "사탐":0, "과탐":0.05, "직탐":0 } : undefined,
+    mathChoiceBonusRequired: natural,
+    mathChoiceBonusRate: natural ? { "미적분":0.10, "기하":0.10, "확률과통계":0 } : undefined,
+    inquiryTypeBonusRequired: natural,
+    inquiryTypeBonusRate: natural ? { "사탐":0, "과탐":0.05, "직탐":0 } : undefined,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyNote: "수능전형 총점 1,000점 기준 누적 감점: 1~4호 감점 없음, 5~7호 각 5점, 8~9호 각 10점. 조치 건수별 누적 감점 및 결격 처리 입력 미지원으로 최종 판정 보류.",
     calculationVerified: false,
     sourceUrl: SANGMYUNG_SOURCE,
-    verifiedAt: "2026-11-24",
+    verifiedAt: "2026-12-01",
     note: "2027학년도 상명대 서울캠퍼스 수능전형. 국어·수학·탐구 백분위와 영어 등급 환산점수 반영, 탐구 상위 1과목, 한국사 가산점. 자연계열은 미적분·기하 수학 10%, 과학탐구 5% 가산(애니메이션전공 제외). 학교폭력 누적 감점까지 계산엔진 검증 전 최종 판정 보류."
   };
 });
