@@ -434,6 +434,8 @@ assert.match(seoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:3, 2:6, 3:9, 
 assert.match(seoulExtraSource, /calculationVerified: !practical && !nursing/);
 assert.match(seoulExtraSource, /간호학과.*사회탐구 2과목 또는 사회·과학 각 1과목/);
 assert.match(seoulExtraSource, /7~9호는 엔진 결격 판정 미지원/);
+assert.match(seoulExtraSource, /과목 조합 자동검증 미지원으로 판정 보류/);
+assert.match(seoulExtraSource, /자연·AI·공학계열은 과탐 최상위 1과목 백분위의 10%를 환산 후 가산/);
 assert.ok(sangmyungRowsMatch);
 const sangmyungRows = JSON.parse(sangmyungRowsMatch[1]);
 assert.equal(sangmyungRows.length, 28);
