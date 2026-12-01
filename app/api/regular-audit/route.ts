@@ -285,7 +285,12 @@ export async function GET() {
       recruitmentByEvaluation,
     },
     universityCoverage,
-    specialTrackPolicies,
+    specialTrackPolicies: specialTrackPolicies.map((policy) => ({
+      ...policy,
+      eligibleDepartmentNames: (policy.eligibleDepartmentIds ?? []).map((id) =>
+        admissions.find((item) => item.id === id)?.department ?? id,
+      ),
+    })),
     specialTrackPolicyAudit,
     genericSourceUniversitySummary,
     quality: {
