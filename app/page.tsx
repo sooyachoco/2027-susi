@@ -83,7 +83,7 @@ export default function Page() {
           </article>)}
         </div>
         <section className="section" style={{ marginTop: 24 }}>
-          <div className="sectionHead"><div><h2>고려대 특별전형 자격별 참고</h2><div className="muted">일반전형 점수 추천과 분리된 별도 자격 확인 결과야. 입력값은 본인 확인용이며 최종 지원 가능 여부는 대학 심사를 따라야 해.</div></div></div>
+          <div className="sectionHead"><div><h2>특별전형 자격별 참고</h2><div className="muted">일반전형 점수 추천과 분리된 별도 자격 확인 결과야. 입력값은 본인 확인용이며 최종 지원 가능 여부는 대학 심사를 따라야 해.</div></div></div>
           <div className="grid">
             {specialTrackCandidates.map((track) => <article className="panel" key={track.trackId} style={{ padding: 18 }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}><strong>{track.trackName}</strong><strong>{track.totalRecruitmentCap}명 이내</strong></div>
