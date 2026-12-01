@@ -2409,3 +2409,11 @@ assert.match(koreaRepositoryPolicySource, /getRegularTrackPolicies2027/);
 assert.match(koreaRepositoryPolicySource, /\.\.\.koreaAdmissions2027/);
 const koreaAuditRouteSource = readFileSync(new URL("../app/api/regular-audit/route.ts", import.meta.url), "utf8");
 assert.match(koreaAuditRouteSource, /specialTrackPolicies/);
+
+// 고려대 2027 특별전형 지원가능(◉) 모집단위는 공식 모집요강의 병합 셀 범위를 반영한 트랙별 ID 목록으로 관리한다.
+const koreaDataSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
+assert.match(koreaDataSource, /eligibleDepartmentIds: \[/);
+assert.match(koreaDataSource, /korea-seoul-ga-specialized-high-school[\s\S]*?eligibleDepartmentIds: \[[^\]]*computer-science/);
+assert.match(koreaDataSource, /korea-seoul-ga-special-education[\s\S]*?eligibleDepartmentIds: \[[^\]]*data-science/);
+assert.match(koreaDataSource, /korea-seoul-ga-rural[\s\S]*?eligibleDepartmentIds: \[[^\]]*energy-convergence/);
+assert.match(koreaDataSource, /korea-seoul-ga-social[\s\S]*?eligibleDepartmentIds: \[/);
