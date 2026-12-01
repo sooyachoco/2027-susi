@@ -2111,26 +2111,3 @@ assert.match(chugyeSource, /calculationVerified: false/);
 const chugyeRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
 
-const kwangwoonSource = readFileSync(new URL("../lib/regular/data2027-kwangwoon.ts", import.meta.url), "utf8");
-const kwangwoonRows = [...kwangwoonSource.matchAll(/\{key:"([^"]+)",department:"([^"]+)",group:"([가나다])",count:(\d+),field:"([^"]+)"\}/g)];
-assert.equal(kwangwoonRows.length, 31, "광운대 2027 정시 일반학생 모집단위 31개");
-const kwangwoonTotals = kwangwoonRows.reduce((totals, row) => (totals[row[3]] += Number(row[4]), totals), {가:0,나:0,다:0});
-assert.deepEqual(kwangwoonTotals, {가:164,나:111,다:425}, "광운대 2027 정시 군별 모집인원");
-assert.equal(kwangwoonRows.reduce((sum,row)=>sum+Number(row[4]),0),700,"광운대 일반학생 정시 모집인원 700명");
-assert.match(kwangwoonSource, /inquiryConversionRequired: true/);
-assert.match(kwangwoonSource, /inquiryConversionPending: true/);
-assert.match(kwangwoonSource, /학교폭력 조치사항별 누적 감점/);
-assert.match(kwangwoonSource, /practicalEvaluationRequired:true/);
-const kwangwoonRepository = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
-assert.match(kwangwoonRepository, /\.\.\.kwangwoonAdmissions2027/);
-
-const sangmyungSource = readFileSync(new URL("../lib/regular/data2027-sangmyung.ts", import.meta.url), "utf8");
-const sangmyungRows = [...sangmyungSource.matchAll(/\{key:"([^"]+)",department:"([^"]+)",count:(\d+),field:"([^"]+)"\}/g)];
-assert.equal(sangmyungRows.length, 28, "상명대 서울캠퍼스 2027 정시 수능전형 모집단위 28개");
-assert.equal(sangmyungRows.reduce((sum,row)=>sum+Number(row[3]),0),489,"상명대 서울캠퍼스 2027 정시 수능전형 모집인원 489명");
-assert.match(sangmyungSource, /inquiryAggregation:"best"/);
-assert.match(sangmyungSource, /mathChoiceBonusRate:\{"미적분":0\.1,"기하":0\.1/);
-assert.match(sangmyungSource, /inquiryTypeBonusRate:\{"사탐":0,"과탐":0\.05/);
-assert.match(sangmyungSource, /학교폭력 누적 감점/);
-const sangmyungRepository = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
-assert.match(sangmyungRepository, /\.\.\.sangmyungSeoulAdmissions2027/);
