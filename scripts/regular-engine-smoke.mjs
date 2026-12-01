@@ -1358,7 +1358,7 @@ assert.equal(soongsilNatural.calculationVerified, true);
 
 const soongsilDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
 const soongsilRowsBlock = soongsilDataSource.slice(soongsilDataSource.indexOf("const SOONGSIL_ROWS = ["), soongsilDataSource.indexOf("] as const;", soongsilDataSource.indexOf("const SOONGSIL_ROWS = [")));
-const soongsilRows = [...soongsilRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\\d+), field:"([^"]+)"/g)];
+const soongsilRows = [...soongsilRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)"/g)];
 assert.equal(soongsilRows.length, 43, "숭실대 정시 일반전형 모집단위 원본 행 43개(0명 이월 조건 포함)");
 assert.equal(soongsilRows.reduce((sum,row)=>sum+Number(row[4]),0), 1168, "숭실대 수능 일반전형 1,168명");
 assert.deepEqual(soongsilRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);return totals;},{가:0,나:0,다:0}),{가:433,나:323,다:412},"숭실대 일반전형 군별 인원");
