@@ -591,7 +591,6 @@ const SANGMYUNG_ROWS = [
 ] as const;
 const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => {
   const natural = row.field === "natural";
-  const animation = row.key === "animation";
   return {
     id: `sangmyung-seoul-${row.key}`,
     universityId: "sangmyung-seoul",
@@ -625,7 +624,7 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     calculationVerified: false,
     sourceUrl: SANGMYUNG_SOURCE,
     verifiedAt: "2026-12-01",
-    note: "2027학년도 상명대 서울캠퍼스 수능전형. 국어·수학·탐구 백분위와 영어 등급 환산점수 반영, 탐구 상위 1과목, 한국사 가산점. 자연계열은 미적분·기하 수학 10%, 과학탐구 5% 가산(애니메이션전공 제외). 학교폭력 누적 감점까지 계산엔진 검증 전 최종 판정 보류."
+    note: "2027학년도 상명대 서울캠퍼스 수능전형. 국어·수학·탐구 백분위와 영어 등급 환산점수 반영, 탐구 상위 1과목, 한국사 가산점. 자연계열(애니메이션전공 포함)은 미적분·기하 수학 10%, 과학탐구 5% 가산. 학교폭력 누적 감점까지 계산엔진 검증 전 최종 판정 보류."
   };
 });
 if (sangmyungAdmissions2027.length !== 28 || sangmyungAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 489) {
