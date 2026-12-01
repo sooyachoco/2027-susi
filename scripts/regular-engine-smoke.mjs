@@ -243,7 +243,7 @@ assert.equal(khuSeoulRows.reduce((sum,row)=>sum+row.recruitmentCount,0)+khuInter
  
 
 const sogangSource = readFileSync(new URL("../lib/regular/data2027-sogang.ts", import.meta.url), "utf8");
-const sogangRowsMatch = sogangSource.match(/const SOGANG_ROWS = (\\[[\\s\\S]*?\\]) as const;/);
+const sogangRowsMatch = sogangSource.match(/const SOGANG_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(sogangRowsMatch, "서강대 모집단위 원자료 파싱 가능");
 const sogangRows = JSON.parse(sogangRowsMatch[1]);
 assert.equal(sogangRows.length, 24);
