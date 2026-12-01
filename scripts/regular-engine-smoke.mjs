@@ -1981,7 +1981,7 @@ const suwonTotals = suwonRows.reduce((totals, row) => {
   return totals;
 }, { 수능일반전형1: 0, 수능일반전형2: 0, total: 0 });
 assert.deepEqual(suwonTotals, { 수능일반전형1: 319, 수능일반전형2: 231, total: 550 });
-assert.match(suwonSource, /fixedAreaRankedWeights: general1/);
+assert.match(suwonSource, /const fixedAreaRankedWeights = general1/);
 assert.match(suwonSource, /rankedAreaWeights: general1 \? undefined : \[45, 35, 20\]/);
 assert.match(suwonSource, /SUWON_ENGLISH = \{ 1: 100, 2: 97, 3: 94, 4: 91, 5: 88, 6: 81, 7: 71, 8: 56, 9: 41 \}/);
 assert.match(suwonSource, /SUWON_HISTORY = \{ 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 2, 7: 2, 8: 2, 9: 2 \}/);
