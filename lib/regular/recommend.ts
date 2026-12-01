@@ -219,7 +219,8 @@ export function getKoreaSpecialTrackCandidates(
     const matchingDepartments = admissions
       .filter((admission) => (policy.eligibleDepartmentIds ?? []).includes(admission.id) && majorFit(profile.desiredMajor, admission) > 0)
       .map((admission) => admission.department);
-    const applicantStatus = profile.koreaSpecialTrackEligibility?.[policy.id as keyof NonNullable<RegularStudentProfile["koreaSpecialTrackEligibility"]>] ?? "미확인";
+    const eligibilityKey = policy.applicantEligibilityKey ?? policy.id;
+    const applicantStatus = profile.koreaSpecialTrackEligibility?.[eligibilityKey as keyof NonNullable<RegularStudentProfile["koreaSpecialTrackEligibility"]>] ?? "미확인";
     return { trackId: policy.id, trackName: policy.trackName, totalRecruitmentCap: policy.totalRecruitmentCap, applicantStatus, matchingDepartments };
   });
 }
