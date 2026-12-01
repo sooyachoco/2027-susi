@@ -83,7 +83,7 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
 ];
 
 function isExcludedAdmission(item: RegularAdmission) {
-  const text = `${item.universityName} ${item.department} ${item.majorGroup}`.replace(/\\s+/g, "");
+  const text = `${item.universityName} ${item.department} ${item.majorGroup}`.replace(/\s+/g, "");
   return text.includes("신학") || text.includes("신학대");
 }
 
