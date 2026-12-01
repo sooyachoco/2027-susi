@@ -35,6 +35,8 @@ assert.match(regularAuditPageSource, /확인된 총 모집인원/);
 assert.match(regularAuditPageSource, /universityQuery/);
 assert.match(regularAuditPageSource, /universityRegion/);
 assert.match(regularAuditPageSource, /recruitmentTotalsByRegion/);
+assert.match(regularAuditPageSource, /고려대 특별전형 지원자격/);
+assert.match(regularAuditPageSource, /eligibleDepartmentNames/);
 assert.match(regularAuditPageSource, /sourceCoverage/);
 assert.match(regularAuditPageSource, /formulaCoverage/);
 assert.match(regularAuditPageSource, /학교폭력 규칙 미검토/);
