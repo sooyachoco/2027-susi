@@ -24,6 +24,7 @@ import { samyukAdmissions2027 } from "./data2027-samyuk";
 import { hufsAdmissions2027 } from "./data2027-hufs";
 import { sookmyungAdmissions2027 } from "./data2027-sookmyung";
 import { skhuAdmissions2027 } from "./data2027-skhu";
+import { catholicSeonguiAdmissions2027 } from "./data2027-catholic-seongui";
 import { dankookJukjeonAdmissions2027 } from "./data2027-dankook";
 import { knsuAdmissions2027, gangseoAdmissions2027 } from "./data2027-seoul-batch";
 import type { RegularAdmission } from "./types";
@@ -57,6 +58,7 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...hufsAdmissions2027,
   ...sookmyungAdmissions2027,
   ...skhuAdmissions2027,
+  ...catholicSeonguiAdmissions2027,
   ...dankookJukjeonAdmissions2027,
   ...knsuAdmissions2027,
   ...gangseoAdmissions2027,
