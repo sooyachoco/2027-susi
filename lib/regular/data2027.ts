@@ -238,6 +238,95 @@ if (sogangAdmissions2027.length !== 23 || sogangAdmissions2027.reduce((sum,row)=
   throw new Error("서강대 2027 일반전형 모집단위·인원 검증 실패");
 }
 
+// 2027학년도 숭실대 수능위주 일반전형: 모집단위별 공식 모집인원 및 계열별 반영방법
+const SOONGSIL_ROWS = [
+  { key:"christian-ga", department:"기독교학과", group:"가", count:0, field:"humanities" },
+  { key:"korean-language-ga", department:"국어국문학과", group:"가", count:8, field:"humanities" },
+  { key:"english-na", department:"영어영문학과", group:"나", count:19, field:"humanities" },
+  { key:"german-na", department:"독어독문학과", group:"나", count:8, field:"humanities" },
+  { key:"french-ga", department:"불어불문학과", group:"가", count:6, field:"humanities" },
+  { key:"chinese-ga", department:"중어중문학과", group:"가", count:10, field:"humanities" },
+  { key:"japanese-ga", department:"일어일문학과", group:"가", count:9, field:"humanities" },
+  { key:"philosophy-ga", department:"철학과", group:"가", count:0, field:"humanities" },
+  { key:"history-ga", department:"사학과", group:"가", count:9, field:"humanities" },
+  { key:"law-ga", department:"법학과", group:"가", count:21, field:"humanities" },
+  { key:"international-law-ga", department:"국제법무학과", group:"가", count:16, field:"humanities" },
+  { key:"social-welfare-da", department:"사회복지학부", group:"다", count:14, field:"humanities" },
+  { key:"public-administration-ga", department:"행정학부", group:"가", count:34, field:"humanities" },
+  { key:"political-science-ga", department:"정치외교학과", group:"가", count:13, field:"humanities" },
+  { key:"information-sociology-ga", department:"정보사회학과", group:"가", count:10, field:"humanities" },
+  { key:"media-pr-ga", department:"언론홍보학과", group:"가", count:11, field:"humanities" },
+  { key:"lifelong-education-ga", department:"평생교육학과", group:"가", count:7, field:"humanities" },
+  { key:"economics-ga", department:"경제학과", group:"가", count:31, field:"business" },
+  { key:"global-trade-ga", department:"글로벌통상학과", group:"가", count:22, field:"business" },
+  { key:"business-ga", department:"경영학부", group:"가", count:42, field:"business" },
+  { key:"accounting-ga", department:"회계학과", group:"가", count:21, field:"business" },
+  { key:"venture-sme-ga", department:"벤처중소기업학과", group:"가", count:25, field:"business" },
+  { key:"finance-ga", department:"금융학부", group:"가", count:20, field:"business" },
+  { key:"math-da", department:"수학과", group:"다", count:7, field:"natural1" },
+  { key:"physics-da", department:"물리학과", group:"다", count:12, field:"natural1" },
+  { key:"chemistry-da", department:"화학과", group:"다", count:14, field:"natural1" },
+  { key:"information-statistics-da", department:"정보통계·보험수리학과", group:"다", count:12, field:"natural2" },
+  { key:"life-science-da", department:"의생명시스템학부", group:"다", count:18, field:"natural1" },
+  { key:"chemical-engineering-da", department:"화학공학과", group:"다", count:23, field:"natural1" },
+  { key:"materials-engineering-da", department:"신소재공학과", group:"다", count:28, field:"natural1" },
+  { key:"electrical-engineering-da", department:"전기공학부", group:"다", count:40, field:"natural1" },
+  { key:"mechanical-engineering-da", department:"기계공학부", group:"다", count:29, field:"natural1" },
+  { key:"industrial-systems-ga", department:"산업·정보시스템공학과", group:"가", count:24, field:"natural2" },
+  { key:"architecture-ga", department:"건축학부(건축학·건축공학전공)", group:"가", count:10, field:"natural2" },
+  { key:"interior-architecture-ga", department:"건축학부(실내건축전공)", group:"가", count:6, field:"natural2" },
+  { key:"computer-science-da", department:"컴퓨터학부", group:"다", count:20, field:"natural2" },
+  { key:"intelligent-electronics-na", department:"지능전자공학부", group:"나", count:104, field:"natural2" },
+  { key:"global-media-da", department:"글로벌미디어학부", group:"다", count:22, field:"natural2" },
+  { key:"ai-software-ga", department:"AI소프트웨어학부", group:"가", count:78, field:"natural2" },
+  { key:"information-security-da", department:"정보보호학과", group:"다", count:8, field:"natural2" },
+  { key:"free-humanities-da", department:"자유전공학부(인문)", group:"다", count:165, field:"freeHumanities" },
+  { key:"free-natural-na", department:"자유전공학부(자연)", group:"나", count:192, field:"freeNatural" },
+  { key:"film-arts-na", department:"예술창작학부(영화예술전공)", group:"나", count:0, field:"humanities" },
+] as const;
+
+const SOONGSIL_ENGLISH_HUMANITIES = { 1:100, 2:100, 3:98.5, 4:96.5, 5:80, 6:72, 7:60, 8:36, 9:0 } as const;
+const SOONGSIL_ENGLISH_OTHERS = { 1:100, 2:100, 3:98.6667, 4:96.6667, 5:80, 6:72, 7:60, 8:36, 9:0 } as const;
+const soongsilAdmissions2027: RegularAdmission[] = SOONGSIL_ROWS.map((row) => {
+  const humanities = row.field === "humanities";
+  const business = row.field === "business";
+  const freeHumanities = row.field === "freeHumanities";
+  const natural1 = row.field === "natural1";
+  const natural2 = row.field === "natural2";
+  const freeNatural = row.field === "freeNatural";
+  const natural = natural1 || natural2 || freeNatural;
+  const koreanWeight = humanities ? 35 : business ? 25 : freeHumanities ? 30 : 20;
+  const mathWeight = humanities ? 20 : business ? 35 : freeHumanities ? 30 : 35;
+  const englishWeight = humanities ? 20 : 15;
+  const inquiryWeight = humanities || business || freeHumanities ? 25 : 30;
+  const fieldLabel = humanities ? "인문계열" : business ? "경상계열" : freeHumanities ? "자유전공학부(인문)" : natural1 ? "자연계열1" : natural2 ? "자연계열2" : "자유전공학부(자연)";
+  return {
+    id: `soongsil-seoul-${row.key}`, universityId:"soongsil-seoul", universityName:"숭실대학교", region:"서울",
+    department:row.department, majorGroup:business ? "경영·경제" : natural ? "자연·공학" : "인문·사회",
+    group:row.group, recruitmentCount:row.count, scoreMetric:"표준점수",
+    koreanWeight, mathWeight, englishWeight, inquiryWeight, inquirySubjects:2, inquiryAggregation:"sum",
+    calculationMode:"normalized-standard-sum", subjectMaximumScores:{ inquiry:200 },
+    finalScoreMultiplier:1000, gradeAdjustmentsAfterFinalMultiplier:true,
+    inquiryConversionRequired:true, inquiryConversionPending:true,
+    ...(natural ? {
+      mathChoiceBonusRequired:true,
+      mathChoiceBonusRate:{ "미적분": natural1 ? 0.07 : 0.05, "기하": natural1 ? 0.07 : 0.05, "확률과통계":0 },
+      inquiryTypeBonusRequired:true, inquiryTypeBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 },
+    } : {
+      inquiryTypeBonusRequired:true, inquiryTypeBonusRate:{ "사탐":0.03, "과탐":0, "직탐":0 },
+    }),
+    englishGradeTable: humanities ? SOONGSIL_ENGLISH_HUMANITIES : SOONGSIL_ENGLISH_OTHERS,
+    koreanHistoryRequired:true,
+    koreanHistoryGradePoints:{ 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-2.5, 7:-3, 8:-3.5, 9:-4 },
+    calculationVerified:false,
+    sourceUrl:SOONGSIL_SOURCE, verifiedAt:"2026-12-02",
+    note:`2027 수능위주 일반전형 ${row.group}군 ${row.department} ${row.count}명. ${fieldLabel}: 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight} (탐구 각 과목 ${inquiryWeight/2}). ${natural ? (natural1 ? "미적분·기하 수학 표준점수 7%" : "미적분·기하 수학 표준점수 5%") + " 및 과탐 과목별 백분위 3% 가산." : "사탐 과목별 백분위 3% 가산."} 영어 등급 환산 및 한국사 5~9등급 감점 반영. 국어·수학 표준점수 최고점 환산 기준과 탐구 백분위변환표준점수는 수능 성적 공개 후 발표 예정이므로 최종 환산·합격 판정 보류. 공식 2027 정시모집요강 pp.8, 11, 18, 45 대조.`,
+  };
+});
+if (soongsilAdmissions2027.length !== 43 || soongsilAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 1168) {
+  throw new Error("숭실대 2027 모집단위 또는 일반전형 모집인원 검증 실패");
+}
+
 export const regularAdmissions2027: RegularAdmission[] = [
   ...sogangAdmissions2027,
   {
@@ -444,60 +533,7 @@ export const regularAdmissions2027: RegularAdmission[] = [
     note: "2027 자유전공·창의소프트: 국어35·수학35·영어20·탐구10. 탐구 변환표 미공개로 최종 환산 보류.",
     sourceUrl: "https://ipsi.sejong.ac.kr/ipsi/regular/notice.do?articleNo=2779&mode=view", verifiedAt: "2026-11-19",
   },
-  {
-    id: "soongsil-seoul-ga-humanities", universityId: "soongsil-seoul", universityName: "숭실대학교", region: "서울",
-    department: "인문계열", majorGroup: "인문·어문", group: "가", scoreMetric: "표준점수",
-    koreanWeight: 35, mathWeight: 20, englishWeight: 20, inquiryWeight: 25, inquirySubjects: 2, inquiryAggregation: "sum",
-    calculationMode: "normalized-standard-sum", subjectMaximumScores: { inquiry: 200 },
-    finalScoreMultiplier: 1000, gradeAdjustmentsAfterFinalMultiplier: true, inquiryConversionRequired: true,
-    inquiryConversionPending: true,
-    inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { "사탐": 0.03, "과탐": 0, "직탐": 0 },
-    englishGradeTable: { 1: 100, 2: 100, 3: 98.5, 4: 96.5, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
-    koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
-    note: "2027 인문계열: 국어35·수학20·영어20·탐구25. 국어·수학은 당해 연도 표준점수 최고점 환산, 탐구 변환표준점수, 사탐 과목별 백분위 3% 가산(최대6%). 표준점수 최고점·탐구 변환표 미확보로 최종 환산 보류.",
-    sourceUrl: SOONGSIL_SOURCE, verifiedAt: "2026-11-19",
-  },
-  {
-    id: "soongsil-seoul-ga-business", universityId: "soongsil-seoul", universityName: "숭실대학교", region: "서울",
-    department: "경상계열", majorGroup: "경영·경제", group: "가", scoreMetric: "표준점수",
-    koreanWeight: 25, mathWeight: 35, englishWeight: 15, inquiryWeight: 25, inquirySubjects: 2, inquiryAggregation: "sum",
-    calculationMode: "normalized-standard-sum", subjectMaximumScores: { inquiry: 200 },
-    finalScoreMultiplier: 1000, gradeAdjustmentsAfterFinalMultiplier: true, inquiryConversionRequired: true,
-    inquiryConversionPending: true,
-    inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { "사탐": 0.03, "과탐": 0, "직탐": 0 },
-    englishGradeTable: { 1: 100, 2: 100, 3: 98.6667, 4: 96.6667, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
-    koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
-    note: "2027 경상계열: 국어25·수학35·영어15·탐구25. 영어 150점 기준 환산표를 100점 기준으로 정규화. 사탐 과목별 백분위 3% 가산(최대6%). 표준점수 최고점·탐구 변환표 미확보.",
-    sourceUrl: SOONGSIL_SOURCE, verifiedAt: "2026-11-19",
-  },
-  {
-    id: "soongsil-seoul-na-natural1", universityId: "soongsil-seoul", universityName: "숭실대학교", region: "서울",
-    department: "자연1계열", majorGroup: "자연·공학", group: "가", scoreMetric: "표준점수",
-    koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30, inquirySubjects: 2, inquiryAggregation: "sum",
-    calculationMode: "normalized-standard-sum", subjectMaximumScores: { inquiry: 200 },
-    finalScoreMultiplier: 1000, gradeAdjustmentsAfterFinalMultiplier: true, inquiryConversionRequired: true,
-    inquiryConversionPending: true,
-    mathChoiceBonusRequired: true, mathChoiceBonusRate: { "미적분": 0.07, "기하": 0.07, "확률과통계": 0 },
-    inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { "사탐": 0, "과탐": 0.03, "직탐": 0 },
-    englishGradeTable: { 1: 100, 2: 100, 3: 98.6667, 4: 96.6667, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
-    koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
-    note: "2027 자연1계열: 국어20·수학35·영어15·탐구30. 미적분·기하 수학 표준점수 7%, 과탐 과목별 백분위 3% 가산. 표준점수 최고점·탐구 변환표 미확보.",
-    sourceUrl: SOONGSIL_SOURCE, verifiedAt: "2026-11-19",
-  },
-  {
-    id: "soongsil-seoul-na-natural2", universityId: "soongsil-seoul", universityName: "숭실대학교", region: "서울",
-    department: "자연2계열·자유전공(자연)", majorGroup: "자연·공학", group: "나", scoreMetric: "표준점수",
-    koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30, inquirySubjects: 2, inquiryAggregation: "sum",
-    calculationMode: "normalized-standard-sum", subjectMaximumScores: { inquiry: 200 },
-    finalScoreMultiplier: 1000, gradeAdjustmentsAfterFinalMultiplier: true, inquiryConversionRequired: true,
-    inquiryConversionPending: true,
-    mathChoiceBonusRequired: true, mathChoiceBonusRate: { "미적분": 0.05, "기하": 0.05, "확률과통계": 0 },
-    inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { "사탐": 0, "과탐": 0.03, "직탐": 0 },
-    englishGradeTable: { 1: 100, 2: 100, 3: 98.6667, 4: 96.6667, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
-    koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
-    note: "2027 자연2계열·자유전공(자연): 국어20·수학35·영어15·탐구30. 미적분·기하 수학 표준점수 5%, 과탐 과목별 백분위 3% 가산. 표준점수 최고점·탐구 변환표 미확보.",
-    sourceUrl: SOONGSIL_SOURCE, verifiedAt: "2026-11-19",
-  },
+  ...soongsilAdmissions2027,
   ...dankookAdmissions,
   {
     id: "myongji-yongin-ga-natural", universityId: "myongji-yongin", universityName: "명지대학교(자연)", region: "경기",
