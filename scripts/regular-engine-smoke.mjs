@@ -1965,6 +1965,8 @@ assert.deepEqual(hongikTotals, { 가:0, 나:80, 다:770, total:850 });
 assert.match(hongikSource, /HONGIK_ENGLISH = \{ 1:100, 2:95, 3:88, 4:79, 5:68, 6:55, 7:40, 8:23, 9:4 \}/);
 assert.match(hongikSource, /HONGIK_HISTORY = \{ 1:10, 2:10, 3:10, 4:9\.9, 5:9\.8, 6:9\.7, 7:9\.6, 8:9\.5, 9:9\.4 \}/);
 assert.match(hongikSource, /topAreaWeights: art \? \{ areas:\["korean","math","inquiry"\], count:2, weight:40 \}/);
+assert.match(hongikSource, /mathChoiceBonusRate: natural \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/);
+assert.match(hongikSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.03, "직탐":0 \}/);
 assert.match(hongikSource, /미적분·기하 수학 표준점수 3%, 과학탐구 과목별 표준점수 3% 가산/);
 assert.match(hongikSource, /schoolViolencePenaltyRequired: true/);
 assert.match(hongikSource, /calculationVerified: false/);
