@@ -28,7 +28,13 @@ export function recommendRegularPortfolio(
         item.recruitmentCount !== 0 &&
         item.calculationVerified === true &&
         item.benchmarkComparable === true &&
-        item.benchmarkCutline70 != null &&
+        (item.benchmarkCutline70 ?? item.expectedCutline70 ?? item.expectedCutline) != null &&
+        Number.isInteger(item.benchmarkYear) &&
+        Boolean(item.benchmarkSourceUrl?.trim()) &&
+        /^https?:\/\//i.test(item.benchmarkSourceUrl ?? "") &&
+        typeof item.benchmarkTotalScore === "number" &&
+        Number.isFinite(item.benchmarkTotalScore) &&
+        item.benchmarkTotalScore > 0 &&
         ["서울", "경기", "인천"].includes(item.region),
       )
       .map((item) => item.universityId),
