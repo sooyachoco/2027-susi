@@ -2417,3 +2417,8 @@ assert.match(koreaDataSource, /korea-seoul-ga-specialized-high-school[\s\S]*?eli
 assert.match(koreaDataSource, /korea-seoul-ga-special-education[\s\S]*?eligibleDepartmentIds: \[[^\]]*data-science/);
 assert.match(koreaDataSource, /korea-seoul-ga-rural[\s\S]*?eligibleDepartmentIds: \[[^\]]*energy-convergence/);
 assert.match(koreaDataSource, /korea-seoul-ga-social[\s\S]*?eligibleDepartmentIds: \[/);
+
+assert.match(koreaDataSource, /중·고 전 교육과정 이수 유형/);
+assert.match(koreaDataSource, /차상위계층/);
+assert.match(koreaDataSource, /장애인 등록자/);
+assert.match(koreaDataSource, /전문교과를 30단위/);
