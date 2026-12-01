@@ -5,7 +5,7 @@ import type { RegularAdmission } from "./types";
 // 실기/실적 8개 모집단위(나 12·다 93 = 105명)를 분리 등록한다.
 // 탐구 자체변환표준점수표는 수능 성적 발표 후 공개되므로 pending으로 둔다.
 // 국어·수학 표준점수 최고점 역시 2027 수능 결과에 따라 달라지므로 임의 입력하지 않는다.
-const INHA_SOURCE = "https://admission.inha.ac.kr/";
+const INHA_SOURCE = "https://ipsi.inha.ac.kr/";
 const INHA_ENGLISH_NATURAL = { 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 } as const;
 const INHA_ENGLISH_HUMANITIES = { 1:150, 2:148, 3:145, 4:135, 5:120, 6:100, 7:80, 8:40, 9:0 } as const;
 const INHA_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-2, 7:-3, 8:-4, 9:-5 } as const;
