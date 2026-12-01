@@ -4,8 +4,18 @@ const SNU_SOURCE = "https://admission.snu.ac.kr/webdata/admission/files/2027jung
 const SNU_ENGLISH = { 1: 0, 2: -0.5, 3: -2, 4: -4, 5: -6, 6: -8, 7: -10, 8: -12, 9: -14 } as const;
 const SNU_HISTORY = { 1: 0, 2: 0, 3: 0, 4: -0.4, 5: -0.8, 6: -1.2, 7: -1.6, 8: -2, 9: -2.4 } as const;
 
-// 2027 서울대 정시 일반전형 모집단위별 인원. 지역균형·미술·체육·음악은 별도 전형/산식으로 분리한다.
-const SNU_ROWS = [
+// 2027 서울대 정시 일반전형 모집단위별 인원. 실기·면접 전형도 모집인원에 포함하되 별도 평가점수 미입력 상태로 보류한다.
+type SnuRow = {
+  id: string;
+  department: string;
+  majorGroup: string;
+  recruitmentCount: number;
+  additionalEligibilityRequired: boolean;
+  additionalEligibilityNote?: string | undefined;
+  practicalEvaluationRequired?: boolean;
+  interviewEvaluationRequired?: boolean;
+};
+const SNU_ROWS: SnuRow[] = [
   { id: "college-metropolitan", department: "학부대학 광역", majorGroup: "자율전공", recruitmentCount: 36, additionalEligibilityRequired: false, additionalEligibilityNote: undefined },
   { id: "free-major", department: "자유전공학부", majorGroup: "자율전공", recruitmentCount: 49, additionalEligibilityRequired: false, additionalEligibilityNote: undefined },
   { id: "humanities", department: "인문계열", majorGroup: "인문·어문", recruitmentCount: 68, additionalEligibilityRequired: false, additionalEligibilityNote: undefined },
