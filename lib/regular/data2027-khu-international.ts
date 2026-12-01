@@ -70,34 +70,6 @@ const KHU_INTERNATIONAL_ROWS = [
     "field": "social"
   },
   {
-    "key": "ga-hospitality-management",
-    "department": "Hospitality경영학과",
-    "group": "가",
-    "recruitmentCount": 44,
-    "field": "social"
-  },
-  {
-    "key": "ga-culinary-food-design",
-    "department": "조리&푸드디자인학과",
-    "group": "가",
-    "recruitmentCount": 6,
-    "field": "social"
-  },
-  {
-    "key": "ga-tourism-entertainment",
-    "department": "관광·엔터테인먼트학부(관광학과·문화엔터테인먼트학과)",
-    "group": "가",
-    "recruitmentCount": 26,
-    "field": "social"
-  },
-  {
-    "key": "ga-global-hospitality-tourism",
-    "department": "글로벌Hospitality·관광학과",
-    "group": "가",
-    "recruitmentCount": 5,
-    "field": "social"
-  },
-  {
     "key": "na-mechanical-engineering",
     "department": "기계공학부(기계공학전공·지능로봇공학전공·항공우주모빌리티전공)",
     "group": "나",
@@ -306,6 +278,76 @@ const KHU_INTERNATIONAL_ROWS = [
     "group": "나",
     "recruitmentCount": 21,
     "field": "arts-general"
+  },
+  {
+    "key": "ga-free-major",
+    "department": "자유전공학부",
+    "group": "가",
+    "recruitmentCount": 71,
+    "field": "natural"
+  },
+  {
+    "key": "ga-future-information-display",
+    "department": "미래정보디스플레이학부",
+    "group": "가",
+    "recruitmentCount": 44,
+    "field": "natural"
+  },
+  {
+    "key": "ga-electronic-engineering",
+    "department": "전자공학부 전자공학과",
+    "group": "가",
+    "recruitmentCount": 57,
+    "field": "natural"
+  },
+  {
+    "key": "ga-semiconductor-engineering",
+    "department": "전자공학부 반도체공학과",
+    "group": "가",
+    "recruitmentCount": 13,
+    "field": "natural"
+  },
+  {
+    "key": "ga-biomedical-engineering",
+    "department": "생체의공학과",
+    "group": "가",
+    "recruitmentCount": 29,
+    "field": "natural"
+  },
+  {
+    "key": "ga-computer-engineering",
+    "department": "컴퓨터공학부 컴퓨터공학과",
+    "group": "가",
+    "recruitmentCount": 46,
+    "field": "natural"
+  },
+  {
+    "key": "ga-artificial-intelligence",
+    "department": "컴퓨터공학부 인공지능학과",
+    "group": "가",
+    "recruitmentCount": 21,
+    "field": "natural"
+  },
+  {
+    "key": "ga-software-convergence",
+    "department": "소프트웨어융합학과",
+    "group": "가",
+    "recruitmentCount": 29,
+    "field": "natural"
+  },
+  {
+    "key": "na-digital-content-practical",
+    "department": "디지털콘텐츠학과",
+    "group": "나",
+    "recruitmentCount": 11,
+    "field": "arts-practical"
+  },
+  {
+    "key": "na-ceramics",
+    "department": "도예학과",
+    "group": "나",
+    "recruitmentCount": 2,
+    "field": "arts-general"
   }
 ] as const;
 
@@ -314,6 +356,7 @@ export const khuInternationalAdmissions2027: RegularAdmission[] = KHU_INTERNATIO
   const social = row.field === "social";
   const natural = row.field === "natural";
   const practical = row.field === "arts-practical";
+  const freeMajor = row.key === "ga-free-major";
   const arts = row.field.startsWith("arts-");
   const weights = humanities
     ? { koreanWeight:40, mathWeight:25, englishWeight:0, inquiryWeight:35 }
@@ -333,7 +376,7 @@ export const khuInternationalAdmissions2027: RegularAdmission[] = KHU_INTERNATIO
     recruitmentCount: row.recruitmentCount,
     scoreMetric: "표준점수",
     ...weights,
-    inquirySubjects: 2,
+    inquirySubjects: arts ? 1 : 2,
     inquiryAggregation: "sum",
     calculationMode: "weighted-sum-with-additive-bonuses",
     subjectScoreMultiplier: 3,
@@ -341,9 +384,9 @@ export const khuInternationalAdmissions2027: RegularAdmission[] = KHU_INTERNATIO
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: true,
     inquiryConversionPending: true,
-    inquiryTypeBonusRequired: natural,
+    inquiryTypeBonusRequired: natural && !freeMajor,
     inquiryTypeBonusRate: natural ? { "사탐":0, "과탐":0, "직탐":0 } : undefined,
-    inquiryTypeBonusPerSubject: natural ? { "과탐":4 } : undefined,
+    inquiryTypeBonusPerSubject: natural && !freeMajor ? { "과탐":4 } : undefined,
     englishGradeTable: KHU_ENGLISH,
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: KHU_HISTORY,
@@ -366,7 +409,7 @@ export const khuInternationalAdmissions2027: RegularAdmission[] = KHU_INTERNATIO
   };
 });
 
-if (khuInternationalAdmissions2027.length !== 43 ||
-    khuInternationalAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 866) {
+if (khuInternationalAdmissions2027.length !== 49 ||
+    khuInternationalAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 1108) {
   throw new Error("경희대 국제캠퍼스 2027 정시 모집단위·인원 검증 실패");
 }
