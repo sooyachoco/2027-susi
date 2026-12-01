@@ -1996,7 +1996,6 @@ assert.equal(euljiRows.length, 27, "을지대 2027 경기 성남·의정부 일�
 const euljiTotals = euljiRows.reduce((totals, row) => {
   totals[row[5]] += Number(row[6]);
   totals[row[4]] += Number(row[6]);
-  totals[row[3]] += Number(row[6]);
   totals.total += Number(row[6]);
   return totals;
 }, { 일반전형Ⅰ: 0, 일반전형Ⅱ: 0, 가: 0, 나: 0, 다: 0, total: 0 });
