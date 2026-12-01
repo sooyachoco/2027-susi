@@ -132,6 +132,7 @@ const inhaPracticalRows = [...inhaPracticalBlock.matchAll(/\{ id:"([^"]+)", depa
 assert.equal(inhaPracticalRows.length, 8, "인하대 실기/실적 모집단위 8개");
 assert.deepEqual(inhaPracticalRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 0, 나: 12, 다: 93, total: 105 }, "인하대 실기/실적 군별 모집인원 검증");
 assert.match(inhaSource, /INHA_ENGLISH_NATURAL = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
+assert.match(inhaSource, /const INHA_SOURCE = "https:\/\/ipsi\.inha\.ac\.kr\/"?/);
 assert.match(inhaSource, /INHA_ENGLISH_HUMANITIES = \{ 1:150, 2:148, 3:145, 4:135, 5:120, 6:100, 7:80, 8:40, 9:0 \}/);
 assert.match(inhaSource, /INHA_HISTORY = \{ 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-2, 7:-3, 8:-4, 9:-5 \}/);
 assert.match(inhaSource, /inquiryConversionRequired:true/);
