@@ -7,6 +7,20 @@ export async function GET() {
   const admissions = getRegularAdmissions();
   const sourceAudit = getRegularAdmissionSourceAudit();
   const specialTrackPolicies = getRegularTrackPolicies2027();
+  const admissionIds = new Set(admissions.map((item) => item.id));
+  const specialTrackPolicyAudit = specialTrackPolicies.map((policy) => {
+    const eligibleDepartmentIds = policy.eligibleDepartmentIds ?? [];
+    const invalidEligibleDepartmentIds = eligibleDepartmentIds.filter((id) => !admissionIds.has(id));
+    return {
+      id: policy.id,
+      trackName: policy.trackName,
+      eligibleDepartmentCount: eligibleDepartmentIds.length,
+      invalidEligibleDepartmentIds,
+    };
+  });
+  const invalidSpecialTrackEligibilityIds = specialTrackPolicyAudit.filter((policy) =>
+    policy.invalidEligibleDepartmentIds.length > 0,
+  );
   const byRegion = Object.fromEntries(
     TARGET_REGIONS.map((region) => [region, admissions.filter((item) => item.region === region).length]),
   );
@@ -272,6 +286,7 @@ export async function GET() {
     },
     universityCoverage,
     specialTrackPolicies,
+    specialTrackPolicyAudit,
     genericSourceUniversitySummary,
     quality: {
       calculationVerified: admissions.length - unverifiedCalculation.length,
@@ -310,6 +325,7 @@ export async function GET() {
       placeholderDepartments: placeholderDepartments.length,
       duplicateIds: duplicateIds.length,
       integrityErrors: integrityErrors.length,
+      invalidSpecialTrackEligibilityIds: invalidSpecialTrackEligibilityIds.length,
     },
     issues: {
       missingSource: summarize(missingSource),
@@ -337,6 +353,7 @@ export async function GET() {
       placeholderDepartments: summarize(placeholderDepartments),
       duplicateIds,
       integrityErrors: summarize(integrityErrors),
+      invalidSpecialTrackEligibilityIds,
     },
   });
 }
