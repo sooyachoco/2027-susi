@@ -959,6 +959,23 @@ assert.ok(Math.abs(koreaResult.baseScore - koreaExpectedBase) < 0.000001);
 assert.ok(Math.abs(koreaResult.totalScore - (koreaExpectedBase - 3.2)) < 0.000001);
 assert.ok(koreaResult.appliedComponents.includes("영어 등급 가산점"));
 
+const koreaCurriculumScore = {
+  ...koreaNatural,
+  id: "korea-curriculum-engine-smoke",
+  studentRecordWeight: 20,
+  studentRecordScoreRequired: true,
+  studentRecordScoreMax: 200,
+};
+const koreaCurriculumResult = calculateRegularAdmission(koreaCurriculumScore, {
+  ...sampleScore,
+  studentRecordAverageGrade: 1.5,
+});
+const koreaCurriculumExpected = koreaExpectedBase * 0.8 + (-3.2 * 0.8) + 199;
+assert.ok(Math.abs(koreaCurriculumResult.totalScore - koreaCurriculumExpected) < 0.000001);
+assert.ok(koreaCurriculumResult.appliedComponents.includes("학생부 교과평균등급 환산(수능 80% + 교과 20%)"));
+const koreaCurriculumMissing = calculateRegularAdmission(koreaCurriculumScore, sampleScore);
+assert.ok(koreaCurriculumMissing.missingRules.some((rule) => rule.includes("교과평균등급 입력 필요")));
+
 const yonseiType1 = {
   ...koreaNatural,
   id: "yonsei-type1-smoke",
@@ -1891,6 +1908,13 @@ assert.match(koreaData, /practicalEvaluationRequired: practical/);
 assert.match(koreaData, /additionalEligibilityRequired: medicine \|\| cyber \|\| contract/);
 assert.match(koreaData, /학교폭력 조치사항은 2027 정시 최종 요강의 전형별 적용 기준/);
 assert.match(koreaData, /calculationVerified: false/);
+assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
+const koreaCurriculumCountsText = koreaData.slice(koreaData.indexOf("const KOREA_CURRICULUM_COUNTS"), koreaData.indexOf("};", koreaData.indexOf("const KOREA_CURRICULUM_COUNTS")));
+const koreaCurriculumCounts = [...koreaCurriculumCountsText.matchAll(/(?:"([^"]+)"|([a-z-]+)): (\d+)/g)];
+assert.equal(koreaCurriculumCounts.length, 58);
+assert.equal(koreaCurriculumCounts.reduce((sum, row) => sum + Number(row[3]), 0), 595);
+assert.equal(koreaCurriculumCounts.some((row) => row[1] === "engineering-college" || row[2] === "engineering-college"), true);
+assert.match(koreaData, /studentRecordWeight: 20,[\s\S]*studentRecordScoreRequired: true,[\s\S]*studentRecordScoreMax: 200/);
 
 // 2027 한양대 서울캠퍼스 정시 일반전형: 모집단위별 가·나·다군 인원 및 실기 구분 검증
 const hanyangData = readFileSync(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url), "utf8");
