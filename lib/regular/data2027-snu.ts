@@ -84,7 +84,7 @@ const SNU_ROWS: SnuRow[] = [
   { id: "vocal-music", department: "성악과", majorGroup: "예체능·음악", recruitmentCount: 25, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
   { id: "composition-music", department: "작곡과", majorGroup: "예체능·음악", recruitmentCount: 10, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
   { id: "musicology", department: "음악학과", majorGroup: "예체능·음악", recruitmentCount: 8, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
-] as const;
+];
 
 export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   id: `snu-seoul-na-${row.id}`,
