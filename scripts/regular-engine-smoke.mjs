@@ -2102,11 +2102,11 @@ const catholicRepositorySource = readFileSync(new URL("../lib/regular/repository
 assert.match(catholicRepositorySource, /\.\.\.catholicSeonguiAdmissions2027/);
 
 const chugyeSource = readFileSync(new URL("../lib/regular/data2027-chugye.ts", import.meta.url), "utf8");
-assert.match(chugyeSource, /id: "chugye-literary-creation-ga"[\\s\\S]*?group: "가"[\\s\\S]*?recruitmentCount: 16/);
-assert.match(chugyeSource, /id: "chugye-content-creation-na"[\\s\\S]*?group: "나"[\\s\\S]*?recruitmentCount: 38/);
-assert.match(chugyeSource, /koreanWeight: row\\.koreanWeight/);
+assert.match(chugyeSource, /id: "chugye-literary-creation-ga"[\s\S]*?group: "가"[\s\S]*?recruitmentCount: 16/);
+assert.match(chugyeSource, /id: "chugye-content-creation-na"[\s\S]*?group: "나"[\s\S]*?recruitmentCount: 38/);
+assert.match(chugyeSource, /koreanWeight: row\.koreanWeight/);
 assert.match(chugyeSource, /englishGradeTable: CHUGYE_ENGLISH/);
 assert.match(chugyeSource, /schoolViolencePenaltyRequired: true/);
 assert.match(chugyeSource, /calculationVerified: false/);
 const chugyeRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
-assert.match(chugyeRepositorySource, /\\.\\.\\.chugyeAdmissions2027/);
+assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
