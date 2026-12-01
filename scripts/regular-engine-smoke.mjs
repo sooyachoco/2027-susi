@@ -207,15 +207,40 @@ assert.match(khuInternationalSource, /calculationVerified: false/);
 const khuInternationalRowsMatch = khuInternationalSource.match(/const KHU_INTERNATIONAL_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(khuInternationalRowsMatch);
 const khuInternationalRows = JSON.parse(khuInternationalRowsMatch[1]);
-assert.equal(khuInternationalRows.length, 43);
+assert.equal(khuInternationalRows.length, 49);
 assert.deepEqual(khuInternationalRows.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
   return totals;
-}, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 252, 나: 614, 다: 0, total: 866 });
-assert.equal(khuInternationalRows.some((row) => /대표/.test(row.department)), false);
-assert.match(khuInternationalSource, /inquiryTypeBonusPerSubject: natural \? \{ "과탐":4 \}/);
-
+}, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 481, 나: 627, 다: 0, total: 1108 });
+assert.equal(khuInternationalRows.some((row) => ["ga-hospitality-management","ga-culinary-food-design","ga-tourism-entertainment","ga-global-hospitality-tourism"].includes(row.key)), false);
+assert.equal(khuInternationalRows.some((row) => row.key === "ga-free-major" && row.recruitmentCount === 71), true);
+assert.equal(khuInternationalRows.some((row) => row.key === "na-digital-content-practical" && row.recruitmentCount === 11), true);
+assert.equal(khuInternationalRows.some((row) => row.key === "na-ceramics" && row.recruitmentCount === 2), true);
+assert.match(khuInternationalSource, /inquirySubjects: arts \? 1 : 2/);
+assert.match(khuInternationalSource, /inquiryTypeBonusRequired: natural && !freeMajor/);
+const khuSeoulSource = readFileSync(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url), "utf8");
+const khuSeoulRowsMatch = khuSeoulSource.match(/const KHU_SEOUL_ROWS = (\[[\s\S]*?\]) as const;/);
+assert.ok(khuSeoulRowsMatch);
+const khuSeoulRows = JSON.parse(khuSeoulRowsMatch[1]);
+assert.equal(khuSeoulRows.length, 42);
+assert.deepEqual(khuSeoulRows.reduce((totals, row) => {
+  totals[row.group] += row.recruitmentCount;
+  totals.total += row.recruitmentCount;
+  return totals;
+}, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 845, 나: 212, 다: 0, total: 1057 });
+assert.equal(khuSeoulRows.some((row) => row.key === "ga-hospitality-management" && row.recruitmentCount === 44), true);
+assert.equal(khuSeoulRows.some((row) => row.key === "ga-autonomous" && row.recruitmentCount === 66), true);
+assert.match(khuSeoulSource, /inquirySubjects: arts \? 1 : 2/);
+assert.match(khuSeoulSource, /inquiryConversionPending: true/);
+assert.match(khuSeoulSource, /schoolViolencePenaltyRequired: true/);
+assert.match(khuSeoulSource, /calculationVerified: false/);
+const khuRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+assert.match(khuRepositorySource, /\.\.\.khuInternationalAdmissions2027/);
+assert.match(khuRepositorySource, /\.\.\.khuSeoulAdmissions2027/);
+assert.equal(khuSeoulRows.length + khuInternationalRows.length, 91);
+assert.equal(khuSeoulRows.reduce((sum,row)=>sum+row.recruitmentCount,0)+khuInternationalRows.reduce((sum,row)=>sum+row.recruitmentCount,0), 2165);
+ 
 const ewhaSource = readFileSync(new URL("../lib/regular/data2027-ewha.ts", import.meta.url), "utf8");
 const ewhaRowsMatch = ewhaSource.match(/const EWHA_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(ewhaRowsMatch, "이화여대 모집단위 원천 행은 검증 가능해야 함");
