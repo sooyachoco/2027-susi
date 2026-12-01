@@ -231,6 +231,9 @@ export type RegularTrackPolicy = {
   eligibilityMustBeConfirmedPerDepartment: boolean;
   /** Exact 2027 prospectus-marked department IDs for this special track; not a per-department confirmed quota. */
   eligibleDepartmentIds?: string[];
+  /** Applicant qualification rules, separate from department-level ◉ eligibility. */
+  eligibilityCriteria?: string[];
+  requiredEvidence?: string[];
   explicitDepartmentCounts?: Array<{ department: string; count: number }>;
   sourceUrl: string;
   verifiedAt: string;
