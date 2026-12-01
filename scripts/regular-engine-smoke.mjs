@@ -2110,3 +2110,16 @@ assert.match(chugyeSource, /schoolViolencePenaltyRequired: true/);
 assert.match(chugyeSource, /calculationVerified: false/);
 const chugyeRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
+
+const kwangwoonSource = readFileSync(new URL("../lib/regular/data2027-kwangwoon.ts", import.meta.url), "utf8");
+const kwangwoonRows = [...kwangwoonSource.matchAll(/\{key:"([^"]+)",department:"([^"]+)",group:"([가나다])",count:(\d+),field:"([^"]+)"\}/g)];
+assert.equal(kwangwoonRows.length, 31, "광운대 2027 정시 일반학생 모집단위 31개");
+const kwangwoonTotals = kwangwoonRows.reduce((totals, row) => (totals[row[3]] += Number(row[4]), totals), {가:0,나:0,다:0});
+assert.deepEqual(kwangwoonTotals, {가:164,나:111,다:425}, "광운대 2027 정시 군별 모집인원");
+assert.equal(kwangwoonRows.reduce((sum,row)=>sum+Number(row[4]),0),700,"광운대 일반학생 정시 모집인원 700명");
+assert.match(kwangwoonSource, /inquiryConversionRequired: true/);
+assert.match(kwangwoonSource, /inquiryConversionPending: true/);
+assert.match(kwangwoonSource, /학교폭력 조치사항별 누적 감점/);
+assert.match(kwangwoonSource, /practicalEvaluationRequired:true/);
+const kwangwoonRepository = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+assert.match(kwangwoonRepository, /\.\.\.kwangwoonAdmissions2027/);
