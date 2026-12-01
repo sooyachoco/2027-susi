@@ -141,7 +141,7 @@ export const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row
     schoolViolencePenaltyNote: "일반학생전형 학교폭력 조치사항: 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 7~9호는 엔진에서 결격 판정 기능이 별도 구현되지 않아 입력 시 판정 보류.",
     practicalEvaluationRequired: top3,
     practicalEvaluationNote,
-    calculationVerified: !top3,
+    calculationVerified: !top3 && formula !== "nursing-human" && formula !== "nursing-natural",
     sourceUrl: SUNGSHIN_SOURCE,
     verifiedAt: "2026-12-02",
     note: [
@@ -151,6 +151,7 @@ export const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row
       nursingNote ?? "",
       "영어 등급 환산: 100·97·94·85·60·40·25·10·0, 한국사 1~4등급 2·1.5·1·0.5점 가산.",
       top3 ? "실기 점수 미입력으로 최종 판정 보류." : "",
+      "간호학과의 사회·과학 탐구 과목 조합 제한은 자동 검증 미지원으로 판정 보류.",
       "학교폭력 7~9호 결격 처리 로직 미구현으로 해당 조치 입력 시 판정 보류.",
     ].filter(Boolean).join(" "),
   };
