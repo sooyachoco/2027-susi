@@ -468,7 +468,7 @@ export function calculateRegularAdmission(
     }
     if (admission.curriculumEvaluationRequired) {
       missingRules.push("대학별 교과평가 점수 미입력");
-    } else if ((admission.studentRecordWeight ?? 0) > 0) {
+    } else if ((admission.studentRecordWeight ?? 0) > 0 && !admission.studentRecordScoreRequired) {
       const days = score.unexcusedAbsenceDays;
       const attendanceTable = admission.attendanceScoreByAbsenceDays;
       const attendance = days == null || !attendanceTable
