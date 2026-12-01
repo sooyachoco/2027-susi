@@ -323,6 +323,7 @@ assert.match(konkukSource, /englishMaximumScore: 200/);
 assert.match(konkukSource, /alternateWeighting: free/);
 assert.match(konkukSource, /topAreaWeights: arts/);
 assert.equal(konkukSource.includes("대표"), false);
+assert.match(konkukSource, /const KONKUK_SOURCE = "https:\/\/www\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1204956\/artclView\.do"/);
 const donggukRowsMatch = donggukSource.match(/const DONGGUK_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(donggukRowsMatch);
 const donggukRows = JSON.parse(donggukRowsMatch[1]);
