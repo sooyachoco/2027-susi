@@ -363,7 +363,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     finalScoreMultiplier: 1000,
     gradeAdjustmentsAfterFinalMultiplier: true,
     mathChoiceBonusRequired: natural && !info,
-    mathChoiceBonusRate: natural && !info ? { "미적분":0.03, "기하":0.03 } : undefined,
+    mathChoiceBonusRate: natural && !info ? { "미적분":0.03, "기하":0.03, "확률과통계":0 } : undefined,
     inquiryTypeBonusRequired: natural && !info,
     inquiryTypeBonusRate: natural && !info ? { "사탐":0, "과탐":0.03, "직탐":0 } : undefined,
     schoolViolencePenaltyRequired: true,
