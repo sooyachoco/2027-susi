@@ -2441,14 +2441,14 @@ assert.match(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
 
 
 const hanyangSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-hanyang-special.ts", import.meta.url), "utf8");
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 49/);
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 29/);
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 28/);
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 14/);
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 24/);
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 13/);
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 8/);
-assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 5/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 49/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 29/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 28/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 14/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 24/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 13/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 8/);
+assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 5/);
 assert.match(hanyangSpecialTrackSource, /eligibilityMark: \"◎\"/);
 assert.match(hanyangSpecialTrackSource, /모집단위별 최대가능인원/);
 assert.match(hanyangSpecialTrackSource, /전문교과 30단위 이상/);
