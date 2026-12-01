@@ -1,4 +1,4 @@
-import type { RegularAdmission } from "./types";
+import type { RegularAdmission, RegularTrackPolicy } from "./types";
 
 const KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
 const KOREA_ENGLISH = { 1: 0, 2: -3, 3: -6, 4: -9, 5: -12, 6: -15, 7: -18, 8: -21, 9: -24 } as const;
@@ -218,4 +218,92 @@ if (koreaCurriculumAdmissions2027.length !== 58 || koreaCurriculumAdmissions2027
 
 if (koreaAdmissions2027.length !== 64 || koreaAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 1030) {
   throw new Error("고려대 2027 정시 일반전형 모집단위·인원 검증 실패");
+}
+
+
+/**
+ * 고려대 2027 정시 특별전형 모집 규칙.
+ * 모집요강은 지원가능(◉) 표시 모집단위별 상한과 전형별 총 상한을 함께 제시한다.
+ * 따라서 아래 총 상한을 학과별 확정 인원으로 복제하지 않고 별도 정책 데이터로 보관한다.
+ */
+export const koreaSpecialTrackPolicies2027: RegularTrackPolicy[] = [
+  {
+    id: "korea-seoul-ga-rural",
+    universityId: "korea-seoul",
+    universityName: "고려대학교 서울캠퍼스",
+    region: "서울",
+    group: "가",
+    trackName: "농어촌전형",
+    totalRecruitmentCap: 120,
+    departmentRecruitmentRule: "지원가능(◉) 모집단위별 정원 4% 이내(소수점 첫째 자리 버림, 1명 미만이면 1명), 총 120명 이내",
+    departmentRecruitmentRate: 0.04,
+    departmentRecruitmentMinimum: 1,
+    departmentRecruitmentRounding: "floor",
+    byMajorGroupCaps: { 인문: 57, 자연: 56, 의학: 3, 체능: 2, 예능: 2 },
+    eligibilityMark: "◉",
+    eligibilityMustBeConfirmedPerDepartment: true,
+    explicitDepartmentCounts: [{ department: "의학과", count: 3 }, { department: "체육교육과", count: 2 }, { department: "디자인조형학부", count: 2 }],
+    sourceUrl: KOREA_SOURCE,
+    verifiedAt: "2026-12-01",
+    note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 정원 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
+  },
+  {
+    id: "korea-seoul-ga-social",
+    universityId: "korea-seoul",
+    universityName: "고려대학교 서울캠퍼스",
+    region: "서울",
+    group: "가",
+    trackName: "사회배려전형",
+    totalRecruitmentCap: 69,
+    departmentRecruitmentRule: "지원가능(◉) 모집단위별 정원 4% 이내(소수점 첫째 자리 버림, 1명 미만이면 1명), 총 69명 이내",
+    departmentRecruitmentRate: 0.04,
+    departmentRecruitmentMinimum: 1,
+    departmentRecruitmentRounding: "floor",
+    byMajorGroupCaps: { 인문: 32, 자연: 33, 의학: 2, 체능: 1, 예능: 1 },
+    eligibilityMark: "◉",
+    eligibilityMustBeConfirmedPerDepartment: true,
+    explicitDepartmentCounts: [{ department: "의학과", count: 2 }, { department: "체육교육과", count: 1 }, { department: "디자인조형학부", count: 1 }],
+    sourceUrl: KOREA_SOURCE,
+    verifiedAt: "2026-12-01",
+    note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 정원 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
+  },
+  {
+    id: "korea-seoul-ga-special-education",
+    universityId: "korea-seoul",
+    universityName: "고려대학교 서울캠퍼스",
+    region: "서울",
+    group: "가",
+    trackName: "특수교육전형",
+    totalRecruitmentCap: 36,
+    departmentRecruitmentRule: "지원가능(◉) 모집단위별 1명 이내, 총 36명 이내",
+    departmentRecruitmentCap: 1,
+    byMajorGroupCaps: { 인문: 19, 자연: 17 },
+    eligibilityMark: "◉",
+    eligibilityMustBeConfirmedPerDepartment: true,
+    sourceUrl: KOREA_SOURCE,
+    verifiedAt: "2026-12-01",
+    note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 1명 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
+  },
+  {
+    id: "korea-seoul-ga-specialized-high-school",
+    universityId: "korea-seoul",
+    universityName: "고려대학교 서울캠퍼스",
+    region: "서울",
+    group: "가",
+    trackName: "특성화고전형",
+    totalRecruitmentCap: 25,
+    departmentRecruitmentRule: "지원가능(◉) 모집단위별 2명 이내, 총 25명 이내",
+    departmentRecruitmentCap: 2,
+    byMajorGroupCaps: { 인문: 10, 자연: 15 },
+    eligibilityMark: "◉",
+    eligibilityMustBeConfirmedPerDepartment: true,
+    sourceUrl: KOREA_SOURCE,
+    verifiedAt: "2026-12-01",
+    note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 2명 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
+  },
+];
+
+if (koreaSpecialTrackPolicies2027.length !== 4 ||
+    koreaSpecialTrackPolicies2027.reduce((sum, policy) => sum + policy.totalRecruitmentCap, 0) !== 250) {
+  throw new Error("고려대 2027 정시 특별전형 총 모집인원 검증 실패");
 }
