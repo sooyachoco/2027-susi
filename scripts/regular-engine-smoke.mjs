@@ -2424,3 +2424,16 @@ assert.match(koreaDataSource, /중·고 전 교육과정 이수 유형/);
 assert.match(koreaDataSource, /차상위계층/);
 assert.match(koreaDataSource, /장애인 등록자/);
 assert.match(koreaDataSource, /전문교과를 30단위/);
+
+const koreaTrackProfileSource = readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8");
+assert.match(koreaTrackProfileSource, /koreaSpecialTrackEligibility/);
+const koreaTrackFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
+assert.match(koreaTrackFormSource, /고려대 특별전형 자격 확인/);
+assert.match(koreaTrackFormSource, /korea-seoul-ga-rural/);
+assert.match(koreaTrackFormSource, /korea-seoul-ga-specialized-high-school/);
+const koreaTrackRecommendSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
+assert.match(koreaTrackRecommendSource, /getKoreaSpecialTrackCandidates/);
+assert.match(koreaTrackRecommendSource, /majorFit\(profile\.desiredMajor, admission\) > 0/);
+const koreaTrackHomeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+assert.match(koreaTrackHomeSource, /고려대 특별전형 자격별 참고/);
+assert.match(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
