@@ -242,6 +242,30 @@ assert.equal(khuSeoulRows.length + khuInternationalRows.length, 91);
 assert.equal(khuSeoulRows.reduce((sum,row)=>sum+row.recruitmentCount,0)+khuInternationalRows.reduce((sum,row)=>sum+row.recruitmentCount,0), 2165);
  
 
+
+const sejongSource = readFileSync(new URL("../lib/regular/data2027-sejong.ts", import.meta.url), "utf8");
+const sejongRowsMatch = sejongSource.match(/const SEJONG_ROWS = (\[[\s\S]*?\]) as const;/);
+assert.ok(sejongRowsMatch, "세종대 모집단위 원자료 파싱 가능");
+const sejongRows = JSON.parse(sejongRowsMatch[1]);
+assert.equal(sejongRows.length, 38);
+assert.deepEqual(sejongRows.reduce((totals, row) => {
+  totals[row.group] += row.recruitmentCount;
+  totals.total += row.recruitmentCount;
+  return totals;
+}, { 가:0, 나:0, 다:0, total:0 }), { 가:294, 나:362, 다:214, total:870 });
+assert.match(sejongSource, /SEJONG_ENGLISH_HUMANITIES = \{ 1:200, 2:195, 3:190, 4:185, 5:170, 6:150, 7:120, 8:100, 9:0 \}/);
+assert.match(sejongSource, /SEJONG_ENGLISH_NATURAL = \{ 1:200, 2:198, 3:196, 4:194, 5:170, 6:150, 7:120, 8:100, 9:0 \}/);
+assert.match(sejongSource, /SEJONG_HISTORY = \{ 1:10, 2:10, 3:10, 4:9\.8, 5:9\.6, 6:9\.4, 7:9\.2, 8:9, 9:8\.8 \}/);
+assert.match(sejongSource, /inquiryConversionPending: !sports/);
+assert.match(sejongSource, /mathChoiceBonusRate: bonusRate \? \{ "미적분":bonusRate, "기하":bonusRate, "확률과통계":0 \}/);
+assert.match(sejongSource, /inquiryTypeBonusRate: bonusRate \? \{ "사탐":0, "과탐":bonusRate, "직탐":0 \}/);
+assert.match(sejongSource, /schoolViolencePenaltyRequired: true/);
+assert.match(sejongSource, /practicalEvaluationRequired: sports/);
+assert.match(sejongSource, /calculationVerified: false/);
+const sejongRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+assert.match(sejongRepositorySource, /import \{ sejongAdmissions2027 \} from "\.\/data2027-sejong"/);
+assert.match(sejongRepositorySource, /\.\.\.sejongAdmissions2027/);
+
 const ewhaSource = readFileSync(new URL("../lib/regular/data2027-ewha.ts", import.meta.url), "utf8");
 const ewhaRowsMatch = ewhaSource.match(/const EWHA_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(ewhaRowsMatch, "이화여대 모집단위 원천 행은 검증 가능해야 함");
@@ -1895,6 +1919,7 @@ const admissionDataFiles = [
   "../lib/regular/data2027Batch2.ts",
   "../lib/regular/data2027-extra-seoul.ts",
   "../lib/regular/data2027-seoulwomen.ts",
+  "../lib/regular/data2027-sejong.ts",
   "../lib/regular/data2027-gyeonggi.ts",
   "../lib/regular/data2027-gachon.ts",
   "../lib/regular/data2027-incheon.ts",
