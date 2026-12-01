@@ -2390,3 +2390,22 @@ assert.match(seoulExtraSource, /mathChoiceBonusRate: natural && !info \? \{ "미
 const regularRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(regularRepositorySource, /replace\(\/\\s\+\/g, ""\)/, "신학대학 제외 판정은 공백 정규화 후 수행");
 assert.doesNotMatch(regularRepositorySource, /data2027-kwangwoon|data2027-sangmyung/, "기존 서울권 정시 데이터와 중복 모듈을 추가 연결하지 않음");
+
+
+const koreaSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
+assert.match(koreaSpecialTrackSource, /export const koreaSpecialTrackPolicies2027: RegularTrackPolicy\[\]/);
+assert.match(koreaSpecialTrackSource, /totalRecruitmentCap: 120/);
+assert.match(koreaSpecialTrackSource, /totalRecruitmentCap: 69/);
+assert.match(koreaSpecialTrackSource, /totalRecruitmentCap: 36/);
+assert.match(koreaSpecialTrackSource, /totalRecruitmentCap: 25/);
+assert.match(koreaSpecialTrackSource, /departmentRecruitmentRate: 0\.04/);
+assert.match(koreaSpecialTrackSource, /departmentRecruitmentCap: 1/);
+assert.match(koreaSpecialTrackSource, /departmentRecruitmentCap: 2/);
+assert.match(koreaSpecialTrackSource, /eligibilityMustBeConfirmedPerDepartment: true/);
+assert.match(koreaSpecialTrackSource, /개별 학과 인원으로 임의 배분하지 않음/);
+assert.match(koreaSpecialTrackSource, /reduce\(\(sum, policy\) => sum \+ policy\.totalRecruitmentCap, 0\) !== 250/);
+const koreaRepositoryPolicySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+assert.match(koreaRepositoryPolicySource, /getRegularTrackPolicies2027/);
+assert.match(koreaRepositoryPolicySource, /\.\.\.koreaAdmissions2027/);
+const koreaAuditRouteSource = readFileSync(new URL("../app/api/regular-audit/route.ts", import.meta.url), "utf8");
+assert.match(koreaAuditRouteSource, /specialTrackPolicies/);
