@@ -12,6 +12,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "가",
     "trackName": "농어촌학생",
+    "applicantEligibilityKey": "hanyang-seoul-rural",
     "totalRecruitmentCap": 49,
     "departmentRecruitmentRule": "가군 계열별 총 상한: 자연 30명, 인문 11명, 상경 8명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
@@ -67,6 +68,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "나",
     "trackName": "농어촌학생",
+    "applicantEligibilityKey": "hanyang-seoul-rural",
     "totalRecruitmentCap": 29,
     "departmentRecruitmentRule": "나군 계열별 총 상한: 자연 17명, 인문 4명, 상경 8명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
@@ -109,6 +111,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "가",
     "trackName": "기회균형선발",
+    "applicantEligibilityKey": "hanyang-seoul-balanced",
     "totalRecruitmentCap": 28,
     "departmentRecruitmentRule": "가군 계열별 총 상한: 자연 15명, 인문 8명, 상경 5명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
@@ -163,6 +166,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "나",
     "trackName": "기회균형선발",
+    "applicantEligibilityKey": "hanyang-seoul-balanced",
     "totalRecruitmentCap": 14,
     "departmentRecruitmentRule": "나군 계열별 총 상한: 자연 8명, 인문 2명, 상경 4명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
@@ -206,6 +210,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "가",
     "trackName": "특성화고교졸업자",
+    "applicantEligibilityKey": "hanyang-seoul-specialized",
     "totalRecruitmentCap": 24,
     "departmentRecruitmentRule": "가군 계열별 총 상한: 자연 19명, 인문 0명, 상경 5명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
@@ -250,6 +255,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "나",
     "trackName": "특성화고교졸업자",
+    "applicantEligibilityKey": "hanyang-seoul-specialized",
     "totalRecruitmentCap": 13,
     "departmentRecruitmentRule": "나군 계열별 총 상한: 자연 7명, 인문 2명, 상경 4명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
@@ -288,6 +294,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "가",
     "trackName": "특수교육대상자",
+    "applicantEligibilityKey": "hanyang-seoul-special-education",
     "totalRecruitmentCap": 8,
     "departmentRecruitmentRule": "가군 계열별 총 상한: 자연 5명, 인문 2명, 상경 1명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
@@ -341,6 +348,7 @@ export const hanyangSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     "region": "서울",
     "group": "나",
     "trackName": "특수교육대상자",
+    "applicantEligibilityKey": "hanyang-seoul-special-education",
     "totalRecruitmentCap": 5,
     "departmentRecruitmentRule": "나군 계열별 총 상한: 자연 2명, 인문 1명, 상경 2명. 모집단위별 최대가능인원은 공식 요강 표의 별도 상한을 초과할 수 없음.",
     "byMajorGroupCaps": {
