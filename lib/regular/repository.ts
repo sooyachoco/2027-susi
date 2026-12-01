@@ -67,14 +67,19 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
 ];
 
 function isExcludedAdmission(item: RegularAdmission) {
-  const text = `${item.universityName} ${item.department} ${item.majorGroup}`.replace(/\s+/g, "");
+  const text = `${item.universityName} ${item.department} ${item.majorGroup}`.replace(/\\s+/g, "");
   return text.includes("신학") || text.includes("신학대");
+}
+
+function hasConfirmedRecruitmentCount(item: RegularAdmission) {
+  // 0명은 확정 모집인원이 아니라 조건부 선발 행이므로 정시 후보에서 제외한다.
+  return item.recruitmentCount == null || item.recruitmentCount > 0;
 }
 
 export function getRegularAdmissions(): RegularAdmission[] {
   const seen = new Set<string>();
   return ALL_REGULAR_ADMISSIONS_2027.filter((item) => {
-    if (!TARGET_REGIONS.has(item.region) || isExcludedAdmission(item)) return false;
+    if (!TARGET_REGIONS.has(item.region) || isExcludedAdmission(item) || !hasConfirmedRecruitmentCount(item)) return false;
     if (seen.has(item.id)) return false;
     seen.add(item.id);
     return true;
@@ -90,15 +95,17 @@ export function findRegularAdmission(id: string): RegularAdmission | undefined {
  * This keeps cross-file ID collisions visible to the audit API.
  */
 export function getRegularAdmissionSourceAudit() {
-  const sourceRows = ALL_REGULAR_ADMISSIONS_2027.filter((item) =>
+  const scopedRows = ALL_REGULAR_ADMISSIONS_2027.filter((item) =>
     TARGET_REGIONS.has(item.region) && !isExcludedAdmission(item),
   );
+  const sourceRows = scopedRows.filter(hasConfirmedRecruitmentCount);
   const counts = sourceRows.reduce<Record<string, number>>((result, item) => {
     result[item.id] = (result[item.id] ?? 0) + 1;
     return result;
   }, {});
   return {
     sourceRows: sourceRows.length,
+    excludedNonPositiveRecruitmentRows: scopedRows.length - sourceRows.length,
     uniqueIds: Object.keys(counts).length,
     duplicateIds: Object.entries(counts)
       .filter(([, count]) => count > 1)
