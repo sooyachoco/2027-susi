@@ -1843,9 +1843,9 @@ assert.match(gachonData, /calculationVerified: false/);
 const snuData = readFileSync(new URL("../lib/regular/data2027-snu.ts", import.meta.url), "utf8");
 const snuRowsText = snuData.slice(snuData.indexOf("const SNU_ROWS = ["), snuData.indexOf("] as const;"));
 const snuRows = [...snuRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), additionalEligibilityRequired: (true|false)/g)];
-assert.equal(snuRows.length, 59);
-assert.equal(new Set(snuRows.map((row) => row[1])).size, 59);
-assert.equal(snuRows.reduce((sum, row) => sum + Number(row[4]), 0), 1056);
+assert.equal(snuRows.length, 68);
+assert.equal(new Set(snuRows.map((row) => row[1])).size, 68);
+assert.equal(snuRows.reduce((sum, row) => sum + Number(row[4]), 0), 1221);
 assert.ok(snuRows.every((row) => row[5] === "true" || row[5] === "false"));
 assert.match(snuData, /koreanWeight: 100,[\s\S]*mathWeight: 120,[\s\S]*inquiryWeight: 80/);
 assert.match(snuData, /studentRecordWeight: 40/);
@@ -1853,6 +1853,10 @@ assert.match(snuData, /cohortNormalizationRequired: true/);
 assert.match(snuData, /scienceCombinationBonusPoints: \{ "I\+I": 0, "I\+II": 3, "II\+II": 5 \}/);
 assert.match(snuData, /calculationVerified: false/);
 assert.match(snuData, /additionalEligibilityRequired: row.additionalEligibilityRequired/);
+assert.match(snuData, /practicalEvaluationRequired: row.practicalEvaluationRequired \?\? false/);
+assert.match(snuData, /interviewEvaluationRequired: row.interviewEvaluationRequired \?\? false/);
+assert.match(snuData, /실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류/);
+assert.match(snuData, /recruitmentCount: 25, additionalEligibilityRequired: false, practicalEvaluationRequired: true/);
 
 // 2027 연세대 서울캠퍼스 정시 일반전형: 모집단위별 가군 정원·유형 검증
 const yonseiData = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
