@@ -48,6 +48,16 @@ function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
 
+function koreaStudentRecordGradePoints(averageGrade: number): number | undefined {
+  if (!Number.isFinite(averageGrade) || averageGrade < 1 || averageGrade > 9) return undefined;
+  const gradePoints = [100, 98, 94, 86, 70, 55, 40, 20, 0];
+  if (averageGrade >= 9) return 0;
+  const lowerGrade = Math.floor(averageGrade);
+  const lowerPoints = gradePoints[lowerGrade - 1];
+  const upperPoints = gradePoints[lowerGrade];
+  return (lowerPoints - upperPoints) * (lowerGrade + 1 - averageGrade) + upperPoints;
+}
+
 function metricValue(
   standard: number,
   percentile: number | undefined,
