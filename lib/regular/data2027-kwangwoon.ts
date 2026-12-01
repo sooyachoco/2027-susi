@@ -88,11 +88,12 @@ export const kwangwoonAdmissions2027: RegularAdmission[] = ROWS.map((row) => {
     koreanHistoryGradePoints: HISTORY,
     inquiryConversionRequired: true,
     inquiryConversionPending: true,
-    inquiryConversionNote: "2027학년도 탐구 백분위별 변환표준점수 공식표 미확보. 발표 전에는 대학별 최종 환산점수와 합격 판정을 확정하지 않음.",
-    mathChoiceBonusRequired: !sports && !humanities && !business && row.department !== "정보융합학부",
-    mathChoiceBonusRate: { "미적분":0.03, "기하":0.03, "확률과통계":0 },
-    inquiryTypeBonusRequired: !sports && !humanities && !business && row.department !== "정보융합학부",
-    inquiryTypeBonusRate: { "사탐":0, "과탐":0.03, "직탐":0 },
+    ...(!sports && !humanities && !business && row.department !== "정보융합학부" ? {
+      mathChoiceBonusRequired:true,
+      mathChoiceBonusRate:{ "미적분":0.03, "기하":0.03, "확률과통계":0 },
+      inquiryTypeBonusRequired:true,
+      inquiryTypeBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 },
+    } : {}),
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyNote: "2027 정시 총점 1,000점 기준: 1~3호 각 3점, 4~5호 각 30점, 6~7호 각 50점 감점, 8~9호 부적격. 조치사항별 누적 감점·결격 적용은 지원자 입력 기능 미지원으로 최종 판정 보류.",
     ...(sports ? {
