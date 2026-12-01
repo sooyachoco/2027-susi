@@ -535,11 +535,6 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
     : arts || sportsDocument
       ? { koreanWeight:35, mathWeight:30, inquiryWeight:35 }
       : humanitiesWeights;
-  const inquiryBonus = natural
-    ? { "사탐":0, "과탐":0.05, "직탐":0 }
-    : weightType === "humanities"
-      ? { "사탐":0.05, "과탐":0, "직탐":0 }
-      : undefined;
   return {
     id: `cau-${key}`,
     universityId: "cau",
@@ -563,8 +558,6 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
     koreanHistoryGradePoints: arts || sportsDocument ? CAU_HISTORY_ARTS : CAU_HISTORY_HUMANITIES_NATURAL,
     inquiryConversionRequired: true,
     inquiryConversionPending: true,
-    inquiryTypeBonusRequired: Boolean(inquiryBonus),
-    inquiryTypeBonusRate: inquiryBonus,
     studentRecordWeight: sportsDocument ? 20 : 10,
     attendanceScoreByAbsenceDays: sportsDocument ? undefined : CAU_ATTENDANCE.map(row=>({...row})),
     curriculumEvaluationRequired: sportsDocument,
@@ -575,7 +568,7 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
     verifiedAt: "2026-12-01",
     note: sportsDocument
       ? "2027 중앙대 정시 수능(일반) 체육교육과 나군 15명. 수능 80%+서류평가 20%로 선발하며 서류평가 점수 미입력, 탐구 변환표준점수표 발표 대기, 학교폭력 조치사항 미입력으로 최종 판정 보류."
-      : `2027 중앙대 정시 수능(일반) ${campus}캠퍼스 ${arts ? "예체능" : natural ? "자연" : "인문"}계열. 국어·수학 표준점수, 탐구 2과목 변환표준점수 합, 영어·한국사 등급별 가산점 적용 후 수능 90% 반영. ${natural ? "과학탐구 과목별 5% 가산." : weightType === "humanities" ? "인문대학·사범대학은 사회탐구 과목별 5% 가산." : ""} 출결은 미인정 결석 4일 이하 100점, 5~9일 99.5점, 10일 이상 99점. 탐구 변환표준점수표 및 지원자별 학교폭력 감점 확인 전까지 최종 판정 보류."
+      : `2027 중앙대 정시 수능(일반) ${campus}캠퍼스 ${arts ? "예체능" : natural ? "자연" : "인문"}계열. 국어·수학 표준점수, 탐구 2과목 변환표준점수 합, 영어·한국사 등급별 가산점 적용 후 수능 90% 반영. ${natural ? "과학탐구 과목별 5% 가산(탐구 변환표준점수표 확보 후 적용)." : weightType === "humanities" ? "인문대학·사범대학은 사회탐구 과목별 5% 가산(탐구 변환표준점수표 확보 후 적용)." : ""} 출결은 미인정 결석 4일 이하 100점, 5~9일 99.5점, 10일 이상 99점. 탐구 변환표준점수표 및 지원자별 학교폭력 감점 확인 전까지 최종 판정 보류."
   };
 });
 
