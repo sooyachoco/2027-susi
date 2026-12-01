@@ -430,6 +430,10 @@ assert.deepEqual(sungshinTotals, { 가: 411, 나: 274, 다: 36, total: 721, prac
 assert.equal(sungshinRows.some((row) => /대표/.test(row.department)), false);
 assert.match(seoulExtraSource, /SUNGSHIN_ENGLISH = \{ 1:100, 2:97, 3:94, 4:85, 5:60, 6:40, 7:25, 8:10, 9:0 \}/);
 assert.match(seoulExtraSource, /실기평가 점수 미입력\(수능/);
+assert.match(seoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:3, 2:6, 3:9, 4:12, 5:15, 6:20 \}/);
+assert.match(seoulExtraSource, /calculationVerified: !practical && !nursing/);
+assert.match(seoulExtraSource, /간호학과.*사회탐구 2과목 또는 사회·과학 각 1과목/);
+assert.match(seoulExtraSource, /7~9호는 엔진 결격 판정 미지원/);
 assert.ok(sangmyungRowsMatch);
 const sangmyungRows = JSON.parse(sangmyungRowsMatch[1]);
 assert.equal(sangmyungRows.length, 28);
