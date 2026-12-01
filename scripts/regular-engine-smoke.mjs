@@ -2429,7 +2429,7 @@ assert.match(koreaDataSource, /전문교과를 30단위/);
 const koreaTrackProfileSource = readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8");
 assert.match(koreaTrackProfileSource, /koreaSpecialTrackEligibility/);
 const koreaTrackFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
-assert.match(koreaTrackFormSource, /고려대 특별전형 자격 확인/);
+assert.match(koreaTrackFormSource, /대학별 특별전형 자격 확인/);
 assert.match(koreaTrackFormSource, /korea-seoul-ga-rural/);
 assert.match(koreaTrackFormSource, /korea-seoul-ga-specialized-high-school/);
 const koreaTrackRecommendSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
