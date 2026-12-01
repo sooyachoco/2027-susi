@@ -241,6 +241,32 @@ assert.match(khuRepositorySource, /\.\.\.khuSeoulAdmissions2027/);
 assert.equal(khuSeoulRows.length + khuInternationalRows.length, 91);
 assert.equal(khuSeoulRows.reduce((sum,row)=>sum+row.recruitmentCount,0)+khuInternationalRows.reduce((sum,row)=>sum+row.recruitmentCount,0), 2165);
  
+
+const sogangSource = readFileSync(new URL("../lib/regular/data2027-sogang.ts", import.meta.url), "utf8");
+const sogangRowsMatch = sogangSource.match(/const SOGANG_ROWS = (\\[[\\s\\S]*?\\]) as const;/);
+assert.ok(sogangRowsMatch, "서강대 모집단위 원자료 파싱 가능");
+const sogangRows = JSON.parse(sogangRowsMatch[1]);
+assert.equal(sogangRows.length, 24);
+assert.deepEqual(sogangRows.reduce((totals, row) => {
+  totals[row.group] += row.recruitmentCount;
+  totals.total += row.recruitmentCount;
+  return totals;
+}, { 나: 0, 다: 0, total: 0 }), { 나: 513, 다: 110, total: 623 });
+assert.equal(sogangRows.some((row) => row.key === "ga-geppert-international" && row.recruitmentCount === 0), true);
+assert.match(sogangSource, /languageMathMode: "고득점 우선"/);
+assert.match(sogangSource, /koreanWeight: 110/);
+assert.match(sogangSource, /mathWeight: 130/);
+assert.match(sogangSource, /englishWeight: 100/);
+assert.match(sogangSource, /inquiryWeight: 60/);
+assert.match(sogangSource, /inquiryConversionPending: true/);
+assert.match(sogangSource, /SOGANG_ENGLISH = \{ 1:100, 2:99\.5, 3:98\.5, 4:97, 5:95, 6:92\.5, 7:89\.5, 8:86, 9:82 \}/);
+assert.match(sogangSource, /SOGANG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:9\.5, 6:9, 7:8\.5, 8:8, 9:7\.5 \}/);
+assert.match(sogangSource, /학교폭력 1호 100점 감점, 2~9호 과락/);
+assert.match(sogangSource, /calculationVerified: false/);
+const sogangRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+assert.match(sogangRepositorySource, /import \{ sogangAdmissions2027 \} from "\.\/data2027-sogang"/);
+assert.match(sogangRepositorySource, /\.\.\.sogangAdmissions2027/);
+
 const ewhaSource = readFileSync(new URL("../lib/regular/data2027-ewha.ts", import.meta.url), "utf8");
 const ewhaRowsMatch = ewhaSource.match(/const EWHA_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(ewhaRowsMatch, "이화여대 모집단위 원천 행은 검증 가능해야 함");
@@ -1900,6 +1926,7 @@ const admissionDataFiles = [
   "../lib/regular/data2027-seoultech.ts",
   "../lib/regular/data2027-dongguk.ts",
   "../lib/regular/data2027-konkuk.ts",
+  "../lib/regular/data2027-sogang.ts",
   "../lib/regular/data2027-khu-international.ts",
   "../lib/regular/data2027-khu-seoul.ts",
   "../lib/regular/data2027-ewha.ts",
