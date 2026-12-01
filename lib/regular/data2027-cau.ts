@@ -572,7 +572,7 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
   };
 });
 
-const cauTotals = cauAdmissions2027.reduce((totals,row) => {
+const cauTotals: Record<string, number> = cauAdmissions2027.reduce((totals,row) => {
   totals[row.group] += row.recruitmentCount ?? 0;
   totals[row.region] += row.recruitmentCount ?? 0;
   totals.total += row.recruitmentCount ?? 0;
