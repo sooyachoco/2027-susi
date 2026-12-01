@@ -18,6 +18,7 @@ import { seoultechAdmissions2027 } from "./data2027-seoultech";
 import { donggukAdmissions2027 } from "./data2027-dongguk";
 import { konkukAdmissions2027 } from "./data2027-konkuk";
 import { khuInternationalAdmissions2027 } from "./data2027-khu-international";
+import { ewhaAdmissions2027 } from "./data2027-ewha";
 import { snueAdmissions2027 } from "./data2027-snue";
 import { seokyeongAdmissions2027 } from "./data2027-seokyeong";
 import { samyukAdmissions2027 } from "./data2027-samyuk";
@@ -53,6 +54,7 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...donggukAdmissions2027,
   ...konkukAdmissions2027,
   ...khuInternationalAdmissions2027,
+  ...ewhaAdmissions2027,
   ...snueAdmissions2027,
   ...seokyeongAdmissions2027,
   ...samyukAdmissions2027,
