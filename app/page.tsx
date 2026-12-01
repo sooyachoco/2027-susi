@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { RegularProfileForm } from "@/components/RegularProfileForm";
-import { getRegularAdmissions } from "@/lib/regular/repository";
+import { getRegularAdmissions, getRegularTrackPolicies2027 } from "@/lib/regular/repository";
 import { DEFAULT_REGULAR_PROFILE } from "@/lib/regular/types";
 import type { RegularStudentProfile } from "@/lib/regular/types";
-import { isRegularProfileComplete } from "@/lib/regular/recommend";
+import { getKoreaSpecialTrackCandidates, isRegularProfileComplete } from "@/lib/regular/recommend";
 import { recommendRegularPortfolio } from "@/lib/regular/portfolio";
 
 export default function Page() {
@@ -16,6 +16,7 @@ export default function Page() {
   const universityCount = new Set(admissions.map((item) => item.universityId)).size;
   const portfolios = useMemo(() => started ? recommendRegularPortfolio(profile, admissions) : [], [started, profile, admissions]);
   const portfolio = portfolios[0];
+  const specialTrackCandidates = useMemo(() => getKoreaSpecialTrackCandidates(profile, admissions, getRegularTrackPolicies2027()), [profile, admissions]);
 
   const update = (patch: Partial<RegularStudentProfile>) => {
     setStarted(false);
@@ -81,6 +82,18 @@ export default function Page() {
             {rec.benchmarkSourceUrl && <a className="secondary candidateSource" href={rec.benchmarkSourceUrl} target="_blank" rel="noreferrer">{rec.benchmarkYear}학년도 입시결과 확인 ↗</a>}
           </article>)}
         </div>
+        <section className="section" style={{ marginTop: 24 }}>
+          <div className="sectionHead"><div><h2>고려대 특별전형 자격별 참고</h2><div className="muted">일반전형 점수 추천과 분리된 별도 자격 확인 결과야. 입력값은 본인 확인용이며 최종 지원 가능 여부는 대학 심사를 따라야 해.</div></div></div>
+          <div className="grid">
+            {specialTrackCandidates.map((track) => <article className="panel" key={track.trackId} style={{ padding: 18 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}><strong>{track.trackName}</strong><strong>{track.totalRecruitmentCap}명 이내</strong></div>
+              <p className="muted">내 자격 확인: {track.applicantStatus === "충족" ? "충족으로 입력" : track.applicantStatus === "미충족" ? "미충족으로 입력" : "미확인"}</p>
+              <div style={{ fontWeight: 700 }}>희망 전공과 일치하는 지원 가능 모집단위</div>
+              <p className="balanceText">{track.matchingDepartments.length ? track.matchingDepartments.join(" · ") : "현재 선택한 희망 전공과 일치하는 모집단위가 없거나 전공을 선택하지 않았어."}</p>
+            </article>)}
+          </div>
+          <div className="alert">특별전형의 학과별 모집인원은 확정 배분값이 아니라 모집단위별 상한 규칙이야. 지원자격과 증빙서류는 최종 모집요강으로 확인해야 해.</div>
+        </section>
         <div className="alert" style={{marginTop:16}}>⚠️ 환산점수는 실제 합격선이나 합격 확률이 아닙니다. 대학별 세부 환산식·선택과목 가산점·학생부 반영은 최종 모집요강과 대조해야 합니다.</div>
       </section>}
 
