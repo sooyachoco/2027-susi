@@ -1,4 +1,4 @@
-import type { RegularAdmission, RegularRecommendation, RegularStudentProfile, RegularTier, AdmissionGroup } from "./types";
+import type { RegularAdmission, RegularRecommendation, RegularStudentProfile, RegularTier, AdmissionGroup, RegularTrackPolicy } from "./types";
 import { calculateRegularAdmission, type RegularStudentScore } from "./engine2027";
 import { classifyRegularGap } from "./strategy2027";
 
@@ -199,6 +199,30 @@ export type RegularPortfolioRecommendation = {
   strategy: "안정형" | "균형형" | "도전형";
   summary: string;
 };
+
+
+export type KoreaSpecialTrackCandidate = {
+  trackId: string;
+  trackName: string;
+  totalRecruitmentCap: number;
+  applicantStatus: "미확인" | "충족" | "미충족";
+  matchingDepartments: string[];
+};
+
+/** 특별전형 자격은 일반전형 점수 산출과 분리해 자격 상태와 모집단위 일치 여부만 안내한다. */
+export function getKoreaSpecialTrackCandidates(
+  profile: RegularStudentProfile,
+  admissions: RegularAdmission[],
+  policies: RegularTrackPolicy[],
+): KoreaSpecialTrackCandidate[] {
+  return policies.map((policy) => {
+    const matchingDepartments = admissions
+      .filter((admission) => (policy.eligibleDepartmentIds ?? []).includes(admission.id) && majorFit(profile.desiredMajor, admission) > 0)
+      .map((admission) => admission.department);
+    const applicantStatus = profile.koreaSpecialTrackEligibility?.[policy.id as keyof NonNullable<RegularStudentProfile["koreaSpecialTrackEligibility"]>] ?? "미확인";
+    return { trackId: policy.id, trackName: policy.trackName, totalRecruitmentCap: policy.totalRecruitmentCap, applicantStatus, matchingDepartments };
+  });
+}
 
 export function recommendRegular(profile: RegularStudentProfile, admissions: RegularAdmission[]): RegularRecommendation[] {
   if (!isRegularProfileComplete(profile)) return [];
