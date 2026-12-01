@@ -194,7 +194,10 @@ const myongjiYonginRows = [...myongjiYonginSource.matchAll(/\{ key: "([^"]+)", d
 assert.equal(myongjiYonginRows.length, 5, "명지대 자연캠퍼스 2027 수능 일반 모집단위 5개");
 assert.equal(new Set(myongjiYonginRows.map((row) => row[1])).size, 5, "명지대 자연캠퍼스 모집단위 ID 중복 금지");
 assert.deepEqual(myongjiYonginRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 240, 나: 48, 다: 74, total: 362 }, "명지대 자연캠퍼스 군별 모집인원 검증");
-assert.match(myongjiYonginSource, /koreanWeight: 25, mathWeight: 35, englishWeight: 20, inquiryWeight: 20/);
+assert.match(myongjiYonginSource, /koreanWeight: 25/);
+assert.match(myongjiYonginSource, /mathWeight: 35/);
+assert.match(myongjiYonginSource, /englishWeight: 20/);
+assert.match(myongjiYonginSource, /inquiryWeight: 20/);
 assert.match(myongjiYonginSource, /inquiryTypeBonusRate: \{ "사탐": 0, "과탐": 0\.10, "직탐": 0 \}/);
 assert.match(myongjiYonginSource, /MYONGJI_ENGLISH = \{ 1: 100, 2: 98, 3: 96, 4: 90, 5: 80, 6: 60, 7: 40, 8: 20, 9: 0 \}/);
 assert.match(myongjiYonginSource, /MYONGJI_HISTORY = \{ 1: 3, 2: 2\.8, 3: 2\.6, 4: 2\.4, 5: 2\.2, 6: 2, 7: 1\.8, 8: 1\.6, 9: 1\.4 \}/);
