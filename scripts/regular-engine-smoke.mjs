@@ -1693,21 +1693,21 @@ assert.match(ericaData, /1호 5점[\s\S]*9호 300점/);
 // 2027 Ajou final guide: general admission groups 1/2/3/4 and medical interview formula.
 const ajouData = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts", import.meta.url), "utf8");
 const ajouRowsText = ajouData.slice(ajouData.indexOf("const AJOU_ROWS: AjouRow[] = ["), ajouData.indexOf("const ajouAdmissions"));
-const ajouRows = [...ajouRowsText.matchAll(/\\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", group: "([가나다])", recruitmentCount: (\\d+), field: "([^"]+)", admissionType: "([^"]+)" \\}/g)];
+const ajouRows = [...ajouRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", group: "([가나다])", recruitmentCount: (\d+), field: "([^"]+)", admissionType: "([^"]+)" \}/g)];
 assert.equal(ajouRows.length, 34);
 assert.equal(new Set(ajouRows.map((row) => row[1])).size, 34);
 assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[7]] += Number(row[5]); return totals; }, { 일반전형1: 0, 일반전형2: 0, 일반전형3: 0, 일반전형4: 0 }), { 일반전형1: 10, 일반전형2: 121, 일반전형3: 473, 일반전형4: 12 });
 assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[4]] += Number(row[5]); totals.total += Number(row[5]); return totals; }, { 나: 0, 다: 0, total: 0 }), { 나: 131, 다: 485, total: 616 });
 assert.ok(ajouRows.some((row) => row[2] === "의학과" && row[7] === "일반전형1" && Number(row[5]) === 10));
 assert.ok(!ajouRows.some((row) => row[2] === "국방디지털융합학과"));
-assert.match(ajouData, /AJOU_ENGLISH = \\{ 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 \\}/);
-assert.match(ajouData, /AJOU_HISTORY = \\{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 \\}/);
-assert.match(ajouData, /AJOU_MEDICINE_HISTORY = \\{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -4\\.75, 6: -9\\.5, 7: -19, 8: -28\\.5, 9: -38 \\}/);
-assert.match(ajouData, /mathChoiceBonusRate: scienceMath \\? \\{ 미적분: 0\\.03, 기하: 0\\.03/);
-assert.match(ajouData, /inquiryTypeBonusRate: scienceMath \\? \\{ 사탐: 0, 과탐: 0\\.03/);
-assert.match(ajouData, /finalScoreMultiplier: natural2 \\? 950 : 1000/);
+assert.match(ajouData, /AJOU_ENGLISH = \{ 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 \}/);
+assert.match(ajouData, /AJOU_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 \}/);
+assert.match(ajouData, /AJOU_MEDICINE_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -4\.75, 6: -9\.5, 7: -19, 8: -28\.5, 9: -38 \}/);
+assert.match(ajouData, /mathChoiceBonusRate: scienceMath \? \{ 미적분: 0\.03, 기하: 0\.03/);
+assert.match(ajouData, /inquiryTypeBonusRate: scienceMath \? \{ 사탐: 0, 과탐: 0\.03/);
+assert.match(ajouData, /finalScoreMultiplier: natural2 \? 950 : 1000/);
 assert.match(ajouData, /interviewEvaluationRequired: natural2/);
-assert.match(ajouData, /의학과 일반전형1은 수능 95% \\+ 면접 5%/);
+assert.match(ajouData, /의학과 일반전형1은 수능 95% \+ 면접 5%/);
 
 // 2027 한국항공대 정시 일반학생전형: 군별 인원·표준점수 산식·별도 자격 확인
 const kauData = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts", import.meta.url), "utf8");
