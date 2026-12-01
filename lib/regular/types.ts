@@ -210,3 +210,27 @@ export const DEFAULT_REGULAR_PROFILE: RegularStudentProfile = {
   schoolViolenceActionLevels: [],
   additionalEligibilityStatus: "미확인",
 };
+
+
+/** 대학 단위의 정시 특별전형 모집 규칙. 모집단위별 확정 인원과 총 상한을 구분한다. */
+export type RegularTrackPolicy = {
+  id: string;
+  universityId: string;
+  universityName: string;
+  region: string;
+  group: AdmissionGroup;
+  trackName: string;
+  totalRecruitmentCap: number;
+  departmentRecruitmentRule: string;
+  departmentRecruitmentCap?: number;
+  departmentRecruitmentRate?: number;
+  departmentRecruitmentMinimum?: number;
+  departmentRecruitmentRounding?: "floor";
+  byMajorGroupCaps: Partial<Record<"인문" | "자연" | "의학" | "체능" | "예능", number>>;
+  eligibilityMark: string;
+  eligibilityMustBeConfirmedPerDepartment: boolean;
+  explicitDepartmentCounts?: Array<{ department: string; count: number }>;
+  sourceUrl: string;
+  verifiedAt: string;
+  note: string;
+};
