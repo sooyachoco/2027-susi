@@ -2449,7 +2449,7 @@ assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 24/);
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 13/);
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 8/);
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 5/);
-assert.match(hanyangSpecialTrackSource, /eligibilityMark: \"◎\"/);
+assert.match(hanyangSpecialTrackSource, /"eligibilityMark": "◎"/);
 assert.match(hanyangSpecialTrackSource, /모집단위별 최대가능인원/);
 assert.match(hanyangSpecialTrackSource, /전문교과 30단위 이상/);
 assert.match(hanyangSpecialTrackSource, /기초생활보장법상 수급/);
