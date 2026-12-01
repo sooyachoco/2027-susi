@@ -959,6 +959,26 @@ assert.ok(Math.abs(koreaResult.baseScore - koreaExpectedBase) < 0.000001);
 assert.ok(Math.abs(koreaResult.totalScore - (koreaExpectedBase - 3.2)) < 0.000001);
 assert.ok(koreaResult.appliedComponents.includes("영어 등급 가산점"));
 
+const koreaViolence = {
+  ...koreaNatural,
+  id: "korea-school-violence-smoke",
+  schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1: 1, 2: 1, 3: 1, 4: 3, 5: 3, 6: 7, 7: 7, 8: 20, 9: 20 },
+};
+const koreaViolenceResult = calculateRegularAdmission(koreaViolence, {
+  ...sampleScore,
+  schoolViolenceStatus: "조치 있음",
+  schoolViolenceActionLevels: [2, 5],
+});
+assert.ok(Math.abs(koreaViolenceResult.totalScore - (koreaResult.totalScore - 4)) < 0.000001);
+assert.ok(koreaViolenceResult.appliedComponents.includes("학교폭력 조치 호수별 개별 감점"));
+const koreaViolenceMissing = calculateRegularAdmission(koreaViolence, {
+  ...sampleScore,
+  schoolViolenceStatus: "조치 있음",
+  schoolViolenceActionLevels: [],
+});
+assert.ok(koreaViolenceMissing.missingRules.some((rule) => rule.includes("조치 호수")));
+
 const koreaCurriculumScore = {
   ...koreaNatural,
   id: "korea-curriculum-engine-smoke",
@@ -1906,7 +1926,8 @@ assert.match(koreaData, /inquiryTypeBonusRate: scienceBonus/);
 assert.match(koreaData, /gradeAdjustmentsAfterFinalMultiplier: true/);
 assert.match(koreaData, /practicalEvaluationRequired: practical/);
 assert.match(koreaData, /additionalEligibilityRequired: medicine \|\| cyber \|\| contract/);
-assert.match(koreaData, /학교폭력 조치사항은 2027 정시 최종 요강의 전형별 적용 기준/);
+assert.match(koreaData, /학교폭력 조치사항별로 개별 감점: 1~3호 각 1점, 4~5호 각 3점, 6~7호 각 7점, 8~9호 각 20점/);
+assert.match(koreaData, /schoolViolencePenaltyByLevel: KOREA_SCHOOL_VIOLENCE_PENALTY/);
 assert.match(koreaData, /calculationVerified: false/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
 const koreaCurriculumCountsText = koreaData.slice(koreaData.indexOf("const KOREA_CURRICULUM_COUNTS"), koreaData.indexOf("};", koreaData.indexOf("const KOREA_CURRICULUM_COUNTS")));
