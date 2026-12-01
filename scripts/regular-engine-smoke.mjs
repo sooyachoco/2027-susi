@@ -1841,7 +1841,7 @@ assert.match(gachonData, /calculationVerified: false/);
 
 // 2027 서울대 정시 일반전형: 공식 요강의 모집단위별 일반전형 인원과 군·환산 보류 조건 검증
 const snuData = readFileSync(new URL("../lib/regular/data2027-snu.ts", import.meta.url), "utf8");
-const snuRowsText = snuData.slice(snuData.indexOf("const SNU_ROWS = ["), snuData.indexOf("];"));
+const snuRowsText = snuData.slice(snuData.indexOf("const SNU_ROWS: SnuRow[] = ["), snuData.indexOf("];"));
 const snuRows = [...snuRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), additionalEligibilityRequired: (true|false)/g)];
 assert.equal(snuRows.length, 68);
 assert.equal(new Set(snuRows.map((row) => row[1])).size, 68);
