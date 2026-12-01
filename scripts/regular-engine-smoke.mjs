@@ -350,6 +350,7 @@ assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   return totals;
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 0, 나: 513, 다: 110, total: 623 });
 assert.match(sogangSource, /SOGANG_ENGLISH = \{ 1:100, 2:99\.5, 3:98\.5, 4:97, 5:95, 6:92\.5, 7:89\.5, 8:86, 9:82 \}/);
+assert.match(sogangSource, /englishWeight: 100/, "서강대 영어 등급별 가산점은 엔진에 반영되어야 함");
 assert.match(sogangSource, /inquiryConversionRequired: true/);
 assert.ok(myongjiRowsMatch);
 const myongjiRows = JSON.parse(myongjiRowsMatch[1]);
