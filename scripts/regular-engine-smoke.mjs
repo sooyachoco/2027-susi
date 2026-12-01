@@ -1976,8 +1976,8 @@ const suwonSource = readFileSync(new URL("../lib/regular/data2027-suwon.ts", imp
 const suwonRows = [...suwonSource.matchAll(/^  \["([^"]+)","([^"]+)","([^"]+)","(수능일반전형1|수능일반전형2)",(\d+),"([^"]+)"\],?$/gm)];
 assert.equal(suwonRows.length, 39, "수원대 2027 수능일반전형1·2 모집단위 39행");
 const suwonTotals = suwonRows.reduce((totals, row) => {
-  totals[row[3]] += Number(row[4]);
-  totals.total += Number(row[4]);
+  totals[row[4]] += Number(row[5]);
+  totals.total += Number(row[5]);
   return totals;
 }, { 수능일반전형1: 0, 수능일반전형2: 0, total: 0 });
 assert.deepEqual(suwonTotals, { 수능일반전형1: 319, 수능일반전형2: 231, total: 550 });
