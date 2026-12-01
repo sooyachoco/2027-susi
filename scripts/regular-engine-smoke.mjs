@@ -2086,3 +2086,15 @@ const samyukPharmacy = calculateRegularAdmission({
 }, {...sampleScore,mathType:"기하",inquiry1Type:"과탐",inquiry2Type:"과탐",englishGrade:2});
 assert.ok(samyukPharmacy.appliedComponents.includes("수학 선택과목 표준점수 가산율"));
 assert.ok(samyukPharmacy.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
+
+const catholicSeonguiSource = readFileSync(new URL("../lib/regular/data2027-catholic-seongui.ts", import.meta.url), "utf8");
+assert.match(catholicSeonguiSource, /id: "catholic-seongui-nursing-na"[\s\S]*?group: "나"[\s\S]*?recruitmentCount: 32/);
+assert.match(catholicSeonguiSource, /id: "catholic-seongui-medicine-ga"[\s\S]*?group: "가"[\s\S]*?recruitmentCount: 37/);
+assert.match(catholicSeonguiSource, /koreanWeight: 30/);
+assert.match(catholicSeonguiSource, /mathWeight: 40/);
+assert.match(catholicSeonguiSource, /inquiryWeight: 30/);
+assert.match(catholicSeonguiSource, /inquiryConversionPending: true/);
+assert.match(catholicSeonguiSource, /interviewEvaluationRequired: true/);
+assert.match(catholicSeonguiSource, /과목당 3% 가산/);
+const catholicRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+assert.match(catholicRepositorySource, /\.\.\.catholicSeonguiAdmissions2027/);
