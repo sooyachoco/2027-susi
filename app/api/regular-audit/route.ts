@@ -1,4 +1,4 @@
-import { getRegularAdmissions, getRegularAdmissionSourceAudit } from "@/lib/regular/repository";
+import { getRegularAdmissions, getRegularAdmissionSourceAudit, getRegularTrackPolicies2027 } from "@/lib/regular/repository";
 
 const TARGET_REGIONS = ["서울", "경기", "인천"] as const;
 const GROUPS = ["가", "나", "다"] as const;
@@ -6,6 +6,7 @@ const GROUPS = ["가", "나", "다"] as const;
 export async function GET() {
   const admissions = getRegularAdmissions();
   const sourceAudit = getRegularAdmissionSourceAudit();
+  const specialTrackPolicies = getRegularTrackPolicies2027();
   const byRegion = Object.fromEntries(
     TARGET_REGIONS.map((region) => [region, admissions.filter((item) => item.region === region).length]),
   );
@@ -270,6 +271,7 @@ export async function GET() {
       recruitmentByEvaluation,
     },
     universityCoverage,
+    specialTrackPolicies,
     genericSourceUniversitySummary,
     quality: {
       calculationVerified: admissions.length - unverifiedCalculation.length,
