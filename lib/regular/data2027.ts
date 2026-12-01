@@ -214,7 +214,7 @@ const sogangAdmissions2027: RegularAdmission[] = SOGANG_ROWS.map((row) => ({
   scoreMetric: "표준점수",
   koreanWeight: 110,
   mathWeight: 130,
-  englishWeight: 0,
+  englishWeight: 100,
   inquiryWeight: 60,
   inquirySubjects: 2,
   inquiryAggregation: "sum",
@@ -231,8 +231,8 @@ const sogangAdmissions2027: RegularAdmission[] = SOGANG_ROWS.map((row) => ({
   schoolViolencePenaltyNote: "전 전형: 학교폭력 1호 100점 감점, 2~9호 과락(선발 제외). 조치사항 입력 전 최종 판정 보류.",
   calculationVerified: false,
   sourceUrl: SOGANG_SOURCE,
-  verifiedAt: "2026-11-25",
-  note: "2027 정시 수능(일반). 서강대 2027학년도 전형시행계획(2026.05.04. 수정1판) 기준. A형(K 1.1·M 1.3·탐구합 0.6)과 B형(K 1.3·M 1.1·탐구합 0.6) 중 높은 점수 자동 반영. 국어·수학 표준점수, 탐구 2과목 백분위 기반 자체 변환표준점수, 영어·한국사 등급별 가산점. 탐구 변환표 미발표 및 학교폭력 조치사항 입력 미지원으로 최종 판정 보류. 최종 모집요강과 이월 인원으로 모집인원 재확인 필요."
+  verifiedAt: "2026-12-01",
+  note: "2027 정시 수능(일반). 2027 정시모집요강(2026.09.01 공표) p.8·p.34~35 기준. A형(K 1.1·M 1.3·탐구합 0.6)과 B형(K 1.3·M 1.1·탐구합 0.6) 중 높은 점수 자동 반영. 국어·수학 표준점수, 탐구 2과목 백분위 기반 자체 변환표준점수, 영어·한국사 등급별 가산점을 적용. 영어 등급별 가산점은 엔진에 100% 가산 항목으로 연결. 탐구 변환표 미발표 및 학교폭력 조치사항 입력 미지원으로 최종 판정 보류."
 }));
 if (sogangAdmissions2027.length !== 23 || sogangAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 623) {
   throw new Error("서강대 2027 일반전형 모집단위·인원 검증 실패");
