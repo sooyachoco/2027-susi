@@ -2124,3 +2124,7 @@ assert.match(sangmyungFormulaBlock, /mathChoiceBonusRequired: natural/);
 assert.match(sangmyungFormulaBlock, /inquiryTypeBonusRequired: natural/);
 assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-01"/);
 assert.match(seoulExtraSource, /자연계열\(애니메이션전공 포함\)은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
+
+assert.match(seoulExtraSource, /mathChoiceBonusRate: natural && !info \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/, "광운대 확통 선택 시 수학 가산율 0을 명시");
+const regularRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+assert.doesNotMatch(regularRepositorySource, /data2027-kwangwoon|data2027-sangmyung/, "기존 서울권 정시 데이터와 중복 모듈을 추가 연결하지 않음");
