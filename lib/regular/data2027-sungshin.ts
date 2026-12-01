@@ -151,7 +151,7 @@ export const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row
       nursingNote ?? "",
       "영어 등급 환산: 100·97·94·85·60·40·25·10·0, 한국사 1~4등급 2·1.5·1·0.5점 가산.",
       top3 ? "실기 점수 미입력으로 최종 판정 보류." : "",
-      "간호학과의 사회·과학 탐구 과목 조합 제한은 자동 검증 미지원으로 판정 보류.",
+      nursingNote ? "간호학과의 사회·과학 탐구 과목 조합 제한은 자동 검증 미지원으로 판정 보류." : "",
       "학교폭력 7~9호 결격 처리 로직 미구현으로 해당 조치 입력 시 판정 보류.",
     ].filter(Boolean).join(" "),
   };
