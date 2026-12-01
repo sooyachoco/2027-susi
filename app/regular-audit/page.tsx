@@ -8,6 +8,7 @@ type AuditData = {
   scope: string;
   totals: { admissions: number; universities: number; byRegion: Record<string, number>; byGroup: Record<string, number>; recruitmentTotal: number; recruitmentTotalsByGroup: Record<string, number>; recruitmentTotalsByRegion: Record<string, number>; recruitmentByEvaluation: { practical: number; interview: number; additionalEligibility: number } };
   universityCoverage: Array<{ universityId: string; universityName: string; region: string; admissions: number; departments: number; withRecruitmentCount: number; missingRecruitmentCount: number; sourceCoverage: { missing: number; generic: number; externalDomain: number }; formulaCoverage: { missingEnglishTable: number; pendingEnglishTable: number; missingHistoryTable: number; missingInquiryConversion: number; pendingInquiryConversion: number; pendingMaximumScores: number; untrackedSchoolViolence: number; missingBenchmark: number }; recruitmentTotal: number; recruitmentByGroup: Record<string, number>; recruitmentByEvaluation: { practical: number; interview: number; additionalEligibility: number }; calculationVerified: number; benchmarkComparable: number }>;
+  specialTrackPolicies: Array<{ id: string; trackName: string; totalRecruitmentCap: number; departmentRecruitmentRule: string; eligibleDepartmentNames: string[]; eligibilityCriteria?: string[]; requiredEvidence?: string[]; note: string }>;
   genericSourceUniversitySummary: Array<{ universityId: string; universityName: string; region: string; count: number; sourceUrl: string; departments: string[] }>;
   quality: { calculationVerified: number; calculationUnverified: number; benchmarkComparable: number; withRecruitmentCount: number; withSource: number; requiresPracticalEvaluation: number; requiresInterviewEvaluation: number; requiresSchoolViolenceInput: number; requiresAdditionalEligibilityInput: number };
   issueCounts: Record<string, number>;
@@ -88,6 +89,24 @@ export default function RegularAuditPage() {
           <article className="panel stat"><div className="muted">확인된 총 모집인원</div><strong>{data.totals.recruitmentTotal.toLocaleString("ko-KR")}</strong></article>
           <article className="panel stat"><div className="muted">환산식 검증 완료</div><strong>{data.quality.calculationVerified}<small style={{fontSize:13,color:"var(--muted)"}}> / {data.totals.admissions}</small></strong></article>
         </div>
+        {data.specialTrackPolicies?.length ? <section className="section">
+          <div className="sectionHead"><div><h2>고려대 특별전형 지원자격</h2><div className="muted">2027 정시 서울캠퍼스 · 학과별 지원 가능 표시와 지원자 개인 자격을 분리해 표시합니다.</div></div></div>
+          <div className="grid">
+            {data.specialTrackPolicies.map((policy) => <article className="panel" key={policy.id} style={{ padding: 18 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
+                <strong>{policy.trackName}</strong><strong>{policy.totalRecruitmentCap.toLocaleString("ko-KR")}명 이내</strong>
+              </div>
+              <p className="muted">{policy.departmentRecruitmentRule}</p>
+              <div style={{ fontWeight: 700, marginTop: 12 }}>지원 가능 모집단위 ({policy.eligibleDepartmentNames.length})</div>
+              <p className="balanceText">{policy.eligibleDepartmentNames.join(" · ") || "목록 확인 필요"}</p>
+              <div style={{ fontWeight: 700, marginTop: 12 }}>지원자격</div>
+              <ul>{(policy.eligibilityCriteria ?? []).map((item, index) => <li key={index}>{item}</li>)}</ul>
+              <div style={{ fontWeight: 700, marginTop: 12 }}>주요 증빙서류</div>
+              <ul>{(policy.requiredEvidence ?? []).map((item, index) => <li key={index}>{item}</li>)}</ul>
+              <p className="muted">{policy.note}</p>
+            </article>)}
+          </div>
+        </section> : null}
         <section className="section">
           <div className="sectionHead"><div><h2>지역·모집군 분포</h2><div className="muted">대상: {data.scope}</div></div></div>
           <div className="grid">
