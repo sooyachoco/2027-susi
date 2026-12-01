@@ -971,7 +971,7 @@ const koreaCurriculumResult = calculateRegularAdmission(koreaCurriculumScore, {
   studentRecordAverageGrade: 1.5,
 });
 const koreaCurriculumExpected = koreaExpectedBase * 0.8 + (-3.2 * 0.8) + 199;
-assert.ok(Math.abs(koreaCurriculumResult.totalScore - koreaCurriculumExpected) < 0.000001);
+assert.ok(Math.abs(koreaCurriculumResult.totalScore - koreaCurriculumExpected) < 0.000001, `Korea curriculum score mismatch: actual=${koreaCurriculumResult.totalScore}, expected=${koreaCurriculumExpected}, base=${koreaCurriculumResult.baseScore}, bonus=${koreaCurriculumResult.bonus}`);
 assert.ok(koreaCurriculumResult.appliedComponents.includes("학생부 교과평균등급 환산(수능 80% + 교과 20%)"));
 const koreaCurriculumMissing = calculateRegularAdmission(koreaCurriculumScore, sampleScore);
 assert.ok(koreaCurriculumMissing.missingRules.some((rule) => rule.includes("교과평균등급 입력 필요")));
