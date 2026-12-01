@@ -1,6 +1,4 @@
 import { regularAdmissions2027 } from "./data2027";
-import { kwangwoonAdmissions2027 } from "./data2027-kwangwoon";
-import { sangmyungSeoulAdmissions2027 } from "./data2027-sangmyung";
 import { snuAdmissions2027 } from "./data2027-snu";
 import { yonseiAdmissions2027 } from "./data2027-yonsei";
 import { koreaAdmissions2027 } from "./data2027-korea";
@@ -36,8 +34,6 @@ const TARGET_REGIONS = new Set(["서울", "경기", "인천"]);
 
 const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...regularAdmissions2027,
-  ...kwangwoonAdmissions2027,
-  ...sangmyungSeoulAdmissions2027,
   ...snuAdmissions2027,
   ...yonseiAdmissions2027,
   ...koreaAdmissions2027,
