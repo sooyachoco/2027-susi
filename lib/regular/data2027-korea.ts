@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-const KOREA_SOURCE = "https://oku.korea.ac.kr/oku/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=1806&BOARD_SEQ=5&CONTENTS_NO=1&MENU_ID=750&SITE_NO=2";
+const KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
 const KOREA_ENGLISH = { 1: 0, 2: -3, 3: -6, 4: -9, 5: -12, 6: -15, 7: -18, 8: -21, 9: -24 } as const;
 const KOREA_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -2 } as const;
 const KOREA_SCHOOL_VIOLENCE = "학교폭력 조치사항은 2027 정시 최종 요강의 전형별 적용 기준과 지원자별 기재 내역을 대조해야 함. 현재 세부 감점표·조치사항 입력이 없어 최종 판정 보류.";
@@ -127,6 +127,92 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     verifiedAt: "2026-11-25",
   };
 });
+
+const KOREA_CURRICULUM_COUNTS: Record<string, number> = {
+  business: 46,
+  "korean-language": 8,
+  philosophy: 6,
+  "korean-history": 3,
+  history: 6,
+  sociology: 11,
+  "classical-chinese": 3,
+  "english-language": 14,
+  "german-language": 5,
+  "french-language": 5,
+  "chinese-language": 7,
+  "russian-language": 5,
+  "japanese-language": 6,
+  "spanish-language": 7,
+  linguistics: 4,
+  "food-resource-economics": 8,
+  "political-science": 11,
+  economics: 18,
+  statistics: 11,
+  "public-administration": 10,
+  education: 7,
+  "korean-education": 7,
+  "english-education": 8,
+  "geography-education": 5,
+  "history-education": 4,
+  "home-economics-education": 5,
+  nursing: 9,
+  media: 8,
+  "health-policy": 11,
+  "free-major": 14,
+  psychology: 4,
+  "life-science": 14,
+  biotechnology: 15,
+  "food-science": 6,
+  "environmental-ecology": 10,
+  mathematics: 7,
+  physics: 7,
+  chemistry: 6,
+  "earth-environment": 5,
+  "chemical-biological-engineering": 12,
+  "advanced-materials": 20,
+  "architecture-civil-environment": 13,
+  architecture: 6,
+  "mechanical-engineering": 19,
+  "industrial-management": 7,
+  "electrical-electronics": 33,
+  "energy-convergence": 4,
+  medicine: 19,
+  "math-education": 5,
+  "computer-science": 16,
+  "data-science": 5,
+  "artificial-intelligence": 12,
+  "international-studies": 3,
+  "bio-medical-engineering": 12,
+  "biosystems-medical-science": 9,
+  "health-environment": 16,
+  "smart-security": 6,
+  "engineering-college": 32,
+};
+
+export const koreaCurriculumAdmissions2027: RegularAdmission[] = Object.entries(KOREA_CURRICULUM_COUNTS).map(([rowId, recruitmentCount]) => {
+  const source = koreaAdmissions2027.find((row) => row.id === `korea-seoul-ga-${rowId}`)
+    ?? (rowId === "engineering-college"
+      ? koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-chemical-biological-engineering")
+      : undefined);
+  if (!source) throw new Error(`고려대 교과우수전형 모집단위 원본 누락: ${rowId}`);
+  return {
+    ...source,
+    id: `korea-seoul-ga-curriculum-${rowId}`,
+    department: rowId === "engineering-college" ? "공과대학" : source.department,
+    recruitmentCount,
+    studentRecordWeight: 20,
+    studentRecordScoreRequired: true,
+    studentRecordScoreMax: 200,
+    calculationVerified: false,
+    note: `2027 고려대 서울캠퍼스 정시 교과우수전형 가군 ${recruitmentCount}명. 수능 80%(800점)+학생부 교과 20%(200점). 6개 학기 전 교과의 이수단위 가중평균등급 및 소인수 과목 조정등급을 입력해야 학생부 점수를 산출할 수 있음. 탐구 변환점수표 미공개 상태와 학교폭력 조치사항 확인 필요로 최종 판정 보류.`,
+    sourceUrl: KOREA_SOURCE,
+    verifiedAt: "2026-12-01",
+  };
+});
+
+if (koreaCurriculumAdmissions2027.length !== 58 || koreaCurriculumAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 595) {
+  throw new Error("고려대 2027 정시 교과우수전형 모집단위·인원 검증 실패");
+}
 
 if (koreaAdmissions2027.length !== 64 || koreaAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 1030) {
   throw new Error("고려대 2027 정시 일반전형 모집단위·인원 검증 실패");
