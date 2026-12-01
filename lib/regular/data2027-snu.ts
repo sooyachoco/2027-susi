@@ -65,6 +65,15 @@ const SNU_ROWS = [
   { id: "medicine", department: "의학과", majorGroup: "의약학", recruitmentCount: 29, additionalEligibilityRequired: true, additionalEligibilityNote: "의학과는 1단계 합격자 대상 면접이 별도 실시되며, 미응시 시 선발되지 않음." },
   { id: "advanced-convergence", department: "첨단융합학부", majorGroup: "자연·공학", recruitmentCount: 50, additionalEligibilityRequired: false, additionalEligibilityNote: undefined },
   { id: "dentistry", department: "치의학과", majorGroup: "의약학", recruitmentCount: 10, additionalEligibilityRequired: true, additionalEligibilityNote: "치의학과는 1단계 합격자 대상 면접이 별도 실시되며, 미응시 시 선발되지 않음." },
+  { id: "oriental-painting", department: "동양화과", majorGroup: "예체능·미술", recruitmentCount: 15, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "western-painting", department: "서양화과", majorGroup: "예체능·미술", recruitmentCount: 20, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "sculpture", department: "조소과", majorGroup: "예체능·미술", recruitmentCount: 19, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "craft", department: "공예과", majorGroup: "예체능·미술", recruitmentCount: 15, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "design", department: "디자인과", majorGroup: "예체능·미술", recruitmentCount: 21, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "physical-education", department: "체육교육과", majorGroup: "예체능·체육", recruitmentCount: 32, additionalEligibilityRequired: true, additionalEligibilityNote: "체육교육과는 실기평가와 교직적성·인성면접이 필수이며, 실기 결시 또는 면접 결격 시 불합격 처리.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "vocal-music", department: "성악과", majorGroup: "예체능·음악", recruitmentCount: 25, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
+  { id: "composition-music", department: "작곡과", majorGroup: "예체능·음악", recruitmentCount: 10, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
+  { id: "musicology", department: "음악학과", majorGroup: "예체능·음악", recruitmentCount: 8, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
 ] as const;
 
 export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
@@ -87,8 +96,8 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   calculationMode: "weighted-sum-with-additive-bonuses",
   subjectScoreMultiplier: 1,
   finalScoreMultiplier: 1,
-  studentRecordWeight: 40,
-  curriculumEvaluationRequired: true,
+  studentRecordWeight: row.practicalEvaluationRequired ? 0 : 40,
+  curriculumEvaluationRequired: !row.practicalEvaluationRequired,
   cohortNormalizationRequired: true,
   scienceCombinationAdjustmentRequired: true,
   scienceCombinationBonusPoints: { "I+I": 0, "I+II": 3, "II+II": 5 },
@@ -97,15 +106,21 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   koreanHistoryGradePoints: SNU_HISTORY,
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyNote: "학교폭력 조치사항은 대학의 정시 최종 적용 기준과 지원자별 기재 내역 확인 필요. 세부 반영 및 조치사항 입력 전 최종 판정 보류.",
+  practicalEvaluationRequired: row.practicalEvaluationRequired ?? false,
+  practicalEvaluationNote: row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
+  interviewEvaluationRequired: row.interviewEvaluationRequired ?? false,
+  interviewEvaluationNote: row.interviewEvaluationRequired ? "면접 평가 및 결격 여부 확인 전 최종 합격판정 보류." : undefined,
   additionalEligibilityRequired: row.additionalEligibilityRequired,
   additionalEligibilityNote: row.additionalEligibilityNote,
   calculationVerified: false,
   benchmarkComparable: false,
-  note: `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 1단계 수능 100%(2배수), 2단계 1단계 수능 성적 60점+교과평가 40점. 국어 표준점수 + 수학 표준점수×1.2 + 탐구 2과목 표준점수 합×0.8, 영어·한국사 감점. 과탐 조합별 조정점수(I+I 0점, I+II 3점, II+II 5점). 모집단위별 1단계 최고·최저점 기반 환산 및 학생부 교과평가가 남아 있어 최종 환산·합격판정 보류.`,
+  note: row.practicalEvaluationRequired
+    ? `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 실기·면접 등 모집단위별 별도 평가가 포함되어 수능 참고점수만으로 최종 환산 불가. 실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류.`
+    : `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 1단계 수능 100%(2배수), 2단계 1단계 수능 성적 60점+교과평가 40점. 국어 표준점수 + 수학 표준점수×1.2 + 탐구 2과목 표준점수 합×0.8, 영어·한국사 감점. 과탐 조합별 조정점수(I+I 0점, I+II 3점, II+II 5점). 모집단위별 1단계 최고·최저점 기반 환산 및 학생부 교과평가가 남아 있어 최종 환산·합격판정 보류.`,
   sourceUrl: SNU_SOURCE,
   verifiedAt: "2026-11-25",
 }));
 
-if (snuAdmissions2027.length !== 59 || snuAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 1056) {
+if (snuAdmissions2027.length !== 68 || snuAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 1221) {
   throw new Error("서울대 2027 정시 일반전형 모집단위·인원 검증 실패");
 }
