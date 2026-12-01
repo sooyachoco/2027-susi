@@ -67,7 +67,7 @@ const TOTALS = SUNGSHIN_ROWS.reduce(
   { 가: 0, 나: 0, 다: 0, total: 0 },
 );
 if (
-  SUNGSHIN_ROWS.length !== 49 ||
+  SUNGSHIN_ROWS.length !== 51 ||
   TOTALS.가 !== 411 ||
   TOTALS.나 !== 274 ||
   TOTALS.다 !== 36 ||
@@ -81,7 +81,6 @@ const HISTORY = { 1: 2, 2: 1.5, 3: 1, 4: 0.5, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 } as 
 const TOP_AREAS = ["korean", "math", "english", "inquiry"] as const;
 
 type Row = (typeof SUNGSHIN_ROWS)[number];
-type Formula = Row[5];
 
 export const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
   const [key, department, majorGroup, group, recruitmentCount, formula] = row;
