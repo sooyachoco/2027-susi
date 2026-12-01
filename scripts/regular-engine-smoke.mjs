@@ -2111,3 +2111,16 @@ assert.match(chugyeSource, /calculationVerified: false/);
 const chugyeRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
 
+
+assert.match(seoulExtraSource, /KWANGWOON_HISTORY = \{ 1:1, 2:1, 3:1, 4:1, 5:0\.98, 6:0\.96, 7:0\.94, 8:0\.92, 9:0\.9 \}/, "광운대 한국사 가산점은 엔진 단위에 맞게 정규화");
+assert.match(seoulExtraSource, /SANGMYUNG_HISTORY = \{ 1:1, 2:1, 3:1, 4:1, 5:0\.98, 6:0\.96, 7:0\.94, 8:0\.92, 9:0\.9 \}/, "상명대 한국사 가산점은 엔진 단위에 맞게 정규화");
+assert.match(seoulExtraSource, /SANGMYUNG_SOURCE = "https:\/\/admission\.smu\.ac\.kr\/_seoul\/board\/bbs\.html\?bbsid=seoul_notice&bltn_seq=62349/, "상명대 서울캠퍼스 공식 정시 공지 출처");
+const sangmyungFormulaStart = seoulExtraSource.indexOf("const sangmyungAdmissions2027");
+const sangmyungFormulaEnd = seoulExtraSource.indexOf("// 2027학년도 성신여자대학교", sangmyungFormulaStart);
+const sangmyungFormulaBlock = seoulExtraSource.slice(sangmyungFormulaStart, sangmyungFormulaEnd);
+assert.match(sangmyungFormulaBlock, /inquirySubjects: 2/);
+assert.match(sangmyungFormulaBlock, /inquiryAggregation: "best"/);
+assert.match(sangmyungFormulaBlock, /mathChoiceBonusRequired: natural/);
+assert.match(sangmyungFormulaBlock, /inquiryTypeBonusRequired: natural/);
+assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-01"/);
+assert.match(seoulExtraSource, /자연계열\(애니메이션전공 포함\)은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
