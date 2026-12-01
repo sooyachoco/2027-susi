@@ -24,6 +24,7 @@ export type RegularStudentScore = {
   unexcusedAbsenceDays?: number;
   studentRecordAverageGrade?: number;
   schoolViolenceStatus?: "미확인" | "해당 없음" | "조치 있음";
+  schoolViolenceActionLevels?: number[];
   additionalEligibilityStatus?: "미확인" | "충족" | "미충족";
 };
 
@@ -580,9 +581,25 @@ export function calculateRegularAdmission(
   if (admission.schoolViolencePenaltyRequired == null) {
     missingRules.push("2027 정시 학교폭력 반영 규칙 검토 상태 미기록");
   } else if (admission.schoolViolencePenaltyRequired && score.schoolViolenceStatus !== "해당 없음") {
-    missingRules.push(score.schoolViolenceStatus === "조치 있음"
-      ? (admission.schoolViolencePenaltyNote ?? "학교폭력 조치사항별 대학 감점·결격 기준 계산 필요")
-      : "학교폭력 조치사항 해당 여부 입력 필요");
+    if (score.schoolViolenceStatus !== "조치 있음") {
+      missingRules.push("학교폭력 조치사항 해당 여부 입력 필요");
+    } else if (!admission.schoolViolencePenaltyByLevel) {
+      missingRules.push(admission.schoolViolencePenaltyNote ?? "학교폭력 조치사항별 대학 감점·결격 기준 계산 필요");
+    } else {
+      const levels = score.schoolViolenceActionLevels ?? [];
+      if (levels.length === 0) {
+        missingRules.push("학교폭력 조치 호수(1~9호) 입력 필요");
+      } else {
+        const penalties = levels.map((level) => admission.schoolViolencePenaltyByLevel?.[level as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9]);
+        if (penalties.some((penalty) => typeof penalty !== "number")) {
+          missingRules.push("입력한 학교폭력 조치 호수의 대학별 감점 기준 확인 필요");
+        } else {
+          const penalty = penalties.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+          postMultiplierBonus -= penalty;
+          appliedComponents.push("학교폭력 조치 호수별 개별 감점");
+        }
+      }
+    }
   }
   if (admission.practicalEvaluationRequired) missingRules.push(admission.practicalEvaluationNote ?? "실기평가 점수 미입력(대학별 실기 반영비율 적용 필요)");
   if (admission.interviewEvaluationRequired) missingRules.push(admission.interviewEvaluationNote ?? "면접평가 점수 미입력(대학별 면접 반영비율 적용 필요)");
