@@ -217,7 +217,7 @@ assert.equal(khuInternationalRows.some((row) => ["ga-hospitality-management","ga
 assert.equal(khuInternationalRows.some((row) => row.key === "ga-free-major" && row.recruitmentCount === 71), true);
 assert.equal(khuInternationalRows.some((row) => row.key === "na-digital-content-practical" && row.recruitmentCount === 11), true);
 assert.equal(khuInternationalRows.some((row) => row.key === "na-ceramics" && row.recruitmentCount === 2), true);
-assert.match(khuInternationalSource, /inquirySubjects: arts \? 1 : 2/);
+assert.match(khuInternationalSource, /inquirySubjects: \\(arts \? 1 : 2\\) as 1 \\| 2/);
 assert.match(khuInternationalSource, /inquiryTypeBonusRequired: natural && !freeMajor/);
 const khuSeoulSource = readFileSync(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url), "utf8");
 const khuSeoulRowsMatch = khuSeoulSource.match(/const KHU_SEOUL_ROWS = (\[[\s\S]*?\]) as const;/);
@@ -231,7 +231,7 @@ assert.deepEqual(khuSeoulRows.reduce((totals, row) => {
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 845, 나: 212, 다: 0, total: 1057 });
 assert.equal(khuSeoulRows.some((row) => row.key === "ga-hospitality-management" && row.recruitmentCount === 44), true);
 assert.equal(khuSeoulRows.some((row) => row.key === "ga-autonomous" && row.recruitmentCount === 66), true);
-assert.match(khuSeoulSource, /inquirySubjects: arts \? 1 : 2/);
+assert.match(khuSeoulSource, /inquirySubjects: \\(arts \? 1 : 2\\) as 1 \\| 2/);
 assert.match(khuSeoulSource, /inquiryConversionPending: true/);
 assert.match(khuSeoulSource, /schoolViolencePenaltyRequired: true/);
 assert.match(khuSeoulSource, /calculationVerified: false/);
