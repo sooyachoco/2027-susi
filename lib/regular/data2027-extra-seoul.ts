@@ -1006,6 +1006,7 @@ function sungshinWeights(field: string): readonly [number,number,number,number] 
 }
 const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
   const practical = row.field.startsWith("p");
+  const nursing = row.field === "nursing";
   const csatShare = practical ? Number(row.field.slice(1)) : 100;
   const scienceBonus = row.field === "natural" || row.field === "ai" || row.field === "engineering";
   const [koreanWeight,mathWeight,englishWeight,inquiryWeight] = sungshinWeights(row.field);
@@ -1039,10 +1040,11 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical ? `실기평가 점수 미입력(수능 ${csatShare}%, 실기 ${100-csatShare}%)` : undefined,
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 조치사항 입력 전 최종 판정 보류.",
-    calculationVerified: false,
+    schoolViolencePenaltyByLevel: { 1:3, 2:6, 3:9, 4:12, 5:15, 6:20 },
+    schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 7~9호는 엔진 결격 판정 미지원으로 해당 입력 시 판정 보류.",
+    calculationVerified: !practical && !nursing,
     sourceUrl: SUNGSHIN_SOURCE,
-    verifiedAt: "2026-11-24",
+    verifiedAt: "2026-12-02",
     note: practical
       ? `2027 정시 일반학생전형 실기 모집단위. 수능 ${csatShare}%와 실기 ${100-csatShare}% 반영, 수능은 국어·수학·영어·탐구 중 상위 3개 영역 각 1/3. 실기 점수 미입력으로 판정 보류.`
       : "2027 정시 일반학생전형 수능100%. 국어·수학·탐구 백분위, 영어 등급별 백분위 환산, 탐구 2과목 평균, 한국사 가산점. 지정영역 응시자격·과탐 상위 1과목 10% 가산 및 학교폭력 조치사항까지 검증 전 판정 보류."
