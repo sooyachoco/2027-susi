@@ -3,7 +3,8 @@ import type { RegularAdmission } from "./types";
 const KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
 const KOREA_ENGLISH = { 1: 0, 2: -3, 3: -6, 4: -9, 5: -12, 6: -15, 7: -18, 8: -21, 9: -24 } as const;
 const KOREA_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -2 } as const;
-const KOREA_SCHOOL_VIOLENCE = "학교폭력 조치사항은 2027 정시 최종 요강의 전형별 적용 기준과 지원자별 기재 내역을 대조해야 함. 현재 세부 감점표·조치사항 입력이 없어 최종 판정 보류.";
+const KOREA_SCHOOL_VIOLENCE = "2027 정시 전형 총점에서 학교폭력 조치사항별로 개별 감점: 1~3호 각 1점, 4~5호 각 3점, 6~7호 각 7점, 8~9호 각 20점.";
+const KOREA_SCHOOL_VIOLENCE_PENALTY = { 1: 1, 2: 1, 3: 1, 4: 3, 5: 3, 6: 7, 7: 7, 8: 20, 9: 20 } as const;
 
 // 2027 고려대 서울캠퍼스 정시 일반전형 가군 모집단위별 인원. 교과우수전형은 별도 전형이므로 제외한다.
 const KOREA_ROWS = [
@@ -115,6 +116,7 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: KOREA_HISTORY,
     schoolViolencePenaltyRequired: true,
+    schoolViolencePenaltyByLevel: KOREA_SCHOOL_VIOLENCE_PENALTY,
     schoolViolencePenaltyNote: KOREA_SCHOOL_VIOLENCE,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: physical ? "체육교육과: 수능 70%+실기 30%. 실기평가 점수 미입력으로 최종 환산 보류." : design ? "디자인조형학부: 수능 70%+실기 30%. 실기평가 점수 미입력으로 최종 환산 보류." : undefined,
