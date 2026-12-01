@@ -68,6 +68,7 @@ function toEngineScore(profile: RegularStudentProfile): RegularStudentScore {
     unexcusedAbsenceDays: profile.unexcusedAbsenceDays ?? undefined,
     studentRecordAverageGrade: profile.studentRecordAverageGrade ?? undefined,
     schoolViolenceStatus: profile.schoolViolenceStatus ?? "미확인",
+    schoolViolenceActionLevels: profile.schoolViolenceActionLevels ?? [],
     additionalEligibilityStatus: profile.additionalEligibilityStatus ?? "미확인",
   };
 }
