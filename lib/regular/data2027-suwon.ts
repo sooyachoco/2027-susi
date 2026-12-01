@@ -7,7 +7,7 @@ const SUWON_SCHOOL_VIOLENCE_NOTE = "학교폭력 조치사항: 1~3호 감점 없
 
 type SuwonRow = readonly [string, string, string, "수능일반전형1" | "수능일반전형2", number, "natural" | "humanities" | "autonomous"];
 const SUWON_ROWS: readonly SuwonRow[] = [
-  ["general1-food-nutrition","식품영양학과","인문·사회","수능일반전형1",7,"natural"],
+  ["general1-food-nutrition","식품영양학과","생활과학","수능일반전형1",7,"natural"],
   ["general1-bio-engineering","바이오공학과","자연·공학","수능일반전형1",10,"natural"],
   ["general1-mechanical-engineering","기계공학부","자연·공학","수능일반전형1",14,"natural"],
   ["general1-ai-data-science","AI데이터과학부","자연·공학","수능일반전형1",15,"natural"],
@@ -98,6 +98,6 @@ export const suwonAdmissions2027: RegularAdmission[] = SUWON_ROWS.map(([key, dep
       ? humanities
         ? `수능일반전형1 인문계열: 국어 30% 고정, 수학·영어·탐구(상위1) 성적순 30·25·15%. 영어 등급환산 및 한국사 가산점 반영.`
         : `수능일반전형1 자연계열: 수학 30% 고정, 국어·영어·탐구(상위1) 성적순 30·25·15%. 미적분·기하 선택 시 수학 백분위 10% 가산.`
-      : `수능일반전형2: 국어·수학·영어·탐구(상위1) 중 상위 3개 영역을 45·35·20% 반영. 자연계열 및 자유전공은 수학 미적분·기하 선택 시 수학영역 반영에 10% 가산. ${Suwon_SCHOOL_VIOLENCE_NOTE}`,
+      : `수능일반전형2: 국어·수학·영어·탐구(상위1) 중 상위 3개 영역을 45·35·20% 반영. 자연계열 및 자유전공은 수학 미적분·기하 선택 시 수학영역 반영에 10% 가산. ${SUWON_SCHOOL_VIOLENCE_NOTE}`,
   };
 });

@@ -112,8 +112,8 @@ export type RegularAdmission = {
   fixedAreaRankedWeights?: {
     fixedArea: "korean" | "math";
     fixedWeight: number;
-    rankedAreas: Array<"korean" | "math" | "english" | "inquiry">;
-    rankedWeights: number[];
+    rankedAreas: ReadonlyArray<"korean" | "math" | "english" | "inquiry">;
+    rankedWeights: ReadonlyArray<number>;
   };
   /** Areas that must remain in the ranked subset, e.g. math when the top 3 include mandatory math. */
   rankedAreaRequired?: Array<"korean" | "math" | "english" | "inquiry">;
