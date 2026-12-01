@@ -14,6 +14,7 @@ const SOURCES = {
 
 const AJOU_ENGLISH = { 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 } as const;
 const AJOU_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 } as const;
+const AJOU_MEDICINE_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -4.75, 6: -9.5, 7: -19, 8: -28.5, 9: -38 } as const;
 const AJOU_BASE = {
   universityId: "ajou",
   universityName: "아주대학교",
@@ -40,10 +41,11 @@ type AjouRow = {
   majorGroup: string;
   group: "나" | "다";
   recruitmentCount: number;
-  field: "natural" | "humanities-business" | "humanities";
-  admissionType: "일반전형2" | "일반전형3" | "일반전형4";
+  field: "natural" | "natural2" | "humanities-business" | "humanities";
+  admissionType: "일반전형1" | "일반전형2" | "일반전형3" | "일반전형4";
 };
 const AJOU_ROWS: AjouRow[] = [
+  { id: "medicine-na-general1", department: "의학과", majorGroup: "의약학", group: "나", recruitmentCount: 10, field: "natural2", admissionType: "일반전형1" },
   { id: "pharmacy-na-general2", department: "약학과", majorGroup: "의약학", group: "나", recruitmentCount: 10, field: "natural", admissionType: "일반전형2" },
   { id: "free-major-natural-na-general2", department: "자유전공학부(자연)", majorGroup: "자연·공학", group: "나", recruitmentCount: 63, field: "natural", admissionType: "일반전형2" },
   { id: "free-major-humanities-na-general2", department: "자유전공학부(인문)", majorGroup: "인문·사회", group: "나", recruitmentCount: 48, field: "humanities", admissionType: "일반전형2" },
@@ -80,12 +82,16 @@ const AJOU_ROWS: AjouRow[] = [
 ];
 const ajouAdmissions: RegularAdmission[] = AJOU_ROWS.map((row) => {
   const natural = row.field === "natural";
+  const natural2 = row.field === "natural2";
+  const scienceMath = natural || natural2;
   const humanitiesBusiness = row.field === "humanities-business";
-  const weights = natural
-    ? { koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30 }
-    : humanitiesBusiness
-      ? { koreanWeight: 25, mathWeight: 40, englishWeight: 15, inquiryWeight: 20 }
-      : { koreanWeight: 35, mathWeight: 25, englishWeight: 15, inquiryWeight: 25 };
+  const weights = natural2
+    ? { koreanWeight: 20, mathWeight: 40, englishWeight: 10, inquiryWeight: 30 }
+    : natural
+      ? { koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30 }
+      : humanitiesBusiness
+        ? { koreanWeight: 25, mathWeight: 40, englishWeight: 15, inquiryWeight: 20 }
+        : { koreanWeight: 35, mathWeight: 25, englishWeight: 15, inquiryWeight: 25 };
   return {
     ...AJOU_BASE,
     ...weights,
@@ -94,11 +100,15 @@ const ajouAdmissions: RegularAdmission[] = AJOU_ROWS.map((row) => {
     majorGroup: row.majorGroup,
     group: row.group,
     recruitmentCount: row.recruitmentCount,
-    mathChoiceBonusRequired: natural,
-    mathChoiceBonusRate: natural ? { 미적분: 0.03, 기하: 0.03, 확률과통계: 0 } : undefined,
-    inquiryTypeBonusRequired: natural,
-    inquiryTypeBonusRate: natural ? { 사탐: 0, 과탐: 0.03, 직탐: 0 } : undefined,
-    note: `2027 아주대 ${row.admissionType} 기준. ${row.department} ${row.group}군 ${row.recruitmentCount}명. ${natural ? "자연1 국20·수35·영15·탐30, 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : humanitiesBusiness ? "인문1 국25·수40·영15·탐20." : "인문2 국35·수25·영15·탐25."} 국어·수학 표준점수, 탐구 백분위 기반 자체변환점수 2과목, 영어 등급환산, 한국사 5등급부터 감점. 탐구 변환표와 해당 수능 최고점 확정 전이므로 계산 판정 보류.`,
+    finalScoreMultiplier: natural2 ? 950 : 1000,
+    koreanHistoryGradePoints: natural2 ? AJOU_MEDICINE_HISTORY : AJOU_HISTORY,
+    mathChoiceBonusRequired: scienceMath,
+    mathChoiceBonusRate: scienceMath ? { 미적분: 0.03, 기하: 0.03, 확률과통계: 0 } : undefined,
+    inquiryTypeBonusRequired: scienceMath,
+    inquiryTypeBonusRate: scienceMath ? { 사탐: 0, 과탐: 0.03, 직탐: 0 } : undefined,
+    interviewEvaluationRequired: natural2,
+    interviewEvaluationNote: natural2 ? "의학과 일반전형1은 수능 95% + 면접 5% 일괄합산. 면접 점수 입력 전 최종 합격판정 보류." : undefined,
+    note: `2027 아주대 ${row.admissionType} 기준. ${row.department} ${row.group}군 ${row.recruitmentCount}명. ${natural2 ? "자연2 국20·수40·영10·탐30, 수능 95% + 면접 5%. 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : natural ? "자연1 국20·수35·영15·탐30, 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : humanitiesBusiness ? "인문1 국25·수40·영15·탐20." : "인문2 국35·수25·영15·탐25."} 국어·수학 표준점수, 탐구 백분위 기반 자체변환점수 2과목, 영어 등급환산, 한국사 5등급부터 감점. 탐구 변환표와 해당 수능 최고점 확정 전이므로 계산 판정 보류.`,
   };
 });
 

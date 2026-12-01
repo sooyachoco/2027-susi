@@ -107,6 +107,16 @@ const gyeonggiSource = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts
 assert.match(gyeonggiSource, /schoolViolencePenaltyRequired: true/);
 assert.match(gyeonggiSource, /calculationVerified: false/);
 assert.match(gyeonggiSource, /경기대 2027 정시 학교폭력 조치사항별 감점/);
+const ajouRowsBlock = gyeonggiSource.match(/const AJOU_ROWS: AjouRow\\[\\] = \\[([\\s\\S]*?)\\n\\];/)?.[1] ?? "";
+const ajouRows = [...ajouRowsBlock.matchAll(/\\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", group: "([가나다])", recruitmentCount: (\\d+), field: "([^"]+)", admissionType: "([^"]+)" \\}/g)];
+assert.equal(ajouRows.length, 34, "아주대 2027 정시 수능 일반전형 모집단위 34개");
+assert.equal(new Set(ajouRows.map((row) => row[1])).size, 34, "아주대 모집단위 ID 중복 금지");
+assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[6]] += Number(row[5]); totals.total += Number(row[5]); return totals; }, { 나: 0, 다: 0, total: 0 }), { 나: 131, 다: 485, total: 616 }, "아주대 일반전형 군별 모집인원 검증");
+assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[7]] += Number(row[5]); return totals; }, { 일반전형1: 0, 일반전형2: 0, 일반전형3: 0, 일반전형4: 0 }), { 일반전형1: 10, 일반전형2: 121, 일반전형3: 473, 일반전형4: 12 }, "아주대 일반전형별 모집인원 검증");
+assert.match(gyeonggiSource, /AJOU_MEDICINE_HISTORY = \\{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -4\\.75, 6: -9\\.5, 7: -19, 8: -28\\.5, 9: -38 \\}/);
+assert.match(gyeonggiSource, /finalScoreMultiplier: natural2 \\? 950 : 1000/);
+assert.match(gyeonggiSource, /interviewEvaluationRequired: natural2/);
+assert.match(gyeonggiSource, /의학과 일반전형1은 수능 95% \\+ 면접 5%/);
 const gachonSource = readFileSync(new URL("../lib/regular/data2027-gachon.ts", import.meta.url), "utf8");
 assert.match(gachonSource, /schoolViolencePenaltyRequired: true/);
 assert.match(gachonSource, /calculationVerified: false/);
