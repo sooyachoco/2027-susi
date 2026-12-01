@@ -29,6 +29,7 @@ export type RegularStudentProfile = {
   /** Weighted average grade after university-specific small-class adjustments, when applicable. */
   studentRecordAverageGrade: number | null;
   schoolViolenceStatus: "미확인" | "해당 없음" | "조치 있음";
+  schoolViolenceActionLevels: number[];
   additionalEligibilityStatus: "미확인" | "충족" | "미충족";
 };
 
@@ -121,6 +122,7 @@ export type RegularAdmission = {
   topAreaWeights?: { areas: Array<"korean" | "math" | "english" | "inquiry">; count: number; weight: number };
   /** Requires an applicant-specific school-violence penalty/disqualification input. */
   schoolViolencePenaltyRequired?: boolean;
+  schoolViolencePenaltyByLevel?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
   /** University-specific school-violence penalty/disqualification rule shown when applicant input is unavailable. */
   schoolViolencePenaltyNote?: string;
   /** Requires the practical-exam score; CSAT-only subtotal is not the final admission score. */
@@ -205,5 +207,6 @@ export const DEFAULT_REGULAR_PROFILE: RegularStudentProfile = {
   unexcusedAbsenceDays: null,
   studentRecordAverageGrade: null,
   schoolViolenceStatus: "미확인",
+  schoolViolenceActionLevels: [],
   additionalEligibilityStatus: "미확인",
 };
