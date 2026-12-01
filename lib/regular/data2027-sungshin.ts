@@ -80,7 +80,6 @@ const ENGLISH = { 1: 100, 2: 97, 3: 94, 4: 85, 5: 60, 6: 40, 7: 25, 8: 10, 9: 0 
 const HISTORY = { 1: 2, 2: 1.5, 3: 1, 4: 0.5, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 } as const;
 const TOP_AREAS = ["korean", "math", "english", "inquiry"] as const;
 
-type Row = (typeof SUNGSHIN_ROWS)[number];
 
 export const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
   const [key, department, majorGroup, group, recruitmentCount, formula] = row;
@@ -107,7 +106,7 @@ export const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row
     : formula === "nursing-natural"
       ? "간호학과(자연)는 과학탐구 2과목 응시 필수."
       : undefined;
-  const scienceBonus = ["stem", "ai", "engineering"].includes(formula);
+  const scienceBonus = formula === "stem" || formula === "ai" || formula === "engineering";
   const scienceBonusNote = scienceBonus ? "과학탐구 응시 시 과탐 최상위 1과목 백분위의 10%를 수능 환산 후 가산." : "";
   const top3Note = top3
     ? `국어·수학·영어·탐구 중 상위 3개 영역 각 1/3 반영, 수능 ${practicalPercent}% + 실기 ${100 - practicalPercent}%.`
