@@ -217,7 +217,7 @@ assert.equal(khuInternationalRows.some((row) => /대표/.test(row.department)), 
 assert.match(khuInternationalSource, /inquiryTypeBonusPerSubject: natural \? \{ "과탐":4 \}/);
 
 const ewhaSource = readFileSync(new URL("../lib/regular/data2027-ewha.ts", import.meta.url), "utf8");
-const ewhaRowsMatch = ewhaSource.match(/const EWHA_ROWS = (\\[[\\s\\S]*?\\]) as const;/);
+const ewhaRowsMatch = ewhaSource.match(/const EWHA_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(ewhaRowsMatch, "이화여대 모집단위 원천 행은 검증 가능해야 함");
 const ewhaRows = JSON.parse(ewhaRowsMatch[1]);
 assert.equal(ewhaRows.length, 22);
@@ -226,19 +226,19 @@ assert.deepEqual(ewhaRows.reduce((totals, row) => {
   totals.total += row.recruitmentCount;
   return totals;
 }, { 가:0, 나:0, 다:0, total:0 }), { 가:126, 나:587, 다:102, total:815 });
-assert.match(ewhaSource, /EWHA_ENGLISH = \\{ 1:100, 2:98, 3:94, 4:88, 5:84, 6:80, 7:76, 8:72, 9:68 \}/);
-assert.match(ewhaSource, /EWHA_HISTORY_HUMANITIES = \\{ 1:10, 2:10, 3:10, 4:9\\.8, 5:9\\.6, 6:9\\.4, 7:9\\.2, 8:9, 9:8\\.5 \}/);
+assert.match(ewhaSource, /EWHA_ENGLISH = \{ 1:100, 2:98, 3:94, 4:88, 5:84, 6:80, 7:76, 8:72, 9:68 \}/);
+assert.match(ewhaSource, /EWHA_HISTORY_HUMANITIES = \{ 1:10, 2:10, 3:10, 4:9\.8, 5:9\.6, 6:9\.4, 7:9\.2, 8:9, 9:8\.5 \}/);
 assert.match(ewhaSource, /inquiryConversionRequired: true/);
 assert.match(ewhaSource, /inquiryConversionPending: true/);
-assert.match(ewhaSource, /inquiryTypeBonusRate: natural \\? \\{ "사탐":0, "과탐":0\\.06, "직탐":0 \}/);
-assert.match(ewhaSource, /koreanHistoryGradePoints: dual \\? undefined/);
+assert.match(ewhaSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.06, "직탐":0 \}/);
+assert.match(ewhaSource, /koreanHistoryGradePoints: dual \? undefined/);
 assert.match(ewhaSource, /schoolViolencePenaltyRequired: true/);
 assert.match(ewhaSource, /8~9호 부적격/);
 assert.match(ewhaSource, /calculationVerified: false/);
-assert.match(ewhaSource, /EWHA_SOURCE = "https:\\/\\/admission\\.ewha\\.ac\\.kr\\/admission\\/html\\/regular\\/guide\\.asp"/);
+assert.match(ewhaSource, /EWHA_SOURCE = "https:\/\/admission\.ewha\.ac\.kr\/admission\/html\/regular\/guide\.asp"/);
 const ewhaRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
-assert.match(ewhaRepositorySource, /import \\{ ewhaAdmissions2027 \} from "\\.\\/data2027-ewha"/);
-assert.match(ewhaRepositorySource, /\\.\\.\\.ewhaAdmissions2027/);
+assert.match(ewhaRepositorySource, /import \{ ewhaAdmissions2027 \} from "\.\/data2027-ewha"/);
+assert.match(ewhaRepositorySource, /\.\.\.ewhaAdmissions2027/);
 
 const konkukSource = readFileSync(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url), "utf8");
 const donggukSource = readFileSync(new URL("../lib/regular/data2027-dongguk.ts", import.meta.url), "utf8");
