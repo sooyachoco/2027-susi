@@ -12,6 +12,7 @@ import { duksungAdmissions2027 } from "./data2027-extra-seoul";
 import { seoulwomenAdmissions2027 } from "./data2027-seoulwomen";
 import { sejongAdmissions2027 } from "./data2027-sejong";
 import { hongikSeoulAdmissions2027 } from "./data2027-hongik";
+import { cauAdmissions2027 } from "./data2027-cau";
 import { regularAdmissions2027Gyeonggi } from "./data2027-gyeonggi";
 import { regularAdmissions2027Gachon } from "./data2027-gachon";
 import { regularAdmissions2027Incheon } from "./data2027-incheon";
@@ -51,6 +52,7 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...seoulwomenAdmissions2027,
   ...sejongAdmissions2027,
   ...hongikSeoulAdmissions2027,
+  ...cauAdmissions2027,
   ...regularAdmissions2027Gyeonggi,
   ...regularAdmissions2027Gachon,
   ...regularAdmissions2027Incheon,
