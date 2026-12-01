@@ -2437,3 +2437,25 @@ assert.match(koreaTrackRecommendSource, /majorFit\(profile\.desiredMajor, admiss
 const koreaTrackHomeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 assert.match(koreaTrackHomeSource, /고려대 특별전형 자격별 참고/);
 assert.match(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
+
+
+const hanyangSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-hanyang-special.ts", import.meta.url), "utf8");
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 49/);
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 29/);
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 28/);
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 14/);
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 24/);
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 13/);
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 8/);
+assert.match(hanyangSpecialTrackSource, /totalRecruitmentCap: 5/);
+assert.match(hanyangSpecialTrackSource, /eligibilityMark: \"◎\"/);
+assert.match(hanyangSpecialTrackSource, /모집단위별 최대가능인원/);
+assert.match(hanyangSpecialTrackSource, /전문교과 30단위 이상/);
+assert.match(hanyangSpecialTrackSource, /기초생활보장법상 수급/);
+assert.match(hanyangSpecialTrackSource, /상이등급자 본인/);
+assert.match(hanyangSpecialTrackSource, /length !== 8/);
+assert.match(hanyangSpecialTrackSource, /!== 109/);
+assert.match(hanyangSpecialTrackSource, /!== 61/);
+assert.match(hanyangSpecialTrackSource, /hanyang-seoul-가-architecture-five/);
+assert.match(hanyangSpecialTrackSource, /hanyang-seoul-나-information-systems/);
+assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.hanyangSpecialTrackPolicies2027/);
