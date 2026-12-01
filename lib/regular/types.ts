@@ -26,6 +26,8 @@ export type RegularStudentProfile = {
   inquiry1ScienceLevel: "I" | "II" | "미선택";
   inquiry2ScienceLevel: "I" | "II" | "미선택";
   unexcusedAbsenceDays: number | null;
+  /** Weighted average grade after university-specific small-class adjustments, when applicable. */
+  studentRecordAverageGrade: number | null;
   schoolViolenceStatus: "미확인" | "해당 없음" | "조치 있음";
   additionalEligibilityStatus: "미확인" | "충족" | "미충족";
 };
@@ -136,6 +138,8 @@ export type RegularAdmission = {
   inquiryTopSubjectBonusRate?: number;
   inquiryTopSubjectBonusType?: "사탐" | "과탐" | "직탐";
   studentRecordWeight?: number;
+  /** Uses studentRecordAverageGrade to compute an official grade-based score before weighting. */
+  studentRecordScoreRequired?: boolean;
   expectedCutline?: number;
   expectedCutline95?: number;
   expectedCutline70?: number;
@@ -198,6 +202,7 @@ export const DEFAULT_REGULAR_PROFILE: RegularStudentProfile = {
   inquiry1ScienceLevel: "미선택",
   inquiry2ScienceLevel: "미선택",
   unexcusedAbsenceDays: null,
+  studentRecordAverageGrade: null,
   schoolViolenceStatus: "미확인",
   additionalEligibilityStatus: "미확인",
 };
