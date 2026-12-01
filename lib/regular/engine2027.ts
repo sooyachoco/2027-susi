@@ -22,6 +22,7 @@ export type RegularStudentScore = {
   inquiry1ScienceLevel?: "I" | "II";
   inquiry2ScienceLevel?: "I" | "II";
   unexcusedAbsenceDays?: number;
+  studentRecordAverageGrade?: number;
   schoolViolenceStatus?: "미확인" | "해당 없음" | "조치 있음";
   additionalEligibilityStatus?: "미확인" | "충족" | "미충족";
 };
@@ -601,6 +602,22 @@ export function calculateRegularAdmission(
     if (typeof points === "number") {
       bonusScore += points * 10;
       appliedComponents.push("탐구 선택유형 가산점");
+    }
+  }
+
+  if (admission.studentRecordScoreRequired) {
+    const averageGrade = score.studentRecordAverageGrade;
+    const gradePoints = averageGrade == null ? undefined : koreaStudentRecordGradePoints(averageGrade);
+    if (gradePoints == null) {
+      missingRules.push("고려대 교과우수전형 교과평균등급 입력 필요(소인수 과목 조정 반영)");
+    } else {
+      const studentRecordWeight = clamp(admission.studentRecordWeight ?? 20, 0, 100);
+      const studentRecordMaxScore = admission.studentRecordScoreMax ?? studentRecordWeight * 10;
+      const csatShare = 1 - studentRecordWeight / 100;
+      baseScore *= csatShare;
+      bonusScore *= csatShare;
+      bonusScore += 100 + gradePoints * (studentRecordMaxScore / 200);
+      appliedComponents.push("학생부 교과평균등급 환산(수능 80% + 교과 20%)");
     }
   }
 
