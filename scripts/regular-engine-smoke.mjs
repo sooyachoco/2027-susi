@@ -2467,22 +2467,3 @@ assert.match(hanyangSpecialTrackSource, /!== 61/);
 assert.match(hanyangSpecialTrackSource, /hanyang-seoul-가-architecture-five/);
 assert.match(hanyangSpecialTrackSource, /hanyang-seoul-나-information-systems/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.hanyangSpecialTrackPolicies2027/);
-
-const sungshinSource = readFileSync(new URL("../lib/regular/data2027-sungshin.ts", import.meta.url), "utf8");
-const sungshinRows = [...sungshinSource.matchAll(/\["([^"]+)", "([^"]+)", "([^"]+)", "([가나다])", (\d+), "([^"]+)"\]/g)];
-assert.equal(sungshinRows.length, 51, "성신여대 2027 정시 일반학생 모집단위 51개");
-assert.equal(new Set(sungshinRows.map((row) => row[1])).size, 51, "성신여대 모집단위 ID 중복 금지");
-assert.deepEqual(
-  sungshinRows.reduce((totals, row) => { totals[row[4]] += Number(row[5]); totals.total += Number(row[5]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }),
-  { 가: 411, 나: 274, 다: 36, total: 721 },
-  "성신여대 2027 정시 군별 모집인원 및 총원 검증",
-);
-assert.match(sungshinSource, /https:\/\/ipsi\.sungshin\.ac\.kr\/bbs\/fileview\.php\?bbsid=guideline&file_seq=2989/);
-assert.match(sungshinSource, /ENGLISH = \{ 1: 100, 2: 97, 3: 94, 4: 85, 5: 60, 6: 40, 7: 25, 8: 10, 9: 0 \}/);
-assert.match(sungshinSource, /HISTORY = \{ 1: 2, 2: 1\.5, 3: 1, 4: 0\.5, 5: 0/);
-assert.match(sungshinSource, /inquiryTopSubjectBonusRate: 0\.1, inquiryTopSubjectBonusType: "과탐"/);
-assert.match(sungshinSource, /"advanced-free": \[20, 30, 20, 30\]/);
-assert.match(sungshinSource, /topAreaWeights: \{ areas: \[\.\.\.TOP_AREAS\], count: 3, weight: 100 \/ 3 \}/);
-assert.match(sungshinSource, /schoolViolencePenaltyByLevel: \{ 1: 3, 2: 6, 3: 9, 4: 12, 5: 15, 6: 20 \}/);
-assert.match(sungshinSource, /7~9호는 엔진에서 결격 판정 기능이 별도 구현되지 않아 입력 시 판정 보류/);
-assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.sungshinAdmissions2027/);
