@@ -2016,6 +2016,7 @@ const admissionDataFiles = [
   "../lib/regular/data2027-yonsei.ts",
   "../lib/regular/data2027-korea.ts",
   "../lib/regular/data2027-hanyang.ts",
+  "../lib/regular/data2027-hanyang-special.ts",
   "../lib/regular/data2027-uos.ts",
   "../lib/regular/data2027-skku.ts",
   "../lib/regular/data2027Batch2.ts",
