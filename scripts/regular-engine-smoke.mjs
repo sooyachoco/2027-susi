@@ -2000,7 +2000,7 @@ const euljiTotals = euljiRows.reduce((totals, row) => {
   return totals;
 }, { 일반전형Ⅰ: 0, 일반전형Ⅱ: 0, 가: 0, 나: 0, 다: 0, total: 0 });
 assert.deepEqual(euljiTotals, { 일반전형Ⅰ: 147, 일반전형Ⅱ: 173, 가: 103, 나: 192, 다: 25, total: 320 });
-assert.match(euljiSource, /fixedAreas: \[\{ area: "math", weight: 40 \}, \{ area: "english", weight: 30 \}\]/);
+assert.match(euljiSource, /fixedAreas: \[\{ area: "math" as const, weight: 40 \}, \{ area: "english" as const, weight: 30 \}\]/);
 assert.match(euljiSource, /rankedAreaWeights: general1 \? undefined : \[50, 50\]/);
 assert.match(euljiSource, /EULJI_ENGLISH = \{ 1: 100, 2: 95, 3: 90, 4: 80, 5: 70, 6: 60, 7: 50, 8: 30, 9: 10 \}/);
 assert.match(euljiSource, /EULJI_HISTORY = \{ 1: 5, 2: 5, 3: 5, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1, 9: 0 \}/);
