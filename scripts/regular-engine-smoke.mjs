@@ -340,6 +340,7 @@ assert.match(donggukSource, /practicalEvaluationRequired: practical/);
 assert.match(donggukSource, /inquiryConversionRequired: true/);
 assert.equal(donggukSource.includes("대표"), false);
 assert.match(seoultechSource, /서울과학기술대학교/);
+assert.match(seoultechSource, /const SEOULTECH_SOURCE = "https:\/\/admission\.seoultech\.ac\.kr\/"?/);
 assert.match(seoultechSource, /SEOULTECH_ENGLISH = \{ 1:135, 2:132, 3:128, 4:120, 5:100, 6:80, 7:60, 8:30, 9:0 \}/);
 assert.match(seoultechSource, /SEOULTECH_HISTORY = \{ 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 \}/);
 assert.match(seoultechSource, /englishMaximumScore: 135/);
@@ -2014,6 +2015,7 @@ assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.ur
 const euljiSource = readFileSync(new URL("../lib/regular/data2027-eulji.ts", import.meta.url), "utf8");
 const euljiRows = [...euljiSource.matchAll(/^  \["([^"]+)","([^"]+)","([^"]+)","([가나다])","(일반전형Ⅰ|일반전형Ⅱ)",(\d+),"([^"]+)"\],?$/gm)];
 assert.equal(euljiRows.length, 27, "을지대 2027 경기 성남·의정부 일반전형 모집단위 27행");
+assert.match(euljiSource, /const EULJI_SOURCE = "https:\/\/admission\.eulji\.ac\.kr\/"?/);
 const euljiTotals = euljiRows.reduce((totals, row) => {
   totals[row[5]] += Number(row[6]);
   totals[row[4]] += Number(row[6]);
