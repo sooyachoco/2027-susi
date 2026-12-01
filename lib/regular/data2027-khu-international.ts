@@ -396,7 +396,7 @@ export const khuInternationalAdmissions2027: RegularAdmission[] = KHU_INTERNATIO
     practicalEvaluationNote: practical ? "실기평가 점수 미입력(실기위주 일반전형). 전형별 실기 배점 확인 전 판정 보류." : undefined,
     calculationVerified: false,
     sourceUrl: KHU_INTERNATIONAL_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-01",
     note: natural
       ? "2027 경희대 국제캠퍼스 자연계열: 국어25·수학40·탐구35, 수능 반영 총점 600점. 과탐 응시자는 변환표준점수 과목당 4점 가산(자유전공학부 제외). 탐구 변환표와 영역별 환산 세부값 미확보로 최종 환산 보류."
       : humanities
@@ -410,6 +410,8 @@ export const khuInternationalAdmissions2027: RegularAdmission[] = KHU_INTERNATIO
 });
 
 if (khuInternationalAdmissions2027.length !== 49 ||
+    khuInternationalAdmissions2027.filter(row=>row.group==="가").reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 481 ||
+    khuInternationalAdmissions2027.filter(row=>row.group==="나").reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 627 ||
     khuInternationalAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 1108) {
   throw new Error("경희대 국제캠퍼스 2027 정시 모집단위·인원 검증 실패");
 }
