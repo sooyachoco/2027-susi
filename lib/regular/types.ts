@@ -229,6 +229,8 @@ export type RegularTrackPolicy = {
   byMajorGroupCaps: Partial<Record<"인문" | "자연" | "의학" | "체능" | "예능", number>>;
   eligibilityMark: string;
   eligibilityMustBeConfirmedPerDepartment: boolean;
+  /** Exact 2027 prospectus-marked department IDs for this special track; not a per-department confirmed quota. */
+  eligibleDepartmentIds?: string[];
   explicitDepartmentCounts?: Array<{ department: string; count: number }>;
   sourceUrl: string;
   verifiedAt: string;
