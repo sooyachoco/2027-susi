@@ -228,7 +228,7 @@ export type RegularTrackPolicy = {
   departmentRecruitmentRate?: number;
   departmentRecruitmentMinimum?: number;
   departmentRecruitmentRounding?: "floor";
-  byMajorGroupCaps: Partial<Record<"인문" | "자연" | "의학" | "체능" | "예능", number>>;
+  byMajorGroupCaps: Partial<Record<"인문" | "자연" | "상경" | "의학" | "체능" | "예능", number>>;
   eligibilityMark: string;
   eligibilityMustBeConfirmedPerDepartment: boolean;
   /** Exact 2027 prospectus-marked department IDs for this special track; not a per-department confirmed quota. */
