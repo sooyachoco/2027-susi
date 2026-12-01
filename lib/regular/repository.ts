@@ -1,7 +1,7 @@
 import { regularAdmissions2027 } from "./data2027";
 import { snuAdmissions2027 } from "./data2027-snu";
 import { yonseiAdmissions2027 } from "./data2027-yonsei";
-import { koreaAdmissions2027 } from "./data2027-korea";
+import { koreaAdmissions2027, koreaCurriculumAdmissions2027 } from "./data2027-korea";
 import { hanyangSeoulAdmissions2027 } from "./data2027-hanyang";
 import { uosAdmissions2027 } from "./data2027-uos";
 import { skkuAdmissions2027 } from "./data2027-skku";
@@ -45,6 +45,7 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...snuAdmissions2027,
   ...yonseiAdmissions2027,
   ...koreaAdmissions2027,
+  ...koreaCurriculumAdmissions2027,
   ...hanyangSeoulAdmissions2027,
   ...uosAdmissions2027,
   ...skkuAdmissions2027,
