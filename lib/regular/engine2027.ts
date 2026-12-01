@@ -158,7 +158,7 @@ export function calculateRegularAdmission(
     : undefined;
 
   const inquiryIsUsed = admission.inquiryWeight > 0 || Boolean(admission.topAreaWeights?.areas.includes("inquiry")) ||
-    Boolean(admission.rankedAreaWeights?.length);
+    Boolean(admission.rankedAreaWeights?.length) || Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("inquiry"));
   if (inquiryIsUsed) {
     const inquiryMetric = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
     const hasInquiryInput = (
@@ -288,7 +288,8 @@ export function calculateRegularAdmission(
       missingRules.push("탐구 영역 기준점수 미확보");
     }
     let englishNormalized: number | undefined;
-    if (admission.englishWeight > 0 || admission.topAreaWeights?.areas.includes("english")) {
+    if (admission.englishWeight > 0 || admission.topAreaWeights?.areas.includes("english") ||
+      Boolean(admission.rankedAreaWeights?.length) || Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("english"))) {
       const english = gradePoints(admission.englishGradeTable, score.englishGrade);
       if (!validGrade(score.englishGrade)) {
         missingRules.push("영어 등급 입력 필요");
@@ -325,6 +326,29 @@ export function calculateRegularAdmission(
         + inquiryNormalized * admission.alternateWeighting.inquiryWeight;
       normalized = Math.max(normalized, alternate / 100);
       appliedComponents.push("A/B 유형 고득점 환산 선택");
+    }
+    if (admission.fixedAreaRankedWeights) {
+      const config = admission.fixedAreaRankedWeights;
+      const areaValues = [
+        { area: "korean" as const, value: typeof koreanMax === "number" && koreanMax > 0 ? korean / koreanMax : undefined },
+        { area: "math" as const, value: typeof mathMax === "number" && mathMax > 0 ? math / mathMax : undefined },
+        { area: "english" as const, value: englishNormalized },
+        { area: "inquiry" as const, value: inquiryNormalized },
+      ];
+      const fixed = areaValues.find((item) => item.area === config.fixedArea);
+      const ranked = config.rankedAreas.map((area) => areaValues.find((item) => item.area === area));
+      const weightsValid = config.rankedAreas.length === config.rankedWeights.length
+        && config.fixedWeight + config.rankedWeights.reduce((sum, weight) => sum + weight, 0) === 100
+        && !config.rankedAreas.includes(config.fixedArea);
+      if (!weightsValid || !fixed || typeof fixed.value !== "number" || ranked.some((item) => !item || typeof item.value !== "number")) {
+        missingRules.push("고정 영역 및 나머지 영역 성적순 가중치 계산에 필요한 점수·비율 미확보");
+      } else {
+        const rankedValues = ranked as Array<{ area: "korean" | "math" | "english" | "inquiry"; value: number }>;
+        rankedValues.sort((a, b) => b.value - a.value);
+        normalized = fixed.value * config.fixedWeight / 100
+          + rankedValues.reduce((sum, item, index) => sum + item.value * config.rankedWeights[index] / 100, 0);
+        appliedComponents.push("고정 영역 + 나머지 영역 성적순 가중치 배정");
+      }
     }
     if (admission.topAreaWeights) {
       const config = admission.topAreaWeights;

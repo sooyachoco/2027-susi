@@ -108,6 +108,13 @@ export type RegularAdmission = {
   mathInquiryMode?: "고득점 우선";
   alternateWeighting?: { koreanWeight: number; mathWeight: number; englishWeight: number; inquiryWeight: number };
   rankedAreaWeights?: number[];
+  /** Keep one designated area at a fixed weight, then rank the remaining areas into descending weights. */
+  fixedAreaRankedWeights?: {
+    fixedArea: "korean" | "math";
+    fixedWeight: number;
+    rankedAreas: Array<"korean" | "math" | "english" | "inquiry">;
+    rankedWeights: number[];
+  };
   /** Areas that must remain in the ranked subset, e.g. math when the top 3 include mandatory math. */
   rankedAreaRequired?: Array<"korean" | "math" | "english" | "inquiry">;
   topAreaWeights?: { areas: Array<"korean" | "math" | "english" | "inquiry">; count: number; weight: number };

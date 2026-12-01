@@ -750,6 +750,36 @@ const sampleScore = {
   unexcusedAbsenceDays: 4,
 };
 
+const suwonFixedRankedSmoke = calculateRegularAdmission({
+  id: "suwon-fixed-ranked-smoke",
+  universityId: "suwon",
+  universityName: "수원대학교",
+  region: "경기",
+  department: "인문계열 예시",
+  majorGroup: "인문·사회",
+  group: "나",
+  scoreMetric: "백분위",
+  subjectMetrics: { korean: "백분위", math: "백분위", inquiry: "백분위" },
+  subjectMaximumScores: { korean: 100, math: 100, inquiry: 100 },
+  koreanWeight: 0, mathWeight: 0, englishWeight: 0, inquiryWeight: 0,
+  inquirySubjects: 1,
+  calculationMode: "normalized-standard-sum",
+  fixedAreaRankedWeights: { fixedArea: "korean", fixedWeight: 30, rankedAreas: ["math", "english", "inquiry"], rankedWeights: [30, 25, 15] },
+  englishGradeTable: { 1: 100, 2: 97 },
+  finalScoreMultiplier: 1000,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+  sourceUrl: "https://example.invalid",
+  verifiedAt: "2026-12-01",
+}, {
+  korean: 80, koreanPercentile: 80,
+  math: 90, mathPercentile: 90,
+  englishGrade: 1,
+  inquiry1: 70, inquiry1Percentile: 70,
+});
+assert.equal(suwonFixedRankedSmoke.baseScore, 870, "수원대 고정 국어 30% + 나머지 3개 영역 성적순 30·25·15% 계산");
+assert.equal(suwonFixedRankedSmoke.calculationVerified, true);
+
 const englishScale200Point = calculateRegularAdmission({
   id: "english-200-point-scale",
   universityId: "scale-test",
@@ -1922,6 +1952,7 @@ const admissionDataFiles = [
   "../lib/regular/data2027-sejong.ts",
   "../lib/regular/data2027-hongik.ts",
   "../lib/regular/data2027-cau.ts",
+  "../lib/regular/data2027-suwon.ts",
   "../lib/regular/data2027-gyeonggi.ts",
   "../lib/regular/data2027-gachon.ts",
   "../lib/regular/data2027-incheon.ts",
@@ -1940,6 +1971,24 @@ const admissionDataFiles = [
   "../lib/regular/data2027-seoul-batch.ts",
   "../lib/regular/data2027-skhu.ts",
 ];
+
+const suwonSource = readFileSync(new URL("../lib/regular/data2027-suwon.ts", import.meta.url), "utf8");
+const suwonRows = [...suwonSource.matchAll(/^  \["([^"]+)","([^"]+)","([^"]+)","(수능일반전형1|수능일반전형2)",(\d+),"([^"]+)"\],?$/gm)];
+assert.equal(suwonRows.length, 39, "수원대 2027 수능일반전형1·2 모집단위 39행");
+const suwonTotals = suwonRows.reduce((totals, row) => {
+  totals[row[4]] += Number(row[5]);
+  totals[row[3]] += Number(row[5]);
+  totals.total += Number(row[5]);
+  return totals;
+}, { 수능일반전형1: 0, 수능일반전형2: 0, total: 0 });
+assert.deepEqual(suwonTotals, { 수능일반전형1: 319, 수능일반전형2: 231, total: 550 });
+assert.match(suwonSource, /fixedAreaRankedWeights: general1/);
+assert.match(suwonSource, /rankedAreaWeights: general1 \? undefined : \[45, 35, 20\]/);
+assert.match(suwonSource, /SUWON_ENGLISH = \{ 1: 100, 2: 97, 3: 94, 4: 91, 5: 88, 6: 81, 7: 71, 8: 56, 9: 41 \}/);
+assert.match(suwonSource, /SUWON_HISTORY = \{ 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 2, 7: 2, 8: 2, 9: 2 \}/);
+assert.match(suwonSource, /schoolViolencePenaltyRequired: true/);
+assert.match(suwonSource, /calculationVerified: false/);
+assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.suwonAdmissions2027/);
 
 const cauSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
