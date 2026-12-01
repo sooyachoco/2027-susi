@@ -28,7 +28,7 @@ const SUNGSHIN_ROWS = [
   ["ga-vocal-music", "성악과", "예체능·음악", "가", 8, "top3-30"],
   ["ga-composition", "작곡과", "예체능·음악", "가", 6, "top3-55"],
   // 나군 일반학생
-  ["na-advanced-free-major", "창의융합학부(첨단분야전공)", "자율전공", "나", 71, "stem"],
+  ["na-advanced-free-major", "창의융합학부(첨단분야전공)", "자율전공", "나", 71, "advanced-free"],
   ["na-korean-language", "국어국문학과", "인문·어문", "나", 5, "humanities"],
   ["na-english-language", "영어영문학과", "인문·어문", "나", 8, "humanities"],
   ["na-german-culture", "독일어문·문화학과", "인문·어문", "나", 4, "humanities"],
@@ -89,6 +89,7 @@ export const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row
   const weights = {
     free: [30, 30, 20, 20],
     stem: [20, 30, 20, 30],
+    "advanced-free": [20, 30, 20, 30],
     ai: [10, 35, 30, 25],
     "nursing-human": [20, 30, 20, 30],
     "nursing-natural": [20, 30, 20, 30],
