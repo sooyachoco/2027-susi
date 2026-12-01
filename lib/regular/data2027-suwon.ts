@@ -80,8 +80,8 @@ export const suwonAdmissions2027: RegularAdmission[] = SUWON_ROWS.map(([key, dep
   const naturalOrAutonomous = field === "natural" || field === "autonomous";
   const fixedAreaRankedWeights = general1
     ? humanities
-      ? { fixedArea: "korean" as const, fixedWeight: 30, rankedAreas: ["math", "english", "inquiry"] as const, rankedWeights: [30, 25, 15] }
-      : { fixedArea: "math" as const, fixedWeight: 30, rankedAreas: ["korean", "english", "inquiry"] as const, rankedWeights: [30, 25, 15] }
+      ? { fixedAreas: [{ area: "korean" as const, weight: 30 }], rankedAreas: ["math", "english", "inquiry"] as const, rankedWeights: [30, 25, 15] }
+      : { fixedAreas: [{ area: "math" as const, weight: 30 }], rankedAreas: ["korean", "english", "inquiry"] as const, rankedWeights: [30, 25, 15] }
     : undefined;
   return {
     ...SUWON_BASE,

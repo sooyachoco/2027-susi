@@ -110,8 +110,7 @@ export type RegularAdmission = {
   rankedAreaWeights?: number[];
   /** Keep one designated area at a fixed weight, then rank the remaining areas into descending weights. */
   fixedAreaRankedWeights?: {
-    fixedArea: "korean" | "math";
-    fixedWeight: number;
+    fixedAreas: ReadonlyArray<{ area: "korean" | "math" | "english" | "inquiry"; weight: number }>;
     rankedAreas: ReadonlyArray<"korean" | "math" | "english" | "inquiry">;
     rankedWeights: ReadonlyArray<number>;
   };

@@ -764,7 +764,7 @@ const suwonFixedRankedSmoke = calculateRegularAdmission({
   koreanWeight: 0, mathWeight: 0, englishWeight: 0, inquiryWeight: 0,
   inquirySubjects: 1,
   calculationMode: "normalized-standard-sum",
-  fixedAreaRankedWeights: { fixedArea: "korean", fixedWeight: 30, rankedAreas: ["math", "english", "inquiry"], rankedWeights: [30, 25, 15] },
+  fixedAreaRankedWeights: { fixedAreas: [{ area: "korean", weight: 30 }], rankedAreas: ["math", "english", "inquiry"], rankedWeights: [30, 25, 15] },
   englishGradeTable: { 1: 100, 2: 97 },
   finalScoreMultiplier: 1000,
   schoolViolencePenaltyRequired: false,
@@ -1953,6 +1953,7 @@ const admissionDataFiles = [
   "../lib/regular/data2027-hongik.ts",
   "../lib/regular/data2027-cau.ts",
   "../lib/regular/data2027-suwon.ts",
+  "../lib/regular/data2027-eulji.ts",
   "../lib/regular/data2027-gyeonggi.ts",
   "../lib/regular/data2027-gachon.ts",
   "../lib/regular/data2027-incheon.ts",
@@ -1988,6 +1989,26 @@ assert.match(suwonSource, /SUWON_HISTORY = \{ 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 2
 assert.match(suwonSource, /schoolViolencePenaltyRequired: true/);
 assert.match(suwonSource, /calculationVerified: false/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.suwonAdmissions2027/);
+
+const euljiSource = readFileSync(new URL("../lib/regular/data2027-eulji.ts", import.meta.url), "utf8");
+const euljiRows = [...euljiSource.matchAll(/^  \["([^"]+)","([^"]+)","([^"]+)","([가나다])","(일반전형Ⅰ|일반전형Ⅱ)",(\d+),"([^"]+)"\],?$/gm)];
+assert.equal(euljiRows.length, 27, "을지대 2027 경기 성남·의정부 일반전형 모집단위 27행");
+const euljiTotals = euljiRows.reduce((totals, row) => {
+  totals[row[5]] += Number(row[6]);
+  totals[row[4]] += Number(row[6]);
+  totals[row[3]] += Number(row[6]);
+  totals.total += Number(row[6]);
+  return totals;
+}, { 일반전형Ⅰ: 0, 일반전형Ⅱ: 0, 가: 0, 나: 0, 다: 0, total: 0 });
+assert.deepEqual(euljiTotals, { 일반전형Ⅰ: 147, 일반전형Ⅱ: 173, 가: 103, 나: 192, 다: 25, total: 320 });
+assert.match(euljiSource, /fixedAreas: \[\{ area: "math", weight: 40 \}, \{ area: "english", weight: 30 \}\]/);
+assert.match(euljiSource, /rankedAreaWeights: general1 \? undefined : \[50, 50\]/);
+assert.match(euljiSource, /EULJI_ENGLISH = \{ 1: 100, 2: 95, 3: 90, 4: 80, 5: 70, 6: 60, 7: 50, 8: 30, 9: 10 \}/);
+assert.match(euljiSource, /EULJI_HISTORY = \{ 1: 5, 2: 5, 3: 5, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1, 9: 0 \}/);
+assert.match(euljiSource, /studentRecordWeight: general1 \? 10 : 0/);
+assert.match(euljiSource, /schoolViolencePenaltyRequired: true/);
+assert.match(euljiSource, /calculationVerified: false/);
+assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.euljiAdmissions2027/);
 
 const cauSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
