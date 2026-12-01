@@ -59,5 +59,17 @@ export function RegularProfileForm({ profile, onChange }: Props) {
     <div className="field"><label htmlFor="school-violence-status">학교폭력 조치사항</label><select id="school-violence-status" value={profile.schoolViolenceStatus ?? "미확인"} onChange={(e) => { const status = e.target.value as RegularStudentProfile["schoolViolenceStatus"]; onChange({ schoolViolenceStatus: status, ...(status === "조치 있음" ? {} : { schoolViolenceActionLevels: [] }) }); }}><option value="미확인">확인 전</option><option value="해당 없음">해당 없음</option><option value="조치 있음">조치 있음</option></select></div>
     {profile.schoolViolenceStatus === "조치 있음" && <div className="field"><label>학교폭력 조치 호수 (해당 항목 모두 선택)</label><div className="choice-grid">{Array.from({ length: 9 }, (_, index) => index + 1).map((level) => <label key={level}><input type="checkbox" checked={(profile.schoolViolenceActionLevels ?? []).includes(level)} onChange={(e) => { const current = profile.schoolViolenceActionLevels ?? []; const next = e.target.checked ? [...new Set([...current, level])] : current.filter((item) => item !== level); onChange({ schoolViolenceActionLevels: next }); }} /> {level}호</label>)}</div><small>대학별로 조치 호수마다 감점이 다를 수 있어. 여러 조치는 각각 입력해.</small></div>}
     <div className="field"><label htmlFor="eligibility-status">별도 지원자격 (해당 전형만)</label><select id="eligibility-status" value={profile.additionalEligibilityStatus ?? "미확인"} onChange={(e) => onChange({ additionalEligibilityStatus: e.target.value as RegularStudentProfile["additionalEligibilityStatus"] })}><option value="미확인">확인 전</option><option value="충족">충족 확인</option><option value="미충족">미충족</option></select></div>
+    <div className="field" style={{ gridColumn: "1 / -1" }}><strong>고려대 특별전형 자격 확인 (선택 입력)</strong><small>일반전형 점수 판정과 별도야. 본인 확인용이며 대학의 최종 자격심사를 대신하지 않아.</small></div>
+    {([
+      ["korea-seoul-ga-rural", "농어촌전형"],
+      ["korea-seoul-ga-social", "사회배려전형"],
+      ["korea-seoul-ga-special-education", "특수교육전형"],
+      ["korea-seoul-ga-specialized-high-school", "특성화고전형"],
+    ] as const).map(([id, label]) => <div className="field" key={id}>
+      <label htmlFor={id}>{label} 자격 확인</label>
+      <select id={id} value={profile.koreaSpecialTrackEligibility?.[id] ?? "미확인"} onChange={(e) => onChange({ koreaSpecialTrackEligibility: { ...profile.koreaSpecialTrackEligibility, [id]: e.target.value as "미확인" | "충족" | "미충족" } })}>
+        <option value="미확인">확인 전</option><option value="충족">자격 충족 확인</option><option value="미충족">자격 미충족</option>
+      </select>
+    </div>)}
   </div>;
 }
