@@ -1831,6 +1831,7 @@ assert.match(seoulBatchSource, /calculationVerified: false/);
 
 const admissionDataFiles = [
   "../lib/regular/data2027.ts",
+  "../lib/regular/data2027-catholic-seongui.ts",
   "../lib/regular/data2027-dankook.ts",
   "../lib/regular/data2027-snu.ts",
   "../lib/regular/data2027-yonsei.ts",
