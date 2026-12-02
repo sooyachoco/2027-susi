@@ -1311,6 +1311,57 @@ const kookminNatural = calculateRegularAdmission({
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(kookminNatural.calculationVerified, true);
 
+const kookminDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-kookmin.ts", import.meta.url)));
+const kookminRowsForFormula = kookminDataModule.kookminAdmissions2027;
+const kookminHumanitiesRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-administration-na");
+const kookminNaturalRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-business-information-natural-da");
+const kookminVocalRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-vocal-male-ga");
+const kookminSportsIndustryRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sports-industry-management-ga");
+const kookminSculptureRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sculpture-na");
+assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow);
+assert.equal(kookminVocalRow.finalScoreMultiplier, 100, "국민대 성악·피아노·관현악·작곡 수능 최고점 100점");
+assert.equal(kookminSportsIndustryRow.finalScoreMultiplier, 400, "국민대 스포츠산업경영 수능 최고점 400점");
+assert.equal(kookminSculptureRow.finalScoreMultiplier, 300, "국민대 입체미술 2단계 수능 최고점 300점");
+const kookminHumanitiesFormula = calculateRegularAdmission({
+  ...kookminHumanitiesRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+const expectedKookminHumanities = (134*400 + 136*300 + 98*2*100 + (64+67)*200) / 200 - 0.2;
+assert.ok(Math.abs(kookminHumanitiesFormula.totalScore - expectedKookminHumanities) < 0.000001, "국민대 인문계 공식 반영식");
+const kookminNaturalFormula = calculateRegularAdmission({
+  ...kookminNaturalRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+const expectedKookminNatural = (134*300 + (136*1.05)*400 + 98*2*100 + ((64*1.05)+(67*1.05))*200) / 200 - 0.2;
+assert.ok(Math.abs(kookminNaturalFormula.totalScore - expectedKookminNatural) < 0.000001, "국민대 자연계 수학·과탐 과목별 5% 가산 공식");
+const kookminVocalFormula = calculateRegularAdmission({
+  ...kookminVocalRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminVocalFormula.totalScore - ((134*200 + 98*2*200)/200 * 100/400)) < 0.000001, "국민대 성악 수능 환산 최고점 100점");
+const kookminSportsIndustryFormula = calculateRegularAdmission({
+  ...kookminSportsIndustryRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminSportsIndustryFormula.totalScore - ((134*200 + 98*2*200 + (64+67)*200)/200 * 400/600)) < 0.000001, "국민대 스포츠산업경영 수능 환산 최고점 400점");
+const kookminSculptureFormula = calculateRegularAdmission({
+  ...kookminSculptureRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminSculptureFormula.totalScore - ((134*200 + 98*2*200 + (64+67)*200)/200 * 300/600)) < 0.000001, "국민대 입체미술 수능 환산 최고점 300점");
+const kookminViolenceBase = calculateRegularAdmission({
+  ...kookminHumanitiesRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+const kookminViolenceMostSevere = calculateRegularAdmission({
+  ...kookminHumanitiesRow, calculationVerified:true, schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyByLevel:{1:2,2:10,3:30,4:30,5:30,6:30,7:30},
+  schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2,3] });
+assert.ok(Math.abs(kookminViolenceMostSevere.totalScore - (kookminViolenceBase.totalScore - 30)) < 0.000001, "국민대 복수 학교폭력 조치는 가장 중한 1건만 감점");
+const kookminViolenceDisqualified = calculateRegularAdmission({
+  ...kookminHumanitiesRow, calculationVerified:true, schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyByLevel:{1:2,2:10,3:30,4:30,5:30,6:30,7:30},
+  schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[3,8] });
+assert.equal(kookminViolenceDisqualified.disqualified, true, "국민대 8~9호 학교폭력 조치는 지원 불가 처리");
+assert.ok(kookminViolenceDisqualified.missingRules.includes("학교폭력 조치사항으로 해당 전형 지원 불가"));
+
+
 // UOS inquiry bonus applies only when both inquiry subjects are of the same qualifying type.
 const uosSame = calculateRegularAdmission({
   ...normFixture, inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0.03, 과탐: 0, 직탐: 0 },
