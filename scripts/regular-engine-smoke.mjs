@@ -331,7 +331,7 @@ assert.match(ewhaRepositorySource, /\.\.\.ewhaAdmissions2027/);
 
 const hongikViolenceSource = readFileSync(new URL("../lib/regular/data2027-hongik.ts", import.meta.url), "utf8");
 assert.match(hongikViolenceSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.02, 3:0\.03, 4:1, 5:1 \}/);
-assert.match(hongikViolenceSource, /schoolViolencePenaltyBaseScore: 1000/);
+assert.equal(hongikViolenceSource.includes("schoolViolencePenaltyBaseScore"), false);
 assert.match(hongikViolenceSource, /schoolViolenceDisqualificationLevels: \[6,7,8,9\]/);
 assert.match(hongikViolenceSource, /복수 조치사항은 각 조치사항별 개별 감점 적용/);
 assert.equal(hongikViolenceSource.includes("지원자별 감점·부적합 적용이 미구현"), false);
@@ -1171,27 +1171,24 @@ const hongikOnePercent = calculateRegularAdmission({
   id: "hongik-one-percent-violence-smoke",
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.02, 3:0.03, 4:1, 5:1 },
-  schoolViolencePenaltyBaseScore: 1000,
   schoolViolenceDisqualificationLevels: [6,7,8,9],
-}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1] });
-assert.ok(Math.abs(hongikOnePercent.totalScore - (sogangResult.totalScore - 10)) < 0.000001, "홍익대 1호 조치는 1,000점 만점의 1%인 10점 감점");
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1] });
+assert.ok(Math.abs(hongikOnePercent.totalScore - sogangResult.totalScore * 0.99) < 0.000001, "홍익대 1호 조치는 전형 총점의 1% 감점");
 const hongikMultiAction = calculateRegularAdmission({
   ...sogang,
   id: "hongik-multi-action-violence-smoke",
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.02, 3:0.03, 4:1, 5:1 },
-  schoolViolencePenaltyBaseScore: 1000,
   schoolViolenceDisqualificationLevels: [6,7,8,9],
-}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2] });
-assert.ok(Math.abs(hongikMultiAction.totalScore - (sogangResult.totalScore - 30)) < 0.000001, "홍익대 복수 조치는 각 조치별 비율을 개별 합산");
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2] });
+assert.ok(Math.abs(hongikMultiAction.totalScore - sogangResult.totalScore * 0.97) < 0.000001, "홍익대 복수 조치는 각 조치별 비율을 개별 합산");
 const hongikZeroScore = calculateRegularAdmission({
   ...sogang,
   id: "hongik-zero-score-violence-smoke",
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.02, 3:0.03, 4:1, 5:1 },
-  schoolViolencePenaltyBaseScore: 1000,
   schoolViolenceDisqualificationLevels: [6,7,8,9],
-}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4] });
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4] });
 assert.equal(hongikZeroScore.totalScore, 0, "홍익대 4~5호는 전형 총점 100% 감점으로 0점");
 const ewhaSingleTenPercent = calculateRegularAdmission({
   ...sogang,
