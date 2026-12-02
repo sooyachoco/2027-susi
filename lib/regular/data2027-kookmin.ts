@@ -84,6 +84,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
   const sportsEducation = row.field === "sportsEducation";
   const sportsIndustry = row.field === "sportsIndustry";
   const practical = design || vocal || sculpture || sportsEducation || sportsIndustry;
+  const studentRecord = vocal || sculpture || row.field === "painting" || sportsEducation || sportsIndustry;
   const koreanWeight = futureC ? 50 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 33.3333 : sportsIndustry ? 33.3333 : natural ? 30 : 40;
   const mathWeight = futureC || design || sculpture || vocal || sportsEducation || sportsIndustry ? 0 : natural ? 40 : 30;
   const englishWeight = futureC ? 20 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 66.6667 : sportsIndustry ? 33.3333 : 10;
@@ -103,6 +104,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
       inquiryTypeBonusRequired:true, inquiryTypeBonusRate:{ "사탐":0, "과탐":0.05, "직탐":0 },
     } : {}),
     englishGradeTable:KOOKMIN_ENGLISH, koreanHistoryRequired:true, koreanHistoryGradePoints:KOOKMIN_HISTORY,
+    ...(studentRecord ? { studentRecordEvaluationRequired:true, studentRecordEvaluationNote:"국민대 해당 모집단위는 학생부 교과성적을 과목별 석차등급과 이수학점으로 산출해 반영함. 현재 프로필에는 과목별 등급·이수학점이 없어 학생부 점수 산출 및 최종 판정 보류." } : {}),
     schoolViolencePenaltyRequired:true,
     schoolViolencePenaltyByLevel:{ 1:2, 2:10, 3:30, 4:30, 5:30, 6:30, 7:30 },
     schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true,
@@ -113,11 +115,11 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
     sourceUrl:KOOKMIN_SOURCE, verifiedAt:"2026-12-02",
     note: futureC
       ? "2027 미래융합전공(C) 나군 65명: 국어50·영어20·탐구30, 수학 미반영. 공식 수능 환산식의 엔진 구현 검증 전 판정 보류."
-      : practical
-        ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 공식 p.48~49의 예체능계 반영영역 및 실기 포함 모집단위. 수능/실기 세부 배점·실기결과 입력 전 최종 판정 보류.`
-        : sportsIndustry
-          ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 국어200·영어200·탐구200점(반영영역 배점 합 600), 수능 환산 최고점 400점. 학생부 200점과 실기 400점이 별도 반영되므로 최종 판정 보류.`
-          : `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. ${natural ? "자연계/자유전공(B): 국어30·수학40·영어10·탐구20, 수학 미적분·기하 및 과탐 과목별 5% 가산." : "인문계/자유전공(A): 국어40·수학30·영어10·탐구20."} 표준점수와 영어 등급별 배점, 한국사 5~9등급 감점 적용. 공식 수능 반영식의 배점 합산·영어 2배 연산을 엔진에서 별도 검증하기 전 최종 판정 보류.`,
+      : sportsIndustry
+        ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 국어200·영어200·탐구200점(반영영역 배점 합 600), 수능 환산 최고점 400점. 학생부 200점과 실기 400점이 별도 반영되므로 최종 판정 보류.`
+        : practical
+          ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 공식 정시모집요강의 예체능계 반영영역 및 실기 포함 모집단위. 수능·실기 또는 면접 세부 배점과 결과 입력 전 최종 판정 보류.`
+          : `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. ${natural ? "자연계/자유전공(B): 국어30·수학40·영어10·탐구20, 수학 미적분·기하 및 과탐 과목별 5% 가산." : "인문계/자유전공(A): 국어40·수학30·영어10·탐구20."} 표준점수와 영어 등급별 배점, 한국사 5~9등급 감점 적용. 공식 수능 반영식의 배점 합산·영어 2배 연산은 회귀 테스트로 검증했으나 학생부·학교폭력 등 별도 반영요소 확인 전 최종 판정 보류.`,
   };
 });
 
