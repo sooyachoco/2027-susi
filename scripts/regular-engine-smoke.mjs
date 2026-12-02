@@ -1337,6 +1337,7 @@ const kookminHumanitiesRow = kookminRowsForFormula.find((row) => row.id === "koo
 const kookminNaturalRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-business-information-natural-da");
 const kookminVocalRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-vocal-male-ga");
 const kookminSportsIndustryRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sports-industry-management-ga");
+const kookminSportsEducationRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sports-education-ga");
 const kookminSculptureRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sculpture-na");
 const kookminVisualDesignRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-visual-design-ga");
 const kookminIndustrialDesignRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-industrial-design-ga");
@@ -1346,7 +1347,7 @@ const kookminFreeBRow = kookminRowsForFormula.find((row) => row.id === "kookmin-
 const kookminFutureARow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-a-na");
 const kookminFutureBRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-b-na");
 const kookminFutureCRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-c-na");
-assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow && kookminFreeARow && kookminFreeBRow && kookminFutureARow && kookminFutureBRow && kookminFutureCRow && kookminVisualDesignRow && kookminIndustrialDesignRow && kookminSpatialDesignRow);
+assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSportsEducationRow && kookminSculptureRow && kookminFreeARow && kookminFreeBRow && kookminFutureARow && kookminFutureBRow && kookminFutureCRow && kookminVisualDesignRow && kookminIndustrialDesignRow && kookminSpatialDesignRow);
 assert.equal(kookminSportsIndustryRow.practicalEvaluationRequired, true, "국민대 스포츠산업경영은 학생부·실기 반영을 위해 최종 판정 보류");
 
 assert.equal(kookminHumanitiesRow.studentRecordEvaluationRequired, undefined, "국민대 인문계 수능 100% 모집단위는 학생부 교과 반영 없음");
@@ -1407,6 +1408,10 @@ const kookminVocalFormula = calculateRegularAdmission({
   ...kookminVocalRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
 assert.ok(Math.abs(kookminVocalFormula.totalScore - ((134*200 + 98*2*200)/200 * 100/400 - 0.2)) < 0.000001, "국민대 성악 수능 환산 최고점 100점");
+const kookminSportsEducationFormula = calculateRegularAdmission({
+  ...kookminSportsEducationRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminSportsEducationFormula.totalScore - ((134*200 + 98*2*400)/200 * 400/600 - 0.2)) < 0.000001, "국민대 스포츠교육학과 수능 환산 최고점 400점");
 const kookminSportsIndustryFormula = calculateRegularAdmission({
   ...kookminSportsIndustryRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
