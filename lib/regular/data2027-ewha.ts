@@ -221,6 +221,7 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     koreanHistoryGradePoints: dual ? undefined : natural ? EWHA_HISTORY_NATURAL : EWHA_HISTORY_HUMANITIES,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyRateByLevel: { 1:0.10, 2:0.20, 3:0.20, 4:0.40, 5:0.40, 6:0.60, 7:0.60 },
+    schoolViolencePenaltyBaseScore: 1000,
     schoolViolenceDisqualificationLevels: [8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027 이화여대 정시 전체 전형 총점 대비 감점: 1호 10%, 2~3호 각 20%, 4~5호 각 40%, 6~7호 각 60%, 8~9호 부적격. 복수 조치사항의 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
