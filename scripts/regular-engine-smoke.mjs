@@ -334,6 +334,7 @@ assert.match(hongikViolenceSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01
 assert.match(hongikViolenceSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(hongikViolenceSource, /schoolViolenceDisqualificationLevels: \[6,7,8,9\]/);
 assert.match(hongikViolenceSource, /복수 조치사항은 각 조치사항별 개별 감점 적용/);
+assert.equal(hongikViolenceSource.includes("지원자별 감점·부적합 적용이 미구현"), false);
 assert.match(hongikViolenceSource, /HONGIK_SOURCE = "https:\/\/www\.hongik\.ac\.kr\/kr\/admission\/recruitment-regular\.do\?articleNo=155914&attachNo=94256&mode=download"/);
 const konkukSource = readFileSync(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url), "utf8");
 const donggukSource = readFileSync(new URL("../lib/regular/data2027-dongguk.ts", import.meta.url), "utf8");
