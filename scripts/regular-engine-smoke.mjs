@@ -1135,6 +1135,17 @@ const sogangSchoolViolenceDisqualified = calculateRegularAdmission({
   schoolViolenceDisqualificationLevels:[2,3,4,5,6,7,8,9], schoolViolenceUseMostSevereOnly:true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2] });
 assert.equal(sogangSchoolViolenceDisqualified.disqualified, true, "서강대 학교폭력 2~9호 부적격");
+const uosCappedViolence = calculateRegularAdmission({
+  ...sogang,
+  id: "uos-capped-violence-smoke",
+  schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: {1:1,2:1,3:1,4:10,5:10,6:20,7:20,8:30,9:30},
+  schoolViolencePenaltyCap: 30,
+  schoolViolenceCommitteeReviewRequired: true,
+}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,8] });
+assert.ok(Math.abs(uosCappedViolence.totalScore - (sogangResult.totalScore - 30)) < 0.000001, "서울시립대 복수 조치는 중복 감점하되 최대 30점");
+assert.ok(uosCappedViolence.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대는 정량 감점과 별개로 위원회 심의 확인 필요");
+
 const sookmyungCappedViolence = calculateRegularAdmission({
   ...sogang, schoolViolencePenaltyRequired:true,
   schoolViolencePenaltyByLevel:{1:1,2:10,3:10,4:30,5:40,6:50,7:50,8:100,9:100},
@@ -2272,7 +2283,11 @@ assert.match(uosData, /inquiryBonusRequiresSameType: typeI \? "사탐" : natural
 assert.match(uosData, /practicalEvaluationRequired: practical/);
 assert.match(uosData, /additionalEligibilityRequired: interview/);
 assert.match(uosData, /studentRecordWeight/);
-assert.match(uosData, /학교폭력 조치사항 감점: 1~3호 1점, 4~5호 10점, 6~7호 20점, 8~9호 30점/);
+assert.match(uosData, /schoolViolencePenaltyByLevel: \{ 1:1, 2:1, 3:1, 4:10, 5:10, 6:20, 7:20, 8:30, 9:30 \}/);
+assert.match(uosData, /schoolViolencePenaltyCap: 30/);
+assert.match(uosData, /schoolViolenceCommitteeReviewRequired: true/);
+assert.match(uosData, /복수 조치는 중복 감점하되 최대 30점까지 적용/);
+assert.match(uosData, /입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어/);
 assert.match(uosData, /calculationVerified: false/);
 
 // 2027 성균관대 정시 수능위주 일반전형: 모집단위별 가·나·다군 정원 검증
