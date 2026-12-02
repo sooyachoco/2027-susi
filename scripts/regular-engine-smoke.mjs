@@ -208,10 +208,10 @@ for (const source of [yonseiPendingSource, koreaPendingSource, skkuPendingSource
   assert.match(source, /inquiryConversionPending: true/);
 }
 assert.match(skkuPendingSource, /englishConversionPending: true/);
-const sejongSource = readFileSync(new URL("../lib/regular/data2027-sejong.ts", import.meta.url), "utf8");
-assert.match(sejongSource, /schoolViolencePenaltyByLevel: sports \|\| creative/);
-assert.match(sejongSource, /schoolViolenceDisqualificationLevels: sports \|\| creative \? \[6,7,8,9\] : undefined/);
-assert.match(sejongSource, /복수 조치사항은 누적 반영/);
+const sejongViolenceSource = readFileSync(new URL("../lib/regular/data2027-sejong.ts", import.meta.url), "utf8");
+assert.match(sejongViolenceSource, /schoolViolencePenaltyByLevel: sports \|\| creative/);
+assert.match(sejongViolenceSource, /schoolViolenceDisqualificationLevels: sports \|\| creative \? \[6,7,8,9\] : undefined/);
+assert.match(sejongViolenceSource, /복수 조치사항은 누적 반영/);
 const yonseiSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
 assert.match(yonseiSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 \}/);
 assert.match(yonseiSource, /schoolViolenceUseMostSevereOnly: true/);
