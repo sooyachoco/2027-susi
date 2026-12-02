@@ -75,7 +75,6 @@ export const hongikSeoulAdmissions2027: RegularAdmission[] = HONGIK_ROWS.map(([k
     koreanHistoryGradePoints: HONGIK_HISTORY,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.02, 3:0.03, 4:1, 5:1 },
-    schoolViolencePenaltyBaseScore: 1000,
     schoolViolenceDisqualificationLevels: [6,7,8,9],
     schoolViolencePenaltyNote: "2027 홍익대 서울 정시 전형 총점 대비 감점: 1호 1%, 2호 2%, 3호 3%, 4~5호 100%(0점 부여), 6~9호 부적합. 복수 조치사항은 각 조치사항별 개별 감점 적용.",
     calculationVerified: false,
