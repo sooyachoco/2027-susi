@@ -1844,6 +1844,28 @@ assert.equal(sangmyungNatural.calculationVerified, true);
 
 
 // 2027 SKKU math/inquiry best weighting, Inha A/B alternatives, Ajou and Hongik.
+const skkuViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
+const skkuViolenceLevel1 = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyRateByLevel: { 1:0.10, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1 },
+  schoolViolencePenaltyBaseScore: 1000
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1] });
+assert.equal(skkuViolenceBase.totalScore - skkuViolenceLevel1.totalScore, 100);
+const skkuViolenceLevel2 = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyRateByLevel: { 1:0.10, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1 },
+  schoolViolencePenaltyBaseScore: 1000
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [2] });
+assert.equal(skkuViolenceLevel2.totalScore, 0);
+assert.equal(skkuViolenceLevel2.disqualified, false);
+const skkuViolenceMultiple = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyRateByLevel: { 1:0.10, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1 },
+  schoolViolencePenaltyBaseScore: 1000, schoolViolenceMultipleActionHandlingRequired: true
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1,2] });
+assert.equal(skkuViolenceMultiple.calculationVerified, false);
+assert.ok(skkuViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+
 const bestMathInquiry = calculateRegularAdmission({
   ...normFixture, koreanWeight: 15, mathWeight: 40, englishWeight: 15, inquiryWeight: 30,
   mathInquiryMode: "고득점 우선", subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
@@ -2390,6 +2412,9 @@ assert.equal(skkuRows.reduce((sum, row) => sum + Number(row[4]), 0), 1463);
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 615, 나: 673, 다: 175 });
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { a45: 306, a40: 190, n35: 288, n45: 385, d45: 90, d35: 85, aMed: 16, art: 75, sport: 28 });
 assert.match(skkuData, /inquiryConversionRequired: true/);
+assert.match(skkuData, /schoolViolencePenaltyRateByLevel: \{ 1:0\.10, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1 \}/);
+assert.match(skkuData, /schoolViolencePenaltyBaseScore: 1000/);
+assert.match(skkuData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(skkuData, /inquiryTypeBonusRate: scienceBonus/);
 assert.match(skkuData, /mathChoiceBonusRate: mathBonus/);
 assert.match(skkuData, /additionalEligibilityRequired: additionalEligibility/);
