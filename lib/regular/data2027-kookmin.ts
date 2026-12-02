@@ -83,7 +83,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
   const sculpture = row.field === "sculpture";
   const sportsEducation = row.field === "sportsEducation";
   const sportsIndustry = row.field === "sportsIndustry";
-  const practical = design || vocal || sculpture || sportsEducation;
+  const practical = design || vocal || sculpture || sportsEducation || sportsIndustry;
   const koreanWeight = futureC ? 50 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 33.3333 : sportsIndustry ? 33.3333 : natural ? 30 : 40;
   const mathWeight = futureC || design || sculpture || vocal || sportsEducation || sportsIndustry ? 0 : natural ? 40 : 30;
   const englishWeight = futureC ? 20 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 66.6667 : sportsIndustry ? 33.3333 : 10;
@@ -116,7 +116,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
       : practical
         ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 공식 p.48~49의 예체능계 반영영역 및 실기 포함 모집단위. 수능/실기 세부 배점·실기결과 입력 전 최종 판정 보류.`
         : sportsIndustry
-          ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 국어200·영어200·탐구200점, 수능 반영점수 최고점 600점. 공식 산식 검증 전 최종 판정 보류.`
+          ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 국어200·영어200·탐구200점(반영영역 배점 합 600), 수능 환산 최고점 400점. 학생부 200점과 실기 400점이 별도 반영되므로 최종 판정 보류.`
           : `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. ${natural ? "자연계/자유전공(B): 국어30·수학40·영어10·탐구20, 수학 미적분·기하 및 과탐 과목별 5% 가산." : "인문계/자유전공(A): 국어40·수학30·영어10·탐구20."} 표준점수와 영어 등급별 배점, 한국사 5~9등급 감점 적용. 공식 수능 반영식의 배점 합산·영어 2배 연산을 엔진에서 별도 검증하기 전 최종 판정 보류.`,
   };
 });
