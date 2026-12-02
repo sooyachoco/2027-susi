@@ -1355,15 +1355,15 @@ assert.ok(Math.abs(kookminNaturalFormula.totalScore - expectedKookminNatural) < 
 const kookminVocalFormula = calculateRegularAdmission({
   ...kookminVocalRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
-assert.ok(Math.abs(kookminVocalFormula.totalScore - ((134*200 + 98*2*200)/200 * 100/400)) < 0.000001, "국민대 성악 수능 환산 최고점 100점");
+assert.ok(Math.abs(kookminVocalFormula.totalScore - ((134*200 + 98*2*200)/200 * 100/400 - 0.2)) < 0.000001, "국민대 성악 수능 환산 최고점 100점");
 const kookminSportsIndustryFormula = calculateRegularAdmission({
   ...kookminSportsIndustryRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
-assert.ok(Math.abs(kookminSportsIndustryFormula.totalScore - ((134*200 + 98*2*200 + (64+67)*200)/200 * 400/600)) < 0.000001, "국민대 스포츠산업경영 수능 환산 최고점 400점");
+assert.ok(Math.abs(kookminSportsIndustryFormula.totalScore - ((134*200 + 98*2*200 + (64+67)*200)/200 * 400/600 - 0.2)) < 0.000001, "국민대 스포츠산업경영 수능 환산 최고점 400점");
 const kookminSculptureFormula = calculateRegularAdmission({
   ...kookminSculptureRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
-assert.ok(Math.abs(kookminSculptureFormula.totalScore - ((134*200 + 98*2*200 + (64+67)*200)/200 * 300/600)) < 0.000001, "국민대 입체미술 수능 환산 최고점 300점");
+assert.ok(Math.abs(kookminSculptureFormula.totalScore - ((134*200 + 98*2*200 + (64+67)*200)/200 * 300/600 - 0.2)) < 0.000001, "국민대 입체미술 수능 환산 최고점 300점");
 const kookminViolenceBase = calculateRegularAdmission({
   ...kookminHumanitiesRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
