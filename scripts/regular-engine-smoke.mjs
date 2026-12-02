@@ -946,7 +946,7 @@ assert.ok(mixedInquiry.missingRules.some((rule) => rule.includes("과목별")));
 
 const snuPolicySource = readFileSync(new URL("../lib/regular/data2027-snu.ts", import.meta.url), "utf8");
 assert.match(snuPolicySource, /학교폭력 관련 기재사항은 정성평가하여 최종점수에 반영/);
-assert.match(snuPolicySource, /호수별 정량 감점표는 없어 자동 점수화하지 않음/);
+assert.match(snuPolicySource, /호수별 정량 감점표는 없어 자동 점수화하지 않으며/);
 const snuGeneral = {
   ...cauNatural,
   id: "snu-engine-smoke",
