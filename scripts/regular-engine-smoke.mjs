@@ -1358,7 +1358,7 @@ assert.equal(soongsilNatural.calculationVerified, true);
 
 const kookminDataSource = readFileSync(new URL("../lib/regular/data2027-kookmin.ts", import.meta.url), "utf8");
 const kookminRowsBlock = kookminDataSource.slice(kookminDataSource.indexOf("const KOOKMIN_ROWS = ["), kookminDataSource.indexOf("] as const;", kookminDataSource.indexOf("const KOOKMIN_ROWS = [")));
-const kookminRows = [...kookminRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\\d+), field:"([^"]+)"/g)];
+const kookminRows = [...kookminRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)"/g)];
 assert.equal(kookminRows.length, 62, "국민대 2027 일반학생전형 모집단위 62개");
 assert.equal(kookminRows.reduce((sum,row)=>sum+Number(row[4]),0), 1175, "국민대 2027 일반학생전형 1,175명");
 assert.deepEqual(kookminRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);return totals;},{가:0,나:0,다:0}),{가:510,나:481,다:184},"국민대 2027 군별 모집인원");
