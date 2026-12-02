@@ -48,7 +48,24 @@ export async function GET() {
             item.topAreaWeights.areas.length + (item.topAreaWeights.fixedAreas ?? []).length)) ||
       (item.rankedAreaWeights != null &&
         (item.rankedAreaWeights.some((weight) => !Number.isFinite(weight) || weight < 0) ||
-          item.rankedAreaWeights.length === 0));
+          item.rankedAreaWeights.length === 0 ||
+          Math.abs(item.rankedAreaWeights.reduce((sum, weight) => sum + weight, 0) - 100) > 0.1 ||
+          (item.rankedAreaRequired?.length ?? 0) > item.rankedAreaWeights.length ||
+          new Set(item.rankedAreaRequired ?? []).size !== (item.rankedAreaRequired ?? []).length)) ||
+      (item.fixedAreaRankedWeights != null &&
+        (item.fixedAreaRankedWeights.fixedAreas.length === 0 ||
+          item.fixedAreaRankedWeights.rankedAreas.length === 0 ||
+          item.fixedAreaRankedWeights.rankedAreas.length !== item.fixedAreaRankedWeights.rankedWeights.length ||
+          [...item.fixedAreaRankedWeights.fixedAreas.map((area) => area.weight), ...item.fixedAreaRankedWeights.rankedWeights]
+            .some((weight) => !Number.isFinite(weight) || weight < 0) ||
+          Math.abs(
+            item.fixedAreaRankedWeights.fixedAreas.reduce((sum, area) => sum + area.weight, 0) +
+            item.fixedAreaRankedWeights.rankedWeights.reduce((sum, weight) => sum + weight, 0) - 100
+          ) > 0.1 ||
+          new Set([
+            ...item.fixedAreaRankedWeights.fixedAreas.map((area) => area.area),
+            ...item.fixedAreaRankedWeights.rankedAreas,
+          ]).size !== item.fixedAreaRankedWeights.fixedAreas.length + item.fixedAreaRankedWeights.rankedAreas.length));
   });
   const invalidWeightTotals = admissions.filter((item) => {
     // Weighted-sum formulas use raw score weights (e.g. 100/120/80), not percentages.
