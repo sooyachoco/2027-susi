@@ -1142,7 +1142,7 @@ const uosCappedViolence = calculateRegularAdmission({
   schoolViolencePenaltyByLevel: {1:1,2:1,3:1,4:10,5:10,6:20,7:20,8:30,9:30},
   schoolViolencePenaltyCap: 30,
   schoolViolenceCommitteeReviewRequired: true,
-}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,8] });
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,8] });
 assert.ok(Math.abs(uosCappedViolence.totalScore - (sogangResult.totalScore - 30)) < 0.000001, "서울시립대 복수 조치는 중복 감점하되 최대 30점");
 assert.ok(uosCappedViolence.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대는 정량 감점과 별개로 위원회 심의 확인 필요");
 
