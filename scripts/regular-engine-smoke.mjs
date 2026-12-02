@@ -1338,12 +1338,15 @@ const kookminNaturalRow = kookminRowsForFormula.find((row) => row.id === "kookmi
 const kookminVocalRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-vocal-male-ga");
 const kookminSportsIndustryRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sports-industry-management-ga");
 const kookminSculptureRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sculpture-na");
+const kookminVisualDesignRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-visual-design-ga");
+const kookminIndustrialDesignRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-industrial-design-ga");
+const kookminSpatialDesignRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-spatial-design-ga");
 const kookminFreeARow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-free-major-a-ga");
 const kookminFreeBRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-free-major-b-ga");
 const kookminFutureARow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-a-na");
 const kookminFutureBRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-b-na");
 const kookminFutureCRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-c-na");
-assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow && kookminFreeARow && kookminFreeBRow && kookminFutureARow && kookminFutureBRow && kookminFutureCRow);
+assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow && kookminFreeARow && kookminFreeBRow && kookminFutureARow && kookminFutureBRow && kookminFutureCRow && kookminVisualDesignRow && kookminIndustrialDesignRow && kookminSpatialDesignRow);
 assert.equal(kookminSportsIndustryRow.practicalEvaluationRequired, true, "국민대 스포츠산업경영은 학생부·실기 반영을 위해 최종 판정 보류");
 
 assert.equal(kookminHumanitiesRow.studentRecordEvaluationRequired, undefined, "국민대 인문계 수능 100% 모집단위는 학생부 교과 반영 없음");
@@ -1351,6 +1354,9 @@ assert.equal(kookminNaturalRow.studentRecordEvaluationRequired, undefined, "국�
 assert.equal(kookminVocalRow.studentRecordEvaluationRequired, true, "국민대 음악학부는 2단계 학생부 교과 반영");
 assert.equal(kookminSculptureRow.studentRecordEvaluationRequired, true, "국민대 입체미술은 학생부 교과 반영");
 assert.equal(kookminSportsIndustryRow.studentRecordEvaluationRequired, true, "국민대 스포츠산업경영은 학생부 교과 반영");
+assert.equal(kookminVisualDesignRow.interviewEvaluationRequired, true, "국민대 시각디자인은 2단계 면접 반영");
+assert.equal(kookminIndustrialDesignRow.interviewEvaluationRequired, undefined, "국민대 공업디자인은 일괄합산으로 면접 미반영");
+assert.equal(kookminSpatialDesignRow.interviewEvaluationRequired, undefined, "국민대 공간디자인은 일괄합산으로 면접 미반영");
 const kookminStudentRecordHold = calculateRegularAdmission({
   ...kookminVocalRow, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
