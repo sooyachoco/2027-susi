@@ -1338,7 +1338,12 @@ const kookminNaturalRow = kookminRowsForFormula.find((row) => row.id === "kookmi
 const kookminVocalRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-vocal-male-ga");
 const kookminSportsIndustryRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sports-industry-management-ga");
 const kookminSculptureRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sculpture-na");
-assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow);
+const kookminFreeARow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-free-major-a-ga");
+const kookminFreeBRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-free-major-b-ga");
+const kookminFutureARow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-a-na");
+const kookminFutureBRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-b-na");
+const kookminFutureCRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-future-convergence-c-na");
+assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow && kookminFreeARow && kookminFreeBRow && kookminFutureARow && kookminFutureBRow && kookminFutureCRow);
 assert.equal(kookminSportsIndustryRow.practicalEvaluationRequired, true, "국민대 스포츠산업경영은 학생부·실기 반영을 위해 최종 판정 보류");
 
 assert.equal(kookminHumanitiesRow.studentRecordEvaluationRequired, undefined, "국민대 인문계 수능 100% 모집단위는 학생부 교과 반영 없음");
@@ -1369,6 +1374,29 @@ const kookminNaturalFormula = calculateRegularAdmission({
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
 const expectedKookminNatural = (134*300 + (136*1.05)*400 + 98*2*100 + ((64*1.05)+(67*1.05))*200) / 200 - 0.2;
 assert.ok(Math.abs(kookminNaturalFormula.totalScore - expectedKookminNatural) < 0.000001, "국민대 자연계 수학·과탐 과목별 5% 가산 공식");
+
+const kookminFreeAFormula = calculateRegularAdmission({
+  ...kookminFreeARow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminFreeAFormula.totalScore - expectedKookminHumanities) < 0.000001, "국민대 자유전공(A) 공식 반영식");
+const kookminFreeBFormula = calculateRegularAdmission({
+  ...kookminFreeBRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminFreeBFormula.totalScore - expectedKookminNatural) < 0.000001, "국민대 자유전공(B) 공식 반영식");
+const kookminFutureAFormula = calculateRegularAdmission({
+  ...kookminFutureARow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminFutureAFormula.totalScore - expectedKookminHumanities) < 0.000001, "국민대 미래융합전공(A) 공식 반영식");
+const kookminFutureBFormula = calculateRegularAdmission({
+  ...kookminFutureBRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminFutureBFormula.totalScore - expectedKookminNatural) < 0.000001, "국민대 미래융합전공(B) 공식 반영식");
+const kookminFutureCFormula = calculateRegularAdmission({
+  ...kookminFutureCRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+const expectedKookminFutureC = (134*500 + 98*2*200 + (64+67)*300) / 200 - 0.2;
+assert.ok(Math.abs(kookminFutureCFormula.totalScore - expectedKookminFutureC) < 0.000001, "국민대 미래융합전공(C) 국어·영어·탐구 공식 반영식");
+
 const kookminVocalFormula = calculateRegularAdmission({
   ...kookminVocalRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
