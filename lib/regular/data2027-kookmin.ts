@@ -110,16 +110,16 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
     schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true,
     schoolViolencePenaltyNote:"2027 정시 수능위주전형: 1호 2점, 2호 10점, 3~7호 30점 감점, 8~9호 부적격. 복수 조치 시 가장 중한 조치만 적용.",
     ...(practical ? { practicalEvaluationRequired:true, practicalEvaluationNote:"실기/실적 평가가 포함된 모집단위. 수능 환산과 별도 실기점수 입력 전 최종 점수·합격 판정 보류." } : {}),
-    calculationVerified:false,
+    calculationVerified:!practical && !studentRecord,
     benchmarkComparable:false,
     sourceUrl:KOOKMIN_SOURCE, verifiedAt:"2026-12-02",
     note: futureC
-      ? "2027 미래융합전공(C) 나군 65명: 국어50·영어20·탐구30, 수학 미반영. 공식 수능 환산식의 엔진 구현 검증 전 판정 보류."
+      ? "2027 미래융합전공(C) 나군 65명: 국어50·영어20·탐구30, 수학 미반영. 공식 수능 환산식 엔진 검증 완료. 비교 가능한 전년도 기준점이 없어 합격 구간 판정 보류."
       : sportsIndustry
         ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 국어200·영어200·탐구200점(반영영역 배점 합 600), 수능 환산 최고점 400점. 학생부 200점과 실기 400점이 별도 반영되므로 최종 판정 보류.`
         : practical
           ? `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. 공식 정시모집요강의 예체능계 반영영역 및 실기 포함 모집단위. 수능·실기 또는 면접 세부 배점과 결과 입력 전 최종 판정 보류.`
-          : `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. ${natural ? "자연계/자유전공(B): 국어30·수학40·영어10·탐구20, 수학 미적분·기하 및 과탐 과목별 5% 가산." : "인문계/자유전공(A): 국어40·수학30·영어10·탐구20."} 표준점수와 영어 등급별 배점, 한국사 5~9등급 감점 적용. 공식 수능 반영식의 배점 합산·영어 2배 연산은 회귀 테스트로 검증했으나 학생부·학교폭력 등 별도 반영요소 확인 전 최종 판정 보류.`,
+          : `2027 정시 일반학생 ${row.group}군 ${row.department} ${row.count}명. ${natural ? "자연계/자유전공(B): 국어30·수학40·영어10·탐구20, 수학 미적분·기하 및 과탐 과목별 5% 가산." : "인문계/자유전공(A): 국어40·수학30·영어10·탐구20."} 표준점수와 영어 등급별 배점, 한국사 5~9등급 감점 적용. 공식 수능 반영식의 배점 합산·영어 2배 연산은 회귀 테스트로 검증 완료. 비교 가능한 전년도 기준점이 없어 합격 구간 판정 보류하며 학교폭력 조치사항 확인이 필요함.`,
   };
 });
 
