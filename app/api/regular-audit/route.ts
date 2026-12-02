@@ -170,7 +170,9 @@ export async function GET() {
     const mathNeedsMaximum = (metrics?.math ?? item.scoreMetric) === "표준점수";
     const inquiryRankedAreaUsed = Boolean(item.rankedAreaWeights?.length) ||
       Boolean(item.fixedAreaRankedWeights?.rankedAreas.includes("inquiry")) ||
-      Boolean(item.fixedAreaRankedWeights?.fixedAreas.some((area) => area.area === "inquiry"));
+      Boolean(item.fixedAreaRankedWeights?.fixedAreas.some((area) => area.area === "inquiry")) ||
+      Boolean(item.topAreaWeights?.areas.includes("inquiry")) ||
+      Boolean(item.topAreaWeights?.fixedAreas?.some((area) => area.area === "inquiry"));
     const inquiryNeedsMaximum = (item.inquiryWeight > 0 || inquiryRankedAreaUsed) &&
       (item.inquiryConversionRequired || (metrics?.inquiry ?? item.scoreMetric) === "표준점수");
     return (koreanNeedsMaximum && !(maxima?.korean && maxima.korean > 0)) ||
