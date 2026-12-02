@@ -96,7 +96,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
     department:row.department, majorGroup:humanities ? "인문·사회" : natural || futureC ? "자연·공학" : "예체능",
     group:row.group, recruitmentCount:row.count, scoreMetric:"표준점수",
     koreanWeight, mathWeight, englishWeight, inquiryWeight, inquirySubjects:2, inquiryAggregation:"sum",
-    ...(design ? { topAreaWeights:{ areas:["math","inquiry"], count:1, weight:100/3 } } : {}),
+    ...(design ? { topAreaWeights:{ areas:["math","inquiry"], count:1, weight:100/3, fixedAreas:[{ area:"korean", weight:100/3 }] } } : {}),
     calculationMode:"normalized-standard-sum", subjectMaximumScores:{ korean:200, math:200, inquiry:200 },
     finalScoreMultiplier, gradeAdjustmentsAfterFinalMultiplier:true,
     inquiryConversionRequired:false,
