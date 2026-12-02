@@ -35,6 +35,8 @@ export async function GET() {
   const invalidWeights = admissions.filter((item) => {
     const weights = [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight];
     return weights.some((weight) => !Number.isFinite(weight) || weight < 0) ||
+      (item.inquiryWeightedAreaBonusRate != null &&
+        (!Number.isFinite(item.inquiryWeightedAreaBonusRate) || item.inquiryWeightedAreaBonusRate < 0 || item.inquiryWeightedAreaBonusRate > 1)) ||
       (item.alternateWeighting != null &&
         [item.alternateWeighting.koreanWeight, item.alternateWeighting.mathWeight,
           item.alternateWeighting.englishWeight, item.alternateWeighting.inquiryWeight]
