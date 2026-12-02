@@ -1017,6 +1017,10 @@ const koreaViolenceResult = calculateRegularAdmission(koreaViolence, {
 });
 assert.ok(Math.abs(koreaViolenceResult.totalScore - (koreaResult.totalScore - 4)) < 0.000001);
 assert.ok(koreaViolenceResult.appliedComponents.includes("학교폭력 조치 호수별 개별 감점"));
+const koreaViolencePolicySource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
+assert.match(koreaViolencePolicySource, /KOREA_SCHOOL_VIOLENCE_PENALTY = \{ 1: 1, 2: 1, 3: 1, 4: 3, 5: 3, 6: 7, 7: 7, 8: 20, 9: 20 \}/);
+assert.match(koreaViolencePolicySource, /복수 조치사항은 각 조치별 감점을 합산/);
+assert.ok(Math.abs(koreaViolenceResult.totalScore - (koreaResult.totalScore - 4)) < 0.000001, "고려대 2호+5호 병행 시 공식 예시대로 4점 합산 감점");
 const koreaViolenceMissing = calculateRegularAdmission(koreaViolence, {
   ...sampleScore,
   schoolViolenceStatus: "조치 있음",
