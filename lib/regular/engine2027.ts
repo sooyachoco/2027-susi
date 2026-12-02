@@ -636,7 +636,10 @@ export function calculateRegularAdmission(
         if (penalties.some((penalty) => typeof penalty !== "number")) {
           missingRules.push("입력한 학교폭력 조치 호수의 대학별 감점 기준 확인 필요");
         } else {
-          const penalty = penalties.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+          const summedPenalty = penalties.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+          const penalty = admission.schoolViolencePenaltyCap == null
+            ? summedPenalty
+            : Math.min(summedPenalty, admission.schoolViolencePenaltyCap);
           postMultiplierBonus -= penalty;
           appliedComponents.push(admission.schoolViolenceUseMostSevereOnly
             ? "학교폭력 최중대 조치 1건 감점"
