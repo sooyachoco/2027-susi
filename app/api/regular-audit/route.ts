@@ -49,6 +49,7 @@ export async function GET() {
       (item.rankedAreaWeights != null &&
         (item.rankedAreaWeights.some((weight) => !Number.isFinite(weight) || weight < 0) ||
           item.rankedAreaWeights.length === 0 ||
+          item.rankedAreaWeights.length > 4 ||
           Math.abs(item.rankedAreaWeights.reduce((sum, weight) => sum + weight, 0) - 100) > 0.1 ||
           (item.rankedAreaRequired?.length ?? 0) > item.rankedAreaWeights.length ||
           new Set(item.rankedAreaRequired ?? []).size !== (item.rankedAreaRequired ?? []).length)) ||
