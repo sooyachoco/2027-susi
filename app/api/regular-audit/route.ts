@@ -214,6 +214,10 @@ export async function GET() {
   // Every 2027 admission row must explicitly record whether school-violence rules apply.
   // "false" is an explicit reviewed decision; undefined is an unreviewed policy state.
   const untrackedSchoolViolencePolicy = admissions.filter((item) => item.schoolViolencePenaltyRequired == null);
+  const invalidSchoolViolencePenaltyCaps = admissions.filter((item) =>
+    item.schoolViolencePenaltyCap != null &&
+    (!Number.isFinite(item.schoolViolencePenaltyCap) || item.schoolViolencePenaltyCap < 0),
+  );
   const missingMethodNotes = admissions.filter((item) => !item.note?.trim());
   const placeholderDepartments = admissions.filter((item) => /대표/.test(item.department));
   // Check raw source rows, not the deduplicated recommendation repository.
@@ -357,6 +361,7 @@ export async function GET() {
       pendingSubjectMaximumScores: pendingMaximumScores.length,
       missingComparableBenchmark: missingBenchmark.length,
       untrackedSchoolViolencePolicy: untrackedSchoolViolencePolicy.length,
+      invalidSchoolViolencePenaltyCaps: invalidSchoolViolencePenaltyCaps.length,
       missingMethodNotes: missingMethodNotes.length,
       placeholderDepartments: placeholderDepartments.length,
       duplicateIds: duplicateIds.length,
@@ -385,6 +390,7 @@ export async function GET() {
       pendingSubjectMaximumScores: summarize(pendingMaximumScores),
       missingComparableBenchmark: summarize(missingBenchmark),
       untrackedSchoolViolencePolicy: summarize(untrackedSchoolViolencePolicy),
+      invalidSchoolViolencePenaltyCaps: summarize(invalidSchoolViolencePenaltyCaps),
       missingMethodNotes: summarize(missingMethodNotes),
       placeholderDepartments: summarize(placeholderDepartments),
       duplicateIds,
