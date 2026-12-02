@@ -2181,7 +2181,10 @@ assert.match(hanyangData, /curriculumEvaluationRequired: standard/);
 assert.match(hanyangData, /inquiryConversionRequired: inquiryRequired/);
 assert.match(hanyangData, /practicalEvaluationRequired: practical/);
 assert.match(hanyangData, /additionalEligibilityRequired: contract/);
-assert.match(hanyangData, /학교폭력 조치사항: 1호 30점, 2·3호 100점, 4·5호 200점, 6·7호 300점 감점/);
+assert.match(hanyangData, /schoolViolencePenaltyByLevel: \{ 1:30, 2:100, 3:100, 4:200, 5:200, 6:300, 7:300 \}/);
+assert.match(hanyangData, /schoolViolenceDisqualificationLevels: \[8,9\]/);
+assert.match(hanyangData, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류/);
 assert.match(hanyangData, /calculationVerified: false/);
 
 // 2027 서울시립대 정시 일반전형: 모집단위별 가·나군 인원 및 예체능 별도요소 검증
