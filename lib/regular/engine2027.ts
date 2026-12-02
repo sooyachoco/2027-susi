@@ -618,7 +618,7 @@ export function calculateRegularAdmission(
   } else if (admission.schoolViolencePenaltyRequired && score.schoolViolenceStatus !== "해당 없음") {
     if (score.schoolViolenceStatus !== "조치 있음") {
       missingRules.push("학교폭력 조치사항 해당 여부 입력 필요");
-    } else if (!admission.schoolViolencePenaltyByLevel) {
+    } else if (!admission.schoolViolencePenaltyByLevel && !admission.schoolViolencePenaltyRateByLevel) {
       missingRules.push(admission.schoolViolencePenaltyNote ?? "학교폭력 조치사항별 대학 감점·결격 기준 계산 필요");
     } else {
       const levels = score.schoolViolenceActionLevels ?? [];
