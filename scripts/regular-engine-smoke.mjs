@@ -57,6 +57,8 @@ assert.match(regularAuditSource, /pendingMaximumScores/);
 assert.match(regularAuditSource, /pendingSubjectMaximumScores/);
 assert.match(regularAuditSource, /untrackedSchoolViolencePolicy/);
 assert.match(regularAuditSource, /schoolViolencePenaltyRequired == null/);
+assert.match(regularAuditSource, /invalidSchoolViolencePenaltyCaps/);
+assert.match(regularAuditSource, /schoolViolencePenaltyCap < 0/);
 assert.match(regularAuditSource, /const hasComparableBenchmark70/);
 assert.match(regularAuditSource, /benchmarkCutline70 \?\? item\.expectedCutline70 \?\? item\.expectedCutline/);
 assert.match(regularAuditSource, /benchmarkComparable: admissions\.filter\(hasComparableBenchmark70\)\.length/);
@@ -77,6 +79,9 @@ const sookmyungSource = readFileSync(new URL("../lib/regular/data2027-sookmyung.
 assert.match(sookmyungSource, /recruitmentCount/);
 assert.ok(sookmyungSource.includes("activeRows.length !== 52 || totals.가 !== 648 || totals.나 !== 408 || totals.다 !== 0"));
 assert.match(sookmyungSource, /학교폭력 정량감점/);
+assert.match(sookmyungSource, /schoolViolencePenaltyByLevel: \{ 1:1, 2:10, 3:10, 4:30, 5:40, 6:50, 7:50, 8:100, 9:100 \}/);
+assert.match(sookmyungSource, /schoolViolencePenaltyCap: 100/);
+assert.match(sookmyungSource, /전형별 최대 100점 범위 내 중복 감점/);
 assert.match(sookmyungSource, /inquiryConversionPending: inquirySubjects === 2/);
 assert.match(sookmyungSource, /수능 성적 발표 후 공개 예정/);
 assert.match(sookmyungSource, /practicalEvaluationNote: practical/);
@@ -1113,6 +1118,12 @@ const sogangSchoolViolenceDisqualified = calculateRegularAdmission({
   schoolViolenceDisqualificationLevels:[2,3,4,5,6,7,8,9], schoolViolenceUseMostSevereOnly:true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2] });
 assert.equal(sogangSchoolViolenceDisqualified.disqualified, true, "서강대 학교폭력 2~9호 부적격");
+const sookmyungCappedViolence = calculateRegularAdmission({
+  ...sogang, schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyByLevel:{1:1,2:10,3:10,4:30,5:40,6:50,7:50,8:100,9:100},
+  schoolViolencePenaltyCap:100,
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8,9] });
+assert.ok(Math.abs(sookmyungCappedViolence.totalScore - (sogangResult.totalScore - 100)) < 0.000001, "숙명여대 복수 조치 감점은 합산 후 최대 100점으로 제한");
 
 const ewhaPending = calculateRegularAdmission({
   ...sogang,
