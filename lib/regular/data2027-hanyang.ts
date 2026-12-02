@@ -6,7 +6,7 @@ const HANYANG_ENGLISH_HUMANITIES = { 1: 100, 2: 96, 3: 90, 4: 82, 5: 72, 6: 60, 
 const HANYANG_HISTORY_NATURAL = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.1, 6: -0.2, 7: -0.3, 8: -0.4, 9: -0.5 } as const;
 const HANYANG_HISTORY_HUMANITIES = { 1: 0, 2: 0, 3: 0, 4: -0.1, 5: -0.2, 6: -0.3, 7: -0.4, 8: -0.5, 9: -0.6 } as const;
 const HANYANG_HISTORY_ARTS = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: -0.1 } as const;
-const HANYANG_SCHOOL_VIOLENCE = "학교폭력 조치사항: 1호 30점, 2·3호 100점, 4·5호 200점, 6·7호 300점 감점. 8·9호 부적격 처리. 지원자별 조치사항 입력 전 최종 판정 보류.";
+const HANYANG_SCHOOL_VIOLENCE = "2027 정시 전체전형: 학교폭력 1호 30점, 2~3호 각 100점, 4~5호 각 200점, 6~7호 각 300점 감점, 8~9호 부적격. 복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.";
 
 // 2027 서울캠퍼스 정시 일반전형 모집단위별 인원. 특별전형은 포함하지 않는다.
 const HANYANG_ROWS = [
@@ -137,6 +137,9 @@ export const hanyangSeoulAdmissions2027: RegularAdmission[] = HANYANG_ROWS.map((
     studentRecordWeight: standard ? 10 : 0,
     curriculumEvaluationRequired: standard,
     schoolViolencePenaltyRequired: true,
+    schoolViolencePenaltyByLevel: { 1:30, 2:100, 3:100, 4:200, 5:200, 6:300, 7:300 },
+    schoolViolenceDisqualificationLevels: [8,9],
+    schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: HANYANG_SCHOOL_VIOLENCE,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practicalNote,
