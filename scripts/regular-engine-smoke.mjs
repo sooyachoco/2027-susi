@@ -25,9 +25,9 @@ assert.match(engineSource, /지원자격 미충족으로 해당 전형 지원 �
 assert.match(regularProfileFormSource, /학교폭력 조치사항/);
 assert.match(regularProfileFormSource, /별도 지원자격/);
 assert.match(regularAuditSource, /const effectiveTotal = config\.count \* config\.weight/);
-assert.match(regularAuditSource, /config\.areas\.includes\("english"\) \? 0 : item\.englishWeight/);
-assert.match(regularAuditSource, /config\.areas\.includes\("inquiry"\) \? 0 : item\.inquiryWeight/);
-assert.match(engineSource, /config\.areas\.includes\("inquiry"\) \? 0 : \(inquiryNormalized \?\? 0\) \* admission\.inquiryWeight/);
+assert.match(regularAuditSource, /config\.areas\.includes\("english"\) \|\| fixedNames\.includes\("english"\) \? 0 : item\.englishWeight/);
+assert.match(regularAuditSource, /config\.areas\.includes\("inquiry"\) \|\| fixedNames\.includes\("inquiry"\) \? 0 : item\.inquiryWeight/);
+assert.match(engineSource, /config\.areas\.includes\("inquiry"\) \|\| fixedAreaNames\.includes\("inquiry"\) \? 0 : \(inquiryNormalized \?\? 0\) \* admission\.inquiryWeight/);
 assert.match(regularAuditPageSource, /requiresAdditionalEligibilityInput/);
 assert.match(regularAuditPageSource, /recruitmentByGroup/);
 assert.match(regularAuditPageSource, /recruitmentByEvaluation/);
