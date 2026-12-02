@@ -87,7 +87,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
   const koreanWeight = futureC ? 50 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 33.3333 : sportsIndustry ? 33.3333 : natural ? 30 : 40;
   const mathWeight = futureC || design || sculpture || vocal || sportsEducation || sportsIndustry ? 0 : natural ? 40 : 30;
   const englishWeight = futureC ? 20 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 66.6667 : sportsIndustry ? 33.3333 : 10;
-  const inquiryWeight = futureC ? 30 : design || sculpture ? 0 : sportsIndustry ? 33.3333 : natural || humanities ? 20 : 0;
+  const inquiryWeight = futureC ? 30 : design ? 0 : sculpture || sportsIndustry ? 33.3333 : natural || humanities ? 20 : 0;
   const finalScoreMultiplier = futureC || humanities || natural ? 1000 : design || sculpture ? 600 : vocal ? 400 : sportsEducation || sportsIndustry ? 600 : 1000;
   return {
     id:`kookmin-seoul-${row.key}`, universityId:"kookmin-seoul", universityName:"국민대학교", region:"서울",
