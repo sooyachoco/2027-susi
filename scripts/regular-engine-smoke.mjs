@@ -1426,6 +1426,7 @@ const kookminDesignFormula = calculateRegularAdmission({
   ...kookminVisualDesignRow, practicalEvaluationRequired:false, interviewEvaluationRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
 assert.ok(Math.abs(kookminDesignFormula.totalScore - (134 + 98*2 + Math.max(136,64+67) - 0.2)) < 0.000001, "국민대 조형대학 국어·영어·수학/탐구 상위영역 공식 반영식");
+assert.ok(kookminDesignFormula.appliedComponents.includes("고정 영역 + 지정 영역 상위 1개 자동 선택 반영"));
 
 const kookminViolenceBase = calculateRegularAdmission({
   ...kookminHumanitiesRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
