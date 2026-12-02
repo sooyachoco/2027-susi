@@ -669,6 +669,9 @@ export function calculateRegularAdmission(
       }
     }
   }
+  if (admission.schoolViolenceCommitteeReviewRequired && score.schoolViolenceStatus === "조치 있음") {
+    missingRules.push("학교폭력 조치사항의 중대성에 대한 대학별 입학전형위원회 별도 심의 확인 필요");
+  }
   if (admission.studentRecordEvaluationRequired) missingRules.push(admission.studentRecordEvaluationNote ?? "대학별 학생부 교과성적 산출자료 입력 필요");
   if (admission.practicalEvaluationRequired) missingRules.push(admission.practicalEvaluationNote ?? "실기평가 점수 미입력(대학별 실기 반영비율 적용 필요)");
   if (admission.interviewEvaluationRequired) missingRules.push(admission.interviewEvaluationNote ?? "면접평가 점수 미입력(대학별 면접 반영비율 적용 필요)");
