@@ -219,9 +219,13 @@ export async function GET() {
     (!Number.isFinite(item.schoolViolencePenaltyCap) || item.schoolViolencePenaltyCap < 0),
   );
   const invalidSchoolViolencePenaltyRates = admissions.filter((item) =>
-    item.schoolViolencePenaltyRateByLevel != null &&
-    Object.values(item.schoolViolencePenaltyRateByLevel).some((rate) =>
-      typeof rate !== "number" || !Number.isFinite(rate) || rate < 0 || rate > 1,
+    item.schoolViolencePenaltyRateByLevel != null && (
+      typeof item.schoolViolencePenaltyBaseScore !== "number" ||
+      !Number.isFinite(item.schoolViolencePenaltyBaseScore) ||
+      item.schoolViolencePenaltyBaseScore <= 0 ||
+      Object.values(item.schoolViolencePenaltyRateByLevel).some((rate) =>
+        typeof rate !== "number" || !Number.isFinite(rate) || rate < 0 || rate > 1,
+      )
     ),
   );
   const missingMethodNotes = admissions.filter((item) => !item.note?.trim());
