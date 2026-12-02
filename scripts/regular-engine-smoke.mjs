@@ -1415,6 +1415,12 @@ const kookminSculptureFormula = calculateRegularAdmission({
   ...kookminSculptureRow, practicalEvaluationRequired:false, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
 assert.ok(Math.abs(kookminSculptureFormula.totalScore - ((134*200 + 98*2*200 + (64+67)*200)/200 * 300/600 - 0.2)) < 0.000001, "국민대 입체미술 수능 환산 최고점 300점");
+
+const kookminDesignFormula = calculateRegularAdmission({
+  ...kookminVisualDesignRow, practicalEvaluationRequired:false, interviewEvaluationRequired:false, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(Math.abs(kookminDesignFormula.totalScore - (134 + 98*2 + Math.max(136,64+67) - 0.2)) < 0.000001, "국민대 조형대학 국어·영어·수학/탐구 상위영역 공식 반영식");
+
 const kookminViolenceBase = calculateRegularAdmission({
   ...kookminHumanitiesRow, schoolViolencePenaltyRequired:false, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
