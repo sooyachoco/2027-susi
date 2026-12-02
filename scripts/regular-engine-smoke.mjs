@@ -208,6 +208,10 @@ for (const source of [yonseiPendingSource, koreaPendingSource, skkuPendingSource
   assert.match(source, /inquiryConversionPending: true/);
 }
 assert.match(skkuPendingSource, /englishConversionPending: true/);
+const sejongSource = readFileSync(new URL("../lib/regular/data2027-sejong.ts", import.meta.url), "utf8");
+assert.match(sejongSource, /schoolViolencePenaltyByLevel: sports \|\| creative/);
+assert.match(sejongSource, /schoolViolenceDisqualificationLevels: sports \|\| creative \? \[6,7,8,9\] : undefined/);
+assert.match(sejongSource, /복수 조치사항은 누적 반영/);
 const yonseiSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
 assert.match(yonseiSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 \}/);
 assert.match(yonseiSource, /schoolViolenceUseMostSevereOnly: true/);
@@ -394,6 +398,9 @@ assert.match(seoultechSource, /const SEOULTECH_SOURCE = "https:\/\/admission\.se
 assert.match(seoultechSource, /SEOULTECH_ENGLISH = \{ 1:135, 2:132, 3:128, 4:120, 5:100, 6:80, 7:60, 8:30, 9:0 \}/);
 assert.match(seoultechSource, /SEOULTECH_HISTORY = \{ 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 \}/);
 assert.match(seoultechSource, /englishMaximumScore: 135/);
+assert.match(seoultechSource, /schoolViolencePenaltyByLevel: \{ 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 \}/);
+assert.match(seoultechSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(seoultechSource, /사건별 최고 감점을 건별 누적/);
 assert.match(seoultechSource, /koreanHistoryGradePoints: SEOULTECH_HISTORY/);
 assert.match(seoultechSource, /calculationVerified: false/);
 assert.match(seoultechSource, /practicalEvaluationRequired: practical/);
@@ -1554,6 +1561,34 @@ const yonseiViolenceLevel1 = calculateRegularAdmission({
   schoolViolenceUseMostSevereOnly: true
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1] });
 assert.equal(yonseiViolenceLevel1.totalScore, yonseiViolenceBase.totalScore);
+
+const seoultechViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
+const seoultechViolenceSingle = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 },
+  schoolViolenceMultipleActionHandlingRequired: true
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1] });
+assert.equal(seoultechViolenceBase.totalScore - seoultechViolenceSingle.totalScore, 5);
+const seoultechViolenceMultiple = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 },
+  schoolViolenceMultipleActionHandlingRequired: true
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [2,8] });
+assert.equal(seoultechViolenceMultiple.calculationVerified, false);
+assert.ok(seoultechViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+
+const sejongViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
+const sejongViolenceCumulative = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:10, 2:10, 3:10, 4:20, 5:20, 6:50, 7:50, 8:100, 9:100 }
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1,3] });
+assert.equal(sejongViolenceBase.totalScore - sejongViolenceCumulative.totalScore, 20);
+const sejongArtsViolenceDisqualified = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:10, 2:10, 3:10, 4:20, 5:20 },
+  schoolViolenceDisqualificationLevels: [6,7,8,9]
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [6] });
+assert.equal(sejongArtsViolenceDisqualified.disqualified, true);
 
 const untrackedSchoolViolence = calculateRegularAdmission({ ...normFixture, schoolViolencePenaltyRequired: undefined }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(untrackedSchoolViolence.calculationVerified, false);
