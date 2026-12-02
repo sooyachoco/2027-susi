@@ -1198,7 +1198,7 @@ const ewhaSingleTenPercent = calculateRegularAdmission({
   schoolViolencePenaltyBaseScore: 1000,
   schoolViolenceDisqualificationLevels: [8,9],
   schoolViolenceMultipleActionHandlingRequired: true,
-}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1] });
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1] });
 assert.ok(Math.abs(ewhaSingleTenPercent.totalScore - (sogangResult.totalScore - 100)) < 0.000001, "이화여대 1호는 전형 만점 1,000점의 10%인 100점 감점");
 const ewhaMultipleHold = calculateRegularAdmission({
   ...sogang,
@@ -1208,7 +1208,7 @@ const ewhaMultipleHold = calculateRegularAdmission({
   schoolViolencePenaltyBaseScore: 1000,
   schoolViolenceDisqualificationLevels: [8,9],
   schoolViolenceMultipleActionHandlingRequired: true,
-}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2] });
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2] });
 assert.ok(ewhaMultipleHold.missingRules.some((rule) => rule.includes("복수 학교폭력 조치")));
 const ewhaDisqualified = calculateRegularAdmission({
   ...sogang,
@@ -1218,7 +1218,7 @@ const ewhaDisqualified = calculateRegularAdmission({
   schoolViolencePenaltyBaseScore: 1000,
   schoolViolenceDisqualificationLevels: [8,9],
   schoolViolenceMultipleActionHandlingRequired: true,
-}, { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8] });
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8] });
 assert.equal(ewhaDisqualified.disqualified, true, "이화여대 8~9호는 부적격");
 
 assert.equal(ewhaPending.calculationVerified, false);
