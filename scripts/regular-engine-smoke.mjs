@@ -278,7 +278,7 @@ const khuSeoulModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data20
 const khuSeoulStandard = khuSeoulModule.khuSeoulAdmissions2027.find((row) => row.id === "khu-seoul-ga-autonomous");
 const khuSeoulPractical = khuSeoulModule.khuSeoulAdmissions2027.find((row) => row.id === "khu-seoul-ga-composition");
 assert.ok(khuSeoulStandard && khuSeoulPractical);
-const khuSeoulBaseScore = { ...sampleScore, englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"해당 없음" };
+const khuSeoulBaseScore = { korean:134, koreanPercentile:99, math:136, mathPercentile:98, englishGrade:2, inquiry1:64, inquiry1Percentile:96, inquiry2:67, inquiry2Percentile:99, koreanHistoryGrade:5, mathType:"미적분", inquiryType:"과탐", inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음" };
 const khuSeoulBase = calculateRegularAdmission({
   ...khuSeoulStandard, inquiryConversionRequired:false, inquiryConversionPending:false,
 }, khuSeoulBaseScore);
