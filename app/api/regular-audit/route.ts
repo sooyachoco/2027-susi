@@ -220,9 +220,8 @@ export async function GET() {
   );
   const invalidSchoolViolencePenaltyRates = admissions.filter((item) =>
     item.schoolViolencePenaltyRateByLevel != null && (
-      typeof item.schoolViolencePenaltyBaseScore !== "number" ||
-      !Number.isFinite(item.schoolViolencePenaltyBaseScore) ||
-      item.schoolViolencePenaltyBaseScore <= 0 ||
+      (item.schoolViolencePenaltyBaseScore != null &&
+        (!Number.isFinite(item.schoolViolencePenaltyBaseScore) || item.schoolViolencePenaltyBaseScore <= 0)) ||
       Object.values(item.schoolViolencePenaltyRateByLevel).some((rate) =>
         typeof rate !== "number" || !Number.isFinite(rate) || rate < 0 || rate > 1,
       )
