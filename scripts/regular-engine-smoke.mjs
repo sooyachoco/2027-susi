@@ -2482,6 +2482,49 @@ assert.ok(swuData.includes("finalScoreMultiplier:top3?60:400"));
 assert.ok(swuData.includes("inquiryWeight:0"), "상위 3개 반영 전형은 탐구 가중치를 별도로 중복 반영하지 않아야 함");
 assert.ok(swuData.includes('mathChoiceBonusRate:{미적분:0.2,기하:0.2'));
 
+assert.ok(swuData.includes("schoolViolencePenaltyByLevel:{1:0,2:10,3:10,4:20,5:20,6:20}"));
+assert.ok(swuData.includes("schoolViolenceDisqualificationLevels:[7,8,9]"));
+assert.ok(swuData.includes("schoolViolenceMultipleActionHandlingRequired:true"));
+const swuModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seoulwomen.ts", import.meta.url)));
+const swuAdmissions = swuModule.seoulwomenAdmissions2027;
+const swuStandardRow = swuAdmissions.find((row) => row.id === "swu-seoul-ga-social-welfare");
+const swuMathRow = swuAdmissions.find((row) => row.id === "swu-seoul-da-math");
+assert.ok(swuStandardRow && swuMathRow);
+assert.equal(swuStandardRow.calculationVerified, true, "서울여대 일반 수능전형 계산식 검증");
+assert.equal(swuMathRow.calculationVerified, true, "서울여대 수학과 수학 가산 계산식 검증");
+const swuStandardScore = {
+  ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70,
+  englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"해당 없음",
+};
+const swuStandardResult = calculateRegularAdmission({
+  ...swuStandardRow, schoolViolencePenaltyRequired:false,
+}, swuStandardScore);
+const expectedSwuStandard = (97*0.35 + 90*0.30 + 80*0.20 + 70*0.15)*400 + 4.8;
+assert.ok(Math.abs(swuStandardResult.totalScore - expectedSwuStandard) < 0.000001, "서울여대 4개 영역 성적순 가중치 공식");
+const swuMathResult = calculateRegularAdmission({
+  ...swuMathRow, schoolViolencePenaltyRequired:false,
+}, { ...swuStandardScore, mathType:"미적분" });
+const expectedSwuMath = (97*0.35 + 96*0.30 + 90*0.20 + 70*0.15)*400 + 4.8;
+assert.ok(Math.abs(swuMathResult.totalScore - expectedSwuMath) < 0.000001, "서울여대 수학과 미적분·기하 20% 가산 공식");
+const swuSchoolViolence2 = calculateRegularAdmission(swuStandardRow, {
+  ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2],
+});
+assert.ok(Math.abs(swuSchoolViolence2.totalScore - (expectedSwuStandard - 10)) < 0.000001, "서울여대 학교폭력 2~3호 10점 감점");
+const swuSchoolViolence4 = calculateRegularAdmission(swuStandardRow, {
+  ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4],
+});
+assert.ok(Math.abs(swuSchoolViolence4.totalScore - (expectedSwuStandard - 20)) < 0.000001, "서울여대 학교폭력 4~6호 20점 감점");
+const swuSchoolViolenceDisqualified = calculateRegularAdmission(swuStandardRow, {
+  ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[7],
+});
+assert.equal(swuSchoolViolenceDisqualified.disqualified, true, "서울여대 학교폭력 7~9호 부적격");
+const swuMultipleViolence = calculateRegularAdmission(swuStandardRow, {
+  ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2,4],
+});
+assert.ok(swuMultipleViolence.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+assert.equal(swuMultipleViolence.calculationVerified, false, "서울여대 복수 학교폭력 조치 처리 기준 미확인 시 판정 보류");
+
+
 const duksungData=readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts",import.meta.url),"utf8");
 const duksungRows=[...duksungData.matchAll(/id:"duksung-seoul-[^"]+", universityId:"duksung-seoul"[^\n]*group:"([가나다])", recruitmentCount:(\d+)/g)];
 const duksungRepositorySource=readFileSync(new URL("../lib/regular/repository.ts",import.meta.url),"utf8");
