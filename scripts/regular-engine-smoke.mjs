@@ -2748,7 +2748,11 @@ const hansungData=readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts",
 const hansungRows=[...hansungData.matchAll(/key":"([^"]+)"[^}]*"group":"([가나다])"[^}]*"recruitmentCount":(\d+)/g)];
 assert.equal(hansungRows.length,18);
 assert.match(hansungData, /schoolViolencePenaltyRequired: true/);
-assert.match(hansungData, /1~3호 0점, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격/);
+assert.match(hansungData, /schoolViolencePenaltyByLevel: \{ 1:0, 2:0, 3:0, 4:100, 5:200, 6:300, 7:400 \}/);
+assert.match(hansungData, /schoolViolencePenaltyBaseScore: 1000/);
+assert.match(hansungData, /schoolViolenceDisqualificationLevels: \[8,9\]/);
+assert.match(hansungData, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(hansungData, /복수 입력 시 판정 보류/);
 assert.match(hansungData, /calculationVerified: false/);
 const hansungTotals=hansungRows.reduce((totals,row)=>{totals[row[2]]+=Number(row[3]);return totals;},{가:0,나:0,다:0});
 assert.deepEqual(hansungTotals,{가:247,나:75,다:185});
