@@ -237,7 +237,7 @@ export function recommendRegular(profile: RegularStudentProfile, admissions: Reg
     const score = Math.round(result.totalScore * 10) / 10;
     const tier = gap == null ? ("판정 보류" as const) : classifyRegularGap(gap);
     return { admission, result, score, fit, reference, gap, tier };
-  });
+  }).filter((item) => !item.result.disqualified);
 
   const rankedByGroup = new Map<AdmissionGroup, ScoredAdmission[]>();
   for (const item of scored) {
@@ -295,7 +295,7 @@ export function recommendRegularPortfolio(profile: RegularStudentProfile, admiss
     const score = Math.round(result.totalScore * 10) / 10;
     const tier = gap == null ? ("판정 보류" as const) : classifyRegularGap(gap);
     return { admission, result, score, fit, reference, gap, tier };
-  });
+  }).filter((item) => !item.result.disqualified);
 
   const byGroup = new Map<AdmissionGroup, ScoredAdmission[]>();
   for (const item of scored) {
