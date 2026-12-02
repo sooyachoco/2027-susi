@@ -160,10 +160,10 @@ export function calculateRegularAdmission(
   if (admission.mathChoiceBonusRequired) {
     const rate = score.mathType ? admission.mathChoiceBonusRate?.[score.mathType] : undefined;
     if (typeof rate !== "number") missingRules.push("수학 선택과목 가산율 규칙 미입력");
-    else { math *= 1 + rate; appliedComponents.push("수학 선택과목 표준점수 가산율"); }
+    else { math *= 1 + rate; appliedComponents.push("수학 선택과목 가산율"); }
   } else if (score.mathType && admission.mathChoiceBonusRate) {
     const rate = admission.mathChoiceBonusRate[score.mathType];
-    if (typeof rate === "number") { math *= 1 + rate; appliedComponents.push("수학 선택과목 표준점수 가산율"); }
+    if (typeof rate === "number") { math *= 1 + rate; appliedComponents.push("수학 선택과목 가산율"); }
   }
 
   let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade);
