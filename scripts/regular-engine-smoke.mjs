@@ -327,11 +327,11 @@ const ewhaRepositorySource = readFileSync(new URL("../lib/regular/repository.ts"
 assert.match(ewhaRepositorySource, /import \{ ewhaAdmissions2027 \} from "\.\/data2027-ewha"/);
 assert.match(ewhaRepositorySource, /\.\.\.ewhaAdmissions2027/);
 
-const hongikSource = readFileSync(new URL("../lib/regular/data2027-hongik.ts", import.meta.url), "utf8");
-assert.match(hongikSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.02, 3:0\.03, 4:1, 5:1 \}/);
-assert.match(hongikSource, /schoolViolenceDisqualificationLevels: \[6,7,8,9\]/);
-assert.match(hongikSource, /복수 조치사항은 각 조치사항별 개별 감점 적용/);
-assert.match(hongikSource, /HONGIK_SOURCE = "https:\/\/www\.hongik\.ac\.kr\/kr\/admission\/recruitment-regular\.do\?articleNo=155914&attachNo=94256&mode=download"/);
+const hongikViolenceSource = readFileSync(new URL("../lib/regular/data2027-hongik.ts", import.meta.url), "utf8");
+assert.match(hongikViolenceSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.02, 3:0\.03, 4:1, 5:1 \}/);
+assert.match(hongikViolenceSource, /schoolViolenceDisqualificationLevels: \[6,7,8,9\]/);
+assert.match(hongikViolenceSource, /복수 조치사항은 각 조치사항별 개별 감점 적용/);
+assert.match(hongikViolenceSource, /HONGIK_SOURCE = "https:\/\/www\.hongik\.ac\.kr\/kr\/admission\/recruitment-regular\.do\?articleNo=155914&attachNo=94256&mode=download"/);
 const konkukSource = readFileSync(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url), "utf8");
 const donggukSource = readFileSync(new URL("../lib/regular/data2027-dongguk.ts", import.meta.url), "utf8");
 const seoultechSource = readFileSync(new URL("../lib/regular/data2027-seoultech.ts", import.meta.url), "utf8");
