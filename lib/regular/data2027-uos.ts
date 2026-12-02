@@ -7,7 +7,7 @@ const UOS_ENGLISH_NATURAL = { 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 
 const UOS_ENGLISH_DESIGN = { 1: 100, 2: 97.5, 3: 90, 4: 80, 5: 63.3333, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_SPORTS = { 1: 100, 2: 96.8, 3: 89.6, 4: 80, 5: 63.2, 6: 49.6, 7: 29.6, 8: 9.6, 9: 0 } as const;
 const UOS_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 } as const;
-const UOS_SCHOOL_VIOLENCE = "학교폭력 조치사항 감점: 1~3호 1점, 4~5호 10점, 6~7호 20점, 8~9호 30점. 복수 조치 중복 감점, 최대 30점. 지원자별 조치사항 입력 전 최종 판정 보류.";
+const UOS_SCHOOL_VIOLENCE = "2027 정시 모든 전형: 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치는 중복 감점하되 최대 30점까지 적용. 사안의 중대성에 따라 입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어 해당 조치사항 입력 시 위원회 심의 확인 필요.";
 
 // 2027 서울시립대 정시 일반전형. 가·나군 수능위주와 예체능 일반전형만 수록한다.
 const UOS_ROWS = [
@@ -126,6 +126,9 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     studentRecordWeight,
     curriculumEvaluationRequired: studentRecordWeight > 0,
     schoolViolencePenaltyRequired: true,
+    schoolViolencePenaltyByLevel: { 1:1, 2:1, 3:1, 4:10, 5:10, 6:20, 7:20, 8:30, 9:30 },
+    schoolViolencePenaltyCap: 30,
+    schoolViolenceCommitteeReviewRequired: true,
     schoolViolencePenaltyNote: UOS_SCHOOL_VIOLENCE,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practicalNote,
@@ -133,7 +136,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     additionalEligibilityNote: design ? "디자인학과 2단계 면접 10점 필수. 면접 미응시 시 불합격." : sculpture ? "조각학과 2단계 면접 20점 필수. 면접 미응시 시 불합격." : undefined,
     calculationVerified: false,
     benchmarkComparable: false,
-    note: `2027 서울시립대 정시 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${typeI ? "인문계열Ⅰ 국35·수35·영15·탐15, 사탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : typeII ? "인문계열Ⅱ 국35·수25·영20·탐20." : natural ? "자연계열 국30·수40·영10·탐20, 과탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : sports ? "스포츠과학과 수능 50%+학생부20%+실기30%." : design ? "디자인학과 수능40%+실기50%+면접10%." : sculpture ? "조각학과 수능30%+실기50%+면접20%." : "음악학과 수능30%+실기60%+학생부10%."} 국어·수학 표준점수는 당해 연도 최고점 대비 비율, 인문·자연 탐구 변환표준점수는 2026년 12월 발표 예정. 영어 등급 및 한국사 감점 반영. 학교폭력·학생부·실기·면접 자료 미입력으로 최종 판정 보류.`,
+    note: `2027 서울시립대 정시 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${typeI ? "인문계열Ⅰ 국35·수35·영15·탐15, 사탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : typeII ? "인문계열Ⅱ 국35·수25·영20·탐20." : natural ? "자연계열 국30·수40·영10·탐20, 과탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : sports ? "스포츠과학과 수능 50%+학생부20%+실기30%." : design ? "디자인학과 수능40%+실기50%+면접10%." : sculpture ? "조각학과 수능30%+실기50%+면접20%." : "음악학과 수능30%+실기60%+학생부10%."} 국어·수학 표준점수는 당해 연도 최고점 대비 비율, 인문·자연 탐구 변환표준점수는 2026년 12월 발표 예정. 영어 등급 및 한국사 감점 반영. 학교폭력 조치사항 입력 및 위원회 심의 여부 확인, 학생부·실기·면접 자료 미입력으로 최종 판정 보류.`,
     sourceUrl: UOS_SOURCE,
     verifiedAt: "2026-11-25",
   };
