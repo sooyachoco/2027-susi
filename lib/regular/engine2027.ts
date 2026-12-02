@@ -398,7 +398,9 @@ export function calculateRegularAdmission(
         normalized = fixedContribution + rankedContribution
           + (config.areas.includes("english") || fixedAreaNames.includes("english") ? 0 : (englishNormalized ?? 0) * admission.englishWeight / 100)
           + (config.areas.includes("inquiry") || fixedAreaNames.includes("inquiry") ? 0 : (inquiryNormalized ?? 0) * admission.inquiryWeight / 100);
-        appliedComponents.push(`고정 영역 + 지정 영역 상위 ${config.count}개 자동 선택 반영`);
+        appliedComponents.push(fixedAreas.length
+          ? `고정 영역 + 지정 영역 상위 ${config.count}개 자동 선택 반영`
+          : `지정 영역 상위 ${config.count}개 자동 선택 반영`);
       }
     }
     if (admission.rankedAreaWeights?.length) {
