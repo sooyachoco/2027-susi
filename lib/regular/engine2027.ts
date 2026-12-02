@@ -171,7 +171,7 @@ export function calculateRegularAdmission(
     ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade)
     : undefined;
 
-  const inquiryIsUsed = admission.inquiryWeight > 0 || Boolean(admission.topAreaWeights?.areas.includes("inquiry")) ||
+  const inquiryIsUsed = admission.inquiryWeight > 0 || Boolean(admission.topAreaWeights?.areas.includes("inquiry")) || Boolean(admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "inquiry")) ||
     Boolean(admission.rankedAreaWeights?.length) || Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("inquiry")) ||
     Boolean(admission.fixedAreaRankedWeights?.fixedAreas.some((item) => item.area === "inquiry"));
   if (inquiryIsUsed) {
@@ -303,7 +303,7 @@ export function calculateRegularAdmission(
       missingRules.push("탐구 영역 기준점수 미확보");
     }
     let englishNormalized: number | undefined;
-    if (admission.englishWeight > 0 || admission.topAreaWeights?.areas.includes("english") ||
+    if (admission.englishWeight > 0 || admission.topAreaWeights?.areas.includes("english") || admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "english") ||
       Boolean(admission.rankedAreaWeights?.length) || Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("english")) ||
       Boolean(admission.fixedAreaRankedWeights?.fixedAreas.some((item) => item.area === "english"))) {
       const english = gradePoints(admission.englishGradeTable, score.englishGrade);
@@ -373,18 +373,32 @@ export function calculateRegularAdmission(
     }
     if (admission.topAreaWeights) {
       const config = admission.topAreaWeights;
-      const areaScores: number[] = [];
-      for (const area of config.areas) {
+      const fixedAreas = config.fixedAreas ?? [];
+      const areaValue = (area: "korean" | "math" | "english" | "inquiry") => {
         const value = area === "korean" ? korean : area === "math" ? math : area === "english" ? englishNormalized : inquiry;
         const max = area === "korean" ? koreanMax : area === "math" ? mathMax : area === "english" ? 1 : inquiryMax;
-        if (typeof value !== "number" || typeof max !== "number" || max <= 0) missingRules.push(`상위 ${config.count}개 영역 반영에 필요한 ${area} 기준점수 미확보`);
-        else areaScores.push(value / max);
-      }
-      if (areaScores.length === config.areas.length) {
-        normalized = [...areaScores].sort((a, b) => b - a).slice(0, config.count).reduce((sum, value) => sum + value * config.weight / 100, 0)
-          + (config.areas.includes("english") ? 0 : (englishNormalized ?? 0) * admission.englishWeight / 100)
-          + (config.areas.includes("inquiry") ? 0 : (inquiryNormalized ?? 0) * admission.inquiryWeight / 100);
-        appliedComponents.push(`지정 영역 상위 ${config.count}개 자동 선택 반영`);
+        return typeof value === "number" && typeof max === "number" && max > 0 ? value / max : undefined;
+      };
+      const areaScores = config.areas.map((area) => ({ area, value: areaValue(area) }));
+      const fixedScores = fixedAreas.map((item) => ({ ...item, value: areaValue(item.area) }));
+      const allAreas = [...config.areas, ...fixedAreas.map((item) => item.area)];
+      const validConfig = Number.isInteger(config.count) && config.count > 0 && config.count <= config.areas.length
+        && typeof config.weight === "number" && config.weight >= 0
+        && fixedAreas.every((item) => typeof item.weight === "number" && item.weight >= 0)
+        && new Set(allAreas).size === allAreas.length;
+      if (!validConfig || areaScores.some((item) => typeof item.value !== "number") || fixedScores.some((item) => typeof item.value !== "number")) {
+        missingRules.push("고정 영역 및 상위 영역 반영에 필요한 점수·가중치 확인 필요");
+      } else {
+        const rankedContribution = areaScores
+          .sort((a, b) => (b.value as number) - (a.value as number))
+          .slice(0, config.count)
+          .reduce((sum, item) => sum + (item.value as number) * config.weight / 100, 0);
+        const fixedContribution = fixedScores.reduce((sum, item) => sum + (item.value as number) * item.weight / 100, 0);
+        const fixedAreaNames = fixedAreas.map((item) => item.area);
+        normalized = fixedContribution + rankedContribution
+          + (config.areas.includes("english") || fixedAreaNames.includes("english") ? 0 : (englishNormalized ?? 0) * admission.englishWeight / 100)
+          + (config.areas.includes("inquiry") || fixedAreaNames.includes("inquiry") ? 0 : (inquiryNormalized ?? 0) * admission.inquiryWeight / 100);
+        appliedComponents.push(`고정 영역 + 지정 영역 상위 ${config.count}개 자동 선택 반영`);
       }
     }
     if (admission.rankedAreaWeights?.length) {
