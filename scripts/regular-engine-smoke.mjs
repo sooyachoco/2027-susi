@@ -516,6 +516,9 @@ assert.equal(kwangwoonRows.some((row) => /대표/.test(row.department)), false);
 assert.match(seoulExtraSource, /KWANGWOON_ENGLISH = \{ 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 \}/);
 assert.match(seoulExtraSource, /englishMaximumScore: 200/);
 assert.match(seoulExtraSource, /schoolViolencePenaltyRequired: true/);
+assert.match(seoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:3, 2:3, 3:3, 4:30, 5:30, 6:50, 7:50 \}/);
+assert.match(seoulExtraSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
+assert.match(seoulExtraSource, /복수 조치사항은 누적 감점/);
 assert.match(seoulExtraSource, /calculationVerified: false/);
 assert.equal(seoulExtraSource.includes('department:"자연·공학계열 대표"'), false);
 assert.equal(seoulExtraSource.includes('서울과학기술대학교", region:"서울", department:"자연·공학계열 대표"'), false);
@@ -1589,6 +1592,20 @@ const sejongArtsViolenceDisqualified = calculateRegularAdmission({
   schoolViolenceDisqualificationLevels: [6,7,8,9]
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [6] });
 assert.equal(sejongArtsViolenceDisqualified.disqualified, true);
+
+const kwangwoonViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
+const kwangwoonViolenceCumulative = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:3, 2:3, 3:3, 4:30, 5:30, 6:50, 7:50 },
+  schoolViolenceDisqualificationLevels: [8,9]
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1,5] });
+assert.equal(kwangwoonViolenceBase.totalScore - kwangwoonViolenceCumulative.totalScore, 33);
+const kwangwoonViolenceDisqualified = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:3, 2:3, 3:3, 4:30, 5:30, 6:50, 7:50 },
+  schoolViolenceDisqualificationLevels: [8,9]
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [8] });
+assert.equal(kwangwoonViolenceDisqualified.disqualified, true);
 
 const untrackedSchoolViolence = calculateRegularAdmission({ ...normFixture, schoolViolencePenaltyRequired: undefined }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(untrackedSchoolViolence.calculationVerified, false);
