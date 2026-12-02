@@ -1363,9 +1363,9 @@ const kookminStudentRecordHold = calculateRegularAdmission({
 assert.ok(kookminStudentRecordHold.missingRules.some((rule) => rule.includes("과목별 석차등급과 이수학점")));
 
 
-assert.deepEqual(kookminHumanitiesRow.schoolViolenceDisqualificationLevels, [8,9]);
+assert.deepEqual(Array.from(kookminHumanitiesRow.schoolViolenceDisqualificationLevels), [8,9]);
 assert.equal(kookminHumanitiesRow.schoolViolenceUseMostSevereOnly, true);
-assert.deepEqual(kookminHumanitiesRow.schoolViolencePenaltyByLevel, {1:2,2:10,3:30,4:30,5:30,6:30,7:30});
+assert.deepEqual({ ...kookminHumanitiesRow.schoolViolencePenaltyByLevel }, {1:2,2:10,3:30,4:30,5:30,6:30,7:30});
 
 assert.equal(kookminVocalRow.finalScoreMultiplier, 100, "국민대 성악·피아노·관현악·작곡 수능 최고점 100점");
 assert.equal(kookminSportsIndustryRow.finalScoreMultiplier, 400, "국민대 스포츠산업경영 수능 최고점 400점");
