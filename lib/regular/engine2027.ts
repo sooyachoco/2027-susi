@@ -35,6 +35,7 @@ export type RegularCalculation = {
   totalScore: number;
   metric: ScoreMetric;
   calculationVerified: boolean;
+  disqualified: boolean;
   missingRules: string[];
   appliedComponents: string[];
 };
@@ -125,6 +126,7 @@ export function calculateRegularAdmission(
 ): RegularCalculation {
   const missingRules: string[] = [];
   const appliedComponents: string[] = [];
+  let disqualified = false;
 
   const koreanMetric = admission.subjectMetrics?.korean ?? admission.scoreMetric;
   const mathMetric = admission.subjectMetrics?.math ?? admission.scoreMetric;
@@ -589,14 +591,22 @@ export function calculateRegularAdmission(
       const levels = score.schoolViolenceActionLevels ?? [];
       if (levels.length === 0) {
         missingRules.push("학교폭력 조치 호수(1~9호) 입력 필요");
+      } else if (levels.some((level) => admission.schoolViolenceDisqualificationLevels?.includes(level))) {
+        disqualified = true;
+        missingRules.push("학교폭력 조치사항으로 해당 전형 지원 불가");
       } else {
-        const penalties = levels.map((level) => admission.schoolViolencePenaltyByLevel?.[level as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9]);
+        const applicableLevels = admission.schoolViolenceUseMostSevereOnly
+          ? [Math.max(...levels)]
+          : levels;
+        const penalties = applicableLevels.map((level) => admission.schoolViolencePenaltyByLevel?.[level as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9]);
         if (penalties.some((penalty) => typeof penalty !== "number")) {
           missingRules.push("입력한 학교폭력 조치 호수의 대학별 감점 기준 확인 필요");
         } else {
           const penalty = penalties.reduce<number>((sum, value) => sum + (value ?? 0), 0);
           postMultiplierBonus -= penalty;
-          appliedComponents.push("학교폭력 조치 호수별 개별 감점");
+          appliedComponents.push(admission.schoolViolenceUseMostSevereOnly
+            ? "학교폭력 최중대 조치 1건 감점"
+            : "학교폭력 조치 호수별 개별 감점");
         }
       }
     }
@@ -667,6 +677,7 @@ export function calculateRegularAdmission(
     totalScore,
     metric: admission.scoreMetric,
     calculationVerified,
+    disqualified,
     missingRules,
     appliedComponents,
   };
