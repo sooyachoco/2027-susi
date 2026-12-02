@@ -435,6 +435,22 @@ export function calculateRegularAdmission(
         missingRules.push("성적순 영역 가중치 계산에 필요한 4개 영역 점수 미입력");
       }
     }
+    if (admission.inquiryWeightedAreaBonusRate != null) {
+      const fallbackType = score.inquiryType && score.inquiryType !== "혼합" ? score.inquiryType : undefined;
+      const type1 = score.inquiry1Type ?? fallbackType;
+      const type2 = score.inquiry2Type ?? fallbackType;
+      const requiredType = admission.inquiryBonusRequiresSameType;
+      if (!requiredType || type1 !== requiredType || type2 !== requiredType) {
+        if (!missingRules.some((rule) => rule.includes("탐구 영역은"))) {
+          missingRules.push("탐구 영역 가산 대상 과목 조합 확인 필요");
+        }
+      } else if (inquiryNormalized == null) {
+        missingRules.push("탐구 영역 가산점 산출에 필요한 환산점수 확인 필요");
+      } else {
+        postMultiplierBonus += inquiryNormalized * admission.inquiryWeight * admission.inquiryWeightedAreaBonusRate;
+        appliedComponents.push("탐구 영역 반영점수 비율 가산");
+      }
+    }
     baseScore = normalized;
     if (admission.koreanHistoryRequired) {
       const history = gradePoints(admission.koreanHistoryGradePoints, score.koreanHistoryGrade);
