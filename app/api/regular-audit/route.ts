@@ -218,6 +218,12 @@ export async function GET() {
     item.schoolViolencePenaltyCap != null &&
     (!Number.isFinite(item.schoolViolencePenaltyCap) || item.schoolViolencePenaltyCap < 0),
   );
+  const invalidSchoolViolencePenaltyRates = admissions.filter((item) =>
+    item.schoolViolencePenaltyRateByLevel != null &&
+    Object.values(item.schoolViolencePenaltyRateByLevel).some((rate) =>
+      typeof rate !== "number" || !Number.isFinite(rate) || rate < 0 || rate > 1,
+    ),
+  );
   const missingMethodNotes = admissions.filter((item) => !item.note?.trim());
   const placeholderDepartments = admissions.filter((item) => /대표/.test(item.department));
   // Check raw source rows, not the deduplicated recommendation repository.
@@ -362,6 +368,7 @@ export async function GET() {
       missingComparableBenchmark: missingBenchmark.length,
       untrackedSchoolViolencePolicy: untrackedSchoolViolencePolicy.length,
       invalidSchoolViolencePenaltyCaps: invalidSchoolViolencePenaltyCaps.length,
+      invalidSchoolViolencePenaltyRates: invalidSchoolViolencePenaltyRates.length,
       missingMethodNotes: missingMethodNotes.length,
       placeholderDepartments: placeholderDepartments.length,
       duplicateIds: duplicateIds.length,
@@ -391,6 +398,7 @@ export async function GET() {
       missingComparableBenchmark: summarize(missingBenchmark),
       untrackedSchoolViolencePolicy: summarize(untrackedSchoolViolencePolicy),
       invalidSchoolViolencePenaltyCaps: summarize(invalidSchoolViolencePenaltyCaps),
+      invalidSchoolViolencePenaltyRates: summarize(invalidSchoolViolencePenaltyRates),
       missingMethodNotes: summarize(missingMethodNotes),
       placeholderDepartments: summarize(placeholderDepartments),
       duplicateIds,
