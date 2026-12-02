@@ -342,7 +342,11 @@ export const khuSeoulAdmissions2027: RegularAdmission[] = KHU_SEOUL_ROWS.map((ro
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: KHU_HISTORY,
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyNote: "경희대 2027 정시 학교폭력 조치사항: 1~3호 총점(수능위주 600점·실기위주 별도 만점)의 1%, 4~5호 5%, 6~7호 20%, 8호 40% 감점, 9호 결격. 지원자 조치사항 확인 전 최종 판정 보류.",
+    schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.01, 3:0.01, 4:0.05, 5:0.05, 6:0.20, 7:0.20, 8:0.40 },
+    schoolViolencePenaltyBaseScore: practical ? 1000 : 600,
+    schoolViolenceDisqualificationLevels: [9],
+    schoolViolenceMultipleActionHandlingRequired: true,
+    schoolViolencePenaltyNote: "2027 경희대 서울 정시: 수능위주 총점 600점·실기위주 총점 1,000점 기준. 1~3호 각 1%, 4~5호 각 5%, 6~7호 각 20%, 8호 40% 감점, 9호 결격. 복수 조치사항의 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical
       ? row.key.startsWith("ga-")
