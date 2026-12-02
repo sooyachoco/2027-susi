@@ -120,7 +120,7 @@ export type RegularAdmission = {
   };
   /** Areas that must remain in the ranked subset, e.g. math when the top 3 include mandatory math. */
   rankedAreaRequired?: Array<"korean" | "math" | "english" | "inquiry">;
-  topAreaWeights?: { areas: Array<"korean" | "math" | "english" | "inquiry">; count: number; weight: number };
+  topAreaWeights?: { areas: Array<"korean" | "math" | "english" | "inquiry">; count: number; weight: number; fixedAreas?: Array<{ area: "korean" | "math" | "english" | "inquiry"; weight: number }> };
   /** Requires an applicant-specific school-violence penalty/disqualification input. */
   schoolViolencePenaltyRequired?: boolean;
   schoolViolencePenaltyByLevel?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
