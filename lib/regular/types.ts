@@ -145,6 +145,9 @@ export type RegularAdmission = {
   studentRecordWeight?: number;
   /** Uses studentRecordAverageGrade to compute an official grade-based score before weighting. */
   studentRecordScoreRequired?: boolean;
+  /** Requires university-specific student-record calculation that is not represented by the profile fields. */
+  studentRecordEvaluationRequired?: boolean;
+  studentRecordEvaluationNote?: string;
   studentRecordScoreMax?: number;
   expectedCutline?: number;
   expectedCutline95?: number;
