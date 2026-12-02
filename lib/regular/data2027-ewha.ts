@@ -220,12 +220,15 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: dual ? undefined : natural ? EWHA_HISTORY_NATURAL : EWHA_HISTORY_HUMANITIES,
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyNote: "2027 이화여대 정시 학교폭력 조치사항: 1호 전체 전형 총점 10%, 2~3호 20%, 4~5호 40%, 6~7호 60% 감점, 8~9호 부적격. 지원자별 조치사항 입력 및 비율 감점·결격 적용은 미지원이므로 최종 합격판정 보류.",
+    schoolViolencePenaltyRateByLevel: { 1:0.10, 2:0.20, 3:0.20, 4:0.40, 5:0.40, 6:0.60, 7:0.60 },
+    schoolViolenceDisqualificationLevels: [8,9],
+    schoolViolenceMultipleActionHandlingRequired: true,
+    schoolViolencePenaltyNote: "2027 이화여대 정시 전체 전형 총점 대비 감점: 1호 10%, 2~3호 각 20%, 4~5호 각 40%, 6~7호 각 60%, 8~9호 부적격. 복수 조치사항의 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: false,
     sourceUrl: EWHA_SOURCE,
     verifiedAt: "2026-12-01",
     note: nursingDual
-      ? "간호학부 29명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영. 자연계열 과탐 과목당 변환표준점수 6% 가산의 조건부 분기와 2개 산식의 개별 한국사 점수 적용은 엔진 미지원. 해당 규칙을 임의로 한쪽에 맞추지 않고 한국사표 입력을 보류함. 탐구 변환표·당해 연도 최고점 미확보 및 학교폭력 입력 미지원으로 최종 환산·판정 보류."
+      ? "간호학부 29명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영. 자연계열 과탐 과목당 변환표준점수 6% 가산의 조건부 분기와 2개 산식의 개별 한국사 점수 적용은 엔진 미지원. 해당 규칙을 임의로 한쪽에 맞추지 않고 한국사표 입력을 보류함. 탐구 변환표·당해 연도 최고점 미확보 및 학교폭력 조치사항 입력 및 복수 조치 적용기준 확인 전 최종 판정 보류."
       : dual
         ? "미래산업약학전공 20명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영. 과탐 가산점은 적용하지 않으나 한국사 등급표가 산식별로 달라 현재 엔진에서 동일 점수표로 대체하지 않고 반영을 보류함. 두 산식 모두 당해 연도 최고점과 탐구 변환표준점수표 발표 후 확정 가능하며 학교폭력 입력 미지원으로 최종 판정 보류."
         : natural
