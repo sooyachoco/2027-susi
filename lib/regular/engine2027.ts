@@ -610,6 +610,8 @@ export function calculateRegularAdmission(
       } else if (levels.some((level) => admission.schoolViolenceDisqualificationLevels?.includes(level))) {
         disqualified = true;
         missingRules.push("학교폭력 조치사항으로 해당 전형 지원 불가");
+      } else if (admission.schoolViolenceMultipleActionHandlingRequired && levels.length > 1 && !admission.schoolViolenceUseMostSevereOnly) {
+        missingRules.push("복수 학교폭력 조치의 대학별 반영 기준 확인 필요");
       } else {
         const applicableLevels = admission.schoolViolenceUseMostSevereOnly
           ? [Math.max(...levels)]
