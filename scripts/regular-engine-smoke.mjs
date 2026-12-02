@@ -1339,6 +1339,7 @@ const kookminVocalRow = kookminRowsForFormula.find((row) => row.id === "kookmin-
 const kookminSportsIndustryRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sports-industry-management-ga");
 const kookminSculptureRow = kookminRowsForFormula.find((row) => row.id === "kookmin-seoul-sculpture-na");
 assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow);
+assert.equal(kookminSportsIndustryRow.practicalEvaluationRequired, true, "국민대 스포츠산업경영은 학생부·실기 반영을 위해 최종 판정 보류");
 assert.equal(kookminVocalRow.finalScoreMultiplier, 100, "국민대 성악·피아노·관현악·작곡 수능 최고점 100점");
 assert.equal(kookminSportsIndustryRow.finalScoreMultiplier, 400, "국민대 스포츠산업경영 수능 최고점 400점");
 assert.equal(kookminSculptureRow.finalScoreMultiplier, 300, "국민대 입체미술 2단계 수능 최고점 300점");
