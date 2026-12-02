@@ -168,7 +168,10 @@ export async function GET() {
     const maxima = item.subjectMaximumScores;
     const koreanNeedsMaximum = (metrics?.korean ?? item.scoreMetric) === "표준점수";
     const mathNeedsMaximum = (metrics?.math ?? item.scoreMetric) === "표준점수";
-    const inquiryNeedsMaximum = (item.inquiryWeight > 0 || Boolean(item.rankedAreaWeights?.length)) &&
+    const inquiryRankedAreaUsed = Boolean(item.rankedAreaWeights?.length) ||
+      Boolean(item.fixedAreaRankedWeights?.rankedAreas.includes("inquiry")) ||
+      Boolean(item.fixedAreaRankedWeights?.fixedAreas.some((area) => area.area === "inquiry"));
+    const inquiryNeedsMaximum = (item.inquiryWeight > 0 || inquiryRankedAreaUsed) &&
       (item.inquiryConversionRequired || (metrics?.inquiry ?? item.scoreMetric) === "표준점수");
     return (koreanNeedsMaximum && !(maxima?.korean && maxima.korean > 0)) ||
       (mathNeedsMaximum && !(maxima?.math && maxima.math > 0)) ||
