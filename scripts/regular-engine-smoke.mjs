@@ -398,6 +398,9 @@ assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
 assert.match(sogangSource, /SOGANG_ENGLISH = \{ 1:100, 2:99\.5, 3:98\.5, 4:97, 5:95, 6:92\.5, 7:89\.5, 8:86, 9:82 \}/);
 assert.match(sogangSource, /englishWeight: 100/, "서강대 영어 등급별 가산점은 엔진에 반영되어야 함");
 assert.match(sogangSource, /inquiryConversionRequired: true/);
+assert.match(sogangSource, /schoolViolencePenaltyByLevel: \{ 1: 100 \}/);
+assert.match(sogangSource, /schoolViolenceDisqualificationLevels: \[2,3,4,5,6,7,8,9\]/);
+assert.match(sogangSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.ok(myongjiRowsMatch);
 const myongjiRows = JSON.parse(myongjiRowsMatch[1]);
 assert.equal(myongjiRows.length, 6);
@@ -1057,23 +1060,42 @@ const sogang = {
   koreanWeight: 110,
   mathWeight: 130,
   inquiryWeight: 60,
-  englishWeight: 0,
+  englishWeight: 100,
   inquiryAggregation: "sum",
   languageMathMode: "고득점 우선",
+  calculationMode: "weighted-sum-with-additive-bonuses",
   subjectScoreMultiplier: 1,
   finalScoreMultiplier: 1,
+  inquiryConversionRequired: true,
+  inquiryConversionPending: false,
   inquiryConversionTable: { "96": 64.3, "99": 67.4 },
   englishGradeTable: { 1: 100, 2: 99.5, 3: 98.5, 4: 97, 5: 95, 6: 92.5, 7: 89.5, 8: 86, 9: 82 },
+  koreanHistoryRequired: true,
   koreanHistoryGradePoints: { 1: 10, 2: 10, 3: 10, 4: 10, 5: 9.5, 6: 9, 7: 8.5, 8: 8, 9: 7.5 },
   inquiryTypeBonusRequired: false,
+  schoolViolencePenaltyRequired: false,
   studentRecordWeight: 0,
   curriculumEvaluationRequired: false,
   scienceCombinationAdjustmentRequired: false,
+  calculationVerified: true,
 };
-const sogangResult = calculateRegularAdmission(sogang, sampleScore);
-const sogangExpected = 136 * 1.3 + 134 * 1.1 + (64.3 + 67.4) * 0.6 + 99.5 + 9.5;
-assert.ok(Math.abs(sogangResult.totalScore - sogangExpected) < 0.000001);
+const sogangOfficialExampleScore = {
+  ...sampleScore, korean:128, math:135, inquiry1:64.3, inquiry2:67.4,
+  englishGrade:2, koreanHistoryGrade:3,
+};
+const sogangResult = calculateRegularAdmission(sogang, sogangOfficialExampleScore);
+assert.ok(Math.abs(sogangResult.totalScore - 504.82) < 0.000001, "서강대 2027 공식 수능 환산 예시 504.82점");
 assert.equal(sogangResult.calculationVerified, true);
+const sogangSchoolViolence = calculateRegularAdmission({
+  ...sogang, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:100},
+  schoolViolenceDisqualificationLevels:[2,3,4,5,6,7,8,9], schoolViolenceUseMostSevereOnly:true,
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1] });
+assert.ok(Math.abs(sogangSchoolViolence.totalScore - 404.82) < 0.000001, "서강대 학교폭력 1호 100점 감점");
+const sogangSchoolViolenceDisqualified = calculateRegularAdmission({
+  ...sogang, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:100},
+  schoolViolenceDisqualificationLevels:[2,3,4,5,6,7,8,9], schoolViolenceUseMostSevereOnly:true,
+}, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2] });
+assert.equal(sogangSchoolViolenceDisqualified.disqualified, true, "서강대 학교폭력 2~9호 부적격");
 
 const ewhaPending = calculateRegularAdmission({
   ...sogang,
