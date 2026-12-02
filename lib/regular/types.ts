@@ -95,6 +95,8 @@ export type RegularAdmission = {
   inquiryBonusRequiresSameType?: "사탐" | "과탐";
   /** Flat additive points applied to each inquiry subject before aggregation. */
   inquiryTypeBonusPerSubject?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
+  /** Adds a percentage of the inquiry area weighted pre-scale points as a post-scale bonus. */
+  inquiryWeightedAreaBonusRate?: number;
   /** Attendance score added after the weighted CSAT score; sorted by maxDays ascending. */
   attendanceScoreByAbsenceDays?: Array<{ maxDays: number; score: number }>;
   /** Maximum value of the official English conversion table; defaults to 100. */
