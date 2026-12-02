@@ -115,7 +115,7 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   koreanHistoryRequired: true,
   koreanHistoryGradePoints: SNU_HISTORY,
   schoolViolencePenaltyRequired: true,
-  schoolViolencePenaltyNote: "학교폭력 조치사항은 대학의 정시 최종 적용 기준과 지원자별 기재 내역 확인 필요. 세부 반영 및 조치사항 입력 전 최종 판정 보류.",
+  schoolViolencePenaltyNote: "2027 정시: 학교폭력 관련 기재사항은 정성평가하여 최종점수에 반영하고 합격자 선정 시 감점요소로 활용할 수 있음. 공식 모집요강에 호수별 정량 감점표는 없어 자동 점수화하지 않으며, 지원자별 기재 내역 확인 후 최종 판정.",
   practicalEvaluationRequired: row.practicalEvaluationRequired ?? false,
   practicalEvaluationNote: row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
   interviewEvaluationRequired: row.interviewEvaluationRequired ?? false,
