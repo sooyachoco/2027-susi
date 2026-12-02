@@ -611,6 +611,7 @@ export function calculateRegularAdmission(
       }
     }
   }
+  if (admission.studentRecordEvaluationRequired) missingRules.push(admission.studentRecordEvaluationNote ?? "대학별 학생부 교과성적 산출자료 입력 필요");
   if (admission.practicalEvaluationRequired) missingRules.push(admission.practicalEvaluationNote ?? "실기평가 점수 미입력(대학별 실기 반영비율 적용 필요)");
   if (admission.interviewEvaluationRequired) missingRules.push(admission.interviewEvaluationNote ?? "면접평가 점수 미입력(대학별 면접 반영비율 적용 필요)");
   if (admission.additionalEligibilityRequired && score.additionalEligibilityStatus !== "충족") {
