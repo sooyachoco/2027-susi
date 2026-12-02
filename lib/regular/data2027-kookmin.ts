@@ -85,6 +85,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
   const sportsIndustry = row.field === "sportsIndustry";
   const practical = design || vocal || sculpture || sportsEducation || sportsIndustry;
   const studentRecord = vocal || sculpture || row.field === "painting" || sportsEducation || sportsIndustry;
+  const interview = row.field === "design" && row.key !== "industrial-design-ga" && row.key !== "spatial-design-ga";
   const koreanWeight = futureC ? 50 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 33.3333 : sportsIndustry ? 33.3333 : natural ? 30 : 40;
   const mathWeight = futureC || design || sculpture || vocal || sportsEducation || sportsIndustry ? 0 : natural ? 40 : 30;
   const englishWeight = futureC ? 20 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 66.6667 : sportsIndustry ? 33.3333 : 10;
@@ -110,6 +111,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
     schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true,
     schoolViolencePenaltyNote:"2027 정시 수능위주전형: 1호 2점, 2호 10점, 3~7호 30점 감점, 8~9호 부적격. 복수 조치 시 가장 중한 조치만 적용.",
     ...(practical ? { practicalEvaluationRequired:true, practicalEvaluationNote:"실기/실적 평가가 포함된 모집단위. 수능 환산과 별도 실기점수 입력 전 최종 점수·합격 판정 보류." } : {}),
+    ...(interview ? { interviewEvaluationRequired:true, interviewEvaluationNote:"2단계 면접고사(사고력평가) 200점 반영. 면접 결과 미입력으로 최종 판정 보류." } : {}),
     calculationVerified:!practical && !studentRecord,
     benchmarkComparable:false,
     sourceUrl:KOOKMIN_SOURCE, verifiedAt:"2026-12-02",
