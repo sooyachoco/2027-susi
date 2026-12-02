@@ -1,4 +1,5 @@
 import type { RegularAdmission } from "./types";
+import { kookminAdmissions2027 } from "./data2027-kookmin";
 
 const CAU_SOURCE = "https://admission.cau.ac.kr/file/pdfDown.pdf?ofn=cau2027.pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2.pdf";
 const EWHA_SOURCE = "https://admission.ewha.ac.kr/admission/html/regular/guide.asp";
@@ -328,6 +329,7 @@ if (soongsilAdmissions2027.length !== 43 || soongsilAdmissions2027.reduce((sum,r
 }
 
 export const regularAdmissions2027: RegularAdmission[] = [
+  ...kookminAdmissions2027,
   ...sogangAdmissions2027,
   {
     id: "cau-seoul-ga-psychology", universityId: "cau-seoul", universityName: "중앙대학교", region: "서울",
@@ -483,17 +485,6 @@ export const regularAdmissions2027: RegularAdmission[] = [
     koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 3, 2: 3, 3: 3, 4: 3, 5: 2, 6: 2, 7: 1, 8: 1, 9: 1 },
     note: "2027 최종 정시요강 나군 자유전공학부: 국어30·수학30·영어15·탐구25, 탐구 사탐/과탐 과목별 가산 없음. 당해 연도 최고점·탐구 변환표 공개 전이라 최종 환산 보류.",
     sourceUrl: "https://admission.sookmyung.ac.kr/upload/BBS0021/20260917112125PB7VLW.PDF", verifiedAt: "2026-11-19",
-  },
-  {
-    id: "kookmin-seoul-da-humanities", universityId: "kookmin-seoul", universityName: "국민대학교", region: "서울",
-    department: "인문계열·자유전공(A)", majorGroup: "인문·어문", group: "다", scoreMetric: "표준점수",
-    koreanWeight: 40, mathWeight: 30, englishWeight: 10, inquiryWeight: 20, inquirySubjects: 2, inquiryAggregation: "sum",
-    calculationMode: "normalized-standard-sum", subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
-    finalScoreMultiplier: 1000, gradeAdjustmentsAfterFinalMultiplier: true, inquiryConversionRequired: false,
-    englishGradeTable: { 1: 100, 2: 98, 3: 95, 4: 90, 5: 85, 6: 80, 7: 75, 8: 70, 9: 0 },
-    koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -1 },
-    note: "2027 인문계·자유전공(A): 국어40·수학30·영어10·탐구20. 영어 등급별 배점, 한국사 5등급부터 감점. 국민대 산식 세부 배점·최종 환산 총점에 맞춘 공식 환산식 검증 전이므로 점수는 참고지수이며 판정 보류.",
-    sourceUrl: "https://admission.kookmin.ac.kr/onschedule/application.php", verifiedAt: "2026-11-19",
   },
   {
     id: "sejong-seoul-ga-humanities", universityId: "sejong-seoul", universityName: "세종대학교", region: "서울",
@@ -1044,17 +1035,5 @@ export const regularAdmissions2027: RegularAdmission[] = [
     note: "2027 계명대 자율전공부: 국어25·수학25·영어25·탐구2과목 평균25. 자연공학계열·자율전공부 과탐5% 가산, 한국사 가산점.",
     sourceUrl: "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2027&unvCd=0000068", verifiedAt: "2026-11-19",
   },
-  {
-    id: "kookmin-seoul-da-natural", universityId: "kookmin-seoul", universityName: "국민대학교", region: "서울",
-    department: "자연계열·자유전공(B)", majorGroup: "자연·공학", group: "다", scoreMetric: "표준점수",
-    koreanWeight: 30, mathWeight: 40, englishWeight: 10, inquiryWeight: 20, inquirySubjects: 2, inquiryAggregation: "sum",
-    calculationMode: "normalized-standard-sum", subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
-    finalScoreMultiplier: 1000, gradeAdjustmentsAfterFinalMultiplier: true, inquiryConversionRequired: false,
-    mathChoiceBonusRequired: true, mathChoiceBonusRate: { "미적분": 0.05, "기하": 0.05, "확률과통계": 0 },
-    inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { "사탐": 0, "과탐": 0.05, "직탐": 0 },
-    englishGradeTable: { 1: 100, 2: 98, 3: 95, 4: 90, 5: 85, 6: 80, 7: 75, 8: 70, 9: 0 },
-    koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -1 },
-    note: "2027 자연계·자유전공(B): 국어30·수학40·영어10·탐구20. 수학 미적분·기하 및 과탐은 각 과목별 표준점수 5% 가산. 영어 등급별 배점, 한국사 5등급부터 감점. 국민대 공식 환산식·최종 총점 단위 검증 전까지 참고지수로만 제공.",
-    sourceUrl: "https://admission.kookmin.ac.kr/onschedule/application.php", verifiedAt: "2026-11-19",
-  }
+
 ];
