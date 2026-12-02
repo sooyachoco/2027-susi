@@ -1484,7 +1484,11 @@ assert.ok(kookminDataSource.includes('mathChoiceBonusRate:{ "미적분":0.05, "�
 assert.ok(kookminDataSource.includes('inquiryTypeBonusRate:{ "사탐":0, "과탐":0.05, "직탐":0 }'));
 assert.ok(kookminDataSource.includes('schoolViolencePenaltyByLevel:{ 1:2, 2:10, 3:30, 4:30, 5:30, 6:30, 7:30 }'));
 assert.ok(kookminDataSource.includes("practicalEvaluationRequired:true"));
-assert.ok(kookminDataSource.includes("calculationVerified:false"), "국민대 공식 환산식 엔진 검증 전 최종 판정 보류");
+assert.match(kookminDataSource, /calculationVerified:!practical && !studentRecord/);
+assert.equal(kookminHumanitiesRow.calculationVerified, true, "국민대 인문계 수능 환산식 검증 완료");
+assert.equal(kookminNaturalRow.calculationVerified, true, "국민대 자연계 수능 환산식 검증 완료");
+assert.equal(kookminFutureCRow.calculationVerified, true, "국민대 미래융합전공(C) 수능 환산식 검증 완료");
+assert.equal(kookminVocalRow.calculationVerified, false, "국민대 음악학부는 실기·학생부 반영 전 판정 보류");
 const kookminMainDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
 assert.match(kookminMainDataSource, /import \{ kookminAdmissions2027 \} from "\.\/data2027-kookmin"/);
 assert.match(kookminMainDataSource, /\.\.\.kookminAdmissions2027/);
