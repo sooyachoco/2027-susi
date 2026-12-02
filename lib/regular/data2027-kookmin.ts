@@ -88,7 +88,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
   const mathWeight = futureC || design || sculpture || vocal || sportsEducation || sportsIndustry ? 0 : natural ? 40 : 30;
   const englishWeight = futureC ? 20 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 66.6667 : sportsIndustry ? 33.3333 : 10;
   const inquiryWeight = futureC ? 30 : design ? 0 : sculpture || sportsIndustry ? 33.3333 : natural || humanities ? 20 : 0;
-  const finalScoreMultiplier = futureC || humanities || natural ? 1000 : design || sculpture ? 600 : vocal ? 400 : sportsEducation || sportsIndustry ? 600 : 1000;
+  const finalScoreMultiplier = futureC || humanities || natural ? 1000 : design ? 600 : sculpture ? 300 : vocal ? 100 : sportsEducation || sportsIndustry ? 400 : 1000;
   return {
     id:`kookmin-seoul-${row.key}`, universityId:"kookmin-seoul", universityName:"국민대학교", region:"서울",
     department:row.department, majorGroup:humanities ? "인문·사회" : natural || futureC ? "자연·공학" : "예체능",
@@ -105,7 +105,8 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
     englishGradeTable:KOOKMIN_ENGLISH, koreanHistoryRequired:true, koreanHistoryGradePoints:KOOKMIN_HISTORY,
     schoolViolencePenaltyRequired:true,
     schoolViolencePenaltyByLevel:{ 1:2, 2:10, 3:30, 4:30, 5:30, 6:30, 7:30 },
-    schoolViolencePenaltyNote:"2027 정시 수능위주전형: 총점 1,000점 기준 1호 2점, 2호 10점, 3~7호 30점 감점, 8~9호 부적격. 지원자별 조치사항 입력 전 최종 판정 보류.",
+    schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true,
+    schoolViolencePenaltyNote:"2027 정시 수능위주전형: 1호 2점, 2호 10점, 3~7호 30점 감점, 8~9호 부적격. 복수 조치 시 가장 중한 조치만 적용.",
     ...(practical ? { practicalEvaluationRequired:true, practicalEvaluationNote:"실기/실적 평가가 포함된 모집단위. 수능 환산과 별도 실기점수 입력 전 최종 점수·합격 판정 보류." } : {}),
     calculationVerified:false,
     benchmarkComparable:false,
