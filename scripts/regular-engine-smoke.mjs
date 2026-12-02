@@ -29,6 +29,8 @@ assert.match(regularAuditSource, /\+ config\.count \* config\.weight/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedAreas\.length !== item\.fixedAreaRankedWeights\.rankedWeights\.length/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedWeights\.reduce/);
 assert.match(regularAuditSource, /item\.rankedAreaWeights\.reduce/);
+assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\?\.rankedAreas\.includes\("inquiry"\)/);
+assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\?\.fixedAreas\.some/);
 assert.match(regularAuditSource, /config\.areas\.includes\("english"\) \|\| fixedNames\.includes\("english"\) \? 0 : item\.englishWeight/);
 assert.match(regularAuditSource, /config\.areas\.includes\("inquiry"\) \|\| fixedNames\.includes\("inquiry"\) \? 0 : item\.inquiryWeight/);
 assert.match(engineSource, /config\.areas\.includes\("inquiry"\) \|\| fixedAreaNames\.includes\("inquiry"\) \? 0 : \(inquiryNormalized \?\? 0\) \* admission\.inquiryWeight/);
