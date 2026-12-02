@@ -321,9 +321,13 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
     inquiryTypeBonusRequired: natural,
     inquiryTypeBonusRate: bonusRate ? { "사탐":0, "과탐":bonusRate, "직탐":0 } : undefined,
     schoolViolencePenaltyRequired: true,
+    schoolViolencePenaltyByLevel: sports || creative
+      ? { 1:10, 2:10, 3:10, 4:20, 5:20 }
+      : { 1:10, 2:10, 3:10, 4:20, 5:20, 6:50, 7:50, 8:100, 9:100 },
+    schoolViolenceDisqualificationLevels: sports || creative ? [6,7,8,9] : undefined,
     schoolViolencePenaltyNote: sports || creative
-      ? "2027 정시 일반학생 예체능: 학교폭력 1~2호 10점 감점, 3호 20점 감점, 4~9호 부적격. 지원자별 조치사항 적용은 엔진 미지원으로 최종 판정 보류."
-      : "2027 정시 일반학생(자유전공·인문·자연): 학교폭력 1~3호 10점, 4~5호 20점, 6~7호 50점, 8~9호 100점 감점(총점 1,000점 기준). 지원자별 조치사항 적용은 엔진 미지원으로 최종 판정 보류.",
+      ? "2027 세종대 정시 일반학생 예체능(체육학과·창의소프트학부): 총점 1,000점 기준 1~3호 각 10점, 4~5호 각 20점 감점, 6~9호 부적격. 복수 조치사항은 누적 반영."
+      : "2027 세종대 정시 일반학생(자유전공·인문·자연): 총점 1,000점 기준 1~3호 각 10점, 4~5호 각 20점, 6~7호 각 50점, 8~9호 각 100점 감점. 복수 조치사항은 누적 반영.",
     practicalEvaluationRequired: sports,
     practicalEvaluationNote: sports ? "체육학과는 수능 50%(500점)+실기 30%+학생부 교과 20% 반영. 실기 및 학생부 점수 미입력으로 최종 환산 보류." : undefined,
     studentRecordWeight: sports ? 20 : undefined,
