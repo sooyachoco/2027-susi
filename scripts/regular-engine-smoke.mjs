@@ -269,6 +269,40 @@ assert.equal(khuSeoulRows.some((row) => row.key === "ga-autonomous" && row.recru
 assert.match(khuSeoulSource, /inquirySubjects: \(arts \? 1 : 2\) as 1 \| 2/);
 assert.match(khuSeoulSource, /inquiryConversionPending: true/);
 assert.match(khuSeoulSource, /schoolViolencePenaltyRequired: true/);
+assert.match(khuSeoulSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.01, 3:0\.01, 4:0\.05, 5:0\.05, 6:0\.20, 7:0\.20, 8:0\.40 \}/);
+assert.match(khuSeoulSource, /schoolViolencePenaltyBaseScore: practical \? 1000 : 600/);
+assert.match(khuSeoulSource, /schoolViolenceDisqualificationLevels: \[9\]/);
+assert.match(khuSeoulSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(khuSeoulSource, /복수 입력 시 판정 보류/);
+const khuSeoulModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)));
+const khuSeoulStandard = khuSeoulModule.khuSeoulAdmissions2027.find((row) => row.id === "khu-seoul-ga-autonomous");
+const khuSeoulPractical = khuSeoulModule.khuSeoulAdmissions2027.find((row) => row.id === "khu-seoul-ga-composition");
+assert.ok(khuSeoulStandard && khuSeoulPractical);
+const khuSeoulBaseScore = { ...sampleScore, englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"해당 없음" };
+const khuSeoulBase = calculateRegularAdmission({
+  ...khuSeoulStandard, inquiryConversionRequired:false, inquiryConversionPending:false,
+}, khuSeoulBaseScore);
+const khuSeoulOneAction = calculateRegularAdmission({
+  ...khuSeoulStandard, inquiryConversionRequired:false, inquiryConversionPending:false,
+}, { ...khuSeoulBaseScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1] });
+assert.ok(Math.abs(khuSeoulBase.totalScore - khuSeoulOneAction.totalScore - 6) < 0.000001,
+  "경희대 서울 수능위주 600점 만점 기준 1~3호 1% 감점은 6점");
+const khuSeoulPracticalBase = calculateRegularAdmission({
+  ...khuSeoulPractical, inquiryConversionRequired:false, inquiryConversionPending:false,
+}, khuSeoulBaseScore);
+const khuSeoulPracticalAction = calculateRegularAdmission({
+  ...khuSeoulPractical, inquiryConversionRequired:false, inquiryConversionPending:false,
+}, { ...khuSeoulBaseScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4] });
+assert.ok(Math.abs(khuSeoulPracticalBase.totalScore - khuSeoulPracticalAction.totalScore - 50) < 0.000001,
+  "경희대 서울 실기위주 1,000점 만점 기준 4~5호 5% 감점은 50점");
+const khuSeoulMultiple = calculateRegularAdmission(khuSeoulStandard, {
+  ...khuSeoulBaseScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,4],
+});
+assert.ok(khuSeoulMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+const khuSeoulDisqualified = calculateRegularAdmission(khuSeoulStandard, {
+  ...khuSeoulBaseScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[9],
+});
+assert.equal(khuSeoulDisqualified.disqualified, true, "경희대 서울 9호 결격");
 assert.match(khuSeoulSource, /calculationVerified: false/);
 const khuRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(khuRepositorySource, /\.\.\.khuInternationalAdmissions2027/);
