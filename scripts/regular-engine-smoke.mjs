@@ -2308,7 +2308,7 @@ assert.match(cauSource,/schoolViolencePenaltyRequired: true/);
 assert.match(cauSource,/schoolViolencePenaltyByLevel: \{ 1:10, 2:10, 3:10, 4:50, 5:50, 6:100, 7:100 \}/);
 assert.match(cauSource,/schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(cauSource,/schoolViolenceUseMostSevereOnly: true/);
-assert.match(cauSource,/중복 조치는 높은 호수 기준 적용/);
+assert.match(cauSource,/복수 조치는 높은 호수 기준 적용/);
 assert.match(cauSource,/calculationVerified: false/);
 assert.doesNotMatch(cauSource,/inquiryTypeBonusRequired|inquiryTypeBonusRate/, "탐구 5% 가산은 변환표준점수표 확보 전 백분위에 선적용하지 않음");
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"),/\.\.\.cauAdmissions2027/);
