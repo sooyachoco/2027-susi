@@ -1345,7 +1345,7 @@ const donggukNatural = calculateRegularAdmission({
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 },
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(donggukNatural.calculationVerified, true);
-assert.ok(donggukNatural.appliedComponents.includes("수학 선택과목 표준점수 가산율"));
+assert.ok(donggukNatural.appliedComponents.includes("수학 선택과목 가산율"));
 
 const kookminNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 30, mathWeight: 40, englishWeight: 10, inquiryWeight: 20,
@@ -2506,6 +2506,7 @@ const swuMathResult = calculateRegularAdmission({
 }, { ...swuStandardScore, mathType:"미적분" });
 const expectedSwuMath = (97*0.35 + 96*0.30 + 90*0.20 + 70*0.15)*400 + 4.8;
 assert.ok(Math.abs(swuMathResult.totalScore - expectedSwuMath) < 0.000001, "서울여대 수학과 미적분·기하 20% 가산 공식");
+assert.ok(swuMathResult.appliedComponents.includes("수학 선택과목 가산율"));
 const swuSchoolViolence2 = calculateRegularAdmission(swuStandardRow, {
   ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2],
 });
@@ -2578,7 +2579,7 @@ const samyukNaturalBonus = calculateRegularAdmission({
   rankedAreaWeights: [35,25,25,15], englishGradeTable: {1:98,2:95,3:92,4:87,5:82,6:70,7:50,8:40,9:30},
   mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.03, 기하: 0.03, 확률과통계: 0 },
 }, {...sampleScore,mathPercentile:80,mathType:"미적분",englishGrade:2});
-assert.ok(samyukNaturalBonus.appliedComponents.includes("수학 선택과목 표준점수 가산율"));
+assert.ok(samyukNaturalBonus.appliedComponents.includes("수학 선택과목 가산율"));
 const samyukPharmacy = calculateRegularAdmission({
   ...normFixture,
   scoreMetric: "백분위",
@@ -2591,7 +2592,7 @@ const samyukPharmacy = calculateRegularAdmission({
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
   inquiryBonusRequiresSameType: "과탐",
 }, {...sampleScore,mathType:"기하",inquiry1Type:"과탐",inquiry2Type:"과탐",englishGrade:2});
-assert.ok(samyukPharmacy.appliedComponents.includes("수학 선택과목 표준점수 가산율"));
+assert.ok(samyukPharmacy.appliedComponents.includes("수학 선택과목 가산율"));
 assert.ok(samyukPharmacy.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
 
 const catholicSeonguiSource = readFileSync(new URL("../lib/regular/data2027-catholic-seongui.ts", import.meta.url), "utf8");
