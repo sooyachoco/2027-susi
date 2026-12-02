@@ -2499,12 +2499,12 @@ const swuStandardScore = {
 const swuStandardResult = calculateRegularAdmission({
   ...swuStandardRow, schoolViolencePenaltyRequired:false,
 }, swuStandardScore);
-const expectedSwuStandard = (97*0.35 + 90*0.30 + 80*0.20 + 70*0.15)*400 + 4.8;
+const expectedSwuStandard = (0.97*0.35 + 0.90*0.30 + 0.80*0.20 + 0.70*0.15)*400 + 4.8;
 assert.ok(Math.abs(swuStandardResult.totalScore - expectedSwuStandard) < 0.000001, `서울여대 4개 영역 성적순 가중치 공식: expected=${expectedSwuStandard}, actual=${swuStandardResult.totalScore}, base=${swuStandardResult.baseScore}, missing=${swuStandardResult.missingRules.join("|")}`);
 const swuMathResult = calculateRegularAdmission({
   ...swuMathRow, schoolViolencePenaltyRequired:false,
 }, { ...swuStandardScore, mathType:"미적분" });
-const expectedSwuMath = (97*0.35 + 96*0.30 + 90*0.20 + 70*0.15)*400 + 4.8;
+const expectedSwuMath = (0.97*0.35 + 0.96*0.30 + 0.90*0.20 + 0.70*0.15)*400 + 4.8;
 assert.ok(Math.abs(swuMathResult.totalScore - expectedSwuMath) < 0.000001, "서울여대 수학과 미적분·기하 20% 가산 공식");
 assert.ok(swuMathResult.appliedComponents.includes("수학 선택과목 가산율"));
 const swuSchoolViolence2 = calculateRegularAdmission(swuStandardRow, {
