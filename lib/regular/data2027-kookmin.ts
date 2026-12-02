@@ -86,17 +86,17 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
   const practical = design || vocal || sculpture || sportsEducation || sportsIndustry;
   const studentRecord = vocal || sculpture || row.field === "painting" || sportsEducation || sportsIndustry;
   const interview = row.field === "design" && row.key !== "industrial-design-ga" && row.key !== "spatial-design-ga";
-  const koreanWeight = futureC ? 50 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 33.3333 : sportsIndustry ? 33.3333 : natural ? 30 : 40;
+  const koreanWeight = futureC ? 50 : design || sculpture ? 100/3 : vocal ? 50 : sportsEducation ? 100/3 : sportsIndustry ? 100/3 : natural ? 30 : 40;
   const mathWeight = futureC || design || sculpture || vocal || sportsEducation || sportsIndustry ? 0 : natural ? 40 : 30;
-  const englishWeight = futureC ? 20 : design || sculpture ? 33.3333 : vocal ? 50 : sportsEducation ? 66.6667 : sportsIndustry ? 33.3333 : 10;
-  const inquiryWeight = futureC ? 30 : design ? 0 : sculpture || sportsIndustry ? 33.3333 : natural || humanities ? 20 : 0;
+  const englishWeight = futureC ? 20 : design || sculpture ? 100/3 : vocal ? 50 : sportsEducation ? 200/3 : sportsIndustry ? 100/3 : 10;
+  const inquiryWeight = futureC ? 30 : design ? 0 : sculpture || sportsIndustry ? 100/3 : natural || humanities ? 20 : 0;
   const finalScoreMultiplier = futureC || humanities || natural ? 1000 : design ? 600 : sculpture ? 300 : vocal ? 100 : sportsEducation || sportsIndustry ? 400 : 1000;
   return {
     id:`kookmin-seoul-${row.key}`, universityId:"kookmin-seoul", universityName:"국민대학교", region:"서울",
     department:row.department, majorGroup:humanities ? "인문·사회" : natural || futureC ? "자연·공학" : "예체능",
     group:row.group, recruitmentCount:row.count, scoreMetric:"표준점수",
     koreanWeight, mathWeight, englishWeight, inquiryWeight, inquirySubjects:2, inquiryAggregation:"sum",
-    ...(design ? { topAreaWeights:{ areas:["math","inquiry"], count:1, weight:33.3333 } } : {}),
+    ...(design ? { topAreaWeights:{ areas:["math","inquiry"], count:1, weight:100/3 } } : {}),
     calculationMode:"normalized-standard-sum", subjectMaximumScores:{ korean:200, math:200, inquiry:200 },
     finalScoreMultiplier, gradeAdjustmentsAfterFinalMultiplier:true,
     inquiryConversionRequired:false,
