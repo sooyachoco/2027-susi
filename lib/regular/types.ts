@@ -126,6 +126,8 @@ export type RegularAdmission = {
   /** Requires an applicant-specific school-violence penalty/disqualification input. */
   schoolViolencePenaltyRequired?: boolean;
   schoolViolencePenaltyByLevel?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
+  /** Per-action deduction as a fraction of the final admission total (e.g. 0.01 = 1%). */
+  schoolViolencePenaltyRateByLevel?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
   /** Maximum cumulative school-violence deduction when the university specifies a per-track cap. */
   schoolViolencePenaltyCap?: number;
   schoolViolenceDisqualificationLevels?: number[];
