@@ -42,7 +42,10 @@ export async function GET() {
       (item.topAreaWeights != null &&
         (!Number.isInteger(item.topAreaWeights.count) || item.topAreaWeights.count < 1 ||
           item.topAreaWeights.count > item.topAreaWeights.areas.length ||
-          !Number.isFinite(item.topAreaWeights.weight) || item.topAreaWeights.weight < 0)) ||
+          !Number.isFinite(item.topAreaWeights.weight) || item.topAreaWeights.weight < 0 ||
+          (item.topAreaWeights.fixedAreas ?? []).some((fixed) => !Number.isFinite(fixed.weight) || fixed.weight < 0) ||
+          new Set([...item.topAreaWeights.areas, ...(item.topAreaWeights.fixedAreas ?? []).map((fixed) => fixed.area)]).size !==
+            item.topAreaWeights.areas.length + (item.topAreaWeights.fixedAreas ?? []).length)) ||
       (item.rankedAreaWeights != null &&
         (item.rankedAreaWeights.some((weight) => !Number.isFinite(weight) || weight < 0) ||
           item.rankedAreaWeights.length === 0));
@@ -52,14 +55,17 @@ export async function GET() {
     // Only percentage-based modes must total 100 across subject areas.
     const mode = item.calculationMode ?? "weighted-average";
     if (mode === "weighted-sum-with-additive-bonuses") return false;
-    // topAreaWeights replaces the ordinary area weights: only the selected
-    // top N areas receive config.weight each; English is added separately
-    // unless English itself belongs to the selectable set.
+    // topAreaWeights replaces ordinary area weights. Fixed areas and the
+    // selected top N areas receive their declared weights; English/inquiry
+    // are added separately only when they are not already represented.
     if (item.topAreaWeights) {
       const config = item.topAreaWeights;
-      const effectiveTotal = config.count * config.weight +
-        (config.areas.includes("english") ? 0 : item.englishWeight) +
-        (config.areas.includes("inquiry") ? 0 : item.inquiryWeight);
+      const fixedAreas = config.fixedAreas ?? [];
+      const fixedNames = fixedAreas.map((fixed) => fixed.area);
+      const effectiveTotal = fixedAreas.reduce((sum, fixed) => sum + fixed.weight, 0)
+        + config.count * config.weight
+        + (config.areas.includes("english") || fixedNames.includes("english") ? 0 : item.englishWeight)
+        + (config.areas.includes("inquiry") || fixedNames.includes("inquiry") ? 0 : item.inquiryWeight);
       return Number.isFinite(effectiveTotal) && Math.abs(effectiveTotal - 100) > 0.1;
     }
     const groups = [
