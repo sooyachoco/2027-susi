@@ -128,7 +128,7 @@ export type RegularAdmission = {
   schoolViolencePenaltyByLevel?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
   /** Per-action deduction as a fraction of the admission's maximum total (e.g. 0.01 = 1%). */
   schoolViolencePenaltyRateByLevel?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
-  /** Maximum final score used as the base for percentage-based school-violence deductions. */
+  /** Optional fixed maximum-score base when the guide defines a fixed total; otherwise apply the rate to the applicant's computed total. */
   schoolViolencePenaltyBaseScore?: number;
   /** Maximum cumulative school-violence deduction when the university specifies a per-track cap. */
   schoolViolencePenaltyCap?: number;
