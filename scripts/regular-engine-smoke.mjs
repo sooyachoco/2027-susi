@@ -2540,15 +2540,29 @@ assert.ok(duksungRepositorySource.includes("...duksungAdmissions2027"), "덕성�
 assert.equal(duksungRows.length,10);
 const duksungTotals=duksungRows.reduce((a,r)=>(a[r[1]]+=Number(r[2]),a),{가:0,나:0,다:0});
 assert.deepEqual(duksungTotals,{가:159,나:225,다:100});
-const duksungPharmacy=calculateRegularAdmission({
+const duksungPharmacyFixture = {
   ...normFixture,scoreMetric:"백분위",subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
   subjectMaximumScores:{korean:100,math:100,inquiry:100},koreanWeight:25,mathWeight:30,englishWeight:20,inquiryWeight:25,
-  inquirySubjects:2,inquiryAggregation:"mean",finalScoreMultiplier:1000,
+  inquirySubjects:2,inquiryAggregation:"mean",calculationMode:"normalized-standard-sum",finalScoreMultiplier:1000,
   englishGradeTable:{1:100,2:98,3:96,4:80,5:70,6:60,7:50,8:40,9:0},
-  inquiryTypeBonusRequired:true,inquiryTypeBonusRate:{사탐:0,과탐:0.2,직탐:0},inquiryBonusRequiresSameType:"과탐",schoolViolencePenaltyRequired:true,schoolViolencePenaltyNote:"덕성 학교폭력 감점 기준 미입력",
-},{...sampleScore,englishGrade:2,inquiry1Type:"과탐",inquiry2Type:"과탐"});
-assert.ok(duksungPharmacy.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
-assert.equal(duksungPharmacy.calculationVerified,false);
+  koreanHistoryRequired:true,koreanHistoryGradePoints:{1:10,2:10,3:10,4:10,5:9,6:8,7:7,8:6,9:0},
+  inquiryTypeBonusRequired:true,inquiryTypeBonusRate:{사탐:0,과탐:0,직탐:0},inquiryBonusRequiresSameType:"과탐",
+  schoolViolencePenaltyRequired:false,calculationVerified:true,
+};
+const duksungPharmacyScore={...sampleScore,koreanPercentile:90,mathPercentile:80,inquiry1Percentile:90,inquiry2Percentile:80,englishGrade:2,koreanHistoryGrade:5,inquiry1Type:"과탐",inquiry2Type:"과탐"};
+const duksungPharmacy=calculateRegularAdmission({
+  ...duksungPharmacyFixture,inquiryWeightedAreaBonusRate:0.2,
+},duksungPharmacyScore);
+const duksungPharmacyWithoutBonus=calculateRegularAdmission(duksungPharmacyFixture,duksungPharmacyScore);
+assert.ok(duksungPharmacy.appliedComponents.includes("탐구 영역 반영점수 비율 가산"));
+assert.ok(Math.abs((duksungPharmacy.totalScore-duksungPharmacyWithoutBonus.totalScore)-4.25)<0.000001,
+  "덕성여대 약학과 과탐 2과목 가산은 탐구 1단계 반영점수의 20%(백분위 평균 85일 때 4.25점)");
+assert.equal(duksungPharmacy.calculationVerified,true);
+const duksungPharmacyMixed=calculateRegularAdmission({
+  ...duksungPharmacyFixture,inquiryWeightedAreaBonusRate:0.2,
+},{...duksungPharmacyScore,inquiry2Type:"사탐"});
+assert.ok(duksungPharmacyMixed.missingRules.some((rule)=>rule.includes("과탐 2과목 응시 필수")));
+assert.match(regularAuditSource,/inquiryWeightedAreaBonusRate/);
 
 
 // 수도권 전용 추천 범위 회귀 테스트: 비수도권 대학만 주어지면 후보를 생성하지 않는다.
