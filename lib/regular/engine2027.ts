@@ -639,14 +639,15 @@ export function calculateRegularAdmission(
           if (rates.some((rate) => typeof rate !== "number" || !Number.isFinite(rate) || rate < 0 || rate > 1)) {
             missingRules.push("입력한 학교폭력 조치 호수의 대학별 비율 감점 기준 확인 필요");
           } else if (
-            typeof admission.schoolViolencePenaltyBaseScore !== "number" ||
-            !Number.isFinite(admission.schoolViolencePenaltyBaseScore) ||
-            admission.schoolViolencePenaltyBaseScore <= 0
+            admission.schoolViolencePenaltyBaseScore != null &&
+            (!Number.isFinite(admission.schoolViolencePenaltyBaseScore) || admission.schoolViolencePenaltyBaseScore <= 0)
           ) {
             missingRules.push("전형 총점 비율 감점 산출을 위한 대학별 전형 만점 확인 필요");
           } else {
             schoolViolencePenaltyRate = Math.min(1, rates.reduce<number>((sum, value) => sum + (value ?? 0), 0));
-            postMultiplierBonus -= schoolViolencePenaltyRate * admission.schoolViolencePenaltyBaseScore;
+            if (admission.schoolViolencePenaltyBaseScore != null) {
+              postMultiplierBonus -= schoolViolencePenaltyRate * admission.schoolViolencePenaltyBaseScore;
+            }
             appliedComponents.push(admission.schoolViolenceUseMostSevereOnly
               ? "학교폭력 최중대 조치 1건 비율 감점"
               : "학교폭력 조치 호수별 개별 비율 감점");
@@ -725,7 +726,9 @@ export function calculateRegularAdmission(
   if (!admission.gradeAdjustmentsAfterFinalMultiplier) bonusScore *= finalMultiplier;
   const preViolenceTotalScore = baseScore + bonusScore + postMultiplierBonus;
   const uncappedTotalScore = schoolViolencePenaltyRate > 0
-    ? Math.max(0, preViolenceTotalScore)
+    ? admission.schoolViolencePenaltyBaseScore != null
+      ? Math.max(0, preViolenceTotalScore)
+      : Math.max(0, preViolenceTotalScore * (1 - schoolViolencePenaltyRate))
     : preViolenceTotalScore;
   const totalScore = admission.finalScoreCap != null
     ? Math.min(uncappedTotalScore, admission.finalScoreCap)
