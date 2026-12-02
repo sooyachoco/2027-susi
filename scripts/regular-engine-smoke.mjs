@@ -590,6 +590,26 @@ assert.equal(
   true,
   "지원자격 충족 전형은 다른 조건에 따라 정상 후보가 될 수 있어야 한다",
 );
+
+const schoolViolenceDisqualifiedAdmission = {
+  ...syntheticAdmissions[1],
+  id:"synthetic-school-violence-disqualified",
+  universityId:"synthetic-school-violence-university",
+  universityName:"학교폭력 결격 테스트대학",
+  schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyByLevel:{1:2,2:10,3:30,4:30,5:30,6:30,7:30},
+  schoolViolenceDisqualificationLevels:[8,9],
+  schoolViolenceUseMostSevereOnly:true,
+};
+const schoolViolenceDisqualifiedRecommendations = recommendationModule.recommendRegular({
+  ...syntheticProfile, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8],
+}, [...syntheticAdmissions, schoolViolenceDisqualifiedAdmission]);
+assert.equal(
+  schoolViolenceDisqualifiedRecommendations.some((item) => item.admissionId === schoolViolenceDisqualifiedAdmission.id),
+  false,
+  "학교폭력 부적격 조치가 있는 전형은 추천 후보에서 제외되어야 한다",
+);
+
 const placeholderAdmissions = [
   ...syntheticAdmissions,
   { ...syntheticAdmissions[0], id: "synthetic-placeholder", universityId: "placeholder-university", universityName: "임시대학", department: "인문계열 대표" },
