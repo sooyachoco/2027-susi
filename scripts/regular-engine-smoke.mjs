@@ -358,6 +358,9 @@ assert.equal(konkukRows.filter((row) => row.field === "practical").reduce((sum,r
 assert.match(konkukSource, /englishMaximumScore: 200/);
 assert.match(konkukSource, /alternateWeighting: free/);
 assert.match(konkukSource, /topAreaWeights: arts/);
+assert.match(konkukSource, /schoolViolencePenaltyRateByLevel: \{ 1:0, 2:0\.02, 3:0\.03, 4:0\.20, 5:0\.30, 6:0\.50, 7:0\.50, 8:0\.50, 9:0\.50 \}/);
+assert.match(konkukSource, /schoolViolencePenaltyBaseScore: 1000/);
+assert.match(konkukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.equal(konkukSource.includes("대표"), false);
 assert.match(konkukSource, /const KONKUK_SOURCE = "https:\/\/www\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1204956\/artclView\.do"/);
 const donggukRowsMatch = donggukSource.match(/const DONGGUK_ROWS = (\[[\s\S]*?\]) as const;/);
@@ -1479,6 +1482,34 @@ const konkukB = calculateRegularAdmission({ ...normFixture, koreanWeight: 30, ma
 const konkukFree = calculateRegularAdmission({ ...normFixture, languageMathMode: "고득점 우선" }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(konkukFree.baseScore, Math.max(konkukA.baseScore, konkukB.baseScore));
 assert.equal(konkukFree.calculationVerified, true);
+
+const konkukViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
+const konkukViolenceLevel2 = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyRateByLevel: { 1:0, 2:0.02, 3:0.03, 4:0.20, 5:0.30, 6:0.50, 7:0.50, 8:0.50, 9:0.50 },
+  schoolViolencePenaltyBaseScore: 1000
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [2] });
+assert.equal(konkukViolenceBase.totalScore - konkukViolenceLevel2.totalScore, 20);
+const konkukViolenceLevel6 = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyRateByLevel: { 1:0, 2:0.02, 3:0.03, 4:0.20, 5:0.30, 6:0.50, 7:0.50, 8:0.50, 9:0.50 },
+  schoolViolencePenaltyBaseScore: 1000
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [6] });
+assert.equal(konkukViolenceBase.totalScore - konkukViolenceLevel6.totalScore, 500);
+const konkukViolenceMultiple = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyRateByLevel: { 1:0, 2:0.02, 3:0.03, 4:0.20, 5:0.30, 6:0.50, 7:0.50, 8:0.50, 9:0.50 },
+  schoolViolencePenaltyBaseScore: 1000, schoolViolenceMultipleActionHandlingRequired: true
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [2,3] });
+assert.equal(konkukViolenceMultiple.calculationVerified, false);
+assert.ok(konkukViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+const konkukViolenceLevel9 = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyRateByLevel: { 1:0, 2:0.02, 3:0.03, 4:0.20, 5:0.30, 6:0.50, 7:0.50, 8:0.50, 9:0.50 },
+  schoolViolencePenaltyBaseScore: 1000
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [9] });
+assert.equal(konkukViolenceLevel9.disqualified, false);
+assert.equal(konkukViolenceBase.totalScore - konkukViolenceLevel9.totalScore, 500);
 
 const untrackedSchoolViolence = calculateRegularAdmission({ ...normFixture, schoolViolencePenaltyRequired: undefined }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(untrackedSchoolViolence.calculationVerified, false);
