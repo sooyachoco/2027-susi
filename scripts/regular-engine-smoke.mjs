@@ -1356,6 +1356,24 @@ const soongsilNatural = calculateRegularAdmission({
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(soongsilNatural.calculationVerified, true);
 
+const kookminDataSource = readFileSync(new URL("../lib/regular/data2027-kookmin.ts", import.meta.url), "utf8");
+const kookminRowsBlock = kookminDataSource.slice(kookminDataSource.indexOf("const KOOKMIN_ROWS = ["), kookminDataSource.indexOf("] as const;", kookminDataSource.indexOf("const KOOKMIN_ROWS = [")));
+const kookminRows = [...kookminRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\\d+), field:"([^"]+)"/g)];
+assert.equal(kookminRows.length, 62, "국민대 2027 일반학생전형 모집단위 62개");
+assert.equal(kookminRows.reduce((sum,row)=>sum+Number(row[4]),0), 1175, "국민대 2027 일반학생전형 1,175명");
+assert.deepEqual(kookminRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);return totals;},{가:0,나:0,다:0}),{가:510,나:481,다:184},"국민대 2027 군별 모집인원");
+assert.ok(kookminRows.some(row=>row[2]==="인문기술융합학부 자유전공(A)" && row[4]==="120" && row[5]==="freeA"));
+assert.ok(kookminRows.some(row=>row[2]==="인문기술융합학부 미래융합전공(C)" && row[4]==="65" && row[5]==="futureC"));
+assert.ok(kookminDataSource.includes('mathChoiceBonusRate:{ "미적분":0.05, "기하":0.05, "확률과통계":0 }'));
+assert.ok(kookminDataSource.includes('inquiryTypeBonusRate:{ "사탐":0, "과탐":0.05, "직탐":0 }'));
+assert.ok(kookminDataSource.includes('schoolViolencePenaltyByLevel:{ 1:2, 2:10, 3:30, 4:30, 5:30, 6:30, 7:30 }'));
+assert.ok(kookminDataSource.includes("practicalEvaluationRequired:true"));
+assert.ok(kookminDataSource.includes("calculationVerified:false"), "국민대 공식 환산식 엔진 검증 전 최종 판정 보류");
+const kookminMainDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
+assert.match(kookminMainDataSource, /import \{ kookminAdmissions2027 \} from "\.\/data2027-kookmin"/);
+assert.match(kookminMainDataSource, /\.\.\.kookminAdmissions2027/);
+
+
 const soongsilDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
 const soongsilRowsBlock = soongsilDataSource.slice(soongsilDataSource.indexOf("const SOONGSIL_ROWS = ["), soongsilDataSource.indexOf("] as const;", soongsilDataSource.indexOf("const SOONGSIL_ROWS = [")));
 const soongsilRows = [...soongsilRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)"/g)];
