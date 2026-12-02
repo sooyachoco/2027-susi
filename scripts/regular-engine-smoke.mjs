@@ -1554,7 +1554,7 @@ const yonseiViolenceMostSevere = calculateRegularAdmission({
   schoolViolenceUseMostSevereOnly: true
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [2,7] });
 assert.equal(yonseiViolenceBase.totalScore - yonseiViolenceMostSevere.totalScore, 50);
-assert.ok(yonseiViolenceMostSevere.appliedComponents.includes("학교폭력 조치 호수별 개별 감점"));
+assert.ok(yonseiViolenceMostSevere.appliedComponents.includes("학교폭력 최중대 조치 1건 감점"));
 const yonseiViolenceLevel1 = calculateRegularAdmission({
   ...normFixture, schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 },
