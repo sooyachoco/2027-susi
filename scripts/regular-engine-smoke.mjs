@@ -1341,6 +1341,17 @@ const kookminSculptureRow = kookminRowsForFormula.find((row) => row.id === "kook
 assert.ok(kookminHumanitiesRow && kookminNaturalRow && kookminVocalRow && kookminSportsIndustryRow && kookminSculptureRow);
 assert.equal(kookminSportsIndustryRow.practicalEvaluationRequired, true, "국민대 스포츠산업경영은 학생부·실기 반영을 위해 최종 판정 보류");
 
+assert.equal(kookminHumanitiesRow.studentRecordEvaluationRequired, undefined, "국민대 인문계 수능 100% 모집단위는 학생부 교과 반영 없음");
+assert.equal(kookminNaturalRow.studentRecordEvaluationRequired, undefined, "국민대 자연계 수능 100% 모집단위는 학생부 교과 반영 없음");
+assert.equal(kookminVocalRow.studentRecordEvaluationRequired, true, "국민대 음악학부는 2단계 학생부 교과 반영");
+assert.equal(kookminSculptureRow.studentRecordEvaluationRequired, true, "국민대 입체미술은 학생부 교과 반영");
+assert.equal(kookminSportsIndustryRow.studentRecordEvaluationRequired, true, "국민대 스포츠산업경영은 학생부 교과 반영");
+const kookminStudentRecordHold = calculateRegularAdmission({
+  ...kookminVocalRow, calculationVerified:true,
+}, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
+assert.ok(kookminStudentRecordHold.missingRules.some((rule) => rule.includes("과목별 석차등급과 이수학점")));
+
+
 assert.deepEqual(kookminHumanitiesRow.schoolViolenceDisqualificationLevels, [8,9]);
 assert.equal(kookminHumanitiesRow.schoolViolenceUseMostSevereOnly, true);
 assert.deepEqual(kookminHumanitiesRow.schoolViolencePenaltyByLevel, {1:2,2:10,3:30,4:30,5:30,6:30,7:30});
