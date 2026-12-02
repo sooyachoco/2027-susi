@@ -2661,6 +2661,7 @@ assert.match(koreaRepositoryPolicySource, /getRegularTrackPolicies2027/);
 assert.match(koreaRepositoryPolicySource, /\.\.\.koreaAdmissions2027/);
 const koreaAuditRouteSource = readFileSync(new URL("../app/api/regular-audit/route.ts", import.meta.url), "utf8");
 assert.match(koreaAuditRouteSource, /specialTrackPolicies/);
+assert.match(koreaAuditRouteSource, /item\.rankedAreaWeights\.length > 4/, "성적순 영역 가중치는 최대 4개 영역까지만 허용");
 
 // 고려대 2027 특별전형 지원가능(◉) 모집단위는 공식 모집요강의 병합 셀 범위를 반영한 트랙별 ID 목록으로 관리한다.
 const koreaDataSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
