@@ -135,6 +135,8 @@ export type RegularAdmission = {
   schoolViolenceDisqualificationLevels?: number[];
   schoolViolenceUseMostSevereOnly?: boolean;
   schoolViolenceMultipleActionHandlingRequired?: boolean;
+  /** Requires manual committee review where the university reserves discretionary action beyond numeric deductions. */
+  schoolViolenceCommitteeReviewRequired?: boolean;
   /** University-specific school-violence penalty/disqualification rule shown when applicant input is unavailable. */
   schoolViolencePenaltyNote?: string;
   /** Requires the practical-exam score; CSAT-only subtotal is not the final admission score. */
