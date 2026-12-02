@@ -3035,3 +3035,9 @@ assert.match(hanyangSpecialTrackSource, /!== 61/);
 assert.match(hanyangSpecialTrackSource, /hanyang-seoul-가-architecture-five/);
 assert.match(hanyangSpecialTrackSource, /hanyang-seoul-나-information-systems/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.hanyangSpecialTrackPolicies2027/);
+
+const hansungSeoulExtraSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
+assert.match(hansungSeoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:0, 3:0, 4:100, 5:200, 6:300, 7:400 \}/);
+assert.match(hansungSeoulExtraSource, /schoolViolencePenaltyBaseScore: 1000/);
+assert.match(hansungSeoulExtraSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
+assert.match(hansungSeoulExtraSource, /복수 입력 시 판정 보류/);
