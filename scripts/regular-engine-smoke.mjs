@@ -2537,6 +2537,18 @@ assert.equal(gangseoRows.length, 6, "강서대 정시 신학과 제외 일반학
 assert.equal(new Set(gangseoRows.map((row) => row[1])).size, 6, "강서대 모집단위 ID 중복 금지");
 assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강서대 신학과 제외 정원 내 정시 일반학생 25명");
 assert.deepEqual(gangseoRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); return totals; }, { 가:0, 나:0, 다:0 }), { 가:0, 나:0, 다:25 });
+assert.match(seoulBatchSource, /schoolViolencePenaltyByLevel: GANGSEO_VIOLENCE/);
+assert.match(seoulBatchSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(seoulBatchSource, /GANGSEO_VIOLENCE = \\{ 1:0, 2:0, 3:0, 4:10, 5:10, 6:20, 7:20, 8:30, 9:40 \\}/);
+const gangseoViolenceFixture = { ...normFixture, schoolViolencePenaltyRequired: true, schoolViolencePenaltyByLevel: {1:0,2:0,3:0,4:10,5:10,6:20,7:20,8:30,9:40}, schoolViolenceMultipleActionHandlingRequired: true, calculationVerified: false };
+const gangseoViolenceBaseline = calculateRegularAdmission({...gangseoViolenceFixture,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
+for (const [level, penalty] of [[1,0],[3,0],[4,10],[5,10],[6,20],[7,20],[8,30],[9,40]]) {
+  const result = calculateRegularAdmission(gangseoViolenceFixture,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level]});
+  assert.equal(gangseoViolenceBaseline.totalScore-result.totalScore,penalty,"강서대 학교폭력 호수별 감점 검증");
+}
+const gangseoMultipleViolence = calculateRegularAdmission(gangseoViolenceFixture,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[4,6]});
+assert.ok(gangseoMultipleViolence.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+assert.equal(gangseoMultipleViolence.calculationVerified,false,"강서대 복수 학교폭력 조치 처리 기준 미확인 시 판정 보류");
 assert.match(seoulBatchSource, /간호학과 수능 80%\s*\(800점\)\s*\+\s*면접 20%/);
 assert.match(seoulBatchSource, /실용음악학과 다군 실기 80%/);
 assert.match(seoulBatchSource, /calculationVerified: false/);
