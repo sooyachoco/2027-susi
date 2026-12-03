@@ -220,7 +220,8 @@ assert.match(regularAuditSource, /inquiryConversionPending !== true/);
 const yonseiPendingSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
 const koreaPendingSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
 const skkuPendingSource = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
-for (const source of [yonseiPendingSource, koreaPendingSource, skkuPendingSource]) {
+assert.match(yonseiPendingSource, /inquiryConversionPending: !music/);
+for (const source of [koreaPendingSource, skkuPendingSource]) {
   assert.match(source, /inquiryConversionPending: true/);
 }
 assert.match(skkuPendingSource, /englishConversionPending: true/);
