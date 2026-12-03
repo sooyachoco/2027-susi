@@ -51,7 +51,7 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
     schoolViolencePenaltyNote: "2027 한성대 정시: 총점 1,000점 기준 1~3호 감점 없음, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격(사정제외). 모집요강에 복수 조치사항 처리 방식이 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: false,
     sourceUrl: HANSUNG_SOURCE,
-    verifiedAt: "2026-11-24",
+    verifiedAt: "2026-12-03",
   };
   if (row.field === "engineering") return {
     ...common, koreanWeight:25, mathWeight:35, englishWeight:20, inquiryWeight:20,
@@ -1160,7 +1160,9 @@ const dongdukAdmissions2027: RegularAdmission[] = DONGDUK_ROWS.map((row) => {
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: DONGDUK_HISTORY,
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyNote: "전 전형 총점 감점: 1~3호 각 10점, 4~5호 각 30점, 6~7호 각 100점, 8호 200점, 9호 400점. 조치사항 입력 전 최종 판정 보류.",
+    schoolViolencePenaltyByLevel: { 1:10, 2:10, 3:10, 4:30, 5:30, 6:100, 7:100, 8:200, 9:400 },
+    schoolViolenceMultipleActionHandlingRequired: true,
+    schoolViolencePenaltyNote: "2027학년도 정시모집요강 p.26 기준(전 전형): 1~3호 각 10점, 4~5호 각 30점, 6~7호 각 100점, 8호 200점, 9호 400점 감점. 복수 조치사항 처리 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: false,
     sourceUrl: DONGDUK_SOURCE,
     verifiedAt: "2026-11-24",
