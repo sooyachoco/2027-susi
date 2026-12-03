@@ -2564,7 +2564,8 @@ assert.match(seoulBatchSource, /const KNSU_ENGLISH = \{ 1:100, 2:95, 3:90, 4:85,
 assert.match(seoulBatchSource, /topAreaWeights: \{ areas:\["korean","math","english"\], count:2, weight:35 \}/);
 assert.match(seoulBatchSource, /inquiryWeight: 30/);
 assert.match(seoulBatchSource, /finalScoreMultiplier: 1000/);
-assert.match(seoulBatchSource, /수능성적우수자전형.*?1000점/s, "수능성적우수자전형의 수능 100% 반영 유지");
+assert.match(seoulBatchSource, /note: row\.csat === 100[\s\S]*?수능성적우수자전형[\s\S]*?수능 100%/,
+  "수능성적우수자전형은 수능 100% 반영으로 표시하고 판정 보류");
 assert.match(seoulBatchSource, /특수체육교육과 면접 100점/);
 assert.match(seoulBatchSource, /schoolViolencePenaltyByLevel: KNSU_VIOLENCE_PENALTY/);
 assert.match(seoulBatchSource, /schoolViolenceDisqualificationLevels: \[\.\.\.KNSU_VIOLENCE_DISQUALIFICATION\]/);
