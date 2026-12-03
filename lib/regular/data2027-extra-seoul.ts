@@ -22,7 +22,7 @@ const HANSUNG_ROWS = [
   {"key":"da-painting-western","department":"예술학부(서양화전공)","majorGroup":"예체능·미술","group":"다","recruitmentCount":6,"field":"practical"}
 ] as const;
 const HANSUNG_ENGLISH = { 1:100, 2:97, 3:94, 4:80, 5:70, 6:55, 7:40, 8:25, 9:10 } as const;
-const HANSUNG_HISTORY = { 1:1, 2:1, 3:1, 4:1, 5:0.8, 6:0.6, 7:0.4, 8:0.2, 9:0 } as const;
+const HANSUNG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:8, 6:6, 7:4, 8:2, 9:0 } as const;
 export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) => {
   const common = {
     id: `hansung-seoul-${row.key}`,
