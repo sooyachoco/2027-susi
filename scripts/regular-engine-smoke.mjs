@@ -1393,6 +1393,17 @@ assert.equal(sookmyungNatural.calculationVerified, true);
 
 
 // 2027 normalized formulas: Konkuk A/B, Dongguk math/science bonus, Kookmin subject bonuses.
+
+const normFixture = {
+  id: "normalized-fixture", universityName: "test", region: "서울", department: "test", majorGroup: "전체", group: "가",
+  scoreMetric: "표준점수", calculationMode: "normalized-standard-sum",
+  subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 }, finalScoreMultiplier: 1000,
+  koreanWeight: 40, mathWeight: 30, englishWeight: 10, inquiryWeight: 20, inquirySubjects: 2, inquiryAggregation: "sum",
+  inquiryConversionRequired: false, englishGradeTable: { 1: 100, 2: 98.5, 3: 97, 4: 95, 5: 92.5, 6: 90, 7: 85, 8: 80, 9: 75 },
+  koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -1, 6: -1.75, 7: -3, 8: -4.25, 9: -5 },
+  gradeAdjustmentsAfterFinalMultiplier: true, schoolViolencePenaltyRequired: false, calculationVerified: true,
+};
+
 const cauLegacyViolence = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:50,5:50,6:100,7:100}, schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true, schoolViolenceMultipleActionHandlingRequired:false };
 const cauLegacyViolenceBase = calculateRegularAdmission({...cauLegacyViolence,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,50],[5,50],[6,100],[7,100]]) {
@@ -1403,15 +1414,6 @@ const cauLegacyMostSevere = calculateRegularAdmission(cauLegacyViolence,{...samp
 assert.equal(cauLegacyViolenceBase.totalScore-cauLegacyMostSevere.totalScore,100,"중앙대 복수 조치는 높은 호수 1건만 반영");
 const cauLegacyDisqualified = calculateRegularAdmission(cauLegacyViolence,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[8]});
 assert.equal(cauLegacyDisqualified.disqualified,true,"중앙대 8~9호 부적격");
-const normFixture = {
-  id: "normalized-fixture", universityName: "test", region: "서울", department: "test", majorGroup: "전체", group: "가",
-  scoreMetric: "표준점수", calculationMode: "normalized-standard-sum",
-  subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 }, finalScoreMultiplier: 1000,
-  koreanWeight: 40, mathWeight: 30, englishWeight: 10, inquiryWeight: 20, inquirySubjects: 2, inquiryAggregation: "sum",
-  inquiryConversionRequired: false, englishGradeTable: { 1: 100, 2: 98.5, 3: 97, 4: 95, 5: 92.5, 6: 90, 7: 85, 8: 80, 9: 75 },
-  koreanHistoryRequired: true, koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -1, 6: -1.75, 7: -3, 8: -4.25, 9: -5 },
-  gradeAdjustmentsAfterFinalMultiplier: true, schoolViolencePenaltyRequired: false, calculationVerified: true,
-};
 
 const myongjiViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:0,2:0,3:0,4:150,5:150,6:300,7:300}, schoolViolenceDisqualificationLevels:[8,9], schoolViolenceMultipleActionHandlingRequired:true };
 const myongjiViolenceBase = calculateRegularAdmission({...myongjiViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
