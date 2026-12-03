@@ -465,6 +465,18 @@ assert.deepEqual(myongjiRows.reduce((totals, row) => {
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 150, 나: 196, 다: 82, total: 428 });
 assert.equal(myongjiRows.some((row) => /대표/.test(row.department)), false);
 assert.match(seoulExtraSource, /MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
+assert.ok(seoulExtraSource.includes("schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:150, 5:150, 6:300, 7:300 }"));
+assert.match(seoulExtraSource, /schoolViolenceDisqualificationLevels: \\[8,9\\]/);
+const myongjiViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:0,2:0,3:0,4:150,5:150,6:300,7:300}, schoolViolenceDisqualificationLevels:[8,9], schoolViolenceMultipleActionHandlingRequired:true };
+const myongjiViolenceBase = calculateRegularAdmission({...myongjiViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
+for (const [level, penalty] of [[1,0],[2,0],[3,0],[4,150],[5,150],[6,300],[7,300]]) {
+  const result = calculateRegularAdmission(myongjiViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level]});
+  assert.equal(myongjiViolenceBase.totalScore-result.totalScore,penalty,"명지대 서울캠퍼스 학교폭력 호수별 감점 검증");
+}
+const myongjiViolenceDisqualified = calculateRegularAdmission(myongjiViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[8]});
+assert.equal(myongjiViolenceDisqualified.disqualified,true,"명지대 서울캠퍼스 8~9호 결격 처리");
+const myongjiMultipleViolence = calculateRegularAdmission(myongjiViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[4,6]});
+assert.ok(myongjiMultipleViolence.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"),"명지대 복수 조치 처리 기준 미확인 시 판정 보류");
 assert.ok(dongdukRowsMatch);
 const dongdukRows = JSON.parse(dongdukRowsMatch[1]);
 assert.equal(dongdukRows.length, 7);
