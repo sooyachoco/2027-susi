@@ -642,9 +642,10 @@ function loadTsModule(path, modules = {}) {
 const regularRepositoryPath = fileURLToPath(new URL("../lib/regular/repository.ts", import.meta.url));
 const regularRepositorySource = readFileSync(regularRepositoryPath, "utf8");
 const repositoryModuleStubs = {};
-for (const match of regularRepositorySource.matchAll(/^import\\s+\\{([^}]+)\\}\\s+from\\s+"([^"]+)";/gm)) {
+for (const match of regularRepositorySource.matchAll(/^import\s+\{([^}]+)\}\s+from\s+"([^"]+)";/gm)) {
   const exportNames = match[1].split(",").map((name) => name.trim()).filter(Boolean);
-  repositoryModuleStubs[match[2]] = Object.fromEntries(exportNames.map((name) => [name, []]));
+  repositoryModuleStubs[match[2]] ??= {};
+  for (const name of exportNames) repositoryModuleStubs[match[2]][name] = [];
 }
 const repositoryFixtureRows = [
   { id:"scope-seoul", universityId:"scope-seoul", universityName:"서울 테스트대", region:"서울", department:"컴퓨터공학과", majorGroup:"자연·공학", group:"가", recruitmentCount:10 },
@@ -665,19 +666,19 @@ repositoryModuleStubs["./data2027-hanyang-special"].hanyangSpecialTrackPolicies2
 const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryModuleStubs);
 const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
-  scopedFixtureAdmissions.map((item) => item.id),
+  Array.from(scopedFixtureAdmissions, (item) => item.id),
   ["scope-seoul", "scope-gyeonggi", "scope-incheon"],
   "정시 Repository는 서울·경기·인천만 노출하고 신학·0명·중복·타지역 행을 제외해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
-assert.deepEqual(regularRepositoryModule.getRegularAdmissionSourceAudit(), {
+assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
   sourceRows: 4,
   excludedNonPositiveRecruitmentRows: 1,
   uniqueIds: 3,
   duplicateIds: [{ id: "scope-seoul", count: 2 }],
 });
 assert.deepEqual(
-  regularRepositoryModule.getRegularTrackPolicies2027().map((policy) => policy.id),
+  Array.from(regularRepositoryModule.getRegularTrackPolicies2027(), (policy) => policy.id),
   ["scope-policy-seoul"],
   "특별전형 정책도 서울·경기·인천 범위만 노출해야 함",
 );
