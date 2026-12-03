@@ -2461,12 +2461,14 @@ assert.match(snuData, /recruitmentCount: 25, additionalEligibilityRequired: fals
 
 // 2027 연세대 서울캠퍼스 정시 일반전형: 모집단위별 가군 정원·유형 검증
 const yonseiData = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
-const yonseiRowsText = yonseiData.slice(yonseiData.indexOf("const YONSEI_ROWS = ["), yonseiData.indexOf("] as const;"));
-const yonseiRows = [...yonseiRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", kind: "([^"]+)", recruitmentCount: (\d+) \}/g)];
-assert.equal(yonseiRows.length, 64);
-assert.equal(new Set(yonseiRows.map((row) => row[1])).size, 64);
-assert.equal(yonseiRows.reduce((sum, row) => sum + Number(row[5]), 0), 1373);
-assert.deepEqual(yonseiRows.reduce((totals, row) => { totals[row[4]] = (totals[row[4]] ?? 0) + Number(row[5]); return totals; }, {}), { I: 473, II: 548, II_MED: 47, III: 206, III_INT: 48, SPORT_PE: 27, SPORT_APP: 24 });
+const yonseiRowsStart = yonseiData.indexOf("const YONSEI_ROWS");
+const yonseiRowsText = yonseiData.slice(yonseiData.indexOf("[", yonseiRowsStart), yonseiData.indexOf("] as const;", yonseiRowsStart));
+const yonseiRows = [...yonseiRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", kind: "([^"]+)", (?:group: "(?:가|나|다)", )?recruitmentCount: (\d+) \}/g)];
+const yonseiGeneralRows = yonseiRows.filter((row) => row[4] !== "MUSIC");
+assert.equal(yonseiGeneralRows.length, 64);
+assert.equal(new Set(yonseiGeneralRows.map((row) => row[1])).size, 64);
+assert.equal(yonseiGeneralRows.reduce((sum, row) => sum + Number(row[5]), 0), 1373);
+assert.deepEqual(yonseiGeneralRows.reduce((totals, row) => { totals[row[4]] = (totals[row[4]] ?? 0) + Number(row[5]); return totals; }, {}), { I: 473, II: 548, II_MED: 47, III: 206, III_INT: 48, SPORT_PE: 27, SPORT_APP: 24 });
 assert.match(yonseiData, /inquiryConversionRequired: true/);
 assert.match(yonseiData, /inquiryTypeBonusRate: inquiryBonus/);
 assert.match(yonseiData, /inquiryBonusRequiresSameType: typeI \? "사탐" : typeII \? "과탐"/);
