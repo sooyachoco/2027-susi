@@ -100,7 +100,7 @@ for (const id of [
   "duksung-seoul-ga-data-science",
   "duksung-seoul-ga-ai-drug",
 ]) {
-  const row = duksungSource.split("\\n").find((line) => line.includes(`id:"${id}"`));
+  const row = duksungSource.split("\n").find((line) => line.includes(`id:"${id}"`));
   assert.ok(row, `덕성여대 정시 모집단위 누락: ${id}`);
   assert.match(row, /calculationVerified:true/, `덕성여대 수능100% 모집단위 환산식 검증 상태 누락: ${id}`);
   assert.match(row, /schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE/);
