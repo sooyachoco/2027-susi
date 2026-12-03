@@ -1804,7 +1804,7 @@ assert.ok(kookminRows.some(row=>row[2]==="인문기술융합학부 자유전공(
 assert.ok(kookminRows.some(row=>row[2]==="인문기술융합학부 미래융합전공(C)" && row[4]==="65" && row[5]==="futureC"));
 assert.ok(kookminDataSource.includes('mathChoiceBonusRate:{ "미적분":0.05, "기하":0.05, "확률과통계":0 }'));
 assert.ok(kookminDataSource.includes('inquiryTypeBonusRate:{ "사탐":0, "과탐":0.05, "직탐":0 }'));
-assert.ok(kookminDataSource.includes('schoolViolencePenaltyByLevel:{ 1:2, 2:10, 3:30, 4:30, 5:30, 6:30, 7:30 }'));
+assert.ok(kookminDataSource.includes('schoolViolencePenaltyByLevel:{ 1:2, 2:2, 3:2, 4:10, 5:10, 6:30, 7:30 }'));
 assert.ok(kookminDataSource.includes("practicalEvaluationRequired:true"));
 assert.match(kookminDataSource, /calculationVerified:!practical && !studentRecord/);
 assert.equal(kookminHumanitiesRow.calculationVerified, true, "국민대 인문계 수능 환산식 검증 완료");
