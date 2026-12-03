@@ -2539,10 +2539,10 @@ assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강
 assert.deepEqual(gangseoRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); return totals; }, { 가:0, 나:0, 다:0 }), { 가:0, 나:0, 다:25 });
 assert.match(seoulBatchSource, /schoolViolencePenaltyByLevel: GANGSEO_VIOLENCE/);
 assert.match(seoulBatchSource, /schoolViolenceMultipleActionHandlingRequired: true/);
-assert.ok(seoulBatchSource.includes("const GANGSEO_VIOLENCE = { 1:0, 2:0, 3:0, 4:10, 5:10, 6:20, 7:20, 8:30, 9:40 }"));
-const gangseoViolenceFixture = { ...normFixture, schoolViolencePenaltyRequired: true, schoolViolencePenaltyByLevel: {1:0,2:0,3:0,4:10,5:10,6:20,7:20,8:30,9:40}, schoolViolenceMultipleActionHandlingRequired: true, calculationVerified: false };
+assert.ok(seoulBatchSource.includes("const GANGSEO_VIOLENCE = { 1:0, 2:0, 3:0, 4:100, 5:100, 6:200, 7:200, 8:300, 9:400 }"));
+const gangseoViolenceFixture = { ...normFixture, schoolViolencePenaltyRequired: true, schoolViolencePenaltyByLevel: {1:0,2:0,3:0,4:100,5:100,6:200,7:200,8:300,9:400}, schoolViolenceMultipleActionHandlingRequired: true, calculationVerified: false };
 const gangseoViolenceBaseline = calculateRegularAdmission({...gangseoViolenceFixture,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
-for (const [level, penalty] of [[1,0],[3,0],[4,10],[5,10],[6,20],[7,20],[8,30],[9,40]]) {
+for (const [level, penalty] of [[1,0],[3,0],[4,100],[5,100],[6,200],[7,200],[8,300],[9,400]]) {
   const result = calculateRegularAdmission(gangseoViolenceFixture,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level]});
   assert.equal(gangseoViolenceBaseline.totalScore-result.totalScore,penalty,"강서대 학교폭력 호수별 감점 검증");
 }
