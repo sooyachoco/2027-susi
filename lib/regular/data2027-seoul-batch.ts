@@ -2,6 +2,8 @@ import type { RegularAdmission } from "./types";
 
 const KNSU_SOURCE = "https://election.knsu.ac.kr/cms/etcResourceDown.do?key=%24cms%24NIOQygqgTADFDsArArgOwOYGcCWA6ADgCYBmQA&site=%24cms%24JYBwzsQ";
 const KNSU_ENGLISH = { 1:100, 2:95, 3:90, 4:85, 5:80, 6:75, 7:70, 8:65, 9:60 } as const;
+const KNSU_VIOLENCE_PENALTY = { 1:5, 2:5, 3:10, 4:20 } as const;
+const KNSU_VIOLENCE_DISQUALIFICATION = [5,6,7,8,9] as const;
 const KNSU_ROWS = [
   { key:"general-social-physical", department:"사회체육학과", count:55, csat:65, record:10, practical:25, interview:0, field:"sports" },
   { key:"general-sports-youth", department:"스포츠청소년지도학과", count:14, csat:65, record:20, practical:15, interview:0, field:"sports" },
@@ -41,11 +43,14 @@ export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   interviewEvaluationRequired: row.interview > 0,
   interviewEvaluationNote: row.interview > 0 ? "특수체육교육과 면접 100점(10%) 반영. 면접점수 입력 전 최종점수 판정 보류." : undefined,
   schoolViolencePenaltyRequired: true,
-  schoolViolencePenaltyNote: "학교폭력 1~2호 각 5점, 3호 10점, 4호 20점 감점, 5~9호 부적격. 지원자별 조치사항 입력 및 감점 적용 전 최종 판정 보류.",
+  schoolViolencePenaltyByLevel: KNSU_VIOLENCE_PENALTY,
+  schoolViolenceDisqualificationLevels: [...KNSU_VIOLENCE_DISQUALIFICATION],
+  schoolViolenceMultipleActionHandlingRequired: true,
+  schoolViolencePenaltyNote: "학교폭력 1~2호 5점, 3호 10점, 4호 20점 감점, 5~9호 부적격. 복수 조치 처리기준 모집요강 미기재로 복수 입력 시 판정 보류.",
   calculationVerified: false,
   benchmarkComparable: false,
   sourceUrl: KNSU_SOURCE,
-  verifiedAt: "2026-11-26",
+  verifiedAt: "2026-12-03",
   note: row.csat === 100
     ? "가군 수능성적우수자전형. 수능 100% 전형이나 모집단위별 수능 영역 가중치·환산값의 완전한 엔진 검증 전 판정 보류."
     : `가군 일반학생전형. 수능 ${row.csat}% + 학생부 ${row.record}% + 실기 ${row.practical}% + 면접 ${row.interview}%. 복합 전형요소 중 수능 외 점수 미입력으로 최종 판정 보류.`,
