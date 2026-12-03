@@ -635,6 +635,52 @@ function loadTsModule(path, modules = {}) {
   vm.runInNewContext(compiledModule, moduleSandbox, { filename: path });
   return moduleSandbox.exports;
 }
+
+// Exercise the actual repository boundary with isolated source modules. This
+// guards region scope, theology exclusion, conditional zero-seat rows and
+// duplicate IDs without depending on the current size of the live dataset.
+const regularRepositoryPath = fileURLToPath(new URL("../lib/regular/repository.ts", import.meta.url));
+const regularRepositorySource = readFileSync(regularRepositoryPath, "utf8");
+const repositoryModuleStubs = {};
+for (const match of regularRepositorySource.matchAll(/^import\\s+\\{([^}]+)\\}\\s+from\\s+"([^"]+)";/gm)) {
+  const exportNames = match[1].split(",").map((name) => name.trim()).filter(Boolean);
+  repositoryModuleStubs[match[2]] = Object.fromEntries(exportNames.map((name) => [name, []]));
+}
+const repositoryFixtureRows = [
+  { id:"scope-seoul", universityId:"scope-seoul", universityName:"서울 테스트대", region:"서울", department:"컴퓨터공학과", majorGroup:"자연·공학", group:"가", recruitmentCount:10 },
+  { id:"scope-seoul", universityId:"scope-seoul", universityName:"서울 테스트대", region:"서울", department:"중복학과", majorGroup:"자연·공학", group:"나", recruitmentCount:5 },
+  { id:"scope-theology-name", universityId:"scope-theology", universityName:"서울 테스트대", region:"서울", department:"신학과", majorGroup:"인문·사회", group:"가", recruitmentCount:10 },
+  { id:"scope-theology-group", universityId:"scope-theology-2", universityName:"서울 테스트대", region:"서울", department:"일반학과", majorGroup:"신학", group:"가", recruitmentCount:10 },
+  { id:"scope-conditional", universityId:"scope-conditional", universityName:"서울 테스트대", region:"서울", department:"조건부학과", majorGroup:"인문·사회", group:"가", recruitmentCount:0 },
+  { id:"scope-gyeonggi", universityId:"scope-gyeonggi", universityName:"경기 테스트대", region:"경기", department:"경영학과", majorGroup:"경영·경제", group:"나", recruitmentCount:20 },
+  { id:"scope-incheon", universityId:"scope-incheon", universityName:"인천 테스트대", region:"인천", department:"간호학과", majorGroup:"의약·보건", group:"다", recruitmentCount:30 },
+  { id:"scope-outside", universityId:"scope-outside", universityName:"부산 테스트대", region:"부산", department:"경영학과", majorGroup:"경영·경제", group:"가", recruitmentCount:40 },
+];
+repositoryModuleStubs["./data2027"].regularAdmissions2027 = repositoryFixtureRows;
+repositoryModuleStubs["./data2027-korea"].koreaSpecialTrackPolicies2027 = [
+  { id:"scope-policy-seoul", region:"서울" },
+  { id:"scope-policy-outside", region:"부산" },
+];
+repositoryModuleStubs["./data2027-hanyang-special"].hanyangSpecialTrackPolicies2027 = [];
+const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryModuleStubs);
+const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
+assert.deepEqual(
+  scopedFixtureAdmissions.map((item) => item.id),
+  ["scope-seoul", "scope-gyeonggi", "scope-incheon"],
+  "정시 Repository는 서울·경기·인천만 노출하고 신학·0명·중복·타지역 행을 제외해야 함",
+);
+assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
+assert.deepEqual(regularRepositoryModule.getRegularAdmissionSourceAudit(), {
+  sourceRows: 4,
+  excludedNonPositiveRecruitmentRows: 1,
+  uniqueIds: 3,
+  duplicateIds: [{ id: "scope-seoul", count: 2 }],
+});
+assert.deepEqual(
+  regularRepositoryModule.getRegularTrackPolicies2027().map((policy) => policy.id),
+  ["scope-policy-seoul"],
+  "특별전형 정책도 서울·경기·인천 범위만 노출해야 함",
+);
 const strategyModule = loadTsModule(strategyPath, { "./engine2027": sandbox.exports });
 const recommendationModule = loadTsModule(recommendationPath, {
   "./engine2027": sandbox.exports,
