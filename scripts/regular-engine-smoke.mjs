@@ -640,9 +640,9 @@ function loadTsModule(path, modules = {}) {
 // guards region scope, theology exclusion, conditional zero-seat rows and
 // duplicate IDs without depending on the current size of the live dataset.
 const regularRepositoryPath = fileURLToPath(new URL("../lib/regular/repository.ts", import.meta.url));
-const regularRepositorySource = readFileSync(regularRepositoryPath, "utf8");
+const repositoryFixtureSource = readFileSync(regularRepositoryPath, "utf8");
 const repositoryModuleStubs = {};
-for (const match of regularRepositorySource.matchAll(/^import\s+\{([^}]+)\}\s+from\s+"([^"]+)";/gm)) {
+for (const match of repositoryFixtureSource.matchAll(/^import\s+\{([^}]+)\}\s+from\s+"([^"]+)";/gm)) {
   const exportNames = match[1].split(",").map((name) => name.trim()).filter(Boolean);
   repositoryModuleStubs[match[2]] ??= {};
   for (const name of exportNames) repositoryModuleStubs[match[2]][name] = [];
