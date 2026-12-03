@@ -233,7 +233,6 @@ assert.match(yonseiSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:10, 3:10, 4:
 assert.match(yonseiSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(yonseiSource, /복수 조치사항은 가장 높은 호수 1건만 적용/);
 
-const seokyeongSource = readFileSync(new URL("../lib/regular/data2027-seokyeong.ts", import.meta.url), "utf8");
 assert.match(seokyeongSource, /schoolViolencePenaltyByLevel: \{ 1: 0, 2: 0, 3: 0, 4: 50, 5: 50, 6: 50, 7: 50, 8: 50, 9: 50 \}/);
 assert.match(seokyeongSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(seokyeongSource, /schoolViolenceMultipleActionHandlingRequired: false/);
