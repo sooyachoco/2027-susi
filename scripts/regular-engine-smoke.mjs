@@ -2941,6 +2941,19 @@ const swuMathRow = swuAdmissions.find((row) => row.id === "swu-seoul-da-math");
 assert.ok(swuStandardRow && swuMathRow);
 assert.equal(swuStandardRow.calculationVerified, true, "서울여대 일반 수능전형 계산식 검증");
 assert.equal(swuMathRow.calculationVerified, true, "서울여대 수학과 수학 가산 계산식 검증");
+
+const swuTop3Row = swuAdmissions.find((row) => row.id === "swu-seoul-ga-industrial-design");
+assert.ok(swuTop3Row);
+assert.deepEqual(swuTop3Row.rankedAreaWeights, [40,40,20]);
+assert.equal(swuTop3Row.finalScoreMultiplier, 60);
+assert.equal(swuTop3Row.practicalEvaluationRequired, true);
+const swuTop3Score = calculateRegularAdmission(swuTop3Row, {
+  ...swuStandardScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70, englishGrade:2,
+});
+const expectedSwuTop3 = (0.97*0.4 + 0.90*0.4 + 0.80*0.2)*60 + 5;
+assert.ok(Math.abs(swuTop3Score.totalScore - expectedSwuTop3) < 0.000001, `서울여대 실기계열 수능 상위 3개 40·40·20 및 한국사 가산: expected=${expectedSwuTop3}, actual=${swuTop3Score.totalScore}, missing=${swuTop3Score.missingRules.join("|")}`);
+assert.equal(swuTop3Score.calculationVerified, false, "실기 점수 미입력 시 서울여대 실기계열 최종 계산 보류");
+assert.ok(swuTop3Score.missingRules.some((rule) => rule.includes("실기평가")));
 const swuStandardScore = {
   ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70,
   englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"해당 없음",
