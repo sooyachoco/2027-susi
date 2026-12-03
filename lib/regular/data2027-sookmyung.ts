@@ -2,7 +2,7 @@ import type { RegularAdmission } from "./types";
 
 const SOURCE = "https://admission.sookmyung.ac.kr/upload/BBS0021/20260901143304EF2RTS.PDF";
 const ENGLISH = { 1:100, 2:98, 3:94, 4:88, 5:80, 6:70, 7:60, 8:40, 9:20 } as const;
-const HISTORY = { 1:3, 2:3, 3:3, 4:3, 5:2, 6:2, 7:2, 8:1, 9:1 } as const;
+const HISTORY = { 1:3, 2:3, 3:3, 4:3, 5:2, 6:2, 7:1, 8:1, 9:1 } as const;
 const VIOLENCE = "학교폭력 정량감점(전형총점 1,000점 기준): 1호 1점, 2~3호 각 10점, 4호 30점, 5호 40점, 6~7호 각 50점, 8~9호 각 100점 감점. 복수 조치는 전형별 최대 100점 범위 내 중복 감점.";
 const ROWS = [
   ["ga-korean","한국어문학부","가",17,"humanities"],
