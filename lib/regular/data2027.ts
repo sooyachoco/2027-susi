@@ -36,8 +36,8 @@ const dankookAdmissions: RegularAdmission[] = DANKOOK_ROWS.map(([key, department
   sourceUrl: DANKOOK_SOURCE, verifiedAt: "2026-11-25",
 }));
 
-// 2027학년도 서강대학교 정시 수능(일반) 모집단위: 전형시행계획(2026.05.04. 수정1판) p.6, p.18, p.28
-const SOGANG_SOURCE = "https://admission.sogang.ac.kr/enter/html/counsel/noticeView.asp?idx=26982";
+// 2027학년도 서강대학교 정시 수능(일반) 모집단위: 2026.09.01. 배포 정시모집요강 및 대입정보포털 2027 전형정보 대조.
+const SOGANG_SOURCE = "https://admission.sogang.ac.kr/upload/GUIDES/202509011514258V5BHK.pdf";
 const SOGANG_ENGLISH = { 1:100, 2:99.5, 3:98.5, 4:97, 5:95, 6:92.5, 7:89.5, 8:86, 9:82 } as const;
 const SOGANG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.5, 6:9, 7:8.5, 8:8, 9:7.5 } as const;
 const SOGANG_ROWS = [
