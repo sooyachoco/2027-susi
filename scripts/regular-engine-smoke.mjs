@@ -2539,7 +2539,7 @@ assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강
 assert.deepEqual(gangseoRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); return totals; }, { 가:0, 나:0, 다:0 }), { 가:0, 나:0, 다:25 });
 assert.match(seoulBatchSource, /schoolViolencePenaltyByLevel: GANGSEO_VIOLENCE/);
 assert.match(seoulBatchSource, /schoolViolenceMultipleActionHandlingRequired: true/);
-assert.match(seoulBatchSource, /GANGSEO_VIOLENCE = \\{ 1:0, 2:0, 3:0, 4:10, 5:10, 6:20, 7:20, 8:30, 9:40 \\}/);
+assert.ok(seoulBatchSource.includes("const GANGSEO_VIOLENCE = { 1:0, 2:0, 3:0, 4:10, 5:10, 6:20, 7:20, 8:30, 9:40 }"));
 const gangseoViolenceFixture = { ...normFixture, schoolViolencePenaltyRequired: true, schoolViolencePenaltyByLevel: {1:0,2:0,3:0,4:10,5:10,6:20,7:20,8:30,9:40}, schoolViolenceMultipleActionHandlingRequired: true, calculationVerified: false };
 const gangseoViolenceBaseline = calculateRegularAdmission({...gangseoViolenceFixture,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,0],[3,0],[4,10],[5,10],[6,20],[7,20],[8,30],[9,40]]) {
