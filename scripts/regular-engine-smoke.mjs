@@ -123,21 +123,6 @@ assert.match(seokyeongSource, /koreanHistoryGradePoints: SEOKYEONG_HISTORY/);
 assert.match(seokyeongSource, /schoolViolencePenaltyRequired: true/);
 assert.match(seokyeongSource, /gradeAdjustmentsAfterFinalMultiplier: true/);
 assert.match(seokyeongSource, /calculationVerified: true/);
-const seokyeongModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seokyeong.ts", import.meta.url)));
-const seokyeongRow = seokyeongModule.seokyeongAdmissions2027.find((row) => row.id === "seokyeong-seoul-ga-free-major");
-assert.ok(seokyeongRow);
-const seokyeongScore = {
-  ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70, inquiry2Percentile:60,
-  englishGrade:2, koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음",
-};
-const seokyeongResult = calculateRegularAdmission(seokyeongRow, seokyeongScore);
-assert.ok(Math.abs(seokyeongResult.totalScore - 865) < 0.000001, `서경대 상위 2개 영역 40%+40%, 영어 20%, 한국사 +5: actual=${seokyeongResult.totalScore}, missing=${seokyeongResult.missingRules.join("|")}`);
-assert.equal(seokyeongResult.calculationVerified, true, "서경대 정시 수능우수자 환산식 검증");
-const seokyeongViolence = calculateRegularAdmission(seokyeongRow, {
-  ...seokyeongScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,5],
-});
-assert.ok(Math.abs(seokyeongViolence.totalScore - 765) < 0.000001, "서경대 학교폭력 4·5호 누적 각 50점 감점");
-assert.equal(seokyeongViolence.calculationVerified, true, "서경대 복수 학교폭력 조치 누적 감점 검증");
 const samyukSource = readFileSync(new URL("../lib/regular/data2027-samyuk.ts", import.meta.url), "utf8");
 const samyukRows = [...samyukSource.matchAll(/\{ key: "([^"]+)", department: "([^"]+)", group: "([가나다])", count: (\d+), field: "([^"]+)" \}/g)];
 assert.equal(samyukRows.length, 23);
@@ -904,6 +889,22 @@ const sampleScore = {
   inquiryType: "과탐",
   unexcusedAbsenceDays: 4,
 };
+
+const seokyeongModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seokyeong.ts", import.meta.url)));
+const seokyeongRow = seokyeongModule.seokyeongAdmissions2027.find((row) => row.id === "seokyeong-seoul-ga-free-major");
+assert.ok(seokyeongRow);
+const seokyeongScore = {
+  ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70, inquiry2Percentile:60,
+  englishGrade:2, koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음",
+};
+const seokyeongResult = calculateRegularAdmission(seokyeongRow, seokyeongScore);
+assert.ok(Math.abs(seokyeongResult.totalScore - 865) < 0.000001, `서경대 상위 2개 영역 40%+40%, 영어 20%, 한국사 +5: actual=${seokyeongResult.totalScore}, missing=${seokyeongResult.missingRules.join("|")}`);
+assert.equal(seokyeongResult.calculationVerified, true, "서경대 정시 수능우수자 환산식 검증");
+const seokyeongViolence = calculateRegularAdmission(seokyeongRow, {
+  ...seokyeongScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,5],
+});
+assert.ok(Math.abs(seokyeongViolence.totalScore - 765) < 0.000001, "서경대 학교폭력 4·5호 누적 각 50점 감점");
+assert.equal(seokyeongViolence.calculationVerified, true, "서경대 복수 학교폭력 조치 누적 감점 검증");
 
 
 const khuSeoulModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)));
