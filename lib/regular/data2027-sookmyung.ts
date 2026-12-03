@@ -97,7 +97,6 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     inquirySubjects,
     inquiryAggregation: "sum" as const,
     calculationMode: "normalized-standard-sum" as const,
-    subjectMaximumScores: { korean:200, math:200, inquiry:200 },
     finalScoreMultiplier: csatShare * 10,
     gradeAdjustmentsAfterFinalMultiplier: true,
     englishGradeTable: ENGLISH,
