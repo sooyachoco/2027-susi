@@ -466,7 +466,7 @@ assert.deepEqual(myongjiRows.reduce((totals, row) => {
 assert.equal(myongjiRows.some((row) => /대표/.test(row.department)), false);
 assert.match(seoulExtraSource, /MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
 assert.ok(seoulExtraSource.includes("schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:150, 5:150, 6:300, 7:300 }"));
-assert.match(seoulExtraSource, /schoolViolenceDisqualificationLevels: \\[8,9\\]/);
+assert.ok(seoulExtraSource.includes("schoolViolenceDisqualificationLevels: [8,9]"));
 
 assert.ok(dongdukRowsMatch);
 const dongdukRows = JSON.parse(dongdukRowsMatch[1]);
