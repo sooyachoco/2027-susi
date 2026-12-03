@@ -2877,7 +2877,7 @@ const hansungPracticalRows=[...hansungData.matchAll(/"field":"practical"/g)];
 assert.equal(hansungPracticalRows.length,2);
 assert.match(hansungData, /finalScoreMultiplier:300/);
 assert.match(hansungData, /practicalEvaluationRequired:true/);
-assert.match(hansungData, /const HANSUNG_HISTORY = \{ 1:1, 2:1, 3:1, 4:1, 5:0\.8, 6:0\.6, 7:0\.4, 8:0\.2, 9:0 \}/);
+assert.match(hansungData, /const HANSUNG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:8, 6:6, 7:4, 8:2, 9:0 \}/);
 
 
 // 서울여대 2027: 상위 3개 영역(영어 포함) 및 20% 수학 가산·누락 입력 방어
