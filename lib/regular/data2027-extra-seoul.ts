@@ -381,7 +381,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     studentRecordWeight: sports ? 30 : undefined,
     calculationVerified: false,
     sourceUrl: KWANGWOON_SOURCE,
-    verifiedAt: "2026-11-24",
+    verifiedAt: "2026-12-03",
     note: sports
       ? "스포츠융합과학과 일반학생전형: 수능40%·학생부30%·실기30%, 국어40·영어30·탐구30(수학 미반영). 탐구 변환점수, 학생부, 실기 및 학교폭력 반영까지 엔진 검증 전 최종 판정 보류."
       : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부 제외). 탐구 변환표와 가산 처리, 학교폭력 조치사항 처리 검증 전 최종 판정 보류."
@@ -1253,7 +1253,10 @@ const myongjiAdmissions2027: RegularAdmission[] = MYONGJI_ROWS.map((row) => {
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: MYONGJI_HISTORY,
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyNote: "수능 일반전형: 1~3호 감점 없음, 4~5호 각 150점, 6~7호 각 300점 감점, 8~9호 결격 처리. 조치사항 입력 전 최종 판정 보류.",
+    schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:150, 5:150, 6:300, 7:300 },
+    schoolViolenceDisqualificationLevels: [8,9],
+    schoolViolenceMultipleActionHandlingRequired: true,
+    schoolViolencePenaltyNote: "2027학년도 정시모집요강 p.47 기준(수능 일반전형): 1~3호 감점 없음, 4~5호 각 150점, 6~7호 각 300점 감점, 8~9호 결격 처리. 복수 조치사항 처리 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: false,
     sourceUrl: MYONGJI_SOURCE,
     verifiedAt: "2026-11-24",
