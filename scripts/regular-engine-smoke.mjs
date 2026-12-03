@@ -3028,6 +3028,18 @@ assert.match(sangmyungFormulaBlock, /inquirySubjects: 2/);
 assert.match(sangmyungFormulaBlock, /inquiryAggregation: "best"/);
 assert.match(sangmyungFormulaBlock, /mathChoiceBonusRequired: natural/);
 assert.match(sangmyungFormulaBlock, /inquiryTypeBonusRequired: natural/);
+assert.match(sangmyungFormulaBlock, /schoolViolencePenaltyByLevel: \\{ 1:0, 2:0, 3:0, 4:0, 5:5, 6:5, 7:5, 8:10, 9:10 \\}/);
+assert.match(sangmyungFormulaBlock, /schoolViolencePenaltyCap: 10/);
+assert.match(sangmyungFormulaBlock, /schoolViolenceMultipleActionHandlingRequired: false/);
+assert.match(sangmyungFormulaBlock, /학교폭력 조치 건수에 따라 누적 감점하되 총 감점은 최대 10점/);
+const sangmyungViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:0,2:0,3:0,4:0,5:5,6:5,7:5,8:10,9:10}, schoolViolencePenaltyCap:10, schoolViolenceMultipleActionHandlingRequired:false };
+const sangmyungViolenceBase = calculateRegularAdmission({...sangmyungViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
+for (const [level, penalty] of [[1,0],[2,0],[3,0],[4,0],[5,5],[6,5],[7,5],[8,10],[9,10]]) {
+  const result = calculateRegularAdmission(sangmyungViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level]});
+  assert.equal(sangmyungViolenceBase.totalScore-result.totalScore,penalty,"상명대 학교폭력 호수별 감점 검증");
+}
+const sangmyungViolenceCapped = calculateRegularAdmission(sangmyungViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[5,8]});
+assert.equal(sangmyungViolenceBase.totalScore-sangmyungViolenceCapped.totalScore,10,"상명대 복수 조치는 누적하되 총 감점 10점 상한 적용");
 assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-01"/);
 assert.match(seoulExtraSource, /자연계열\(애니메이션전공 포함\)은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
 
