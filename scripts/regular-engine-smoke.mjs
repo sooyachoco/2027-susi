@@ -232,6 +232,13 @@ const yonseiSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", i
 assert.match(yonseiSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 \}/);
 assert.match(yonseiSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(yonseiSource, /복수 조치사항은 가장 높은 호수 1건만 적용/);
+
+const seokyeongSource = readFileSync(new URL("../lib/regular/data2027-seokyeong.ts", import.meta.url), "utf8");
+assert.match(seokyeongSource, /schoolViolencePenaltyByLevel: \{ 1: 0, 2: 0, 3: 0, 4: 50, 5: 50, 6: 50, 7: 50, 8: 50, 9: 50 \}/);
+assert.match(seokyeongSource, /schoolViolencePenaltyBaseScore: 1000/);
+assert.match(seokyeongSource, /schoolViolenceMultipleActionHandlingRequired: false/);
+assert.match(seokyeongSource, /복수 조치사항은 건수에 따라 누적 감점/);
+
 const regularDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
 assert.match(regularDataSource, /schoolViolencePenaltyRequired: true/);
 assert.equal((regularDataSource.match(/id: "hongik-seoul-da-(?:humanities|natural)"[\s\S]*?schoolViolencePenaltyRequired: true/g) ?? []).length, 2);
