@@ -1393,6 +1393,16 @@ assert.equal(sookmyungNatural.calculationVerified, true);
 
 
 // 2027 normalized formulas: Konkuk A/B, Dongguk math/science bonus, Kookmin subject bonuses.
+const cauLegacyViolence = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:50,5:50,6:100,7:100}, schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true, schoolViolenceMultipleActionHandlingRequired:false };
+const cauLegacyViolenceBase = calculateRegularAdmission({...cauLegacyViolence,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
+for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,50],[5,50],[6,100],[7,100]]) {
+  const result = calculateRegularAdmission(cauLegacyViolence,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level]});
+  assert.equal(cauLegacyViolenceBase.totalScore-result.totalScore,penalty,"중앙대 구형 데이터 호수별 감점 기준 일치");
+}
+const cauLegacyMostSevere = calculateRegularAdmission(cauLegacyViolence,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[1,6]});
+assert.equal(cauLegacyViolenceBase.totalScore-cauLegacyMostSevere.totalScore,100,"중앙대 복수 조치는 높은 호수 1건만 반영");
+const cauLegacyDisqualified = calculateRegularAdmission(cauLegacyViolence,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[8]});
+assert.equal(cauLegacyDisqualified.disqualified,true,"중앙대 8~9호 부적격");
 const normFixture = {
   id: "normalized-fixture", universityName: "test", region: "서울", department: "test", majorGroup: "전체", group: "가",
   scoreMetric: "표준점수", calculationMode: "normalized-standard-sum",
