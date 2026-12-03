@@ -475,6 +475,15 @@ assert.deepEqual(dongdukRows.reduce((totals, row) => {
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 160, 나: 168, 다: 0, total: 328 });
 assert.equal(dongdukRows.find((row) => row.field === "pharmacy").recruitmentCount, 20);
 assert.match(seoulExtraSource, /DONGDUK_ENGLISH = \{ 1:100, 2:99, 3:96, 4:85, 5:70, 6:55, 7:40, 8:20, 9:0 \}/);
+assert.ok(seoulExtraSource.includes("schoolViolencePenaltyByLevel: { 1:10, 2:10, 3:10, 4:30, 5:30, 6:100, 7:100, 8:200, 9:400 }"));
+const dongdukViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:30,5:30,6:100,7:100,8:200,9:400}, schoolViolenceMultipleActionHandlingRequired:true };
+const dongdukViolenceBase = calculateRegularAdmission({...dongdukViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
+for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,30],[5,30],[6,100],[7,100],[8,200],[9,400]]) {
+  const result = calculateRegularAdmission(dongdukViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level]});
+  assert.equal(dongdukViolenceBase.totalScore-result.totalScore,penalty,"동덕여대 학교폭력 호수별 감점 검증");
+}
+const dongdukMultipleViolence = calculateRegularAdmission(dongdukViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[1,4]});
+assert.ok(dongdukMultipleViolence.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"),"동덕여대 복수 조치 처리 기준 미확인 시 판정 보류");
 assert.ok(sungshinRowsMatch);
 const sungshinRows = JSON.parse(sungshinRowsMatch[1]);
 assert.equal(sungshinRows.length, 51);
