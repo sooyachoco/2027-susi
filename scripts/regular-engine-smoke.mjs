@@ -473,7 +473,15 @@ const seoultechTotals = seoultechRows.reduce((totals, row) => {
 assert.deepEqual(seoultechTotals, { 가: 304, 나: 277, 다: 61, practical: 126 });
 assert.equal(seoultechRows.filter((row) => row[3] === "natural").reduce((sum, row) => sum + Number(row[2]), 0), 565, "서울과기대 자연계열 모집인원 교차검증");
 assert.match(seoultechSource, /koreanHistoryRequired: true/);
-assert.match(seoultechSource, /0\.07/);
+assert.ok(seoultechSource.includes('if (type === "humanities") return [30,25,20,25] as const;'), "서울과기대 인문계열 반영비율");
+assert.ok(seoultechSource.includes('if (type === "tech") return [25,30,20,25] as const;'), "서울과기대 기술경영계열 반영비율");
+assert.ok(seoultechSource.includes('if (type === "industrialDesign") return [30,25,25,20] as const;'), "서울과기대 산업디자인 반영비율");
+assert.ok(seoultechSource.includes('if (type === "sports") return [30,20,25,25] as const;'), "서울과기대 스포츠계열 반영비율");
+assert.ok(seoultechSource.includes('if (type === "arts" || type === "artsPractical") return [40,0,25,35] as const;'), "서울과기대 미술계열 반영비율");
+assert.ok(seoultechSource.includes('if (type === "sportsPractical") return [30,20,25,25] as const;'), "서울과기대 스포츠 실기계열 반영비율");
+assert.ok(seoultechSource.includes('return [20,35,20,25] as const;'), "서울과기대 자연계열 기본 반영비율");
+assert.match(seoultechSource, /inquiryTypeBonusRequired: type === "natural"/);
+assert.match(seoultechSource, /inquiryTypeBonusRate: type === "natural" \? \{ 사탐: 0, 과탐: 0\.07, 직탐: 0 \} : undefined/);
 const seoulExtraSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
 const sangmyungRowsMatch = seoulExtraSource.match(/const SANGMYUNG_ROWS = (\[[\s\S]*?\]) as const;/);
 const sungshinRowsMatch = seoulExtraSource.match(/const SUNGSHIN_ROWS = (\[[\s\S]*?\]) as const;/);
