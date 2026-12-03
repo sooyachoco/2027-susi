@@ -74,7 +74,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     : field === "composition" ? { koreanWeight:60, mathWeight:0, englishWeight:40, inquiryWeight:0 }
     : { koreanWeight:60, mathWeight:0, englishWeight:40, inquiryWeight:0 };
   const csatShare = field === "sports" ? 60 : field === "design" ? 60 : field === "painting" ? 30 : field === "music" ? 20 : field === "composition" ? 40 : field === "dance" ? 30 : 100;
-  const inquirySubjects = field === "sports" || field === "design" ? 1 : 2;
+  const inquirySubjects = 2;
   const inquiryTypeBonusRate = humanities ? { 사탐:0.03, 과탐:0, 직탐:0 }
     : natural ? { 사탐:0, 과탐:0.03, 직탐:0 } : undefined;
   const majorGroup = ["sports"].includes(field) ? "예체능·체육"
@@ -95,7 +95,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     subjectMetrics: { korean:"표준점수" as const, math:"표준점수" as const, inquiry:"백분위" as const },
     ...weights,
     inquirySubjects,
-    inquiryAggregation: "sum" as const,
+    inquiryAggregation: field === "sports" || field === "design" ? "best" as const : "sum" as const,
     calculationMode: "normalized-standard-sum" as const,
     finalScoreMultiplier: csatShare * 10,
     gradeAdjustmentsAfterFinalMultiplier: true,
