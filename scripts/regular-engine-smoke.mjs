@@ -1664,7 +1664,7 @@ assert.ok(kookminStudentRecordHold.missingRules.some((rule) => rule.includes("�
 
 assert.deepEqual(Array.from(kookminHumanitiesRow.schoolViolenceDisqualificationLevels), [8,9]);
 assert.equal(kookminHumanitiesRow.schoolViolenceUseMostSevereOnly, true);
-assert.deepEqual({ ...kookminHumanitiesRow.schoolViolencePenaltyByLevel }, {1:2,2:10,3:30,4:30,5:30,6:30,7:30});
+assert.deepEqual({ ...kookminHumanitiesRow.schoolViolencePenaltyByLevel }, {1:2,2:2,3:2,4:10,5:10,6:30,7:30});
 
 assert.equal(kookminVocalRow.finalScoreMultiplier, 100, "국민대 성악·피아노·관현악·작곡 수능 최고점 100점");
 assert.equal(kookminSportsIndustryRow.finalScoreMultiplier, 400, "국민대 스포츠산업경영 수능 최고점 400점");
@@ -1734,6 +1734,12 @@ const kookminViolenceMostSevere = calculateRegularAdmission({
   schoolViolenceDisqualificationLevels:[8,9], schoolViolenceUseMostSevereOnly:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2,3] });
 assert.ok(Math.abs(kookminViolenceMostSevere.totalScore - (kookminViolenceBase.totalScore - 30)) < 0.000001, "국민대 복수 학교폭력 조치는 가장 중한 1건만 감점");
+for (const [level, penalty] of [[1,2],[2,2],[3,2],[4,10],[5,10],[6,30],[7,30]]) {
+  const result = calculateRegularAdmission({...kookminHumanitiesRow,calculationVerified:true,schoolViolencePenaltyRequired:true},{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level]});
+  assert.ok(Math.abs(kookminViolenceBase.totalScore-result.totalScore-penalty)<0.000001,`국민대 학교폭력 ${level}호 감점 ${penalty}점`);
+}
+const kookminViolenceMultiple = calculateRegularAdmission({...kookminHumanitiesRow,calculationVerified:true,schoolViolencePenaltyRequired:true},{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[2,5]});
+assert.ok(Math.abs(kookminViolenceBase.totalScore-kookminViolenceMultiple.totalScore-10)<0.000001,"국민대 복수 학교폭력 조치는 최중대 조치 5호 10점만 반영");
 const kookminViolenceDisqualified = calculateRegularAdmission({
   ...kookminHumanitiesRow, calculationVerified:true, schoolViolencePenaltyRequired:true,
   schoolViolencePenaltyByLevel:{1:2,2:10,3:30,4:30,5:30,6:30,7:30},
