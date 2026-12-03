@@ -70,6 +70,11 @@ const YONSEI_ROWS = [
   { id: "ise", department: "융합과학공학부(ISE)", majorGroup: "국제", kind: "III_INT", recruitmentCount: 20 },
   { id: "physical-education", department: "체육교육학과", majorGroup: "체능", kind: "SPORT_PE", recruitmentCount: 27 },
   { id: "sports-industry", department: "스포츠응용산업학과", majorGroup: "체능", kind: "SPORT_APP", recruitmentCount: 24 },
+  { id: "church-music", department: "교회음악과", majorGroup: "예체능·음악", kind: "MUSIC", group: "나", recruitmentCount: 17 },
+  { id: "vocal", department: "성악과", majorGroup: "예체능·음악", kind: "MUSIC", group: "나", recruitmentCount: 24 },
+  { id: "piano", department: "피아노과", majorGroup: "예체능·음악", kind: "MUSIC", group: "나", recruitmentCount: 20 },
+  { id: "orchestral", department: "관현악과", majorGroup: "예체능·음악", kind: "MUSIC", group: "나", recruitmentCount: 40 },
+  { id: "composition", department: "작곡과", majorGroup: "예체능·음악", kind: "MUSIC", group: "나", recruitmentCount: 19 },
 ] as const;
 
 export const yonseiAdmissions2027: RegularAdmission[] = YONSEI_ROWS.map((row) => {
@@ -79,12 +84,15 @@ export const yonseiAdmissions2027: RegularAdmission[] = YONSEI_ROWS.map((row) =>
   const medicine = row.kind === "II_MED";
   const physicalEducation = row.kind === "SPORT_PE";
   const sportsIndustry = row.kind === "SPORT_APP";
+  const music = row.kind === "MUSIC";
   const sports = physicalEducation || sportsIndustry;
-  const multiplier = typeI ? 950 / 800 : typeII ? (medicine ? 1 : 950 / 900) : international ? 900 / 600 : physicalEducation ? 850 / 600 : sportsIndustry ? 900 / 600 : 950 / 600;
+  const multiplier = music ? 1 : typeI ? 950 / 800 : typeII ? (medicine ? 1 : 950 / 900) : international ? 900 / 600 : physicalEducation ? 850 / 600 : sportsIndustry ? 900 / 600 : 950 / 600;
   const weights = typeI
     ? { koreanWeight: 150, mathWeight: 100, inquiryWeight: 100 }
     : typeII
       ? { koreanWeight: 100, mathWeight: 150, inquiryWeight: 150 }
+      : music
+      ? { koreanWeight: 100, mathWeight: 0, inquiryWeight: 0 }
       : { koreanWeight: 100, mathWeight: 100, inquiryWeight: 50 };
   const inquiryBonus = typeI
     ? { 사탐: 0.03, 과탐: 0, 직탐: 0 }
@@ -94,13 +102,13 @@ export const yonseiAdmissions2027: RegularAdmission[] = YONSEI_ROWS.map((row) =>
   const interview = medicine || international || physicalEducation;
   const contract = row.id === "system-semiconductor" || row.id === "display-convergence";
   return {
-    id: `yonsei-seoul-ga-${row.id}`,
+    id: `yonsei-seoul-${row.group ?? "가"}-${row.id}`,
     universityId: "yonsei-seoul",
     universityName: "연세대학교",
     region: "서울",
     department: row.department,
     majorGroup: row.majorGroup,
-    group: "가",
+    group: row.group ?? "가",
     recruitmentCount: row.recruitmentCount,
     scoreMetric: "표준점수",
     subjectMetrics: { korean: "표준점수", math: "표준점수", inquiry: "백분위" },
@@ -111,32 +119,34 @@ export const yonseiAdmissions2027: RegularAdmission[] = YONSEI_ROWS.map((row) =>
     calculationMode: "weighted-sum-with-additive-bonuses",
     subjectScoreMultiplier: 1,
     finalScoreMultiplier: multiplier,
-    inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionRequired: !music,
+    inquiryConversionPending: !music,
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
     inquiryBonusRequiresSameType: typeI ? "사탐" : typeII ? "과탐" : undefined,
     englishGradeTable: YONSEI_ENGLISH,
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: YONSEI_HISTORY,
-    studentRecordWeight: sports ? 0 : 50,
-    curriculumEvaluationRequired: !sports,
+    studentRecordWeight: sports || music ? 0 : 50,
+    curriculumEvaluationRequired: !sports && !music,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 },
     schoolViolenceUseMostSevereOnly: true,
     schoolViolencePenaltyNote: "2027 연세대 서울 정시 전 전형(1,000점 만점 기준): 1호 0점, 2~4호 10점, 5~6호 25점, 7~8호 50점, 9호 100점 감점. 복수 조치사항은 가장 높은 호수 1건만 적용.",
-    practicalEvaluationRequired: sports,
-    practicalEvaluationNote: physicalEducation ? "체육교육학과: 수능 850점+기본 운동능력 실기 100점+면접 50점. 실기점수 미입력으로 최종 환산 불가." : sportsIndustry ? "스포츠응용산업학과: 수능 900점+선택 실기능력 100점. 선택 종목 실기점수 미입력으로 최종 환산 불가." : undefined,
+    practicalEvaluationRequired: sports || music,
+    practicalEvaluationNote: physicalEducation ? "체육교육학과: 수능 850점+기본 운동능력 실기 100점+면접 50점. 실기점수 미입력으로 최종 환산 불가." : sportsIndustry ? "스포츠응용산업학과: 수능 900점+선택 실기능력 100점. 선택 종목 실기점수 미입력으로 최종 환산 불가." : music ? row.id === "church-music" ? "교회음악과: 전공별 실기고사 총점 700점으로 모집인원의 상위 150% 선발 후 수능 300점+실기 700점 합산. 실기점수 미입력으로 최종 환산 보류." : row.id === "composition" ? "작곡과: 1단계 수능 400점+피아노 실기 600점으로 300% 선발, 2단계 수능 300점+1단계 피아노 250점+작곡실기·청음 450점. 단계별 실기점수 미입력으로 최종 환산 보류." : "성악과·피아노과·관현악과: 실기 예심으로 본심 대상자를 선발한 뒤 수능 300점+실기 700점 합산. 실기점수 미입력으로 최종 환산 보류." : undefined,
     additionalEligibilityRequired: interview || contract,
     additionalEligibilityNote: medicine ? "의예과: 1단계 2.5배수 선발 후 면접 50점 반영. 면접 미응시 시 불합격." : international ? "국제계열: 1단계 3배수 선발 후 영어 제시문 기반 면접 50점 반영. 면접 미응시 시 불합격." : physicalEducation ? "체육교육학과: 교원의 자질·적성·인성을 확인하는 면접 50점 필수." : contract ? "계약학과(시스템반도체공학과·디스플레이융합공학과): 산학협력 계약 및 별도 지원자격·장학·취업연계 조건 확인 필요." : undefined,
     calculationVerified: false,
     benchmarkComparable: false,
-    note: `2027 서울캠퍼스 정시 일반전형 ${row.kind} 유형 가군 ${row.recruitmentCount}명. ${typeI ? "유형 I: 국어 표준점수×1.5+수학 표준점수+탐구 변환점수 합, 총점×950/800. 사탐 과목별 변환점수 3% 가산." : typeII ? `유형 II: 국어 표준점수+수학 표준점수×1.5+탐구 변환점수 합×1.5, 총점×${medicine ? "1" : "950/900"}. 과탐 과목별 변환점수 3% 가산.` : "유형 III: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.5, 총점×950/600(국제계열은 900/600)."} 영어 등급점수 및 한국사 감점 반영. 탐구 변환점수표는 2026-12-11 수능 성적 통지 후 공지 예정이며 학생부 교과·출결, 학교폭력 및 별도 면접·실기 자료가 미입력되어 최종 판정 보류.`,
+    note: music ? `2027 서울캠퍼스 정시 일반전형 예능계열 나군 ${row.recruitmentCount}명. 수능 유형 IV: 국어 표준점수+영어 등급 환산점수(총 300점). 실기평가 비중 및 단계별 선발 절차가 필수이며 실기 결과 미입력으로 최종 환산·합격판정 보류.` : `2027 서울캠퍼스 정시 일반전형 ${row.kind} 유형 가군 ${row.recruitmentCount}명. ${typeI ? "유형 I: 국어 표준점수×1.5+수학 표준점수+탐구 변환점수 합, 총점×950/800. 사탐 과목별 변환점수 3% 가산." : typeII ? `유형 II: 국어 표준점수+수학 표준점수×1.5+탐구 변환점수 합×1.5, 총점×${medicine ? "1" : "950/900"}. 과탐 과목별 변환점수 3% 가산.` : "유형 III: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.5, 총점×950/600(국제계열은 900/600)."} 영어 등급점수 및 한국사 감점 반영. 탐구 변환점수표는 2026-12-11 수능 성적 통지 후 공지 예정이며 학생부 교과·출결, 학교폭력 및 별도 면접·실기 자료가 미입력되어 최종 판정 보류.`,
     sourceUrl: YONSEI_SOURCE,
     verifiedAt: "2026-11-25",
   };
 });
 
-if (yonseiAdmissions2027.length !== 64 || yonseiAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 1373) {
+if (yonseiAdmissions2027.length !== 69 || yonseiAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 1493 ||
+    yonseiAdmissions2027.filter((row) => row.group === "나").reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 120 ||
+    yonseiAdmissions2027.filter((row) => row.practicalEvaluationRequired).filter((row) => row.group === "나").length !== 5) {
   throw new Error("연세대 2027 정시 일반전형 모집단위·인원 검증 실패");
 }
