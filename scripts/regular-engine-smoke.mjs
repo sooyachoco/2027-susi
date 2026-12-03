@@ -2501,7 +2501,36 @@ assert.equal(knsuRows.length, 9, "한국체육대 정시 일반학생·수능성
 assert.equal(new Set(knsuRows.map((row) => row[1])).size, 9, "한국체육대 모집단위 ID 중복 금지");
 assert.equal(knsuRows.reduce((sum, row) => sum + Number(row[3]), 0), 166, "한국체육대 정원 내 일반학생 152명 + 수능성적우수자 14명");
 assert.match(seoulBatchSource, /특수체육교육과 면접 100점/);
-assert.match(seoulBatchSource, /학교폭력 1~2호 각 5점/);
+assert.match(seoulBatchSource, /schoolViolencePenaltyByLevel: KNSU_VIOLENCE_PENALTY/);
+assert.match(seoulBatchSource, /schoolViolenceDisqualificationLevels: \[\.\.\.KNSU_VIOLENCE_DISQUALIFICATION\]/);
+assert.match(seoulBatchSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(seoulBatchSource, /복수 조치 처리기준 모집요강 미기재/);
+const knsuViolenceFixture = {
+  ...normFixture,
+  schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyByLevel:{1:5,2:5,3:10,4:20},
+  schoolViolenceDisqualificationLevels:[5,6,7,8,9],
+  schoolViolenceMultipleActionHandlingRequired:true,
+};
+const knsuViolenceBaseline = calculateRegularAdmission({
+  ...knsuViolenceFixture,schoolViolencePenaltyRequired:false,
+},sampleScore);
+for (const [level,penalty] of [[1,5],[2,5],[3,10],[4,20]]) {
+  const result=calculateRegularAdmission(knsuViolenceFixture,{
+    ...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[level],
+  });
+  assert.equal(knsuViolenceBaseline.totalScore-result.totalScore,penalty,
+    `한국체육대 학교폭력 ${level}호 ${penalty}점 감점`);
+}
+const knsuViolenceDisqualified=calculateRegularAdmission(knsuViolenceFixture,{
+  ...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[5],
+});
+assert.equal(knsuViolenceDisqualified.disqualified,true,"한국체육대 학교폭력 5~9호 부적격");
+const knsuViolenceMultiple=calculateRegularAdmission(knsuViolenceFixture,{
+  ...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[1,3],
+});
+assert.ok(knsuViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+assert.equal(knsuViolenceMultiple.calculationVerified,false,"한국체육대 복수 조치 처리 기준 미기재 시 판정 보류");
 const gangseoRowsBlock = seoulBatchSource.match(/const GANGSEO_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
 const gangseoRows = [...gangseoRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*group:\s*"([가나다])",\s*count:\s*(\d+),\s*field:/g)];
 assert.equal(gangseoRows.length, 6, "강서대 정시 신학과 제외 일반학생 6개 모집단위");
