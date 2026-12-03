@@ -2473,7 +2473,7 @@ assert.match(yonseiData, /inquiryConversionRequired: !music/);
 assert.match(yonseiData, /inquiryConversionPending: !music/);
 assert.match(yonseiData, /inquiryTypeBonusRate: inquiryBonus/);
 assert.match(yonseiData, /inquiryBonusRequiresSameType: typeI \? "사탐" : typeII \? "과탐"/);
-assert.match(yonseiData, /studentRecordWeight: sports \? 0 : 50/);
+assert.match(yonseiData, /studentRecordWeight: sports \|\| music \? 0 : 50/);
 assert.match(yonseiData, /practicalEvaluationRequired: sports/);
 assert.match(yonseiData, /additionalEligibilityRequired: interview \|\| contract/);
 assert.match(yonseiData, /calculationVerified: false/);
