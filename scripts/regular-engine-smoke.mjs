@@ -2848,6 +2848,30 @@ assert.ok(duksungRepositorySource.includes("...duksungAdmissions2027"), "덕성�
 assert.equal(duksungRows.length,10);
 const duksungTotals=duksungRows.reduce((a,r)=>(a[r[1]]+=Number(r[2]),a),{가:0,나:0,다:0});
 assert.deepEqual(duksungTotals,{가:159,나:225,다:100});
+assert.equal((duksungData.match(/schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE/g)||[]).length,10,
+  "덕성여대 정시 10개 모집단위 모두 학교폭력 호수별 감점표를 적용해야 함");
+assert.equal((duksungData.match(/schoolViolenceDisqualificationLevels:\[8,9\]/g)||[]).length,10,
+  "덕성여대 정시 8~9호 결격 기준은 10개 모집단위에 모두 적용해야 함");
+assert.match(duksungData,/복수 조치사항은 누적 적용/);
+const duksungViolenceFixture={
+  ...normFixture,schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyByLevel:{1:0,2:0,3:50,4:100,5:200,6:300,7:400},
+  schoolViolenceDisqualificationLevels:[8,9],schoolViolenceMultipleActionHandlingRequired:false,
+  calculationVerified:true,
+};
+const duksungViolenceBaseline=calculateRegularAdmission(
+  {...duksungViolenceFixture,schoolViolencePenaltyRequired:false},sampleScore);
+const duksungViolenceCumulative=calculateRegularAdmission(duksungViolenceFixture,{
+  ...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[3,5],
+});
+assert.equal(duksungViolenceBaseline.totalScore-duksungViolenceCumulative.totalScore,250,
+  "덕성여대 학교폭력 복수 조치는 3호 50점+5호 200점 누적 감점");
+assert.equal(duksungViolenceCumulative.calculationVerified,true);
+const duksungViolenceDisqualified=calculateRegularAdmission(duksungViolenceFixture,{
+  ...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[8],
+});
+assert.equal(duksungViolenceDisqualified.disqualified,true,
+  "덕성여대 학교폭력 8~9호는 결격 처리");
 const duksungPharmacyFixture = {
   ...normFixture,scoreMetric:"백분위",subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
   subjectMaximumScores:{korean:100,math:100,inquiry:100},koreanWeight:25,mathWeight:30,englishWeight:20,inquiryWeight:25,
