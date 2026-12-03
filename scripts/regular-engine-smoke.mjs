@@ -93,6 +93,22 @@ assert.match(sookmyungSource, /sookmyungAdmissions2027/);
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
+const duksungSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
+for (const id of [
+  "duksung-seoul-ga-science-technology",
+  "duksung-seoul-ga-virtual-reality",
+  "duksung-seoul-ga-data-science",
+  "duksung-seoul-ga-ai-drug",
+]) {
+  const row = duksungSource.split("\\n").find((line) => line.includes(`id:"${id}"`));
+  assert.ok(row, `덕성여대 정시 모집단위 누락: ${id}`);
+  assert.match(row, /calculationVerified:true/, `덕성여대 수능100% 모집단위 환산식 검증 상태 누락: ${id}`);
+  assert.match(row, /schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE/);
+}
+assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
+assert.match(duksungSource, /finalScoreMultiplier:1000/);
+
+
 const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
 assert.match(snueSource, /recruitmentCount: 108/);
 assert.ok(snueSource.includes("https://admission.snue.ac.kr/pdfjs-2.12.313-dist/web/viewer.html?file=2027%ED%95%99%EB%85%84%EB%8F%84_%EC%84%9C%EC%9A%B8%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91_%EC%8B%A0%EC%9E%85%EC%83%9D_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf"), "서울교대 source URL must open the official 2027 regular-guide PDF viewer");
