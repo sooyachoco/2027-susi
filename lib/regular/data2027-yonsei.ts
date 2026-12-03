@@ -5,7 +5,7 @@ const YONSEI_ENGLISH = { 1: 100, 2: 95, 3: 87.5, 4: 75, 5: 60, 6: 40, 7: 25, 8: 
 const YONSEI_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -1 } as const;
 
 // 2027 서울캠퍼스 정시 일반전형. 모집단위별 '가'군 인원만 수록하며, 신학·예능은 별도 제외한다.
-const YONSEI_ROWS = [
+const YONSEI_ROWS: { id: string; department: string; majorGroup: string; kind: string; recruitmentCount: number; group?: "가" | "나" | "다" }[] = [
   { id: "korean-language", department: "국어국문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 18 },
   { id: "chinese-language", department: "중어중문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 13 },
   { id: "english-language", department: "영어영문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 31 },
