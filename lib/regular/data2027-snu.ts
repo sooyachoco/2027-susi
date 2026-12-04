@@ -98,9 +98,9 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   scoreMetric: "표준점수",
   subjectMetrics: { korean: "표준점수", math: "표준점수", inquiry: "표준점수" },
   koreanWeight: 100,
-  mathWeight: 120,
+  mathWeight: row.id === "vocal-music" || row.id === "composition-music" || row.id === "musicology" ? 0 : 120,
   englishWeight: 0,
-  inquiryWeight: 80,
+  inquiryWeight: row.id === "vocal-music" || row.id === "composition-music" || row.id === "musicology" ? 100 : 80,
   inquirySubjects: 2,
   inquiryAggregation: "sum",
   calculationMode: "weighted-sum-with-additive-bonuses",
@@ -134,9 +134,15 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   additionalEligibilityNote: row.additionalEligibilityNote,
   calculationVerified: false,
   benchmarkComparable: false,
-  note: row.practicalEvaluationRequired
-    ? `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 실기·면접 등 모집단위별 별도 평가가 포함되어 수능 참고점수만으로 최종 환산 불가. 실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류.`
-    : `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 1단계 수능 100%(2배수), 2단계 1단계 성적 80점+교과평가 20점. 국어 표준점수 + 수학 표준점수×1.2 + 탐구 2과목 표준점수 합×0.8, 영어·한국사 감점. 과탐 조합별 조정점수(I+I 0점, I+II 3점, II+II 5점). 모집단위별 1단계 최고·최저점 기반 환산 및 학생부 교과평가가 남아 있어 최종 환산·합격판정 보류.`,
+  note: row.id === "vocal-music"
+    ? "2027 정시 일반전형 나군 성악과 25명. 수능은 국어·탐구 표준점수 반영, 수학·영어·한국사 등급 감점. 1단계 수능 51%+실기 49%, 3배수 선발 후 2단계 1단계 성적 40%+실기 40%+면접 20%. 단계별 점수 및 등급 감점표의 엔진 적용 검증 전 판정 보류."
+    : row.id === "composition-music"
+      ? "2027 정시 일반전형 나군 작곡과 10명. 수능은 국어·탐구 표준점수 반영, 수학·영어·한국사 등급 감점. 1단계 수능 55%+실기 45%, 2배수 선발 후 2단계 1단계 성적 40%+실기 40%+면접 20%. 단계별 점수 및 등급 감점표의 엔진 적용 검증 전 판정 보류."
+      : row.id === "musicology"
+        ? "2027 정시 일반전형 나군 음악학과 8명. 수능 50%+실기 40%+면접 10% 일괄합산. 국어·탐구 표준점수와 수학·영어·한국사 등급 감점 반영. 실기·면접 점수 및 등급 감점표의 엔진 적용 검증 전 판정 보류."
+        : row.practicalEvaluationRequired
+          ? `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 실기·면접 등 모집단위별 별도 평가가 포함되어 수능 참고점수만으로 최종 환산 불가. 실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류.`
+          : `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 1단계 수능 100%(2배수), 2단계 1단계 성적 80점+교과평가 20점. 국어 표준점수 + 수학 표준점수×1.2 + 탐구 2과목 표준점수 합×0.8, 영어·한국사 감점. 과탐 조합별 조정점수(I+I 0점, I+II 3점, II+II 5점). 모집단위별 1단계 최고·최저점 기반 환산 및 학생부 교과평가가 남아 있어 최종 환산·합격판정 보류.`,
   sourceUrl: SNU_SOURCE,
   verifiedAt: "2026-11-25",
 }));
