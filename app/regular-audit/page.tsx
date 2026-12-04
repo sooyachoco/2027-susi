@@ -48,7 +48,7 @@ export default function RegularAuditPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [universityQuery, setUniversityQuery] = useState("");
-  const [universityRegion, setUniversityRegion] = useState("전체");
+  const [universityRegion, setUniversityRegion] = useState("서울");
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
