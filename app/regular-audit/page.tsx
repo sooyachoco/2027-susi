@@ -12,7 +12,7 @@ type AuditData = {
   genericSourceUniversitySummary: Array<{ universityId: string; universityName: string; region: string; count: number; sourceUrl: string; departments: string[] }>;
   quality: { calculationVerified: number; calculationUnverified: number; benchmarkComparable: number; withRecruitmentCount: number; withSource: number; requiresPracticalEvaluation: number; requiresInterviewEvaluation: number; requiresSchoolViolenceInput: number; requiresAdditionalEligibilityInput: number };
   issueCounts: Record<string, number>;
-  issues: Record<string, AuditItem[] | { id: string; count: number }[]>;
+  issues: Record<string, AuditItem[] | { id: string; count: number; region: string }[] | { id: string; count: number; region: string; universityName: string; trackName: string; invalidEligibleDepartmentIds: string[] }[]>;
 };
 
 const LABELS: Record<string, string> = {
@@ -205,7 +205,7 @@ export default function RegularAuditPage() {
                   {items.map((item, index) => {
                     const entry = item as AuditItem | { id: string; count: number };
                     return <div key={entry.id ?? index} className="balanceText" style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
-                      {"university" in entry ? <><strong>{entry.university}</strong> · {entry.region} · {entry.group}군<br />{entry.department}{(key === "genericSourceUrl" || key === "nonUniversitySourceDomain") && entry.sourceUrl ? <><br /><a href={entry.sourceUrl} target="_blank" rel="noreferrer">현재 등록된 출처 열기</a></> : null}</> : <>{entry.id} · {entry.count}회</>}
+                      {"university" in entry ? <><strong>{entry.university}</strong> · {entry.region} · {entry.group}군<br />{entry.department}{(key === "genericSourceUrl" || key === "nonUniversitySourceDomain") && entry.sourceUrl ? <><br /><a href={entry.sourceUrl} target="_blank" rel="noreferrer">현재 등록된 출처 열기</a></> : null}</> : "invalidEligibleDepartmentIds" in entry ? <><strong>{entry.universityName}</strong> · {entry.region}<br />{entry.trackName} · 잘못된 모집단위 ID: {entry.invalidEligibleDepartmentIds.join(" · ")}</> : <>{entry.id} · {entry.count}회 · {entry.region}</>}
                     </div>;
                   })}
                 </div>}
