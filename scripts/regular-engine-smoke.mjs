@@ -3025,7 +3025,8 @@ assert.equal(swuActiveRows.length,41,"서울여대 정원내 일반학생전형 
 assert.equal(new Set(swuRows.map((row)=>row[1])).size,44,"서울여대 전형별 모집단위 ID 중복 금지");
 assert.equal(swuRows.filter((row)=>Number(row[5])===0 && row[6]==="conditional").length,3,"서울여대 정원외 자율모집 후보 3개는 현재 0명으로 구분");
 assert.equal(swuActiveRows.filter((row)=>row[6]==="top3").length,5,"서울여대 실기계열 상위 3개 영역 반영 모집단위 5개");
-assert.equal(swuActiveRows.filter((row)=>row[6]==="std").length,36,"서울여대 수능 100% 일반 모집단위 36개");
+assert.equal(swuActiveRows.filter((row)=>row[6]==="std").length,35,"서울여대 수능 100% 일반 모집단위 35개");
+assert.equal(swuActiveRows.filter((row)=>row[6]==="math").length,1,"서울여대 수학과 별도 수학 선택과목 가산 모집단위 1개");
 assert.ok(swuData.includes('["da-advanced-design","첨단미디어디자인전공","디자인","다",10,"std"]'),"첨단미디어디자인전공은 예체능 상위 3개 영역이 아닌 일반 4개 영역 반영");
 const swuTotals=swuRows.reduce((a,r)=>(a[r[4]]+=Number(r[5]),a),{가:0,나:0,다:0});
 assert.deepEqual(swuTotals,{가:277,나:190,다:261});
