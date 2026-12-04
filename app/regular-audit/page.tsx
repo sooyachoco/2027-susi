@@ -52,7 +52,7 @@ export default function RegularAuditPage() {
   const visibleIssueItems = (key: string) => {
     const items = data?.issues[key] ?? [];
     if (universityRegion === "전체") return items;
-    return items.filter((item) => !("region" in item) || (item as AuditItem).region === universityRegion);
+    return items.filter((item) => "region" in item && (item as AuditItem).region === universityRegion);
   };
   const load = useCallback(async () => {
     setLoading(true);
