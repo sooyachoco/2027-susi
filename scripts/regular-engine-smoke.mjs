@@ -2562,8 +2562,8 @@ const snuArtRows = snuRows.filter((row) => ["동양화과", "서양화과", "조
 assert.equal(snuArtRows.length, 5);
 assert.equal(snuArtRows.reduce((sum, row) => sum + Number(row[4]), 0), 90);
 assert.equal(snuCount("체육교육과"), 32);
-assert.match(snuData, /미술대학: 1단계 수능 100%\\(모집인원 5배수\\), 2단계 1단계 성적 40%\\+실기평가 30%\\+면접 30%/);
-assert.match(snuData, /체육교육과: 1단계 수능 100%\\(모집인원 3배수\\), 2단계 1단계 성적 80%\\+실기평가 20%/);
+assert.match(snuData, /미술대학: 1단계 수능 100%\(모집인원 5배수\), 2단계 1단계 성적 40%\+실기평가 30%\+면접 30%/);
+assert.match(snuData, /체육교육과: 1단계 수능 100%\(모집인원 3배수\), 2단계 1단계 성적 80%\+실기평가 20%/);
 assert.match(snuData, /제자리멀리뛰기 15점, 남 턱걸이·여 오래 매달리기 15점, 핸드볼 공 던지기 15점, 100m 달리기 15점, 농구 레이업 슛 20점, 축구 장애물 드리블 20점/);
 assert.match(snuData, /교직적성·인성면접은 가산점 부여 및 결격 여부 판단에 활용/);
 assert.match(snuData, /동양화과·서양화과는 포트폴리오 제출 안내 별도 확인/);
