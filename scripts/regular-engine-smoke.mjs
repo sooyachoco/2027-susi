@@ -2535,6 +2535,12 @@ const snuRows = [...snuRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)
 assert.equal(snuRows.length, 68);
 assert.equal(new Set(snuRows.map((row) => row[1])).size, 68);
 assert.equal(snuRows.reduce((sum, row) => sum + Number(row[4]), 0), 1221);
+// Official 2027 SNU admission notice confirms the three advanced-field quota changes.
+const snuCount = (department) => Number(snuRows.find((row) => row[2] === department)?.[4] ?? NaN);
+assert.equal(snuCount("재료공학부"), 36);
+assert.equal(snuCount("화학생물공학부"), 31);
+assert.equal(snuCount("바이오시스템·소재학부"), 18);
+assert.equal(snuCount("학부대학 광역"), 36);
 assert.ok(snuRows.every((row) => row[5] === "true" || row[5] === "false"));
 assert.match(snuData, /koreanWeight: 100,[\s\S]*mathWeight: 120,[\s\S]*inquiryWeight: 80/);
 assert.match(snuData, /studentRecordWeight: row\.practicalEvaluationRequired \? 0 : 40/);
