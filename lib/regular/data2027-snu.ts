@@ -123,7 +123,7 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
       ? "작곡과: 1단계 수능 55% + 1단계 실기 45%(모집인원 2배수 선발), 2단계 1단계 성적 40% + 2단계 실기 40% + 면접 20%. 작곡 전공 면접은 2단계 실기 내용·포트폴리오 참고. 단계별 평가점수 미입력으로 최종 환산·판정 보류."
       : row.id === "musicology"
         ? "음악학과: 수능 50% + 실기평가 40% + 면접 10% 일괄합산. 실기·면접 점수 미입력으로 최종 환산·판정 보류."
-        : row.id === "oriental-painting" || row.id === "western-painting" || row.id === "sculpture" || row.id === "craft" || row.id === "design" ? "미술대학: 1단계 수능 100%(모집인원 5배수), 2단계 1단계 성적 40%+실기평가 30%+면접 30%. 실기 및 면접 점수 입력 전 최종 판정 보류." : row.id === "physical-education" ? "체육교육과: 1단계 수능 100%(모집인원 3배수), 2단계 1단계 성적 80%+실기평가 20%. 실기 점수 입력 전 최종 판정 보류." : row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
+        : row.id === "oriental-painting" || row.id === "western-painting" || row.id === "sculpture" || row.id === "craft" || row.id === "design" ? "미술대학: 1단계 수능 100%(모집인원 5배수), 2단계 1단계 성적 40%+실기평가 30%+면접 30%. 실기 및 면접 점수 입력 전 최종 판정 보류." : row.id === "physical-education" ? "체육교육과: 1단계 수능 100%(모집인원 3배수), 2단계 1단계 성적 80%+실기평가 20%. 실기 6종목은 제자리멀리뛰기 15점, 남 턱걸이·여 오래 매달리기 15점, 핸드볼 공 던지기 15점, 100m 달리기 15점, 농구 레이업 슛 20점, 축구 장애물 드리블 20점. 실기 점수 입력 전 최종 판정 보류." : row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
   interviewEvaluationRequired: row.interviewEvaluationRequired ?? false,
   interviewEvaluationNote: row.interviewEvaluationRequired
     ? row.id === "vocal-music" || row.id === "composition-music" || row.id === "musicology"
