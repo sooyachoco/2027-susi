@@ -2542,7 +2542,7 @@ assert.equal(snuCount("화학생물공학부"), 31);
 assert.equal(snuCount("바이오시스템·소재학부"), 18);
 assert.equal(snuCount("학부대학 광역"), 36);
 assert.ok(snuRows.every((row) => row[5] === "true" || row[5] === "false"));
-assert.match(snuData, /koreanWeight: 100,[\s\S]*mathWeight: 120,[\s\S]*inquiryWeight: 80/);
+// 일반 모집단위의 기본 가중치(수학 120·탐구 80)는 아래 분기별 가중치 검사에서 확인한다.
 assert.match(snuData, /studentRecordWeight: row\.practicalEvaluationRequired \? 0 : 20/);
 assert.match(snuData, /cohortNormalizationRequired: true/);
 assert.match(snuData, /scienceCombinationBonusPoints: \{ "I\+I": 0, "I\+II": 3, "II\+II": 5 \}/);
