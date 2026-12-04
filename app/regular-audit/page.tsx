@@ -79,7 +79,7 @@ export default function RegularAuditPage() {
       <section className="heroCopy" style={{ marginBottom: 20 }}>
         <div className="eyebrow">DATA AUDIT</div>
         <h1 style={{ fontSize: 38 }}>정시 데이터의<br /><span>검증 상태</span>를 확인합니다.</h1>
-        <p>서울·경기·인천 정시 모집단위의 환산식, 모집인원, 기준점, 출처 누락을 점검합니다. 누락은 곧 오류를 뜻하지 않으며, 확인이 더 필요한 항목입니다.</p>
+        <p>선택한 지역의 2027 정시 모집단위별 환산식, 모집인원, 기준점, 공식 출처를 점검합니다. 누락은 곧 오류를 뜻하지 않으며, 공식 자료와 대조해 확인이 더 필요한 항목입니다.</p>
       </section>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
         <div className="muted">{data ? `마지막 갱신: ${new Date(data.generatedAt).toLocaleString("ko-KR")}` : "감사 데이터 확인 중"}</div>
@@ -142,8 +142,8 @@ export default function RegularAuditPage() {
         <section className="section">
           <div className="sectionHead"><div><h2>출처 정비 우선순위</h2><div className="muted">선택한 지역에서 입학처 메인 주소만 연결된 모집단위를 대학별로 묶었습니다. 같은 대학은 원문 주소 하나를 확인한 뒤 해당 모집단위 전체에 반영할 수 있습니다.</div></div></div>
           <div className="grid">
-            <article className="panel stat"><div className="muted">정비 대상 모집단위</div><strong>{data.issueCounts.genericSourceUrl ?? 0}</strong></article>
-            <article className="panel stat"><div className="muted">정비 대상 대학</div><strong>{data.genericSourceUniversitySummary.length}</strong></article>
+            <article className="panel stat"><div className="muted">정비 대상 모집단위</div><strong>{visibleIssueItems("genericSourceUrl").length}</strong></article>
+            <article className="panel stat"><div className="muted">정비 대상 대학</div><strong>{data.genericSourceUniversitySummary.filter((school) => universityRegion === "전체" || school.region === universityRegion).length}</strong></article>
           </div>
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
             {data.genericSourceUniversitySummary.filter((school) => universityRegion === "전체" || school.region === universityRegion).map((school) => <article className="panel" key={school.universityId} style={{ padding: "14px 18px" }}>
