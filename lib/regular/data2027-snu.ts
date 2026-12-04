@@ -75,12 +75,12 @@ const SNU_ROWS: SnuRow[] = [
   { id: "medicine", department: "의학과", majorGroup: "의약학", recruitmentCount: 29, additionalEligibilityRequired: true, additionalEligibilityNote: "의학과는 1단계 합격자 대상 면접이 별도 실시되며, 미응시 시 선발되지 않음." },
   { id: "advanced-convergence", department: "첨단융합학부", majorGroup: "자연·공학", recruitmentCount: 50, additionalEligibilityRequired: false, additionalEligibilityNote: undefined },
   { id: "dentistry", department: "치의학과", majorGroup: "의약학", recruitmentCount: 10, additionalEligibilityRequired: true, additionalEligibilityNote: "치의학과는 1단계 합격자 대상 면접이 별도 실시되며, 미응시 시 선발되지 않음." },
-  { id: "oriental-painting", department: "동양화과", majorGroup: "예체능·미술", recruitmentCount: 15, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "oriental-painting", department: "동양화과", majorGroup: "예체능·미술", recruitmentCount: 15, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 1단계 수능 100%로 5배수 선발. 2단계 1단계 성적 40점+실기평가 30점+면접 30점. 동양화과·서양화과는 포트폴리오 제출 안내 별도 확인.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "western-painting", department: "서양화과", majorGroup: "예체능·미술", recruitmentCount: 20, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "sculpture", department: "조소과", majorGroup: "예체능·미술", recruitmentCount: 19, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "craft", department: "공예과", majorGroup: "예체능·미술", recruitmentCount: 15, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "design", department: "디자인과", majorGroup: "예체능·미술", recruitmentCount: 21, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
-  { id: "physical-education", department: "체육교육과", majorGroup: "예체능·체육", recruitmentCount: 32, additionalEligibilityRequired: true, additionalEligibilityNote: "체육교육과는 실기평가와 교직적성·인성면접이 필수이며, 실기 결시 또는 면접 결격 시 불합격 처리.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "physical-education", department: "체육교육과", majorGroup: "예체능·체육", recruitmentCount: 32, additionalEligibilityRequired: true, additionalEligibilityNote: "체육교육과는 1단계 수능 100%로 3배수 선발. 2단계 1단계 성적 80점+실기평가 20점. 교직적성·인성면접은 가산점 및 결격 여부 판단에 활용.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "vocal-music", department: "성악과", majorGroup: "예체능·음악", recruitmentCount: 25, additionalEligibilityRequired: true, additionalEligibilityNote: "성악과는 1단계 모집인원의 3배수 선발 후 2단계 실기평가 및 면접 실시.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "composition-music", department: "작곡과", majorGroup: "예체능·음악", recruitmentCount: 10, additionalEligibilityRequired: true, additionalEligibilityNote: "작곡과는 1단계 모집인원의 2배수 선발 후 2단계 실기평가 및 면접 실시. 작곡 전공은 2단계 면접에서 실기평가 내용과 포트폴리오를 참고.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "musicology", department: "음악학과", majorGroup: "예체능·음악", recruitmentCount: 8, additionalEligibilityRequired: true, additionalEligibilityNote: "음악학과는 수능·실기평가·면접을 일괄합산하는 전형으로, 실기와 면접 점수 확인 전 최종 판정 보류.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
@@ -98,9 +98,9 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   scoreMetric: "표준점수",
   subjectMetrics: { korean: "표준점수", math: "표준점수", inquiry: "표준점수" },
   koreanWeight: 100,
-  mathWeight: row.id === "vocal-music" || row.id === "composition-music" || row.id === "musicology" ? 0 : 120,
+  mathWeight: ["oriental-painting", "western-painting", "sculpture", "craft", "design", "vocal-music", "composition-music", "musicology"].includes(row.id) ? 0 : 120,
   englishWeight: 0,
-  inquiryWeight: row.id === "vocal-music" || row.id === "composition-music" || row.id === "musicology" ? 100 : 80,
+  inquiryWeight: ["oriental-painting", "western-painting", "sculpture", "craft", "design", "vocal-music", "composition-music", "musicology"].includes(row.id) ? 100 : 80,
   inquirySubjects: 2,
   inquiryAggregation: "sum",
   calculationMode: "weighted-sum-with-additive-bonuses",
@@ -123,12 +123,12 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
       ? "작곡과: 1단계 수능 55% + 1단계 실기 45%(모집인원 2배수 선발), 2단계 1단계 성적 40% + 2단계 실기 40% + 면접 20%. 작곡 전공 면접은 2단계 실기 내용·포트폴리오 참고. 단계별 평가점수 미입력으로 최종 환산·판정 보류."
       : row.id === "musicology"
         ? "음악학과: 수능 50% + 실기평가 40% + 면접 10% 일괄합산. 실기·면접 점수 미입력으로 최종 환산·판정 보류."
-        : row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
+        : row.id === "oriental-painting" || row.id === "western-painting" || row.id === "sculpture" || row.id === "craft" || row.id === "design" ? "미술대학: 1단계 수능 100%(모집인원 5배수), 2단계 1단계 성적 40%+실기평가 30%+면접 30%. 실기 및 면접 점수 입력 전 최종 판정 보류." : row.id === "physical-education" ? "체육교육과: 1단계 수능 100%(모집인원 3배수), 2단계 1단계 성적 80%+실기평가 20%. 실기 점수 입력 전 최종 판정 보류." : row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
   interviewEvaluationRequired: row.interviewEvaluationRequired ?? false,
   interviewEvaluationNote: row.interviewEvaluationRequired
     ? row.id === "vocal-music" || row.id === "composition-music" || row.id === "musicology"
       ? "음악대학 전형요소에 면접이 포함됨. 면접 평가점수 입력 전 최종 합격판정 보류."
-      : "면접 평가 및 결격 여부 확인 전 최종 합격판정 보류."
+      : row.id === "physical-education" ? "교직적성·인성면접은 가산점 부여 및 결격 여부 판단에 활용. 면접 결과 미확인 상태에서는 최종 판정 보류." : row.id === "oriental-painting" || row.id === "western-painting" ? "2단계 면접 30점 반영. 실기평가 내용과 포트폴리오를 참고자료로 활용하며, 면접 점수 입력 전 최종 판정 보류." : row.majorGroup === "예체능·미술" ? "2단계 면접 30점 반영. 면접 점수 입력 전 최종 판정 보류." : "면접 평가 및 결격 여부 확인 전 최종 합격판정 보류."
     : undefined,
   additionalEligibilityRequired: row.additionalEligibilityRequired,
   additionalEligibilityNote: row.additionalEligibilityNote,
@@ -140,8 +140,12 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
       ? "2027 정시 일반전형 나군 작곡과 10명. 수능은 국어·탐구 표준점수 반영, 수학·영어·한국사 등급 감점. 1단계 수능 55%+실기 45%, 2배수 선발 후 2단계 1단계 성적 40%+실기 40%+면접 20%. 단계별 점수 및 등급 감점표의 엔진 적용 검증 전 판정 보류."
       : row.id === "musicology"
         ? "2027 정시 일반전형 나군 음악학과 8명. 수능 50%+실기 40%+면접 10% 일괄합산. 국어·탐구 표준점수와 수학·영어·한국사 등급 감점 반영. 실기·면접 점수 및 등급 감점표의 엔진 적용 검증 전 판정 보류."
-        : row.practicalEvaluationRequired
-          ? `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 실기·면접 등 모집단위별 별도 평가가 포함되어 수능 참고점수만으로 최종 환산 불가. 실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류.`
+        : row.id === "oriental-painting" || row.id === "western-painting" || row.id === "sculpture" || row.id === "craft" || row.id === "design"
+          ? `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 1단계 수능 100%(5배수), 2단계 1단계 성적 40점+실기평가 30점+면접 30점. 수능 국어·탐구 표준점수 반영, 수학·영어·한국사 등급 감점. 실기·면접 점수 미입력으로 최종 판정 보류.`
+          : row.id === "physical-education"
+            ? "2027 정시 일반전형 나군 체육교육과 32명. 1단계 수능 100%(3배수), 2단계 1단계 성적 80점+실기평가 20점. 교직적성·인성면접은 가산점 및 결격 여부 판단에 활용. 실기·면접 결과 미입력으로 최종 판정 보류."
+            : row.practicalEvaluationRequired
+              ? `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 실기·면접 등 모집단위별 별도 평가가 포함되어 수능 참고점수만으로 최종 환산 불가. 실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류.`
           : `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 1단계 수능 100%(2배수), 2단계 1단계 성적 80점+교과평가 20점. 국어 표준점수 + 수학 표준점수×1.2 + 탐구 2과목 표준점수 합×0.8, 영어·한국사 감점. 과탐 조합별 조정점수(I+I 0점, I+II 3점, II+II 5점). 모집단위별 1단계 최고·최저점 기반 환산 및 학생부 교과평가가 남아 있어 최종 환산·합격판정 보류.`,
   sourceUrl: SNU_SOURCE,
   verifiedAt: "2026-11-25",
