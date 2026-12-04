@@ -13,8 +13,11 @@ export async function GET() {
     const invalidEligibleDepartmentIds = eligibleDepartmentIds.filter((id) => !admissionIds.has(id));
     return {
       id: policy.id,
+      universityName: policy.universityName,
+      region: policy.region,
       trackName: policy.trackName,
       eligibleDepartmentCount: eligibleDepartmentIds.length,
+      count: invalidEligibleDepartmentIds.length,
       invalidEligibleDepartmentIds,
     };
   });
