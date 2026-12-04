@@ -2552,7 +2552,12 @@ assert.match(snuData, /additionalEligibilityRequired: row.additionalEligibilityR
 assert.match(snuData, /practicalEvaluationRequired: row.practicalEvaluationRequired \?\? false/);
 assert.match(snuData, /interviewEvaluationRequired: row.interviewEvaluationRequired \?\? false/);
 assert.match(snuData, /실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류/);
-assert.match(snuData, /recruitmentCount: 25, additionalEligibilityRequired: false, practicalEvaluationRequired: true/);
+assert.match(snuData, /recruitmentCount: 25, additionalEligibilityRequired: true,[\s\S]*?practicalEvaluationRequired: true, interviewEvaluationRequired: true/);
+assert.match(snuData, /recruitmentCount: 10, additionalEligibilityRequired: true,[\s\S]*?practicalEvaluationRequired: true, interviewEvaluationRequired: true/);
+assert.match(snuData, /recruitmentCount: 8, additionalEligibilityRequired: true,[\s\S]*?practicalEvaluationRequired: true, interviewEvaluationRequired: true/);
+assert.match(snuData, /성악과: 1단계 수능 51% \+ 1단계 실기 49%[\s\S]*?2단계 실기 40% \+ 면접 20%/);
+assert.match(snuData, /작곡과: 1단계 수능 55% \+ 1단계 실기 45%[\s\S]*?2단계 실기 40% \+ 면접 20%/);
+assert.match(snuData, /음악학과: 수능 50% \+ 실기평가 40% \+ 면접 10% 일괄합산/);
 
 // 2027 연세대 서울캠퍼스 정시 일반전형: 모집단위별 가군 정원·유형 검증
 const yonseiData = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
