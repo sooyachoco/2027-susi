@@ -49,6 +49,11 @@ export default function RegularAuditPage() {
   const [loading, setLoading] = useState(true);
   const [universityQuery, setUniversityQuery] = useState("");
   const [universityRegion, setUniversityRegion] = useState("서울");
+  const visibleIssueItems = (key: string) => {
+    const items = data?.issues[key] ?? [];
+    if (universityRegion === "전체") return items;
+    return items.filter((item) => !("region" in item) || (item as AuditItem).region === universityRegion);
+  };
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -135,13 +140,13 @@ export default function RegularAuditPage() {
           </div>
         </section>
         <section className="section">
-          <div className="sectionHead"><div><h2>출처 정비 우선순위</h2><div className="muted">입학처 메인 주소만 연결된 모집단위를 대학별로 묶었습니다. 같은 대학은 원문 주소 하나를 확인한 뒤 해당 모집단위 전체에 반영할 수 있습니다.</div></div></div>
+          <div className="sectionHead"><div><h2>출처 정비 우선순위</h2><div className="muted">선택한 지역에서 입학처 메인 주소만 연결된 모집단위를 대학별로 묶었습니다. 같은 대학은 원문 주소 하나를 확인한 뒤 해당 모집단위 전체에 반영할 수 있습니다.</div></div></div>
           <div className="grid">
             <article className="panel stat"><div className="muted">정비 대상 모집단위</div><strong>{data.issueCounts.genericSourceUrl ?? 0}</strong></article>
             <article className="panel stat"><div className="muted">정비 대상 대학</div><strong>{data.genericSourceUniversitySummary.length}</strong></article>
           </div>
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-            {data.genericSourceUniversitySummary.map((school) => <article className="panel" key={school.universityId} style={{ padding: "14px 18px" }}>
+            {data.genericSourceUniversitySummary.filter((school) => universityRegion === "전체" || school.region === universityRegion).map((school) => <article className="panel" key={school.universityId} style={{ padding: "14px 18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
                 <strong>{school.universityName}</strong><span className="muted">{school.region} · {school.count}개 모집단위</span>
               </div>
@@ -167,9 +172,9 @@ export default function RegularAuditPage() {
           <div className="sectionHead"><div><h2>공식 발표 대기</h2><div className="muted">대학별 변환표와 2027 수능 성적 발표 후 확정되는 영역별 최고점입니다. 현재 누락 오류로 집계하지 않습니다.</div></div></div>
           <div style={{ display: "grid", gap: 10 }}>
             {["pendingEnglishGradeTable", "pendingInquiryConversionTable", "pendingSubjectMaximumScores"].map((key) => {
-              const count = data.issueCounts[key] ?? 0;
+              const items = visibleIssueItems(key);
+              const count = items.length;
               const label = LABELS[key];
-              const items = data.issues[key] ?? [];
               return <details className="panel" key={key} style={{ padding: "16px 20px" }}>
                 <summary style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", gap: 12, fontWeight: 800 }}>
                   <span>{label}</span><span>{count}건</span>
@@ -187,11 +192,11 @@ export default function RegularAuditPage() {
           </div>
         </section>
         <section className="section">
-          <div className="sectionHead"><div><h2>실제 보강이 필요한 항목</h2><div className="muted">공식 발표 대기 항목은 제외했습니다. 항목을 펼치면 해당 모집단위를 확인할 수 있습니다.</div></div></div>
+          <div className="sectionHead"><div><h2>실제 보강이 필요한 항목</h2><div className="muted">선택한 지역 기준이며 공식 발표 대기 항목은 제외했습니다. 항목을 펼치면 해당 모집단위를 확인할 수 있습니다.</div></div></div>
           <div style={{ display: "grid", gap: 10 }}>
             {Object.entries(LABELS).filter(([key]) => !key.startsWith("pending")).map(([key, label]) => {
-              const count = data.issueCounts[key] ?? 0;
-              const items = data.issues[key] ?? [];
+              const items = visibleIssueItems(key);
+              const count = items.length;
               return <details className="panel" key={key} style={{ padding: "16px 20px" }}>
                 <summary style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", gap: 12, fontWeight: 800 }}>
                   <span>{label}</span><span>{count}건</span>
