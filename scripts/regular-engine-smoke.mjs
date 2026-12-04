@@ -675,7 +675,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdm
   sourceRows: 4,
   excludedNonPositiveRecruitmentRows: 1,
   uniqueIds: 3,
-  duplicateIds: [{ id: "scope-seoul", count: 2 }],
+  duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
 });
 assert.deepEqual(
   Array.from(regularRepositoryModule.getRegularTrackPolicies2027(), (policy) => policy.id),
