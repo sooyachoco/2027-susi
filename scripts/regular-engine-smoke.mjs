@@ -2558,6 +2558,9 @@ assert.match(snuData, /recruitmentCount: 8, additionalEligibilityRequired: true,
 assert.match(snuData, /성악과: 1단계 수능 51% \+ 1단계 실기 49%[\s\S]*?2단계 실기 40% \+ 면접 20%/);
 assert.match(snuData, /작곡과: 1단계 수능 55% \+ 1단계 실기 45%[\s\S]*?2단계 실기 40% \+ 면접 20%/);
 assert.match(snuData, /음악학과: 수능 50% \+ 실기평가 40% \+ 면접 10% 일괄합산/);
+assert.match(snuData, /mathWeight: row\.id === "vocal-music" \|\| row\.id === "composition-music" \|\| row\.id === "musicology" \? 0 : 120/);
+assert.match(snuData, /inquiryWeight: row\.id === "vocal-music" \|\| row\.id === "composition-music" \|\| row\.id === "musicology" \? 100 : 80/);
+assert.match(snuData, /수학·영어·한국사 등급 감점 반영/);
 
 // 2027 연세대 서울캠퍼스 정시 일반전형: 모집단위별 가군 정원·유형 검증
 const yonseiData = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
