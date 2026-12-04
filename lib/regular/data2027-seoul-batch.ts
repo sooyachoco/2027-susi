@@ -50,13 +50,14 @@ export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   calculationVerified: false,
   benchmarkComparable: false,
   sourceUrl: KNSU_SOURCE,
-  verifiedAt: "2026-12-03",
+  verifiedAt: "2026-12-04",
   note: row.csat === 100
     ? "가군 수능성적우수자전형. 수능 100% 전형이나 모집단위별 수능 영역 가중치·환산값의 완전한 엔진 검증 전 판정 보류."
     : `가군 일반학생전형. 수능 ${row.csat}% + 학생부 ${row.record}% + 실기 ${row.practical}% + 면접 ${row.interview}%. 복합 전형요소 중 수능 외 점수 미입력으로 최종 판정 보류.`,
 }));
 
-const GANGSEO_SOURCE = "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2025/%EA%B0%95%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90/%EA%B0%95%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90_2027%ED%95%99%EB%85%84%EB%8F%84_%EB%8C%80%ED%95%99%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95%EA%B3%84%ED%9A%8D.pdf";
+// 공식 2027 정시모집요강 p.14, 16, 18, 26, 29 대조: 모집인원·전형방법·수능·학교폭력.
+const GANGSEO_SOURCE = "https://entrance.gangseo.ac.kr/template/2027jungsi.pdf";
 const GANGSEO_ENGLISH = { 1:9, 2:8, 3:7, 4:6, 5:5, 6:4, 7:3, 8:2, 9:1 } as const;
 const GANGSEO_VIOLENCE = { 1:0, 2:0, 3:0, 4:100, 5:100, 6:200, 7:200, 8:300, 9:400 } as const;
 const GANGSEO_ROWS = [
@@ -103,7 +104,7 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: GANGSEO_VIOLENCE,
     schoolViolenceMultipleActionHandlingRequired: true,
-    schoolViolencePenaltyNote: "2027학년도 강서대 신입학전형 기본계획의 100점 만점 감점표를 앱의 1,000점 환산총점에 맞춰 10배 적용: 1~3호 감점 없음, 4~5호 100점, 6~7호 200점, 8호 300점, 9호 400점. 복수 조치사항 처리 방식은 자료에 명시되지 않아 복수 입력 시 판정 보류.",
+    schoolViolencePenaltyNote: "2027학년도 강서대 공식 정시모집요강 p.29의 100점 만점 감점표를 앱의 1,000점 환산총점에 맞춰 10배 적용: 1~3호 감점 없음, 4~5호 100점, 6~7호 200점, 8호 300점, 9호 400점. 복수 조치사항 처리 방식은 자료에 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: false,
     benchmarkComparable: false,
     sourceUrl: GANGSEO_SOURCE,
