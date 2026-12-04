@@ -81,9 +81,9 @@ const SNU_ROWS: SnuRow[] = [
   { id: "craft", department: "공예과", majorGroup: "예체능·미술", recruitmentCount: 15, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "design", department: "디자인과", majorGroup: "예체능·미술", recruitmentCount: 21, additionalEligibilityRequired: true, additionalEligibilityNote: "미술대학은 2단계 실기평가와 면접이 필수이며, 포트폴리오 제출 대상 여부를 공식 안내에서 확인해야 함.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
   { id: "physical-education", department: "체육교육과", majorGroup: "예체능·체육", recruitmentCount: 32, additionalEligibilityRequired: true, additionalEligibilityNote: "체육교육과는 실기평가와 교직적성·인성면접이 필수이며, 실기 결시 또는 면접 결격 시 불합격 처리.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
-  { id: "vocal-music", department: "성악과", majorGroup: "예체능·음악", recruitmentCount: 25, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
-  { id: "composition-music", department: "작곡과", majorGroup: "예체능·음악", recruitmentCount: 10, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
-  { id: "musicology", department: "음악학과", majorGroup: "예체능·음악", recruitmentCount: 8, additionalEligibilityRequired: false, practicalEvaluationRequired: true },
+  { id: "vocal-music", department: "성악과", majorGroup: "예체능·음악", recruitmentCount: 25, additionalEligibilityRequired: true, additionalEligibilityNote: "성악과는 1단계 모집인원의 3배수 선발 후 2단계 실기평가 및 면접 실시.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "composition-music", department: "작곡과", majorGroup: "예체능·음악", recruitmentCount: 10, additionalEligibilityRequired: true, additionalEligibilityNote: "작곡과는 1단계 모집인원의 2배수 선발 후 2단계 실기평가 및 면접 실시. 작곡 전공은 2단계 면접에서 실기평가 내용과 포트폴리오를 참고.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
+  { id: "musicology", department: "음악학과", majorGroup: "예체능·음악", recruitmentCount: 8, additionalEligibilityRequired: true, additionalEligibilityNote: "음악학과는 수능·실기평가·면접을 일괄합산하는 전형으로, 실기와 면접 점수 확인 전 최종 판정 보류.", practicalEvaluationRequired: true, interviewEvaluationRequired: true },
 ];
 
 export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
@@ -117,9 +117,19 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyNote: "2027 정시: 학교폭력 관련 기재사항은 정성평가하여 최종점수에 반영하고 합격자 선정 시 감점요소로 활용할 수 있음. 공식 모집요강에 호수별 정량 감점표는 없어 자동 점수화하지 않으며, 지원자별 기재 내역 확인 후 최종 판정.",
   practicalEvaluationRequired: row.practicalEvaluationRequired ?? false,
-  practicalEvaluationNote: row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
+  practicalEvaluationNote: row.id === "vocal-music"
+    ? "성악과: 1단계 수능 51% + 1단계 실기 49%(모집인원 3배수 선발), 2단계 1단계 성적 40% + 2단계 실기 40% + 면접 20%. 단계별 실기 점수 미입력으로 최종 환산·판정 보류."
+    : row.id === "composition-music"
+      ? "작곡과: 1단계 수능 55% + 1단계 실기 45%(모집인원 2배수 선발), 2단계 1단계 성적 40% + 2단계 실기 40% + 면접 20%. 작곡 전공 면접은 2단계 실기 내용·포트폴리오 참고. 단계별 평가점수 미입력으로 최종 환산·판정 보류."
+      : row.id === "musicology"
+        ? "음악학과: 수능 50% + 실기평가 40% + 면접 10% 일괄합산. 실기·면접 점수 미입력으로 최종 환산·판정 보류."
+        : row.practicalEvaluationRequired ? "실기평가 점수 및 세부 배점이 반영되지 않은 수능 참고 산출만 가능. 실기평가 결과 확인 전 최종 환산·합격판정 보류." : undefined,
   interviewEvaluationRequired: row.interviewEvaluationRequired ?? false,
-  interviewEvaluationNote: row.interviewEvaluationRequired ? "면접 평가 및 결격 여부 확인 전 최종 합격판정 보류." : undefined,
+  interviewEvaluationNote: row.interviewEvaluationRequired
+    ? row.id === "vocal-music" || row.id === "composition-music" || row.id === "musicology"
+      ? "음악대학 전형요소에 면접이 포함됨. 면접 평가점수 입력 전 최종 합격판정 보류."
+      : "면접 평가 및 결격 여부 확인 전 최종 합격판정 보류."
+    : undefined,
   additionalEligibilityRequired: row.additionalEligibilityRequired,
   additionalEligibilityNote: row.additionalEligibilityNote,
   calculationVerified: false,
