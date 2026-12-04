@@ -127,7 +127,8 @@ export function getRegularAdmissionSourceAudit() {
     uniqueIds: Object.keys(counts).length,
     duplicateIds: Object.entries(counts)
       .filter(([, count]) => count > 1)
-      .map(([id, count]) => ({ id, count })),
+      .flatMap(([id, count]) => [...new Set(sourceRows.filter((item) => item.id === id).map((item) => item.region))]
+        .map((region) => ({ id, count, region }))),
   };
 }
 
