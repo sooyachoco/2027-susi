@@ -2721,6 +2721,8 @@ assert.ok(knsuViolenceMultiple.missingRules.includes("복수 학교폭력 조치
 assert.equal(knsuViolenceMultiple.calculationVerified,false,"한국체육대 복수 조치 처리 기준 미기재 시 판정 보류");
 const gangseoRowsBlock = seoulBatchSource.match(/const GANGSEO_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
 const gangseoRows = [...gangseoRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*group:\s*"([가나다])",\s*count:\s*(\d+),\s*field:/g)];
+assert.match(seoulBatchSource, /GANGSEO_SOURCE = "https:\/\/entrance\\.gangseo\\.ac\\.kr\/template\/2027jungsi\\.pdf"/, "강서대는 공식 2027 정시모집요강을 출처로 사용");
+assert.match(seoulBatchSource, /공식 정시모집요강 p\\.29의 100점 만점 감점표/);
 assert.equal(gangseoRows.length, 6, "강서대 정시 신학과 제외 일반학생 6개 모집단위");
 assert.equal(new Set(gangseoRows.map((row) => row[1])).size, 6, "강서대 모집단위 ID 중복 금지");
 assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강서대 신학과 제외 정원 내 정시 일반학생 25명");
