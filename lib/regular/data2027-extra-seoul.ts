@@ -645,7 +645,7 @@ if (sangmyungAdmissions2027.length !== 28 || sangmyungAdmissions2027.reduce((sum
   throw new Error("상명대 2027 서울캠퍼스 수능전형 모집단위·인원 검증 실패");
 }
 
-// 2027학년도 성신여자대학교 정시 일반학생전형: 공식 모집요강 p.8~9, p.20~21, p.44, p.48
+// 성신여자대학교 2027 정시 일반학생전형 최종 모집요강 p.6, p.18~19, p.42~43, p.48 공식 원문 재대조 (2026-12-07).
 const SUNGSHIN_SOURCE = "https://ipsi.sungshin.ac.kr/bbs/fileview.php?bbsid=guideline&file_seq=2989";
 const SUNGSHIN_ENGLISH = { 1:100, 2:97, 3:94, 4:85, 5:60, 6:40, 7:25, 8:10, 9:0 } as const;
 const SUNGSHIN_HISTORY = { 1:2, 2:1.5, 3:1, 4:0.5, 5:0, 6:0, 7:0, 8:0, 9:0 } as const;
@@ -1060,7 +1060,7 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 복수 조치 적용기준은 모집요강에 별도 명시되지 않아 복수 조치 입력 시 판정 보류.",
     calculationVerified: !practical && !nursing,
     sourceUrl: SUNGSHIN_SOURCE,
-    verifiedAt: "2026-12-02",
+    verifiedAt: "2026-12-07",
     note: practical
       ? `2027 정시 일반학생전형 실기 모집단위. 수능 ${csatShare}%와 실기 ${100-csatShare}% 반영, 수능은 국어·수학·영어·탐구 중 상위 3개 영역 각 1/3. 실기 점수 미입력으로 판정 보류.`
       : nursing
