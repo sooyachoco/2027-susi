@@ -80,7 +80,6 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
   const inquirySubjects = ["sports","design"].includes(field) ? 1 : ["painting","music","composition","dance"].includes(field) ? 1 : 2;
   const inquiryTypeBonusRate = humanities ? { 사탐:0.03, 과탐:0, 직탐:0 }
     : natural ? { 사탐:0, 과탐:0.03, 직탐:0 } : undefined;
-    : natural ? { 사탐:0, 과탐:0.03, 직탐:0 } : undefined;
   const majorGroup = ["sports"].includes(field) ? "예체능·체육"
     : ["design","painting","music","composition","dance"].includes(field) ? "예체능"
     : natural ? "자연·공학"
