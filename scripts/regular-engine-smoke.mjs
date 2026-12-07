@@ -147,6 +147,11 @@ for (const id of [
 }
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
 assert.match(duksungSource, /finalScoreMultiplier:1000/);
+const duksungAuditSection = duksungSource.slice(duksungSource.indexOf("// 덕성여자대학교 2027 정시 최종"), duksungSource.indexOf("// 2027학년도 광운대학교"));
+assert.match(duksungAuditSection, /2026-12-07/);
+assert.match(duksungAuditSection, /10개 모집단위, 484명 \(가159·나225·다100\)/);
+assert.match(duksungAuditSection, /https:\/\/enter\.duksung\.ac\.kr\/notice\/view\.php\?bn=7910/);
+assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-07"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
 
 
 const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
@@ -3478,6 +3483,15 @@ assert.ok(duksungPharmacy.appliedComponents.includes("탐구 영역 반영점수
 assert.ok(Math.abs((duksungPharmacy.totalScore-duksungPharmacyWithoutBonus.totalScore)-4.25)<0.000001,
   "덕성여대 약학과 과탐 2과목 가산은 탐구 1단계 반영점수의 20%(백분위 평균 85일 때 4.25점)");
 assert.equal(duksungPharmacy.calculationVerified,true);
+const duksungPharmacyMaxScore = {
+  ...duksungPharmacyScore, inquiry1Percentile:100, inquiry2Percentile:100,
+};
+const duksungPharmacyMaxBonus = calculateRegularAdmission({
+  ...duksungPharmacyFixture, inquiryWeightedAreaBonusRate:0.2,
+}, duksungPharmacyMaxScore);
+const duksungPharmacyMaxBase = calculateRegularAdmission(duksungPharmacyFixture, duksungPharmacyMaxScore);
+assert.ok(Math.abs((duksungPharmacyMaxBonus.totalScore - duksungPharmacyMaxBase.totalScore) - 5) < 0.000001,
+  "덕성여대 약학과 과탐 2과목 가산은 1,000점 총점 기준 최대 5점");
 const duksungPharmacyMixed=calculateRegularAdmission({
   ...duksungPharmacyFixture,inquiryWeightedAreaBonusRate:0.2,
 },{...duksungPharmacyScore,inquiry2Type:"사탐"});
