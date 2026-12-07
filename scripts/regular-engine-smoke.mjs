@@ -2983,10 +2983,13 @@ const koreaRows = [...koreaRowsText.matchAll(/\{ id: "([^"]+)", department: "([^
 assert.equal(koreaRows.length, 64);
 assert.equal(new Set(koreaRows.map((row) => row[1])).size, 64);
 assert.equal(koreaRows.reduce((sum, row) => sum + Number(row[4]), 0), 1030);
-assert.deepEqual(koreaRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { humanities: 451, natural: 442, "contract-natural": 22, medical: 20, physical: 40, design: 35, cyber: 20 });
+assert.deepEqual(koreaRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { humanities: 451, natural: 422, "contract-natural": 42, medical: 20, physical: 40, design: 35, cyber: 20 });
 assert.match(koreaData, /finalScoreMultiplier: multiplier/);
 assert.match(koreaData, /inquiryConversionRequired: true/);
 assert.match(koreaData, /inquiryTypeBonusRate: scienceBonus/);
+assert.match(koreaData, /design\s*\?\s*\{ koreanWeight: 100, mathWeight: 0, inquiryWeight: 80 \}/, "고려대 디자인조형학부는 국어 200 + 탐구합×0.8, 합계 360점 기준");
+assert.match(koreaData, /id: "smart-mobility"[\s\S]*?kind: "contract-natural"/, "스마트모빌리티학부도 계약학과 지원자격 확인 대상");
+assert.match(koreaData, /계약학과\(반도체공학과·차세대통신학과·스마트모빌리티학부\)/);
 assert.match(koreaData, /gradeAdjustmentsAfterFinalMultiplier: true/);
 assert.match(koreaData, /practicalEvaluationRequired: practical/);
 assert.match(koreaData, /additionalEligibilityRequired: medicine \|\| cyber \|\| contract/);
@@ -2994,6 +2997,32 @@ assert.match(koreaData, /학교폭력 조치사항별로 개별 감점: 1~3호 �
 assert.match(koreaData, /schoolViolencePenaltyByLevel: KOREA_SCHOOL_VIOLENCE_PENALTY/);
 assert.match(koreaData, /calculationVerified: false/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
+assert.match(koreaData, /verifiedAt: "2026-12-07"/);
+const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
+const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
+const koreaSmartMobilityRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-smart-mobility");
+assert.ok(koreaDesignRow && koreaSmartMobilityRow);
+assert.equal(koreaSmartMobilityRow.additionalEligibilityRequired, true);
+assert.match(koreaSmartMobilityRow.additionalEligibilityNote, /스마트모빌리티학부/);
+const koreaDesignResult = calculateRegularAdmission({
+  ...koreaDesignRow,
+  inquiryConversionRequired: false,
+  inquiryConversionPending: false,
+  inquiryConversionTable: { "90": 70, "80": 60 },
+  practicalEvaluationRequired: false,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+}, {
+  korean: 140,
+  englishGrade: 1,
+  inquiry1: 70,
+  inquiry1Percentile: 90,
+  inquiry2: 60,
+  inquiry2Percentile: 80,
+  koreanHistoryGrade: 1,
+});
+assert.equal(koreaDesignResult.calculationVerified, true, "고려대 디자인조형학부는 수학 성적 없이 환산 가능");
+assert.ok(Math.abs(koreaDesignResult.totalScore - ((140 + (70 + 60) * 0.8) * 700 / 360)) < 0.000001, "고려대 디자인조형학부 공식 수능 70% 환산식");
 const koreaCurriculumCountsText = koreaData.slice(koreaData.indexOf("const KOREA_CURRICULUM_COUNTS"), koreaData.indexOf("};", koreaData.indexOf("const KOREA_CURRICULUM_COUNTS")));
 const koreaCurriculumCounts = [...koreaCurriculumCountsText.matchAll(/(?:"([^"]+)"|([a-z-]+)): (\d+)/g)];
 assert.equal(koreaCurriculumCounts.length, 58);
