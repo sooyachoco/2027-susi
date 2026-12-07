@@ -49,23 +49,23 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
     schoolViolenceDisqualificationLevels: [8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027 한성대 정시: 총점 1,000점 기준 1~3호 감점 없음, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격(사정제외). 모집요강에 복수 조치사항 처리 방식이 별도 명시되지 않아 복수 입력 시 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: row.field !== "practical",
     sourceUrl: HANSUNG_SOURCE,
-    verifiedAt: "2026-12-03",
+    verifiedAt: "2026-12-07",
   };
   if (row.field === "engineering") return {
     ...common, koreanWeight:25, mathWeight:35, englishWeight:20, inquiryWeight:20,
-    note: "주간 공학계열. 국어25·수학35·탐구1과목20·영어20. 학교폭력 조치사항별 감점·결격은 지원자별 입력 및 점수 적용 미지원으로 최종 판정 보류."
+    note: "주간 공학계열. 국어25·수학35·탐구1과목20·영어20. 영어·한국사 환산 및 학교폭력 호수별 감점·결격 검증 완료. 복수 조치 입력 시 판정 보류."
   };
   if (row.field === "autonomous") return {
     ...common, koreanWeight:40, mathWeight:30, englishWeight:20, inquiryWeight:10,
     rankedAreaWeights:[40,30,20,10],
-    note: "상상력인재학부: 국어·수학·영어·탐구 백분위 성적순 40·30·20·10. 학교폭력 조치사항별 감점·결격은 지원자별 입력 및 점수 적용 미지원으로 최종 판정 보류."
+    note: "상상력인재학부: 국어·수학·영어·탐구 백분위 성적순 40·30·20·10. 영어·한국사 환산 및 학교폭력 호수별 감점·결격 검증 완료. 복수 조치 입력 시 판정 보류."
   };
   if (row.field === "night") return {
     ...common, koreanWeight:40, mathWeight:40, englishWeight:20, inquiryWeight:40,
     topAreaWeights:{ areas:["korean","math","inquiry"], count:2, weight:40 },
-    note: "야간 모집단위: 국어·수학·탐구 3개 영역 중 상위 2개를 각각 40%, 영어20%. 학교폭력 조치사항별 감점·결격은 지원자별 입력 및 점수 적용 미지원으로 최종 판정 보류."
+    note: "야간 모집단위: 국어·수학·탐구 3개 영역 중 상위 2개를 각각 40%, 영어20%. 영어·한국사 환산 및 학교폭력 호수별 감점·결격 검증 완료. 복수 조치 입력 시 판정 보류."
   };
   if (row.field === "practical") return {
     ...common, koreanWeight:40, mathWeight:40, englishWeight:40, inquiryWeight:20,
@@ -77,7 +77,7 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
   };
   return {
     ...common, koreanWeight:35, mathWeight:25, englishWeight:20, inquiryWeight:20,
-    note: "주간 인문·사회·디자인계열. 국어35·수학25·탐구1과목20·영어20. 학교폭력 조치사항별 감점·결격은 지원자별 입력 및 점수 적용 미지원으로 최종 판정 보류."
+    note: "주간 인문·사회·디자인계열. 국어35·수학25·탐구1과목20·영어20. 영어·한국사 환산 및 학교폭력 호수별 감점·결격 검증 완료. 복수 조치 입력 시 판정 보류."
   };
 });
 

@@ -1599,6 +1599,33 @@ const kwangwoonHistoryGrade1=calculateRegularAdmission(kwangwoonHistoryFixture,{
 const kwangwoonHistoryGrade5=calculateRegularAdmission(kwangwoonHistoryFixture,{...sampleScore,koreanHistoryGrade:5});
 assert.equal(kwangwoonHistoryGrade1.totalScore-kwangwoonHistoryBase.totalScore,10,"광운대 한국사 1~4등급은 총점에 10점 가산");
 assert.ok(Math.abs((kwangwoonHistoryGrade5.totalScore-kwangwoonHistoryBase.totalScore)-9.8)<1e-9,"광운대 한국사 5등급은 총점에 9.8점 가산");
+const hansungFormulaStart = seoulExtraSource.indexOf("export const hansungAdmissions2027");
+const hansungFormulaEnd = seoulExtraSource.indexOf("// 서울여자대학교", hansungFormulaStart);
+const hansungFormulaBlock = seoulExtraSource.slice(hansungFormulaStart, hansungFormulaEnd);
+assert.match(hansungFormulaBlock, /calculationVerified: row\.field !== "practical"/);
+assert.match(hansungFormulaBlock, /schoolViolenceMultipleActionHandlingRequired: true/);
+const hansungRowsBlock=seoulExtraSource.slice(seoulExtraSource.indexOf("const HANSUNG_ROWS"),seoulExtraSource.indexOf("] as const",seoulExtraSource.indexOf("const HANSUNG_ROWS")));
+const hansungCounts=[...hansungRowsBlock.matchAll(/recruitmentCount":(\d+)/g)].map(m=>Number(m[1]));
+assert.equal(hansungCounts.length,18,"한성대 정시 모집단위 18개");
+assert.equal(hansungCounts.reduce((a,b)=>a+b,0),507,"한성대 정시 정원내 모집인원 507명");
+
+const hansungOfficialBase={
+  ...normFixture,scoreMetric:"백분위",
+  subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  subjectMaximumScores:{korean:100,math:100,inquiry:100},
+  englishGradeTable:{1:100,2:97,3:94,4:80,5:70,6:55,7:40,8:25,9:10},
+  koreanHistoryRequired:true,koreanHistoryGradePoints:{1:10,2:10,3:10,4:10,5:8,6:6,7:4,8:2,9:0},
+  finalScoreMultiplier:1000,gradeAdjustmentsAfterFinalMultiplier:true,
+  schoolViolencePenaltyRequired:false,calculationVerified:true,
+};
+const hansungHumanitiesExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:35,mathWeight:25,englishWeight:20,inquiryWeight:20,inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
+assert.equal(hansungHumanitiesExample.totalScore,921.5,"한성대 주간 인문계열 공식 환산식 검증");
+const hansungEngineeringExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:25,mathWeight:35,englishWeight:20,inquiryWeight:20,inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:90,mathPercentile:95,inquiry1Percentile:85,englishGrade:1,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
+assert.equal(hansungEngineeringExample.totalScore,937.5,"한성대 주간 공학계열 공식 환산식 검증");
+const hansungAutonomousExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:40,mathWeight:30,englishWeight:20,inquiryWeight:10,rankedAreaWeights:[40,30,20,10],inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
+assert.equal(hansungAutonomousExample.totalScore,943,"한성대 상상력인재학부 성적순 40·30·20·10 공식 환산식 검증");
+const hansungNightExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:40,mathWeight:40,englishWeight:20,inquiryWeight:40,topAreaWeights:{areas:["korean","math","inquiry"],count:2,weight:40},inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
+assert.equal(hansungNightExample.totalScore,944,"한성대 야간 상위 2개 영역 40%씩 공식 환산식 검증");
 const dongdukViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:30,5:30,6:100,7:100,8:200,9:400}, schoolViolenceMultipleActionHandlingRequired:true };
 const dongdukViolenceBase = calculateRegularAdmission({...dongdukViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,30],[5,30],[6,100],[7,100],[8,200],[9,400]]) {
