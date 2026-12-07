@@ -3167,8 +3167,8 @@ const hansungRepository=readFileSync(new URL("../lib/regular/repository.ts",impo
 assert.match(hansungRepository, /import \{ hansungAdmissions2027 \} from "\.\/data2027-extra-seoul"/);
 assert.match(hansungRepository, /\.\.\.hansungAdmissions2027/);
 const hansungData=readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts",import.meta.url),"utf8");
-const hansungRows=[...hansungData.matchAll(/key":"([^"]+)"[^}]*"group":"([가나다])"[^}]*"recruitmentCount":(\d+)/g)];
-assert.equal(hansungRows.length,18);
+const hansungRawRows=[...hansungData.matchAll(/key":"([^"]+)"[^}]*"group":"([가나다])"[^}]*"recruitmentCount":(\d+)/g)];
+assert.equal(hansungRawRows.length,18);
 assert.match(hansungData, /schoolViolencePenaltyRequired: true/);
 assert.match(hansungData, /schoolViolencePenaltyByLevel: \{ 1:0, 2:0, 3:0, 4:100, 5:200, 6:300, 7:400 \}/);
 assert.match(hansungData, /schoolViolencePenaltyBaseScore: 1000/);
