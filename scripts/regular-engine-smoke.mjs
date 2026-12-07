@@ -3413,7 +3413,7 @@ const hansungTopTwo = calculateRegularAdmission({
   topAreaWeights:{areas:["korean","math","inquiry"],count:2,weight:40},
   englishGradeTable:{1:100,2:97,3:94,4:80,5:70,6:55,7:40,8:25,9:10},
   koreanHistoryGradePoints:{1:10,2:10,3:10,4:10,5:8,6:6,7:4,8:2,9:0},
-}, {...sampleScore,koreanPercentile:90,mathPercentile:80,inquiry1Percentile:70,englishGrade:2,koreanHistoryGrade:5});
+}, {...sampleScore,koreanPercentile:90,mathPercentile:80,inquiry1Percentile:70,inquiry2Percentile:undefined,englishGrade:2,koreanHistoryGrade:5});
 assert.equal(hansungTopTwo.calculationVerified,true);
 assert.ok(Math.abs(hansungTopTwo.baseScore-(0.9*0.4+0.8*0.4+0.97*0.2)*1000)<0.000001);
 assert.ok(hansungTopTwo.appliedComponents.includes("지정 영역 상위 2개 자동 선택 반영"));
