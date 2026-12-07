@@ -3283,7 +3283,7 @@ assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
 
 
 assert.match(seoulExtraSource, /KWANGWOON_HISTORY = \{ 1:1, 2:1, 3:1, 4:1, 5:0\.98, 6:0\.96, 7:0\.94, 8:0\.92, 9:0\.9 \}/, "광운대 한국사 가산점은 엔진 단위에 맞게 정규화");
-assert.match(seoulExtraSource, /SANGMYUNG_HISTORY = \{ 1:1, 2:1, 3:1, 4:1, 5:0\.98, 6:0\.96, 7:0\.94, 8:0\.92, 9:0\.9 \}/, "상명대 한국사 가산점은 엔진 단위에 맞게 정규화");
+assert.match(seoulExtraSource, /SANGMYUNG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:9\.8, 6:9\.6, 7:9\.4, 8:9\.2, 9:9 \}/, "상명대 한국사 가산점은 공식 총점 기준 10~9점");
 assert.match(seoulExtraSource, /SANGMYUNG_SOURCE = "https:\/\/admission\.smu\.ac\.kr\/_seoul\/board\/bbs\.html\?bbsid=seoul_notice&bltn_seq=62349/, "상명대 서울캠퍼스 공식 정시 공지 출처");
 const sangmyungFormulaStart = seoulExtraSource.indexOf("const sangmyungAdmissions2027");
 const sangmyungFormulaEnd = seoulExtraSource.indexOf("// 2027학년도 성신여자대학교", sangmyungFormulaStart);
