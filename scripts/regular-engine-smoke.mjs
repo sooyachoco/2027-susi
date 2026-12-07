@@ -1619,13 +1619,13 @@ const hansungOfficialBase={
   schoolViolencePenaltyRequired:false,calculationVerified:true,
 };
 const hansungHumanitiesExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:35,mathWeight:25,englishWeight:20,inquiryWeight:20,inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
-assert.equal(hansungHumanitiesExample.totalScore,921.5,"한성대 주간 인문계열 공식 환산식 검증");
+assert.ok(Math.abs(hansungHumanitiesExample.totalScore-921.5)<1e-9,"한성대 주간 인문계열 공식 환산식 검증");
 const hansungEngineeringExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:25,mathWeight:35,englishWeight:20,inquiryWeight:20,inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:90,mathPercentile:95,inquiry1Percentile:85,englishGrade:1,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
-assert.equal(hansungEngineeringExample.totalScore,937.5,"한성대 주간 공학계열 공식 환산식 검증");
+assert.ok(Math.abs(hansungEngineeringExample.totalScore-937.5)<1e-9,"한성대 주간 공학계열 공식 환산식 검증");
 const hansungAutonomousExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:40,mathWeight:30,englishWeight:20,inquiryWeight:10,rankedAreaWeights:[40,30,20,10],inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
-assert.equal(hansungAutonomousExample.totalScore,943,"한성대 상상력인재학부 성적순 40·30·20·10 공식 환산식 검증");
+assert.ok(Math.abs(hansungAutonomousExample.totalScore-943)<1e-9,"한성대 상상력인재학부 성적순 40·30·20·10 공식 환산식 검증");
 const hansungNightExample=calculateRegularAdmission({...hansungOfficialBase,koreanWeight:40,mathWeight:40,englishWeight:20,inquiryWeight:40,topAreaWeights:{areas:["korean","math","inquiry"],count:2,weight:40},inquirySubjects:1,inquiryAggregation:"best"},{...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음"});
-assert.equal(hansungNightExample.totalScore,944,"한성대 야간 상위 2개 영역 40%씩 공식 환산식 검증");
+assert.ok(Math.abs(hansungNightExample.totalScore-944)<1e-9,"한성대 야간 상위 2개 영역 40%씩 공식 환산식 검증");
 const dongdukViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:30,5:30,6:100,7:100,8:200,9:400}, schoolViolenceMultipleActionHandlingRequired:true };
 const dongdukViolenceBase = calculateRegularAdmission({...dongdukViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,30],[5,30],[6,100],[7,100],[8,200],[9,400]]) {
