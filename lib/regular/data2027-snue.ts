@@ -24,7 +24,6 @@ export const snueAdmissions2027: RegularAdmission[] = [
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
-    subjectMaximumScores: { korean: 160, math: 160, inquiry: 160 },
     finalScoreMultiplier: 800,
     calculationVerified: false,
     schoolViolencePenaltyRequired: true,
@@ -41,10 +40,22 @@ export const snueAdmissions2027: RegularAdmission[] = [
   },
 ];
 
+const snueGeneral = snueAdmissions2027[0];
+
 if (
   snueAdmissions2027.length !== 1 ||
   snueAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 108 ||
-  snueAdmissions2027.some((row) => row.group !== "나" || row.universityId !== "snue-seoul")
+  snueAdmissions2027.some((row) => row.group !== "나" || row.universityId !== "snue-seoul") ||
+  snueGeneral?.department !== "초등교육과" ||
+  snueGeneral?.koreanWeight !== 33.3375 ||
+  snueGeneral?.mathWeight !== 33.3375 ||
+  snueGeneral?.inquiryWeight !== 33.3375 ||
+  snueGeneral?.englishWeight !== 0 ||
+  snueGeneral?.subjectMaximumScores !== undefined ||
+  snueGeneral?.calculationVerified !== false ||
+  snueGeneral?.additionalEligibilityRequired !== true ||
+  snueGeneral?.interviewEvaluationRequired !== true ||
+  snueGeneral?.schoolViolenceDisqualificationLevels?.join(",") !== "1,2,3,4,5,6,7,8,9"
 ) {
-  throw new Error("서울교육대학교 2027 정시 일반전형 모집단위·군·인원 검증 실패");
+  throw new Error("서울교육대학교 2027 정시 일반전형 모집·반영기준 검증 실패");
 }
