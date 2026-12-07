@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-// 삼육대학교 2027 정시모집요강 p.12-13, p.35-37 기준.
+// 삼육대학교 2027 정시모집요강 p.12-13, p.35-38 공식 원문 대조 (2026-12-07).
 // 일반 수능백분위 계열 23개 모집단위 245명만 등록한다.
 // 음악학과·아트앤디자인학과 27명은 수능영역을 등급환산하는 별도 산식이므로
 // 현재 점수 입력 모델이 과목별 등급을 받지 않아 이 파일에 억지로 환산하지 않는다.
@@ -88,13 +88,15 @@ export const samyukAdmissions2027: RegularAdmission[] = SAMYUK_ROWS.map((row) =>
         }
       : {}),
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyNote: "삼육대 2027 정시 학교폭력 조치사항 입력 필요(요강 p.37의 호수별 총점 감점표 적용 전까지 최종 판정 보류)",
+    schoolViolencePenaltyByLevel: { 1: 5, 2: 5, 3: 5, 4: 10, 5: 10, 6: 20, 7: 20, 8: 100, 9: 100 },
+    schoolViolenceMultipleActionHandlingRequired: true,
+    schoolViolencePenaltyNote: "삼육대 2027 정시 학교폭력 조치사항: 1~3호 5점, 4~5호 10점, 6~7호 20점, 8~9호 100점 감점(총점 1,000점 기준). 복수 조치사항의 누적 여부는 요강에 명시되지 않아 추가 확인 전 판정 보류.",
     calculationVerified: false,
     benchmarkComparable: false,
     sourceUrl: SAMYUK_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
     note: pharmacy
-      ? "정시 나군 약학과 12명. 국어 25%, 수학 30%, 영어 25%, 탐구 2과목 평균 20%; 미적분·기하 수학 5% 가산, 과탐 2과목 3% 가산. 학교폭력 조치사항 입력 및 엔진 검증 전 판정 보류."
+      ? "정시 나군 약학과 12명. 국어 25%, 수학 30%, 영어 25%, 탐구 2과목 평균 20%; 미적분·기하 수학 5% 가산, 과탐 2과목 3% 가산. 학교폭력 감점표는 공식 요강 기준 반영, 복수 조치사항은 처리 기준 추가 확인 전 판정 보류."
       : sports
         ? "정시 가군 체육학과 15명. 수능 60% + 실기 40%; 수능은 국어·수학·영어·탐구 중 상위 2개 각 50%. 실기 점수 미입력으로 최종 점수 판정 보류."
         : natural
