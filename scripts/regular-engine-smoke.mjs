@@ -174,7 +174,9 @@ assert.match(samyukSource, /englishGradeTable: SAMYUK_ENGLISH/);
 assert.match(samyukSource, /mathChoiceBonusRate: \{ 미적분: 0\.03, 기하: 0\.03, 확률과통계: 0 \}/);
 assert.match(samyukSource, /inquiryBonusRequiresSameType: "과탐"/);
 assert.match(samyukSource, /practicalEvaluationRequired: true/);
-assert.match(samyukSource, /학교폭력 조치사항 입력 필요/);
+assert.match(samyukSource, /schoolViolencePenaltyByLevel: \{ 1: 5, 2: 5, 3: 5, 4: 10, 5: 10, 6: 20, 7: 20, 8: 100, 9: 100 \}/);
+assert.match(samyukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.equal((samyukSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 23, "삼육대 일반 정시 23개 모집단위 공식 원문 재대조일");
 assert.match(samyukSource, /calculationVerified: false/);
 assert.match(samyukSource, /음악학과·아트앤디자인학과 27명/);
 
