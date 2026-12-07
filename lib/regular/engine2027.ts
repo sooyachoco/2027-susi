@@ -306,7 +306,7 @@ export function calculateRegularAdmission(
     let englishNormalized: number | undefined;
     if (admission.englishWeight > 0 || admission.topAreaWeights?.areas.includes("english") || admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "english") ||
       Boolean(admission.rankedAreaWeights?.length) || Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("english")) ||
-      Boolean(admission.fixedAreaRankedWeights?.fixedAreas.some((item) => item.area === "english"))) {
+      Boolean(admission.fixedAreaRankedWeights?.fixedAreas.some((item) => item.area === "english")) || admission.englishBonusRequired) {
       const english = gradePoints(admission.englishGradeTable, score.englishGrade);
       if (!validGrade(score.englishGrade)) {
         missingRules.push("영어 등급 입력 필요");
@@ -314,7 +314,12 @@ export function calculateRegularAdmission(
         missingRules.push("대학별 영어 등급 환산표 미등록");
       } else {
         englishNormalized = english / (admission.englishMaximumScore ?? 100);
-        appliedComponents.push("영어 등급 환산");
+        if (admission.englishBonusRequired) {
+          postMultiplierBonus += englishNormalized * (admission.englishMaximumScore ?? 100) * finalMultiplier / 100;
+          appliedComponents.push("영어 등급별 가산점");
+        } else {
+          appliedComponents.push("영어 등급 환산");
+        }
       }
     }
     let inquiryContributionAdded = false;

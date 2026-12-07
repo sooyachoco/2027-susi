@@ -82,6 +82,8 @@ export type RegularAdmission = {
   inquiryConversionPending?: boolean;
   /** Official English grade conversion is announced separately after CSAT results. */
   englishConversionPending?: boolean;
+  /** English grade points are added outside the weighted subject shares, then scaled with the final CSAT subtotal. */
+  englishBonusRequired?: boolean;
   koreanHistoryRequired?: boolean;
   mathChoiceBonusRequired?: boolean;
   inquiryTypeBonusRequired?: boolean;

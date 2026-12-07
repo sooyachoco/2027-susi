@@ -2,6 +2,7 @@ import type { RegularAdmission } from "./types";
 
 const KNSU_SOURCE = "https://election.knsu.ac.kr/cms/etcResourceDown.do?key=%24cms%24NIOQygqgTADFDsArArgOwOYGcCWA6ADgCYBmQA&site=%24cms%24JYBwzsQ";
 const KNSU_ENGLISH = { 1:100, 2:95, 3:90, 4:85, 5:80, 6:75, 7:70, 8:65, 9:60 } as const;
+const KNSU_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 } as const;
 const KNSU_VIOLENCE_PENALTY = { 1:5, 2:5, 3:10, 4:20 } as const;
 const KNSU_VIOLENCE_DISQUALIFICATION = [5,6,7,8,9] as const;
 const KNSU_ROWS = [
@@ -37,6 +38,8 @@ export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   calculationMode: "normalized-standard-sum",
   finalScoreMultiplier: row.csat * 10,
   englishGradeTable: KNSU_ENGLISH,
+  koreanHistoryRequired: true,
+  koreanHistoryGradePoints: KNSU_HISTORY,
   studentRecordWeight: row.record,
   practicalEvaluationRequired: row.practical > 0,
   practicalEvaluationNote: row.practical > 0 ? `전형 총점 1,000점 중 실기 ${row.practical}% 반영. 실기점수 입력 전 최종점수 판정 보류.` : undefined,
@@ -47,18 +50,19 @@ export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   schoolViolenceDisqualificationLevels: [...KNSU_VIOLENCE_DISQUALIFICATION],
   schoolViolenceMultipleActionHandlingRequired: true,
   schoolViolencePenaltyNote: "학교폭력 1~2호 5점, 3호 10점, 4호 20점 감점, 5~9호 부적격. 복수 조치 처리기준 모집요강 미기재로 복수 입력 시 판정 보류.",
-  calculationVerified: false,
+  calculationVerified: row.csat === 100,
   benchmarkComparable: false,
   sourceUrl: KNSU_SOURCE,
   verifiedAt: "2026-12-04",
   note: row.csat === 100
-    ? "가군 수능성적우수자전형. 수능 100% 반영으로 수능 환산 최대 1,000점. 학교폭력 복수 조치 처리 기준 미확인으로 최종 판정 보류."
+    ? "가군 수능성적우수자전형. 수능 100% 반영으로 수능 환산 최대 1,000점. 복수 학교폭력 조치가 입력되면 대학 기준 미확인으로 판정 보류."
     : `가군 일반학생전형. 수능 ${row.csat}% 반영분만 최대 ${row.csat * 10}점으로 계산. 학생부 ${row.record}% + 실기 ${row.practical}% + 면접 ${row.interview}% 점수는 미입력 상태이므로 총점·합격판정 보류.`,
 }));
 
 // 공식 2027 정시모집요강 p.14, 16, 18, 26, 29 대조: 모집인원·전형방법·수능·학교폭력.
 const GANGSEO_SOURCE = "https://entrance.gangseo.ac.kr/template/2027jungsi.pdf";
 const GANGSEO_ENGLISH = { 1:9, 2:8, 3:7, 4:6, 5:5, 6:4, 7:3, 8:2, 9:1 } as const;
+const GANGSEO_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 } as const;
 const GANGSEO_VIOLENCE = { 1:0, 2:0, 3:0, 4:100, 5:100, 6:200, 7:200, 8:300, 9:400 } as const;
 const GANGSEO_ROWS = [
   { key:"business", department:"경영학과", group:"다", count:3, field:"humanities" },
@@ -92,10 +96,12 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
     inquirySubjects: 1,
     inquiryAggregation: "best",
     calculationMode: "normalized-standard-sum",
-    finalScoreMultiplier: practical ? 1000 : 10,
+    finalScoreMultiplier: nursing ? 800 : 1000,
     englishGradeTable: GANGSEO_ENGLISH,
     englishMaximumScore: 9,
+    englishBonusRequired: !practical,
     koreanHistoryRequired: true,
+    koreanHistoryGradePoints: GANGSEO_HISTORY,
     studentRecordWeight: practical ? 20 : 0,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical ? "실용음악학과 다군 실기 80% + 학생부 교과 20%. 실기·학생부 점수 입력 전 최종 판정 보류." : undefined,
@@ -105,7 +111,7 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
     schoolViolencePenaltyByLevel: GANGSEO_VIOLENCE,
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027학년도 강서대 공식 정시모집요강 p.29의 100점 만점 감점표를 앱의 1,000점 환산총점에 맞춰 10배 적용: 1~3호 감점 없음, 4~5호 100점, 6~7호 200점, 8호 300점, 9호 400점. 복수 조치사항 처리 방식은 자료에 명시되지 않아 복수 입력 시 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: !practical,
     benchmarkComparable: false,
     sourceUrl: GANGSEO_SOURCE,
     verifiedAt: "2026-12-03",
@@ -113,6 +119,8 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
       ? "다군 실용음악학과 정시 실기·실적 일반학생 5명. 수능 미반영, 실기 80% + 학생부 20%."
       : nursing
         ? "다군 간호학과 정시 수능위주 일반학생 6명. 수능 80% + 면접 20%."
-        : `다군 수능위주 일반학생. ${humanities ? "국어40·수학30·탐구30" : "국어30·수학40·탐구30"} + 영어 등급 가산점. 영어 가산점의 엔진 반영 및 학교폭력 점수단위 검증 전 판정 보류.`,
+        : nursing
+        ? "다군 간호학과 수능 80%(800점) + 면접 20%(200점). 영어 등급 가산점은 수능 반영분에 80% 비율로 적용하며 면접점수 입력 전 최종 판정 보류."
+        : `다군 수능위주 일반학생. ${humanities ? "국어40·수학30·탐구30" : "국어30·수학40·탐구30"} + 영어 등급별 가산점(1~9점)을 공식 산식대로 반영. 복수 학교폭력 조치 입력 시 처리 기준 미확인으로 판정 보류.`,
   };
 });

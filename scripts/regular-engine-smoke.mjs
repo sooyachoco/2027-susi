@@ -20,6 +20,7 @@ assert.match(regularRecommendationSource, /keywords: \["공연", "연극", "영�
 assert.match(regularRecommendationSource, /schoolViolenceStatus: profile\.schoolViolenceStatus \?\? "미확인"/);
 assert.match(regularRecommendationSource, /additionalEligibilityStatus: profile\.additionalEligibilityStatus \?\? "미확인"/);
 assert.match(engineSource, /schoolViolenceStatus !== "해당 없음"/);
+assert.match(engineSource, /englishBonusRequired/);
 assert.match(engineSource, /additionalEligibilityStatus !== "충족"/);
 assert.match(engineSource, /지원자격 미충족으로 해당 전형 지원 불가/);
 assert.match(regularProfileFormSource, /학교폭력 조치사항/);
@@ -2686,6 +2687,7 @@ assert.match(seoulBatchSource, /const KNSU_ENGLISH = \{ 1:100, 2:95, 3:90, 4:85,
 assert.match(seoulBatchSource, /topAreaWeights: \{ areas:\["korean","math","english"\], count:2, weight:35 \}/);
 assert.match(seoulBatchSource, /inquiryWeight: 30/);
 assert.match(seoulBatchSource, /finalScoreMultiplier: row\.csat \* 10/, "한국체육대는 모집단위별 수능 반영비율만 부분점수로 계산");
+assert.match(seoulBatchSource, /koreanHistoryRequired: true,\s*koreanHistoryGradePoints: KNSU_HISTORY/);
 assert.match(seoulBatchSource, /수능 \$\{row\.csat\}% 반영분만 최대 \$\{row\.csat \* 10\}점으로 계산/, "한국체육대 일반학생전형은 수능 외 전형요소 미입력 시 부분점수임을 명시");
 assert.match(seoulBatchSource, /note: row\.csat === 100[\s\S]*?수능성적우수자전형[\s\S]*?수능 100%/,
   "수능성적우수자전형은 수능 100% 반영으로 표시하고 판정 보류");
@@ -2724,6 +2726,10 @@ const gangseoRowsBlock = seoulBatchSource.match(/const GANGSEO_ROWS = \[([\s\S]*
 const gangseoRows = [...gangseoRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*group:\s*"([가나다])",\s*count:\s*(\d+),\s*field:/g)];
 assert.ok(seoulBatchSource.includes('const GANGSEO_SOURCE = "https://entrance.gangseo.ac.kr/template/2027jungsi.pdf";'), "강서대는 공식 2027 정시모집요강을 출처로 사용");
 assert.ok(seoulBatchSource.includes("공식 정시모집요강 p.29의 100점 만점 감점표"));
+assert.match(seoulBatchSource, /finalScoreMultiplier: nursing \? 800 : 1000/);
+assert.match(seoulBatchSource, /englishBonusRequired: !practical/);
+assert.match(seoulBatchSource, /koreanHistoryGradePoints: GANGSEO_HISTORY/);
+assert.match(seoulBatchSource, /calculationVerified: !practical/);
 assert.equal(gangseoRows.length, 6, "강서대 정시 신학과 제외 일반학생 6개 모집단위");
 assert.equal(new Set(gangseoRows.map((row) => row[1])).size, 6, "강서대 모집단위 ID 중복 금지");
 assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강서대 신학과 제외 정원 내 정시 일반학생 25명");
@@ -2731,6 +2737,27 @@ assert.deepEqual(gangseoRows.reduce((totals, row) => { totals[row[3]] += Number(
 assert.match(seoulBatchSource, /schoolViolencePenaltyByLevel: GANGSEO_VIOLENCE/);
 assert.match(seoulBatchSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.ok(seoulBatchSource.includes("const GANGSEO_VIOLENCE = { 1:0, 2:0, 3:0, 4:100, 5:100, 6:200, 7:200, 8:300, 9:400 }"));
+const gangseoEnglishFixture = {
+  ...normFixture,
+  scoreMetric:"백분위",
+  subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  subjectMaximumScores:{korean:100,math:100,inquiry:100},
+  koreanWeight:40,mathWeight:30,englishWeight:0,inquiryWeight:30,
+  inquirySubjects:1,inquiryAggregation:"best",
+  englishGradeTable:{1:9,2:8,3:7,4:6,5:5,6:4,7:3,8:2,9:1},
+  englishMaximumScore:9,englishBonusRequired:true,
+  finalScoreMultiplier:1000,gradeAdjustmentsAfterFinalMultiplier:false,
+  koreanHistoryRequired:true,koreanHistoryGradePoints:{1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0},
+  schoolViolencePenaltyRequired:false,calculationVerified:true,
+};
+const gangseoOfficialHumanitiesExample = calculateRegularAdmission(gangseoEnglishFixture,{
+  ...sampleScore,koreanPercentile:70,mathPercentile:60,inquiry1Percentile:80,englishGrade:1,schoolViolenceStatus:"해당 없음",
+});
+assert.equal(gangseoOfficialHumanitiesExample.totalScore,790,"강서대 공식 인문계 산식 예시 790점 재현");
+const gangseoOfficialNursingExample = calculateRegularAdmission({...gangseoEnglishFixture, koreanWeight:30,mathWeight:40,finalScoreMultiplier:800},{
+  ...sampleScore,koreanPercentile:70,mathPercentile:60,inquiry1Percentile:80,englishGrade:1,schoolViolenceStatus:"해당 없음",
+});
+assert.equal(gangseoOfficialNursingExample.totalScore,624,"강서대 공식 간호학과 수능 80% 적용 예시 624점 재현");
 const gangseoViolenceFixture = { ...normFixture, schoolViolencePenaltyRequired: true, schoolViolencePenaltyByLevel: {1:0,2:0,3:0,4:100,5:100,6:200,7:200,8:300,9:400}, schoolViolenceMultipleActionHandlingRequired: true, calculationVerified: false };
 const gangseoViolenceBaseline = calculateRegularAdmission({...gangseoViolenceFixture,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,0],[3,0],[4,100],[5,100],[6,200],[7,200],[8,300],[9,400]]) {
