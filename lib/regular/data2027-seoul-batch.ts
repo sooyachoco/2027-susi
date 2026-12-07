@@ -78,7 +78,7 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
   const nursing = row.field === "nursing";
   const practical = row.field === "practical";
   const humanities = row.field === "humanities";
-  const conditional = row.conditional === true;
+  const conditional = "conditional" in row && row.conditional === true;
   return {
     id: `gangseo-seoul-${row.key}`,
     universityId: "gangseo-seoul",
