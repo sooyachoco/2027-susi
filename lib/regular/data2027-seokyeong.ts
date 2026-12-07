@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-// 서경대학교 2027 정시 수능우수자 전형: 2026-09-01 공식 정시모집요강 기준
+// 서경대학교 2027 정시 수능우수자 전형: 공식 정시모집요강 p.3-4, p.20, p.35, p.38 대조 (2026-12-07)
 const SEOKYEONG_SOURCE = "https://go.skuniv.ac.kr/addons/doc_viewer/doc_viewer.php?file_srl=228922";
 const SEOKYEONG_ENGLISH = { 1: 100, 2: 90, 3: 80, 4: 70, 5: 50, 6: 30, 7: 20, 8: 10, 9: 0 } as const;
 const SEOKYEONG_HISTORY = { 1: 5, 2: 5, 3: 5, 4: 4, 5: 4, 6: 3, 7: 3, 8: 2, 9: 1 } as const;
@@ -40,7 +40,7 @@ const SEOKYEONG_REGULAR_ROWS: RegularAdmission[] = [
     benchmarkComparable: false,
     note: "정시 가군 수능우수자 16명. 국어·수학·탐구 중 상위 2개 영역 각 40%, 영어 20%, 한국사 등급별 가산점(1~3등급 5점, 4~5등급 4점, 6~7등급 3점, 8등급 2점, 9등급 1점). 탐구는 2과목 평균. 학교폭력 조치사항별 감점은 총점에서 건수별 누적 반영.",
     sourceUrl: SEOKYEONG_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
   },
   {
     id: "seokyeong-seoul-na-future-convergence-1",
@@ -76,7 +76,7 @@ const SEOKYEONG_REGULAR_ROWS: RegularAdmission[] = [
     benchmarkComparable: false,
     note: "정시 나군 수능우수자 60명. 국어·수학·탐구 중 상위 2개 영역 각 40%, 영어 20%, 한국사 등급별 가산점. 탐구는 2과목 평균. 학교폭력 조치사항별 감점은 총점에서 건수별 누적 반영.",
     sourceUrl: SEOKYEONG_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
   },
   {
     id: "seokyeong-seoul-da-future-convergence-2",
@@ -112,7 +112,7 @@ const SEOKYEONG_REGULAR_ROWS: RegularAdmission[] = [
     benchmarkComparable: false,
     note: "정시 다군 수능우수자 60명. 국어·수학·탐구 중 상위 2개 영역 각 40%, 영어 20%, 한국사 등급별 가산점. 탐구는 2과목 평균. 학교폭력 조치사항별 감점은 총점에서 건수별 누적 반영.",
     sourceUrl: SEOKYEONG_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
   },
 ];
 
