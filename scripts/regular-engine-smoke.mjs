@@ -87,7 +87,7 @@ assert.ok(sookmyungSource.includes("activeRows.length !== 52 || totals.가 !== 6
 assert.match(sookmyungSource, /학교폭력 정량감점/);
 assert.match(sookmyungSource, /schoolViolencePenaltyByLevel: \{ 1:1, 2:10, 3:10, 4:30, 5:40, 6:50, 7:50, 8:100, 9:100 \}/);
 assert.match(sookmyungSource, /schoolViolencePenaltyCap: 100/);
-assert.match(sookmyungSource, /const HISTORY = \{ 1:3, 2:3, 3:3, 4:3, 5:2, 6:2, 7:2, 8:1, 9:1 \}/, "숙명여대 한국사 가산점 1~4등급 +3, 5~7등급 +2, 8~9등급 +1");
+assert.match(sookmyungSource, /const HISTORY = \{ 1:3, 2:3, 3:3, 4:3, 5:2, 6:2, 7:1, 8:1, 9:1 \}/, "숙명여대 한국사 가산점 1~4등급 +3, 5~6등급 +2, 7~9등급 +1");
 assert.ok(!sookmyungSource.includes("subjectMaximumScores:"), "숙명여대 국어·수학·탐구 최고점은 해당 연도 공식 점수 미확보 상태에서 임의값을 넣지 않음");
 assert.match(sookmyungSource, /const inquirySubjects = \["sports","design"\]\.includes\(field\) \? 1 : \["painting","music","composition","dance"\]\.includes\(field\) \? 0 : 2;/, "숙명여대 모집단위별 탐구 반영 과목 수");
 assert.match(sookmyungSource, /inquiryAggregation: \["sports","design"\]\.includes\(field\) \? "best"/, "숙명여대 체육교육과·미술대학은 탐구 상위 1과목 반영");
