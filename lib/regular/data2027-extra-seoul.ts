@@ -1185,7 +1185,10 @@ if (dongdukAdmissions2027.length !== 7 || dongdukAdmissions2027.reduce((sum,row)
   throw new Error("동덕여대 2027 수능우수자전형 모집단위·인원 검증 실패");
 }
 
-// 2027학년도 명지대학교 인문캠퍼스(서울) 정시 수능 일반전형: 공식 모집요강 p.16, p.44~47
+// 명지대학교 2027 정시 최종 모집요강 p.16, p.44~47 공식 원문 재대조 (인문캠퍼스 서울, 2026-12-07).
+// 서울캠퍼스 6개 모집단위 428명: 가군 150명, 나군 196명, 다군 82명. 자연캠퍼스 자료는 별도 파일에서 관리.
+// 수능 일반전형: 인문사회(경영대학 외) 35·25·20·20, 경영 30·30·20·20, 자연공학 25·35·20·20; 과탐은 탐구 반영점수 10% 가산.
+// 공식 모집요강 공지: https://iphak.mju.ac.kr/pages/?b=B_1_1&bn=30405&m=read&p=9
 const MYONGJI_SOURCE = "https://iphak.mju.ac.kr/_common/new_download_file.php?file_no=10963&menu=boardfile";
 const MYONGJI_ENGLISH = { 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 } as const;
 const MYONGJI_HISTORY = { 1:3, 2:2.8, 3:2.6, 4:2.4, 5:2.2, 6:2, 7:1.8, 8:1.6, 9:1.4 } as const;
