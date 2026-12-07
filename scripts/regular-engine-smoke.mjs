@@ -2070,6 +2070,32 @@ const sangmyungNatural = calculateRegularAdmission({
   koreanHistoryGradePoints: { 1: 10, 2: 10, 3: 10, 4: 10, 5: 9.8, 6: 9.6, 7: 9.4, 8: 9.2, 9: 9 },
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(sangmyungNatural.calculationVerified, true);
+const sangmyungOfficialExampleBase = {
+  ...normFixture,
+  scoreMetric:"백분위",
+  subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  subjectMaximumScores:{korean:100,math:100,inquiry:100},
+  koreanWeight:25,mathWeight:35,englishWeight:20,inquiryWeight:20,
+  inquirySubjects:2,inquiryAggregation:"best",finalScoreMultiplier:1000,
+  gradeAdjustmentsAfterFinalMultiplier:true,
+  mathChoiceBonusRequired:true,mathChoiceBonusRate:{미적분:0.1,기하:0.1,확률과통계:0},
+  inquiryTypeBonusRequired:true,inquiryTypeBonusRate:{사탐:0,과탐:0.05,직탐:0},
+  englishGradeTable:{1:100,2:98,3:96,4:94,5:90,6:80,7:60,8:40,9:0},
+  koreanHistoryRequired:true,koreanHistoryGradePoints:{1:10,2:10,3:10,4:10,5:9.8,6:9.6,7:9.4,8:9.2,9:9},
+  schoolViolencePenaltyRequired:false,calculationVerified:true,
+};
+const sangmyungOfficialExampleScore={
+  ...sampleScore,koreanPercentile:88,mathPercentile:90,
+  inquiry1Percentile:86,inquiry2Percentile:86,
+  englishGrade:1,koreanHistoryGrade:1,mathType:"미적분",
+  inquiry1Type:"과탐",inquiry2Type:"과탐",schoolViolenceStatus:"해당 없음",
+};
+const sangmyungOfficialNaturalExample=calculateRegularAdmission(sangmyungOfficialExampleBase,sangmyungOfficialExampleScore);
+assert.equal(sangmyungOfficialNaturalExample.totalScore,957.1,"상명대 공식 자연계열 예시 957.100점 재현");
+const sangmyungOfficialAnimationExample=calculateRegularAdmission({
+  ...sangmyungOfficialExampleBase,mathChoiceBonusRequired:false,inquiryTypeBonusRequired:false,
+},sangmyungOfficialExampleScore);
+assert.equal(sangmyungOfficialAnimationExample.totalScore,917,"상명대 공식 애니메이션전공 예시 917.000점(가산점 제외) 재현");
 
 
 // 2027 SKKU math/inquiry best weighting, Inha A/B alternatives, Ajou and Hongik.
@@ -3264,8 +3290,9 @@ const sangmyungFormulaEnd = seoulExtraSource.indexOf("// 2027학년도 성신여
 const sangmyungFormulaBlock = seoulExtraSource.slice(sangmyungFormulaStart, sangmyungFormulaEnd);
 assert.match(sangmyungFormulaBlock, /inquirySubjects: 2/);
 assert.match(sangmyungFormulaBlock, /inquiryAggregation: "best"/);
-assert.match(sangmyungFormulaBlock, /mathChoiceBonusRequired: natural/);
-assert.match(sangmyungFormulaBlock, /inquiryTypeBonusRequired: natural/);
+assert.match(sangmyungFormulaBlock, /const bonusEligible = natural && row\.key !== "animation"/);
+assert.match(sangmyungFormulaBlock, /mathChoiceBonusRequired: bonusEligible/);
+assert.match(sangmyungFormulaBlock, /inquiryTypeBonusRequired: bonusEligible/);
 assert.ok(sangmyungFormulaBlock.includes("schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:0, 5:5, 6:5, 7:5, 8:10, 9:10 }"));
 assert.match(sangmyungFormulaBlock, /schoolViolencePenaltyCap: 10/);
 assert.match(sangmyungFormulaBlock, /schoolViolenceMultipleActionHandlingRequired: false/);
@@ -3278,7 +3305,8 @@ for (const [level, penalty] of [[1,0],[2,0],[3,0],[4,0],[5,5],[6,5],[7,5],[8,10]
 }
 const sangmyungViolenceCapped = calculateRegularAdmission(sangmyungViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[5,8]});
 assert.equal(sangmyungViolenceBase.totalScore-sangmyungViolenceCapped.totalScore,10,"상명대 복수 조치는 누적하되 총 감점 10점 상한 적용");
-assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-03"/);
+assert.match(sangmyungFormulaBlock, /calculationVerified: true/);
+assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-07"/);
 assert.match(seoulExtraSource, /자연계열\(애니메이션전공 포함\)은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
 
 assert.match(seoulExtraSource, /mathChoiceBonusRate: natural && !info \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/, "광운대 확통 선택 시 수학 가산율 0을 명시");
