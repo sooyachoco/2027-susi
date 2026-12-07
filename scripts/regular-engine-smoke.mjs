@@ -153,6 +153,8 @@ assert.ok(snueSource.includes("https://admission.snue.ac.kr/pdfjs-2.12.313-dist/
 assert.match(snueSource, /interviewEvaluationRequired: true/);
 assert.match(snueSource, /additionalEligibilityRequired: true/);
 const seokyeongSource = readFileSync(new URL("../lib/regular/data2027-seokyeong.ts", import.meta.url), "utf8");
+assert.match(seokyeongSource, /const SEOKYEONG_SOURCE = "https:\/\/go\.skuniv\.ac\.kr\/addons\/doc_viewer\/doc_viewer\.php\?file_srl=228922"/);
+assert.equal((seokyeongSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 3, "서경대 3개 정시 모집단위 공식 모집요강 재대조일");
 assert.match(seokyeongSource, /recruitmentCount: 16/);
 assert.match(seokyeongSource, /recruitmentCount: 60/);
 assert.match(seokyeongSource, /topAreaWeights: \{ areas: \["korean", "math", "inquiry"\], count: 2, weight: 40 \}/);
