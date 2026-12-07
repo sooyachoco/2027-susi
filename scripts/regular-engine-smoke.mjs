@@ -2769,7 +2769,8 @@ assert.ok(gangseoMultipleViolence.missingRules.includes("복수 학교폭력 조
 assert.equal(gangseoMultipleViolence.calculationVerified,false,"강서대 복수 학교폭력 조치 처리 기준 미확인 시 판정 보류");
 assert.match(seoulBatchSource, /간호학과 수능 80%\s*\(800점\)\s*\+\s*면접 20%/);
 assert.match(seoulBatchSource, /실용음악학과 다군 실기 80%/);
-assert.match(seoulBatchSource, /calculationVerified: false/);
+assert.match(seoulBatchSource, /calculationVerified: row\.csat === 100/);
+assert.match(seoulBatchSource, /calculationVerified: !practical/);
 
 const admissionDataFiles = [
   "../lib/regular/data2027.ts",
