@@ -2903,7 +2903,11 @@ assert.ok(!snuScienceRows.some((row) => row[1] === "vocal-music"));
 // 일반 모집단위의 기본 가중치(수학 120·탐구 80)는 아래 분기별 가중치 검사에서 확인한다.
 assert.match(snuData, /studentRecordWeight: row\.practicalEvaluationRequired \? 0 : 20/);
 assert.match(snuData, /cohortNormalizationRequired: true/);
-assert.match(snuData, /scienceCombinationBonusPoints: \{ "I\+I": 0, "I\+II": 3, "II\+II": 5 \}/);
+assert.match(snuData, /scienceCombinationAdjustmentRequired: row\.scienceCombinationAdjustmentRequired \?\? false/);
+assert.match(snuData, /scienceCombinationBonusPoints: row\.scienceCombinationAdjustmentRequired \? \{ "I\+I": 0, "I\+II": 3, "II\+II": 5 \} : undefined/);
+assert.match(snuData, /서울대학교 2027 정시 최종 모집요강 p\.12~13, p\.20~22, p\.26~31, p\.75~76 공식 원문 재대조 \(2026-12-07\)/);
+assert.match(snuData, /verifiedAt: "2026-12-07"/);
+assert.match(snuData, /SNU_SOURCE = "https:\/\/admission\.snu\.ac\.kr\/webdata\/admission\/files\/2027jungsi\.pdf"/);
 assert.match(snuData, /calculationVerified: false/);
 assert.match(snuData, /2단계 1단계 성적 80점\+교과평가 20점/);
 assert.match(snuData, /additionalEligibilityRequired: row.additionalEligibilityRequired/);
