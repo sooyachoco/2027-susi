@@ -112,7 +112,9 @@ export const duksungAdmissions2027: RegularAdmission[] = [
   { id:"duksung-seoul-da-free-major", universityId:"duksung-seoul", universityName:"덕성여자대학교", region:"서울", department:"미래인재대학(자유전공학부)", majorGroup:"자율전공", group:"다", recruitmentCount:100, scoreMetric:"백분위", subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},koreanWeight:30,mathWeight:25,englishWeight:25,inquiryWeight:20,inquirySubjects:1,inquiryAggregation:"best",calculationMode:"normalized-standard-sum",subjectMaximumScores:{korean:100,math:100,inquiry:100},rankedAreaWeights:[30,25,25,20],finalScoreMultiplier:900,gradeAdjustmentsAfterFinalMultiplier:true,englishGradeTable:DUKSUNG_ENGLISH,koreanHistoryRequired:true,koreanHistoryGradePoints:DUKSUNG_HISTORY_II,studentRecordWeight:10,schoolViolencePenaltyRequired:true,schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE,schoolViolenceDisqualificationLevels:[8,9],schoolViolenceMultipleActionHandlingRequired:false,schoolViolencePenaltyNote:DUKSUNG_VIOLENCE_NOTE,calculationVerified:false,sourceUrl:DUKSUNG_SOURCE,verifiedAt:"2026-12-07",note:"수능우수전형Ⅱ. 수능 900점 + 학생부 교과 100점. 백분위 상위순 30·25·25·20. 학생부 교과 미입력으로 전체 전형 점수 산출 보류(학교폭력 조치사항은 대학별 기준으로 별도 반영)." }
 ];
 
-// 2027학년도 광운대학교 정시 일반학생전형: 모집요강 p.7 모집단위·인원, p.4~5 수능 반영방법
+// 광운대학교 2027 정시 최종 모집요강 및 2027 신입학 주요사항 공식 원문 재대조 (2026-12-07).
+// 일반학생전형 31개 모집단위, 700명: 가군 164명, 나군 111명, 다군 425명(자율전공 403명+스포츠융합과학과 22명).
+// 다군 스포츠융합과학과는 수능 40%·학생부 30%·실기 30% 일괄합산. 탐구 변환표준점수 미확정으로 전체 환산식 검증은 보류.
 const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";
 const KWANGWOON_ENGLISH = { 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 } as const;
 const KWANGWOON_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
@@ -383,7 +385,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     studentRecordWeight: sports ? 30 : undefined,
     calculationVerified: false,
     sourceUrl: KWANGWOON_SOURCE,
-    verifiedAt: "2026-12-03",
+    verifiedAt: "2026-12-07",
     note: sports
       ? "스포츠융합과학과 일반학생전형: 수능40%·학생부30%·실기30%, 국어40·영어30·탐구30(수학 미반영). 탐구 변환점수, 학생부, 실기 및 학교폭력 반영까지 엔진 검증 전 최종 판정 보류."
       : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부 제외). 탐구 변환표와 가산 처리, 학교폭력 조치사항 처리 검증 전 최종 판정 보류."
