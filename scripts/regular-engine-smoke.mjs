@@ -81,7 +81,7 @@ assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url),
 
 const sookmyungSource = readFileSync(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url), "utf8");
 assert.match(sookmyungSource, /recruitmentCount/);
-assert.match(sookmyungSource, /https:\/\/admission\.sookmyung\.ac\.kr\/upload\/info\/20260917113840MB3D2W\.PDF/, "숙명여대 2027 공식 정시모집요강 링크");
+assert.match(sookmyungSource, /https:\/\/admission\.sookmyung\.ac\.kr\/upload\/BBS0021\/20260917112125PB7VLW\.PDF/, "숙명여대 2027 공식 정시모집요강 링크");
 assert.equal((sookmyungSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "숙명여대 공통 매핑 공식 원문 재대조일");
 assert.ok(sookmyungSource.includes("activeRows.length !== 52 || totals.가 !== 648 || totals.나 !== 408 || totals.다 !== 0"));
 assert.match(sookmyungSource, /학교폭력 정량감점/);
@@ -1713,6 +1713,28 @@ const sookmyungNatural = calculateRegularAdmission({
   ...sookmyung, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
 }, { ...sampleScore, inquiry1Type: "과탐", inquiry2Type: "과탐" });
 assert.equal(sookmyungNatural.calculationVerified, true);
+const sookmyungBestInquiry = {
+  ...sookmyung,
+  inquirySubjects: 1,
+  inquiryAggregation: "best",
+  inquiryTypeBonusRequired: false,
+};
+const sookmyungInquiryFirstOnly = calculateRegularAdmission(sookmyungBestInquiry, {
+  ...sampleScore, inquiry1Percentile: 96, inquiry2Percentile: undefined,
+});
+const sookmyungInquirySecondOnly = calculateRegularAdmission(sookmyungBestInquiry, {
+  ...sampleScore, inquiry1Percentile: undefined, inquiry2Percentile: 96,
+});
+const sookmyungInquiryHighestOnly = calculateRegularAdmission(sookmyungBestInquiry, {
+  ...sampleScore, inquiry1Percentile: undefined, inquiry2Percentile: 99,
+});
+const sookmyungInquiryBoth = calculateRegularAdmission(sookmyungBestInquiry, {
+  ...sampleScore, inquiry1Percentile: 96, inquiry2Percentile: 99,
+});
+assert.equal(sookmyungInquiryFirstOnly.calculationVerified, true, "숙명여대 상위 1과목은 탐구1만 입력해도 계산 가능");
+assert.equal(sookmyungInquirySecondOnly.totalScore, sookmyungInquiryFirstOnly.totalScore, "숙명여대 상위 1과목은 탐구2만 입력해도 동일하게 계산");
+assert.equal(sookmyungInquiryBoth.totalScore, sookmyungInquiryHighestOnly.totalScore, "숙명여대 탐구 2과목 입력 시 변환점수 상위 과목 반영");
+
 
 
 // 2027 normalized formulas: Konkuk A/B, Dongguk math/science bonus, Kookmin subject bonuses.
