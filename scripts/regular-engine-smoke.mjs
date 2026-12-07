@@ -2396,7 +2396,7 @@ const myongjiOfficialBase = {
 const myongjiOfficialHumanities = calculateRegularAdmission({
   ...myongjiOfficialBase,koreanWeight:35,mathWeight:25,inquiryTypeBonusRequired:false,inquiryTypeBonusRate:undefined,
 },{
-  ...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,
+  ...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,inquiry2Percentile:undefined,
   englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음",
 });
 assert.equal(myongjiOfficialHumanities.totalScore,916.5,"명지대 서울 인문사회계열 공식 환산식 검증");
@@ -2404,7 +2404,7 @@ const myongjiOfficialNatural = calculateRegularAdmission({
   ...myongjiOfficialBase,koreanWeight:25,mathWeight:35,
   inquiryTypeBonusRequired:true,inquiryTypeBonusRate:{사탐:0,과탐:0.1,직탐:0},
 },{
-  ...sampleScore,koreanPercentile:90,mathPercentile:95,inquiry1Percentile:80,
+  ...sampleScore,koreanPercentile:90,mathPercentile:95,inquiry1Percentile:80,inquiry2Percentile:undefined,
   inquiry1Type:"과탐",englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음",
 });
 assert.equal(myongjiOfficialNatural.totalScore,932.5,"명지대 서울 자연공학계열 과탐 10% 가산 공식 환산식 검증");
