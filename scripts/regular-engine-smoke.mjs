@@ -598,6 +598,10 @@ const sungshinTotals = sungshinRows.reduce((totals, row) => {
 }, { 가: 0, 나: 0, 다: 0, total: 0, practical: 0 });
 assert.deepEqual(sungshinTotals, { 가: 411, 나: 274, 다: 36, total: 721, practical: 182 });
 assert.equal(sungshinRows.some((row) => /대표/.test(row.department)), false);
+const sungshinAuditBlock = seoulExtraSource.slice(seoulExtraSource.indexOf("// 성신여자대학교 2027"), seoulExtraSource.indexOf("// 2027학년도 동덕여자대학교"));
+assert.match(sungshinAuditBlock, /최종 모집요강 p\.6, p\.18~19, p\.42~43, p\.48 공식 원문 재대조 \(2026-12-07\)/);
+assert.match(sungshinAuditBlock, /verifiedAt: "2026-12-07"/);
+assert.match(sungshinAuditBlock, /SUNGSHIN_SOURCE = "https:\/\/ipsi\.sungshin\.ac\.kr\/bbs\/fileview\.php\?bbsid=guideline&file_seq=2989"/);
 assert.match(seoulExtraSource, /SUNGSHIN_ENGLISH = \{ 1:100, 2:97, 3:94, 4:85, 5:60, 6:40, 7:25, 8:10, 9:0 \}/);
 assert.match(seoulExtraSource, /실기평가 점수 미입력\(수능/);
 assert.match(seoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:3, 2:6, 3:9, 4:12, 5:15, 6:20 \}/);
@@ -1039,6 +1043,25 @@ const hufsHistoryGradeFour = calculateRegularAdmission(hufsHistoryFixture, {
 });
 assert.ok(Math.abs(hufsHistoryGradeOne.totalScore - hufsHistoryGradeFour.totalScore - 0.2) < 0.000001, "한국외대 한국사 4등급은 총점에서 0.2점 감점");
 assert.equal(hufsHistoryGradeFour.calculationVerified, true, "한국외대 한국사 감점 산식 적용");
+
+const sungshinDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url)));
+const sungshinFormulaRow = sungshinDataModule.sungshinAdmissions2027.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
+assert.ok(sungshinFormulaRow);
+const sungshinViolenceBase = calculateRegularAdmission(sungshinFormulaRow, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음",
+});
+const sungshinViolenceLevelOne = calculateRegularAdmission(sungshinFormulaRow, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1],
+});
+assert.equal(sungshinViolenceBase.totalScore - sungshinViolenceLevelOne.totalScore, 3, "성신여대 학교폭력 1호 3점 감점");
+const sungshinViolenceLevelSix = calculateRegularAdmission(sungshinFormulaRow, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[6],
+});
+assert.equal(sungshinViolenceBase.totalScore - sungshinViolenceLevelSix.totalScore, 20, "성신여대 학교폭력 6호 20점 감점");
+const sungshinViolenceLevelSeven = calculateRegularAdmission(sungshinFormulaRow, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[7],
+});
+assert.equal(sungshinViolenceLevelSeven.disqualified, true, "성신여대 학교폭력 7호 불합격 처리");
 
 
 
