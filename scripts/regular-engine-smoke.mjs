@@ -3176,7 +3176,7 @@ assert.match(hansungData, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hansungData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hansungData, /복수 입력 시 판정 보류/);
 assert.match(hansungData, /calculationVerified: false/);
-const hansungTotals=hansungRows.reduce((totals,row)=>{totals[row[2]]+=Number(row[3]);return totals;},{가:0,나:0,다:0});
+const hansungTotals=hansungRawRows.reduce((totals,row)=>{totals[row[2]]+=Number(row[3]);return totals;},{가:0,나:0,다:0});
 assert.deepEqual(hansungTotals,{가:247,나:75,다:185});
 const hansungPracticalRows=[...hansungData.matchAll(/"field":"practical"/g)];
 assert.equal(hansungPracticalRows.length,2);
