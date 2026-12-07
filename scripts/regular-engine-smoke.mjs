@@ -1868,7 +1868,7 @@ const bestSingleLanguageMath = calculateRegularAdmission({
   finalScoreMultiplier: 500,
   englishGradeTable: { 1:100, 2:97, 3:93, 4:86, 5:77, 6:66, 7:53, 8:38, 9:21 },
   koreanHistoryGradePoints: { 1:5, 2:5, 3:5, 4:4.5, 5:4, 6:3.5, 7:3, 8:2.5, 9:2 },
-}, sampleScore);
+}, { ...sampleScore, inquiry2Percentile: undefined });
 const expectedBestSingleLanguageMath = (
   (Math.max(99, Math.min(98 * 1.1, 100)) * 33.4 / 100)
   + (97 * 33.3 / 100)
