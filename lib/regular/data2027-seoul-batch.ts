@@ -35,7 +35,7 @@ export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   inquiryAggregation: "best",
   topAreaWeights: { areas:["korean","math","english"], count:2, weight:35 },
   calculationMode: "normalized-standard-sum",
-  finalScoreMultiplier: 1000,
+  finalScoreMultiplier: row.csat * 10,
   englishGradeTable: KNSU_ENGLISH,
   studentRecordWeight: row.record,
   practicalEvaluationRequired: row.practical > 0,
@@ -52,8 +52,8 @@ export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   sourceUrl: KNSU_SOURCE,
   verifiedAt: "2026-12-04",
   note: row.csat === 100
-    ? "가군 수능성적우수자전형. 수능 100% 전형이나 모집단위별 수능 영역 가중치·환산값의 완전한 엔진 검증 전 판정 보류."
-    : `가군 일반학생전형. 수능 ${row.csat}% + 학생부 ${row.record}% + 실기 ${row.practical}% + 면접 ${row.interview}%. 복합 전형요소 중 수능 외 점수 미입력으로 최종 판정 보류.`,
+    ? "가군 수능성적우수자전형. 수능 100% 반영으로 수능 환산 최대 1,000점. 학교폭력 복수 조치 처리 기준 미확인으로 최종 판정 보류."
+    : `가군 일반학생전형. 수능 ${row.csat}% 반영분만 최대 ${row.csat * 10}점으로 계산. 학생부 ${row.record}% + 실기 ${row.practical}% + 면접 ${row.interview}% 점수는 미입력 상태이므로 총점·합격판정 보류.`,
 }));
 
 // 공식 2027 정시모집요강 p.14, 16, 18, 26, 29 대조: 모집인원·전형방법·수능·학교폭력.
