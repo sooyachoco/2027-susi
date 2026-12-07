@@ -1,10 +1,10 @@
 import type { RegularAdmission } from "./types";
 
-// 2027학년도 서울과학기술대학교 정시모집요강 p.13, p.40-41, p.48 대조.
+// 2027학년도 서울과학기술대학교 정시모집요강: 전형 p.9, 모집단위 p.20-22, 수능 반영 p.42-44 대조.
 // 모집인원은 수능100%와 수능+실기 전형을 별도 행으로 유지한다.
-// 점수 산식의 표준점수 최고점·영어 가상표준점수의 환산 단위·한국사 감산 및
+// 2027 수능 표준점수 최고점은 12/11 성적 발표 전이므로 해당 기준값은 아직 미확정.
 // 학교폭력 감점의 지원자별 입력을 엔진에서 완전히 검증하기 전까지 판정은 보류한다.
-const SEOULTECH_SOURCE = "https://admission.seoultech.ac.kr/";
+const SEOULTECH_SOURCE = "https://admission.seoultech.ac.kr/cms/FR_BBS_CON/BoardView.do?MENU_ID=380&CONTENTS_NO=5&SITE_NO=2&BOARD_SEQ=3&BBS_SEQ=534";
 // 2027 정시 모집요강 p.40: 영어 가상 표준점수, 한국사 등급별 감산 점수.
 const SEOULTECH_ENGLISH = { 1:135, 2:132, 3:128, 4:120, 5:100, 6:80, 7:60, 8:30, 9:0 } as const;
 const SEOULTECH_HISTORY = { 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 } as const;
@@ -412,7 +412,7 @@ export const seoultechAdmissions2027: RegularAdmission[] = rows.map(([key, depar
     schoolViolencePenaltyNote: "2027 서울과기대 정시 수능전형: 전형 환산 총점 1,000점 기준 1~3호 각 5점, 4~7호 각 10점, 8~9호 각 30점 감점. 복수 기록은 사건별 최고 감점을 건별 누적하나 사건별 묶음 입력은 미지원이므로 복수 입력 시 판정 보류.",
     calculationVerified: false,
     sourceUrl: SEOULTECH_SOURCE,
-    verifiedAt: "2026-11-24",
+    verifiedAt: "2026-12-07",
     note: practical
       ? "2027 정시 나군 수능+실기 모집인원. 실기 반영 및 1단계·2단계 산식 미구현으로 합격 점수 판정 보류."
       : "2027 정시 일반전형 수능100% 모집인원. 국어·수학·탐구 표준점수 최고점 정규화, 영어 가상 표준점수, 한국사 감산 및 학교폭력 감점의 완전한 엔진 검증 전까지 판정 보류.",
