@@ -148,20 +148,20 @@ export function calculateRegularAdmission(
   if (!hasSubjectInput(koreanMetric, score.korean, score.koreanPercentile, score.koreanGrade, admission.subjectGradeTables?.korean)) {
     missingRules.push("국어 성적 입력 또는 대학별 국어 환산값 확인 필요");
   }
-  if (!hasSubjectInput(mathMetric, score.math, score.mathPercentile, score.mathGrade, admission.subjectGradeTables?.math)) {
+  if (admission.mathWeight > 0 && !hasSubjectInput(mathMetric, score.math, score.mathPercentile, score.mathGrade, admission.subjectGradeTables?.math))
     missingRules.push("수학 성적 입력 또는 대학별 수학 환산값 확인 필요");
   }
   if (koreanMetric === "등급" && gradePoints(admission.subjectGradeTables?.korean, score.koreanGrade) == null) {
     missingRules.push("국어 등급 입력 또는 대학별 국어 등급 환산표 미등록");
   }
-  if (mathMetric === "등급" && gradePoints(admission.subjectGradeTables?.math, score.mathGrade) == null) {
+  if (admission.mathWeight > 0 && mathMetric === "등급" && gradePoints(admission.subjectGradeTables?.math, score.mathGrade) == null) {
     missingRules.push("수학 등급 입력 또는 대학별 수학 등급 환산표 미등록");
   }
-  if (admission.mathChoiceBonusRequired) {
+  if (admission.mathWeight > 0 && admission.mathChoiceBonusRequired) {
     const rate = score.mathType ? admission.mathChoiceBonusRate?.[score.mathType] : undefined;
     if (typeof rate !== "number") missingRules.push("수학 선택과목 가산율 규칙 미입력");
     else { math *= 1 + rate; appliedComponents.push("수학 선택과목 가산율"); }
-  } else if (score.mathType && admission.mathChoiceBonusRate) {
+  } else if (admission.mathWeight > 0 && score.mathType && admission.mathChoiceBonusRate) {
     const rate = admission.mathChoiceBonusRate[score.mathType];
     if (typeof rate === "number") { math *= 1 + rate; appliedComponents.push("수학 선택과목 가산율"); }
   }
