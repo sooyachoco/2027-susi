@@ -36,7 +36,7 @@ const dankookAdmissions: RegularAdmission[] = DANKOOK_ROWS.map(([key, department
   sourceUrl: DANKOOK_SOURCE, verifiedAt: "2026-11-25",
 }));
 
-// 2027학년도 서강대학교 정시 수능(일반) 모집단위: 2026.09.01. 배포 정시모집요강 및 대입정보포털 2027 전형정보 대조.
+// 서강대학교 2027 정시 수능(일반) 최종 모집요강 p.5, p.8, p.11, p.34 공식 원문 재대조 (2026-12-07).
 const SOGANG_SOURCE = "https://admission.sogang.ac.kr/upload/GUIDES/202509011514258V5BHK.pdf";
 const SOGANG_ENGLISH = { 1:100, 2:99.5, 3:98.5, 4:97, 5:95, 6:92.5, 7:89.5, 8:86, 9:82 } as const;
 const SOGANG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.5, 6:9, 7:8.5, 8:8, 9:7.5 } as const;
@@ -235,7 +235,7 @@ const sogangAdmissions2027: RegularAdmission[] = SOGANG_ROWS.map((row) => ({
   schoolViolencePenaltyNote: "2027 전형계획 및 정시요강: 전 전형 학교폭력 1호 100점 감점, 2~9호 과락(선발 제외). 복수 조치 시 중한 조치 기준 적용.",
   calculationVerified: false,
   sourceUrl: SOGANG_SOURCE,
-  verifiedAt: "2026-12-02",
+  verifiedAt: "2026-12-07",
   note: "2027 정시 수능(일반). A형(K 1.1·M 1.3·탐구합 0.6)과 B형(K 1.3·M 1.1·탐구합 0.6) 중 높은 점수 자동 반영. 국어·수학 표준점수, 탐구 2과목 백분위 기반 자체 변환표준점수, 영어·한국사 등급별 가산점 적용. 학교폭력 1호 100점 감점 및 2~9호 부적격 규칙 반영. 탐구 변환표 미발표로 최종 환산·합격 판정 보류."
 }));
 if (sogangAdmissions2027.length !== 23 || sogangAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 623) {
