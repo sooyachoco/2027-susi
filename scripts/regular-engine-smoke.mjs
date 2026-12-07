@@ -591,6 +591,13 @@ assert.deepEqual(dongdukRows.reduce((totals, row) => {
 assert.equal(dongdukRows.find((row) => row.field === "pharmacy").recruitmentCount, 20);
 assert.match(seoulExtraSource, /DONGDUK_ENGLISH = \{ 1:100, 2:99, 3:96, 4:85, 5:70, 6:55, 7:40, 8:20, 9:0 \}/);
 assert.ok(seoulExtraSource.includes("schoolViolencePenaltyByLevel: { 1:10, 2:10, 3:10, 4:30, 5:30, 6:100, 7:100, 8:200, 9:400 }"));
+const dongdukAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 동덕여자대학교 2027 정시"), seoulExtraSource.indexOf("// 2027학년도 명지대학교"));
+assert.match(dongdukAuditSection, /최종 모집요강 p\.8, p\.25~26/);
+assert.match(dongdukAuditSection, /2026-12-07/);
+assert.match(dongdukAuditSection, /https:\/\/ipsi\.dongduk\.ac\.kr\/ipsi\/contents\/admhelper-notice\.do\?id=92278/);
+assert.match(dongdukAuditSection, /verifiedAt: "2026-12-07"/);
+assert.match(dongdukAuditSection, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(dongdukAuditSection, /calculationVerified: true/);
 
 assert.ok(sungshinRowsMatch);
 const sungshinRows = JSON.parse(sungshinRowsMatch[1]);
