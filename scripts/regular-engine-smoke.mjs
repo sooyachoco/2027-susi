@@ -1541,6 +1541,37 @@ assert.equal(myongjiViolenceDisqualified.disqualified,true,"명지대 서울캠�
 const myongjiMultipleViolence = calculateRegularAdmission(myongjiViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[4,6]});
 assert.ok(myongjiMultipleViolence.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"),"명지대 복수 조치 처리 기준 미확인 시 판정 보류");
 
+const dongdukFormulaStart = seoulExtraSource.indexOf("const dongdukAdmissions2027");
+const dongdukFormulaEnd = seoulExtraSource.indexOf("// 2027학년도 명지대학교", dongdukFormulaStart);
+const dongdukFormulaBlock = seoulExtraSource.slice(dongdukFormulaStart, dongdukFormulaEnd);
+assert.match(dongdukFormulaBlock, /languageMathMode: pharmacy \? undefined : "고득점 우선"/);
+assert.match(dongdukFormulaBlock, /inquirySubjects: pharmacy \? 2 : 1/);
+assert.match(dongdukFormulaBlock, /inquiryAggregation: pharmacy \? "mean" : "best"/);
+assert.match(dongdukFormulaBlock, /calculationVerified: true/);
+assert.match(dongdukFormulaBlock, /schoolViolenceMultipleActionHandlingRequired: true/);
+const dongdukStandardFixture = {
+  ...normFixture, scoreMetric:"백분위", subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  subjectMaximumScores:{korean:100,math:100,inquiry:100}, languageMathMode:"고득점 우선",
+  koreanWeight:35,mathWeight:25,englishWeight:20,inquiryWeight:20,inquirySubjects:1,inquiryAggregation:"best",
+  finalScoreMultiplier:1000,gradeAdjustmentsAfterFinalMultiplier:true,
+  englishGradeTable:{1:100,2:99,3:96,4:85,5:70,6:55,7:40,8:20,9:0},
+  koreanHistoryRequired:true,koreanHistoryGradePoints:{1:3,2:3,3:3,4:3,5:2.5,6:2,7:1.5,8:1,9:0.5},
+  schoolViolencePenaltyRequired:false,calculationVerified:true,
+};
+const dongdukStandardExample=calculateRegularAdmission(dongdukStandardFixture,{
+  ...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음",
+});
+assert.equal(dongdukStandardExample.totalScore,918.5,"동덕여대 일반전형 국수 고득점 우선·영어·한국사 환산 검증");
+const dongdukPharmacyExample=calculateRegularAdmission({
+  ...dongdukStandardFixture,languageMathMode:undefined,koreanWeight:25,mathWeight:35,
+  inquirySubjects:2,inquiryAggregation:"mean",
+  inquiryTypeBonusRequired:true,inquiryTypeBonusRate:{사탐:0,과탐:0,직탐:0},inquiryBonusRequiresSameType:"과탐",
+  mathChoiceBonusRequired:true,mathChoiceBonusRate:{미적분:0,기하:0},
+},{
+  ...sampleScore,koreanPercentile:90,mathPercentile:95,inquiry1Percentile:80,inquiry2Percentile:90,
+  englishGrade:1,koreanHistoryGrade:1,mathType:"미적분",inquiry1Type:"과탐",inquiry2Type:"과탐",schoolViolenceStatus:"해당 없음",
+});
+assert.equal(dongdukPharmacyExample.totalScore,930.5,"동덕여대 약학과 수학·과탐 지정 및 탐구 2과목 평균 검증");
 const dongdukViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:30,5:30,6:100,7:100,8:200,9:400}, schoolViolenceMultipleActionHandlingRequired:true };
 const dongdukViolenceBase = calculateRegularAdmission({...dongdukViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,30],[5,30],[6,100],[7,100],[8,200],[9,400]]) {

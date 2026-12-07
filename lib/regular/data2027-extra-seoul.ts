@@ -1166,12 +1166,12 @@ const dongdukAdmissions2027: RegularAdmission[] = DONGDUK_ROWS.map((row) => {
     schoolViolencePenaltyByLevel: { 1:10, 2:10, 3:10, 4:30, 5:30, 6:100, 7:100, 8:200, 9:400 },
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027학년도 정시모집요강 p.26 기준(전 전형): 1~3호 각 10점, 4~5호 각 30점, 6~7호 각 100점, 8호 200점, 9호 400점 감점. 복수 조치사항 처리 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: true,
     sourceUrl: DONGDUK_SOURCE,
-    verifiedAt: "2026-11-24",
+    verifiedAt: "2026-12-07",
     note: pharmacy
-      ? "2027 수능우수자전형 약학과: 국어25·수학35·영어20·탐구20, 수학 미적분/기하 필수, 과학탐구 2과목 필수. 선택과목·탐구 응시자격과 학교폭력 감점 검증 전 판정 보류."
-      : "2027 수능우수자전형. 국어·수학 중 우수 영역 35%, 나머지 25%, 영어20%, 탐구 상위 1과목20%. 수학·국어 중 1개 미응시 및 탐구 미응시 부적격, 한국사 가산점과 학교폭력 감점 검증 전 판정 보류."
+      ? "2027 수능우수자전형 약학과: 국어25·수학35·영어20·탐구20, 수학 미적분/기하 및 과학탐구 2과목 필수. 점수 환산식·한국사 가산·학교폭력 호수별 감점 검증 완료. 복수 학교폭력 조치 입력 시 대학 기준 미명시로 판정 보류."
+      : "2027 수능우수자전형. 국어·수학 중 우수 영역 35%, 나머지 25%, 영어20%, 탐구 상위 1과목20%. 반영 영역 미응시 시 부적격. 영어·한국사 환산 및 학교폭력 호수별 감점 검증 완료. 복수 학교폭력 조치 입력 시 대학 기준 미명시로 판정 보류."
   };
 });
 if (dongdukAdmissions2027.length !== 7 || dongdukAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 328) {
