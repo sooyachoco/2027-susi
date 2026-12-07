@@ -3307,7 +3307,8 @@ const sangmyungViolenceCapped = calculateRegularAdmission(sangmyungViolenceAdmis
 assert.equal(sangmyungViolenceBase.totalScore-sangmyungViolenceCapped.totalScore,10,"상명대 복수 조치는 누적하되 총 감점 10점 상한 적용");
 assert.match(sangmyungFormulaBlock, /calculationVerified: true/);
 assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-07"/);
-assert.match(seoulExtraSource, /자연계열\(애니메이션전공 포함\)은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
+assert.match(sangmyungFormulaBlock, /row\.key === "animation"[\s\S]*?가산점은 미적용/);
+assert.match(sangmyungFormulaBlock, /자연계열은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
 
 assert.match(seoulExtraSource, /mathChoiceBonusRate: natural && !info \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/, "광운대 확통 선택 시 수학 가산율 0을 명시");
 const regularRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
