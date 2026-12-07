@@ -100,7 +100,7 @@ assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙
 
 const hansungSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const HANSUNG_ROWS = ["), extraSeoulSource.indexOf("// 서울여자대학교"));
 const hansungRows = [...hansungSection.matchAll(/\{\s*"key":"([^"]+)","department":"([^"]+)","majorGroup":"([^"]+)","group":"([가나다])","recruitmentCount":(\d+),"field":"([^"]+)"(?:,"conditional":true)?\s*\}/g)];
-assert.equal(hansungRows.length, 17, "한성대 정시 모집단위 행 17개(조건부 2개 포함)");
+assert.equal(hansungRows.length, 18, "한성대 정시 모집단위 행 18개(조건부 3개 포함)");
 const hansungActiveRows = hansungRows.filter((row) => Number(row[5]) > 0);
 assert.equal(hansungActiveRows.length, 15, "한성대 확정 모집단위 15개");
 assert.equal(hansungActiveRows.reduce((sum, row) => sum + Number(row[5]), 0), 507, "한성대 확정 모집인원 507명");
