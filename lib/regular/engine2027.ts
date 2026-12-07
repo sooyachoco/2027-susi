@@ -148,7 +148,7 @@ export function calculateRegularAdmission(
   if (!hasSubjectInput(koreanMetric, score.korean, score.koreanPercentile, score.koreanGrade, admission.subjectGradeTables?.korean)) {
     missingRules.push("국어 성적 입력 또는 대학별 국어 환산값 확인 필요");
   }
-  if (admission.mathWeight > 0 && !hasSubjectInput(mathMetric, score.math, score.mathPercentile, score.mathGrade, admission.subjectGradeTables?.math))
+  if (admission.mathWeight > 0 && !hasSubjectInput(mathMetric, score.math, score.mathPercentile, score.mathGrade, admission.subjectGradeTables?.math)) {
     missingRules.push("수학 성적 입력 또는 대학별 수학 환산값 확인 필요");
   }
   if (koreanMetric === "등급" && gradePoints(admission.subjectGradeTables?.korean, score.koreanGrade) == null) {
