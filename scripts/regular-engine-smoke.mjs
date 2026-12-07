@@ -2101,6 +2101,38 @@ const myongjiNatural = calculateRegularAdmission({
   koreanHistoryGradePoints: { 1: 3, 2: 2.8, 3: 2.6, 4: 2.4, 5: 2.2, 6: 2, 7: 1.8, 8: 1.6, 9: 1.4 },
 }, { ...sampleScore, inquiry1Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(myongjiNatural.calculationVerified, true);
+const myongjiFormulaStart = seoulExtraSource.indexOf("const myongjiAdmissions2027");
+const myongjiFormulaEnd = seoulExtraSource.indexOf("if (myongjiAdmissions2027.length", myongjiFormulaStart);
+const myongjiFormulaBlock = seoulExtraSource.slice(myongjiFormulaStart, myongjiFormulaEnd);
+assert.match(myongjiFormulaBlock, /calculationVerified: true/);
+assert.match(myongjiFormulaBlock, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.10, "직탐":0 \} : undefined/);
+assert.match(myongjiFormulaBlock, /koreanHistoryGradePoints: MYONGJI_HISTORY/);
+assert.match(myongjiFormulaBlock, /schoolViolenceMultipleActionHandlingRequired: true/);
+const myongjiOfficialBase = {
+  ...normFixture, scoreMetric:"백분위",
+  subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  subjectMaximumScores:{korean:100,math:100,inquiry:100},
+  englishWeight:20,inquiryWeight:20,inquirySubjects:1,inquiryAggregation:"best",
+  finalScoreMultiplier:1000,gradeAdjustmentsAfterFinalMultiplier:true,
+  englishGradeTable:{1:100,2:98,3:96,4:90,5:80,6:60,7:40,8:20,9:0},
+  koreanHistoryRequired:true,koreanHistoryGradePoints:{1:3,2:2.8,3:2.6,4:2.4,5:2.2,6:2,7:1.8,8:1.6,9:1.4},
+  schoolViolencePenaltyRequired:false,calculationVerified:true,
+};
+const myongjiOfficialHumanities = calculateRegularAdmission({
+  ...myongjiOfficialBase,koreanWeight:35,mathWeight:25,inquiryTypeBonusRequired:false,inquiryTypeBonusRate:undefined,
+},{
+  ...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,
+  englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음",
+});
+assert.equal(myongjiOfficialHumanities.totalScore,916.5,"명지대 서울 인문사회계열 공식 환산식 검증");
+const myongjiOfficialNatural = calculateRegularAdmission({
+  ...myongjiOfficialBase,koreanWeight:25,mathWeight:35,
+  inquiryTypeBonusRequired:true,inquiryTypeBonusRate:{사탐:0,과탐:0.1,직탐:0},
+},{
+  ...sampleScore,koreanPercentile:90,mathPercentile:95,inquiry1Percentile:80,
+  inquiry1Type:"과탐",englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음",
+});
+assert.equal(myongjiOfficialNatural.totalScore,932.5,"명지대 서울 자연공학계열 과탐 10% 가산 공식 환산식 검증");
 
 const sangmyungNatural = calculateRegularAdmission({
   ...normFixture, scoreMetric: "백분위", subjectMetrics: { korean: "백분위", math: "백분위", inquiry: "백분위" },
