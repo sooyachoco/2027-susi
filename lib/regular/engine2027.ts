@@ -167,10 +167,10 @@ export function calculateRegularAdmission(
   }
 
   let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade);
-  let inquiry2 = admission.inquirySubjects === 2
+  let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade);
+  let inquiry2 = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best"
     ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade)
     : undefined;
-
   const inquiryIsUsed = admission.inquiryWeight > 0 || Boolean(admission.topAreaWeights?.areas.includes("inquiry")) || Boolean(admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "inquiry")) ||
     Boolean(admission.rankedAreaWeights?.length) || Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("inquiry")) ||
     Boolean(admission.fixedAreaRankedWeights?.fixedAreas.some((item) => item.area === "inquiry"));
@@ -187,14 +187,14 @@ export function calculateRegularAdmission(
         : inquiryMetric === "등급"
           ? gradePoints(admission.subjectGradeTables?.inquiry, grade) != null
           : typeof standard === "number" && Number.isFinite(standard);
-    if (!hasInquiryInput(score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade)) {
-      missingRules.push("탐구 1과목 성적 입력 또는 대학별 환산값 확인 필요");
+    const hasInquiry1 = hasInquiryInput(score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade);
+    const hasInquiry2 = hasInquiryInput(score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade);
+    if (admission.inquirySubjects === 1 && admission.inquiryAggregation === "best") {
+      if (!hasInquiry1 && !hasInquiry2) missingRules.push("탐구 상위 1과목 성적 입력 또는 대학별 환산값 확인 필요");
+    } else {
+      if (!hasInquiry1) missingRules.push("탐구 1과목 성적 입력 또는 대학별 환산값 확인 필요");
+      if (admission.inquirySubjects === 2 && !hasInquiry2) missingRules.push("탐구 2과목 성적 입력 또는 대학별 환산값 확인 필요");
     }
-    if (admission.inquirySubjects === 2 && !hasInquiryInput(score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade)) {
-      missingRules.push("탐구 2과목 성적 입력 또는 대학별 환산값 확인 필요");
-    }
-  }
-
   if (admission.inquiryTypeBonusRequired) {
     const fallbackType = score.inquiryType && score.inquiryType !== "혼합"
       ? score.inquiryType
@@ -229,15 +229,15 @@ export function calculateRegularAdmission(
     }
   }
 
-  const inquiryComplete = inquiry1 != null && (admission.inquirySubjects === 1 || inquiry2 != null);
+  const inquiryComplete = admission.inquirySubjects === 1
+    ? (inquiry1 != null || (admission.inquiryAggregation === "best" && inquiry2 != null))
+    : inquiry1 != null && inquiry2 != null;
   let inquiry: number | undefined;
   if (inquiryComplete) {
-    if (admission.inquirySubjects === 1) inquiry = inquiry1;
+    if (admission.inquiryAggregation === "best") inquiry = Math.max(inquiry1 ?? -Infinity, inquiry2 ?? -Infinity);
+    else if (admission.inquirySubjects === 1) inquiry = inquiry1;
     else if (admission.inquiryAggregation === "sum") inquiry = inquiry1! + inquiry2!;
-    else if (admission.inquiryAggregation === "best") inquiry = Math.max(inquiry1!, inquiry2!);
     else inquiry = (inquiry1! + inquiry2!) / 2;
-    appliedComponents.push(admission.inquiryConversionTable ? "탐구 변환표준점수표" : "탐구 점수");
-  } else if (admission.inquiryWeight > 0 && !missingRules.some((rule) => rule.includes("탐구 선택유형"))) {
     missingRules.push(
       admission.inquiryConversionRequired
         ? "탐구 변환표준점수표 미등록 또는 백분위 매칭 실패"
