@@ -1076,7 +1076,10 @@ if (sungshinAdmissions2027.length !== 51 || sungshinAdmissions2027.reduce((sum,r
   throw new Error("성신여대 2027 일반학생전형 모집단위·인원 검증 실패");
 }
 
-// 2027학년도 동덕여자대학교 정시 수능우수자전형: 공식 모집요강 p.8, p.25~26
+// 동덕여자대학교 2027 정시 최종 모집요강 p.8, p.25~26 및 2026-10-14 정시 변경공고 공식 원문 재대조 (2026-12-07).
+// 변경공고는 특성화고교 특별전형 화장품학전공 기준학과 안내만 추가하며, 수능우수자전형 7개 모집단위·328명에는 변경 없음.
+// 학교폭력 1~3호 10점, 4~5호 30점, 6~7호 100점, 8호 200점, 9호 400점 감점. 복수 조치사항 처리 방식은 미명시로 판정 보류.
+// 공식 변경공고: https://ipsi.dongduk.ac.kr/ipsi/contents/admhelper-notice.do?id=92278&schM=view
 const DONGDUK_SOURCE = "https://ipsi.dongduk.ac.kr/ipsi/contents/fxdtime-viewer.do?gotoMenuNo=fxdtime-viewer";
 const DONGDUK_ENGLISH = { 1:100, 2:99, 3:96, 4:85, 5:70, 6:55, 7:40, 8:20, 9:0 } as const;
 const DONGDUK_HISTORY = { 1:3, 2:3, 3:3, 4:3, 5:2.5, 6:2, 7:1.5, 8:1, 9:0.5 } as const;
