@@ -1791,7 +1791,7 @@ const dongdukStandardFixture = {
 const dongdukStandardExample=calculateRegularAdmission(dongdukStandardFixture,{
   ...sampleScore,koreanPercentile:95,mathPercentile:90,inquiry1Percentile:80,englishGrade:2,koreanHistoryGrade:1,schoolViolenceStatus:"해당 없음",
 });
-assert.equal(dongdukStandardExample.totalScore,918.5,"동덕여대 일반전형 국수 고득점 우선·영어·한국사 환산 검증");
+assert.equal(dongdukStandardExample.totalScore,918.5,`동덕여대 일반전형 국수 고득점 우선·영어·한국사 환산 검증: ${JSON.stringify(dongdukStandardExample)}`);
 const dongdukPharmacyExample=calculateRegularAdmission({
   ...dongdukStandardFixture,languageMathMode:undefined,koreanWeight:25,mathWeight:35,
   inquirySubjects:2,inquiryAggregation:"mean",
