@@ -2982,6 +2982,11 @@ const uosRows = [...uosRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)
 assert.equal(uosRows.length, 45);
 assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
+assert.match(uosData, /서울시립대학교 2027 정시 최종 모집요강 p\.14~18, p\.43 공식 원문 재대조 \(2026-12-07\)/);
+assert.match(uosData, /verifiedAt: "2026-12-07"/);
+assert.match(uosData, /UOS_SOURCE = "https:\/\/file\.uos\.ac\.kr\/upload\/admission\/2027/);
+assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
+assert.match(uosData, /calculationVerified: false/);
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 219, 나: 566 });
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { humanities1: 217, natural: 356, humanities2: 95, sports: 30, design: 29, sculpture: 36, music: 22 });
 assert.match(uosData, /inquiryBonusRequiresSameType: typeI \? "사탐" : natural \? "과탐"/);
