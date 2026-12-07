@@ -1582,7 +1582,7 @@ const kwangwoonHistoryBase=calculateRegularAdmission({...kwangwoonHistoryFixture
 const kwangwoonHistoryGrade1=calculateRegularAdmission(kwangwoonHistoryFixture,{...sampleScore,koreanHistoryGrade:1});
 const kwangwoonHistoryGrade5=calculateRegularAdmission(kwangwoonHistoryFixture,{...sampleScore,koreanHistoryGrade:5});
 assert.equal(kwangwoonHistoryGrade1.totalScore-kwangwoonHistoryBase.totalScore,10,"광운대 한국사 1~4등급은 총점에 10점 가산");
-assert.equal(kwangwoonHistoryGrade5.totalScore-kwangwoonHistoryBase.totalScore,9.8,"광운대 한국사 5등급은 총점에 9.8점 가산");
+assert.ok(Math.abs((kwangwoonHistoryGrade5.totalScore-kwangwoonHistoryBase.totalScore)-9.8)<1e-9,"광운대 한국사 5등급은 총점에 9.8점 가산");
 const dongdukViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:30,5:30,6:100,7:100,8:200,9:400}, schoolViolenceMultipleActionHandlingRequired:true };
 const dongdukViolenceBase = calculateRegularAdmission({...dongdukViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,30],[5,30],[6,100],[7,100],[8,200],[9,400]]) {
