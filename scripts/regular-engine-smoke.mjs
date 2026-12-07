@@ -101,6 +101,12 @@ assert.match(sookmyungSource, /sookmyungAdmissions2027/);
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
+const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
+assert.match(snueSource, /subjectMaximumScores: \{ korean: 160, math: 160, inquiry: 160 \}/, "서울교대 영역별 표준점수 160점 상한");
+assert.match(snueSource, /capSubjectScoresAtMaximum: true/);
+assert.match(engineSource, /admission\.capSubjectScoresAtMaximum \? Math\.min\(normalizedValue, 1\) : normalizedValue/);
+assert.match(snueSource, /recruitmentCount: 108/);
+assert.match(snueSource, /schoolViolenceDisqualificationLevels: \[1,2,3,4,5,6,7,8,9\]/);
 const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
 
 const hansungSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const HANSUNG_ROWS = ["), extraSeoulSource.indexOf("// 서울여자대학교"));
