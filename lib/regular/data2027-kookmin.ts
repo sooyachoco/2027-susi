@@ -1,5 +1,8 @@
 import type { RegularAdmission } from "./types";
 
+// 국민대학교 2027 정시 최종 모집요강 p.6-9, p.23-28, p.48-53 공식 원문 재대조 (2026-12-07).
+// 일반학생전형 62개 모집단위 1,175명: 가군 510명, 나군 481명, 다군 184명. 수시 이월 전 확정 인원 기준.
+// 수능·실기·학생부·면접이 결합된 예체능 모집단위는 별도 평가 입력 전 최종 판정을 보류한다.
 const KOOKMIN_SOURCE = "https://admission.kookmin.ac.kr/datafiles/contents/1791954308_2027%ED%95%99%EB%85%84%EB%8F%84_%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%95%EC%8B%9C_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%B5%9C%EC%A2%85%EB%B3%B8.pdf";
 const KOOKMIN_ENGLISH = { 1:100, 2:98, 3:95, 4:90, 5:85, 6:80, 7:75, 8:70, 9:0 } as const;
 const KOOKMIN_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:-0.2, 6:-0.4, 7:-0.6, 8:-0.8, 9:-1 } as const;
@@ -114,7 +117,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
     ...(interview ? { interviewEvaluationRequired:true, interviewEvaluationNote:"2단계 면접고사(사고력평가) 200점 반영. 면접 결과 미입력으로 최종 판정 보류." } : {}),
     calculationVerified:!practical && !studentRecord,
     benchmarkComparable:false,
-    sourceUrl:KOOKMIN_SOURCE, verifiedAt:"2026-12-02",
+    sourceUrl:KOOKMIN_SOURCE, verifiedAt:"2026-12-07",
     note: futureC
       ? "2027 미래융합전공(C) 나군 65명: 국어50·영어20·탐구30, 수학 미반영. 공식 수능 환산식 엔진 검증 완료. 비교 가능한 전년도 기준점이 없어 합격 구간 판정 보류."
       : sportsIndustry
