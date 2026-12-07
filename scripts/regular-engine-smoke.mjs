@@ -3517,7 +3517,7 @@ assert.equal(Array.from(swuTop3Row.rankedAreaWeights ?? []).join(","), "40,40,20
 assert.equal(swuTop3Row.finalScoreMultiplier, 60);
 assert.equal(swuTop3Row.practicalEvaluationRequired, true);
 const swuTop3Score = calculateRegularAdmission(swuTop3Row, {
-  ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70, englishGrade:2, koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음",
+  ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70, inquiry2Percentile:undefined, englishGrade:2, koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음",
 });
 const expectedSwuTop3 = (0.97*0.4 + 0.90*0.4 + 0.80*0.2)*60 + 5;
 assert.ok(Math.abs(swuTop3Score.totalScore - expectedSwuTop3) < 0.000001, `서울여대 실기계열 수능 상위 3개 40·40·20 및 한국사 가산: expected=${expectedSwuTop3}, actual=${swuTop3Score.totalScore}, missing=${swuTop3Score.missingRules.join("|")}`);
