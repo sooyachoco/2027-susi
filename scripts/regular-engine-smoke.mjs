@@ -468,7 +468,7 @@ assert.match(donggukSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(donggukSource, /복수 조치사항은 상위 조치사항 적용/);
 assert.equal(donggukSource.includes("대표"), false);
 assert.match(seoultechSource, /서울과학기술대학교/);
-assert.match(seoultechSource, /const SEOULTECH_SOURCE = "https:\/\/admission\.seoultech\.ac\.kr\/"?/);
+assert.match(seoultechSource, /const SEOULTECH_SOURCE = "https:\/\/admission\.seoultech\.ac\.kr\/cms\/FR_BBS_CON\/BoardView\.do\?MENU_ID=380&CONTENTS_NO=5&SITE_NO=2&BOARD_SEQ=3&BBS_SEQ=534"/);
 assert.match(seoultechSource, /SEOULTECH_ENGLISH = \{ 1:135, 2:132, 3:128, 4:120, 5:100, 6:80, 7:60, 8:30, 9:0 \}/);
 assert.match(seoultechSource, /SEOULTECH_HISTORY = \{ 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 \}/);
 assert.match(seoultechSource, /englishMaximumScore: 135/);
