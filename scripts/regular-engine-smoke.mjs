@@ -2093,7 +2093,7 @@ const sangmyungOfficialExampleScore={
 const sangmyungOfficialNaturalExample=calculateRegularAdmission(sangmyungOfficialExampleBase,sangmyungOfficialExampleScore);
 assert.equal(sangmyungOfficialNaturalExample.totalScore,957.1,"상명대 공식 자연계열 예시 957.100점 재현");
 const sangmyungOfficialAnimationExample=calculateRegularAdmission({
-  ...sangmyungOfficialExampleBase,mathChoiceBonusRequired:false,inquiryTypeBonusRequired:false,
+  ...sangmyungOfficialExampleBase,mathChoiceBonusRequired:false,mathChoiceBonusRate:undefined,inquiryTypeBonusRequired:false,inquiryTypeBonusRate:undefined,
 },sangmyungOfficialExampleScore);
 assert.equal(sangmyungOfficialAnimationExample.totalScore,917,"상명대 공식 애니메이션전공 예시 917.000점(가산점 제외) 재현");
 
