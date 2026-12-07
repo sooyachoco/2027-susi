@@ -287,6 +287,10 @@ export function calculateRegularAdmission(
     const inquiryMax = admission.inquiryConversionRequired || admission.inquiryConversionTable
       ? maxima?.inquiry
       : inquiryMetricForMax === "백분위" || inquiryMetricForMax === "등급" ? 100 : maxima?.inquiry;
+    const normalizeSubjectScore = (value: number, maximum: number) => {
+      const normalizedValue = value / maximum;
+      return admission.capSubjectScoresAtMaximum ? Math.min(normalizedValue, 1) : normalizedValue;
+    };
     if (!(typeof koreanMax === "number" && koreanMax > 0)) missingRules.push("당해 연도 국어 표준점수 최고점 미확보");
     if (admission.mathWeight > 0 && !(typeof mathMax === "number" && mathMax > 0)) missingRules.push("당해 연도 수학 표준점수 최고점 미확보");
     if (admission.inquiryWeight > 0 && !(typeof inquiryMax === "number" && inquiryMax > 0)) {
@@ -295,29 +299,29 @@ export function calculateRegularAdmission(
     let normalized = 0;
     if (typeof koreanMax === "number" && koreanMax > 0) {
       if (admission.languageMathBestSubjectOnly && admission.mathWeight === 0) {
-        normalized += (korean / koreanMax) * admission.koreanWeight / 100;
+        normalized += normalizeSubjectScore(korean, koreanMax) * admission.koreanWeight / 100;
         appliedComponents.push("국어·수학 중 수학 미반영");
       } else if (admission.languageMathBestSubjectOnly && typeof mathMax === "number" && mathMax > 0) {
-        const koreanRatio = korean / koreanMax;
-        const mathRatio = Math.min(1, (math / mathMax) * (1 + (admission.mathScoreBonusRate ?? 0)));
+        const koreanRatio = normalizeSubjectScore(korean, koreanMax);
+        const mathRatio = Math.min(1, normalizeSubjectScore(math, mathMax) * (1 + (admission.mathScoreBonusRate ?? 0)));
         normalized += Math.max(koreanRatio, mathRatio) * (admission.koreanWeight + admission.mathWeight) / 100;
         appliedComponents.push(admission.mathScoreBonusRate
           ? "국어·수학 중 고득점 1개 영역 선택 및 수학 가산"
           : "국어·수학 중 고득점 1개 영역 선택");
       } else if (admission.languageMathMode === "고득점 우선" && typeof mathMax === "number" && mathMax > 0) {
-        const a = korean / koreanMax * admission.koreanWeight + math / mathMax * admission.mathWeight;
-        const b = korean / koreanMax * admission.mathWeight + math / mathMax * admission.koreanWeight;
+        const a = normalizeSubjectScore(korean, koreanMax) * admission.koreanWeight + normalizeSubjectScore(math, mathMax) * admission.mathWeight;
+        const b = normalizeSubjectScore(korean, koreanMax) * admission.mathWeight + normalizeSubjectScore(math, mathMax) * admission.koreanWeight;
         normalized += Math.max(a, b) / 100;
         appliedComponents.push("국어·수학 A/B 고득점 조합 선택");
       } else {
-        normalized += korean / koreanMax * admission.koreanWeight / 100;
+        normalized += normalizeSubjectScore(korean, koreanMax) * admission.koreanWeight / 100;
         if (admission.mathWeight > 0 && typeof mathMax === "number" && mathMax > 0) {
-          normalized += math / mathMax * admission.mathWeight / 100;
+          normalized += normalizeSubjectScore(math, mathMax) * admission.mathWeight / 100;
         }
       }
     }
     const inquiryNormalized = inquiry != null && typeof inquiryMax === "number" && inquiryMax > 0
-      ? inquiry / inquiryMax
+      ? normalizeSubjectScore(inquiry, inquiryMax)
       : undefined;
     if (admission.inquiryWeight > 0 && inquiryNormalized == null && !missingRules.some((rule) => rule.includes("탐구"))) {
       missingRules.push("탐구 영역 기준점수 미확보");
@@ -343,7 +347,7 @@ export function calculateRegularAdmission(
     }
     let inquiryContributionAdded = false;
     if (admission.mathInquiryMode === "고득점 우선" && inquiryNormalized != null && typeof mathMax === "number" && mathMax > 0) {
-      const mathNormalized = math / mathMax;
+      const mathNormalized = normalizeSubjectScore(math, mathMax);
       const a = mathNormalized * admission.mathWeight + inquiryNormalized * admission.inquiryWeight;
       const b = mathNormalized * admission.inquiryWeight + inquiryNormalized * admission.mathWeight;
       normalized = normalized - (mathNormalized * admission.mathWeight / 100) + Math.max(a, b) / 100;
@@ -361,8 +365,8 @@ export function calculateRegularAdmission(
       if (englishNormalized != null) normalized += englishNormalized * admission.englishWeight / 100;
     }
     if (admission.alternateWeighting && typeof koreanMax === "number" && typeof mathMax === "number" && inquiryNormalized != null && englishNormalized != null) {
-      const alternate = (korean / koreanMax) * admission.alternateWeighting.koreanWeight
-        + (math / mathMax) * admission.alternateWeighting.mathWeight
+      const alternate = normalizeSubjectScore(korean, koreanMax) * admission.alternateWeighting.koreanWeight
+        + (normalizeSubjectScore(math, mathMax)) * admission.alternateWeighting.mathWeight
         + englishNormalized * admission.alternateWeighting.englishWeight
         + inquiryNormalized * admission.alternateWeighting.inquiryWeight;
       normalized = Math.max(normalized, alternate / 100);
@@ -371,8 +375,8 @@ export function calculateRegularAdmission(
     if (admission.fixedAreaRankedWeights) {
       const config = admission.fixedAreaRankedWeights;
       const areaValues = [
-        { area: "korean" as const, value: typeof koreanMax === "number" && koreanMax > 0 ? korean / koreanMax : undefined },
-        { area: "math" as const, value: typeof mathMax === "number" && mathMax > 0 ? math / mathMax : undefined },
+        { area: "korean" as const, value: typeof koreanMax === "number" && koreanMax > 0 ? normalizeSubjectScore(korean, koreanMax) : undefined },
+        { area: "math" as const, value: typeof mathMax === "number" && mathMax > 0 ? normalizeSubjectScore(math, mathMax) : undefined },
         { area: "english" as const, value: englishNormalized },
         { area: "inquiry" as const, value: inquiryNormalized },
       ];
@@ -431,8 +435,8 @@ export function calculateRegularAdmission(
     if (admission.rankedAreaWeights?.length) {
       if (typeof koreanMax === "number" && typeof mathMax === "number" && inquiryNormalized != null && englishNormalized != null) {
         const areaValues = [
-          { area: "korean" as const, value: korean / koreanMax },
-          { area: "math" as const, value: math / mathMax },
+          { area: "korean" as const, value: normalizeSubjectScore(korean, koreanMax) },
+          { area: "math" as const, value: normalizeSubjectScore(math, mathMax) },
           { area: "english" as const, value: englishNormalized },
           { area: "inquiry" as const, value: inquiryNormalized },
         ];
