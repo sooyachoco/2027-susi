@@ -1,8 +1,9 @@
 import type { RegularAdmission } from "./types";
 
-// 2027학년도 동국대학교 서울캠퍼스 정시 일반전형 모집단위.
-// 모집인원은 공식 정시모집요강 p.8~9 기준(수시 이월 전).
-// 탐구 변환표준점수는 수능 성적 발표 후 별도 공지되므로 최종 환산은 보류한다.
+// 동국대학교 2027 정시 최종 모집요강 p.8~9, p.46~55, p.102~105 공식 원문 재대조 (2026-12-07).
+// 서울캠퍼스 일반전형 55개 모집단위 1,166명: 가군 439명, 나군 418명, 다군 309명(수시 이월 전).
+// 다군 수능 90%+학생부평가 10%, 체육교육과·조소전공 수능 60%+실기 40%.
+// 탐구 변환표준점수표 미공개 및 다군 학생부 정성평가/실기 미입력으로 최종 환산은 보류한다.
 const DONGGUK_SOURCE = "https://ipsi.dongguk.edu/upload/file/20260916161730JHGHCW.PDF";
 const DONGGUK_ENGLISH = { 1:200, 2:199, 3:197, 4:190, 5:180, 6:140, 7:90, 8:20, 9:0 } as const;
 const DONGGUK_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-4, 7:-6, 8:-8, 9:-10 } as const;
@@ -451,7 +452,7 @@ export const donggukAdmissions2027: RegularAdmission[] = DONGGUK_ROWS.map((row) 
     schoolViolencePenaltyNote: "일반전형: 학교폭력 1~3호 0점, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격(사정 제외). 복수 조치사항은 상위 조치사항 적용.",
     calculationVerified: false,
     sourceUrl: DONGGUK_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
     note: row.group === "다"
       ? `2027 일반전형 다군. 수능 ${csatShare}% + 학생부평가 10%. ${natural ? "자연계열" : "인문계열"} 수능 영역별 반영비율 적용. 학생부 정성평가 점수 미입력 및 탐구 변환표 미공개로 판정 보류.`
       : practical
