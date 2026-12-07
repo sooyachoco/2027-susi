@@ -68,6 +68,7 @@ const GANGSEO_ROWS = [
   { key:"business", department:"경영학과", group:"다", count:3, field:"humanities" },
   { key:"social-welfare", department:"사회복지학과", group:"다", count:3, field:"humanities" },
   { key:"counseling-psychology", department:"상담심리학과", group:"다", count:4, field:"humanities" },
+  { key:"free-major-conditional", department:"자유전공학부(결원 발생 시)", group:"다", count:0, field:"humanities", conditional:true },
   { key:"food-nutrition", department:"식품영양학과", group:"다", count:4, field:"natural" },
   { key:"nursing", department:"간호학과", group:"다", count:6, field:"nursing" },
   { key:"applied-music", department:"실용음악학과", group:"다", count:5, field:"practical" },
@@ -77,6 +78,7 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
   const nursing = row.field === "nursing";
   const practical = row.field === "practical";
   const humanities = row.field === "humanities";
+  const conditional = row.conditional === true;
   return {
     id: `gangseo-seoul-${row.key}`,
     universityId: "gangseo-seoul",
@@ -100,8 +102,8 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
     englishGradeTable: GANGSEO_ENGLISH,
     englishMaximumScore: 9,
     englishBonusRequired: !practical,
-    koreanHistoryRequired: true,
-    koreanHistoryGradePoints: GANGSEO_HISTORY,
+    koreanHistoryRequired: !practical,
+    koreanHistoryGradePoints: practical ? undefined : GANGSEO_HISTORY,
     studentRecordWeight: practical ? 20 : 0,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical ? "실용음악학과 다군 실기 80% + 학생부 교과 20%. 실기·학생부 점수 입력 전 최종 판정 보류." : undefined,
@@ -119,6 +121,8 @@ export const gangseoAdmissions2027: RegularAdmission[] = GANGSEO_ROWS.map((row) 
       ? "다군 실용음악학과 정시 실기·실적 일반학생 5명. 수능 미반영, 실기 80% + 학생부 20%."
       : nursing
         ? "다군 간호학과 수능 80%(800점) + 면접 20%(200점). 영어 등급 가산점은 수능 반영분에 80% 비율로 적용하며 면접점수 입력 전 최종 판정 보류."
-        : `다군 수능위주 일반학생. ${humanities ? "국어40·수학30·탐구30" : "국어30·수학40·탐구30"} + 영어 등급별 가산점(1~9점)을 공식 산식대로 반영. 복수 학교폭력 조치 입력 시 처리 기준 미확인으로 판정 보류.`,
+        : conditional
+          ? "다군 자유전공학부. 2027 정시 모집요강의 △표에 따라 결원 발생 시에만 모집하며 확정 인원 미공개로 현재 모집인원 0명 처리."
+          : `다군 수능위주 일반학생. ${humanities ? "국어40·수학30·탐구30" : "국어30·수학40·탐구30"} + 영어 등급별 가산점(1~9점)을 공식 산식대로 반영. 복수 학교폭력 조치 입력 시 처리 기준 미확인으로 판정 보류.`,
   };
 });

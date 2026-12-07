@@ -2728,11 +2728,13 @@ assert.ok(seoulBatchSource.includes('const GANGSEO_SOURCE = "https://entrance.ga
 assert.ok(seoulBatchSource.includes("공식 정시모집요강 p.29의 100점 만점 감점표"));
 assert.match(seoulBatchSource, /finalScoreMultiplier: nursing \? 800 : 1000/);
 assert.match(seoulBatchSource, /englishBonusRequired: !practical/);
-assert.match(seoulBatchSource, /koreanHistoryGradePoints: GANGSEO_HISTORY/);
+assert.match(seoulBatchSource, /koreanHistoryRequired: !practical/);
+assert.match(seoulBatchSource, /koreanHistoryGradePoints: practical \? undefined : GANGSEO_HISTORY/);
 assert.match(seoulBatchSource, /calculationVerified: !practical/);
-assert.equal(gangseoRows.length, 6, "강서대 정시 신학과 제외 일반학생 6개 모집단위");
-assert.equal(new Set(gangseoRows.map((row) => row[1])).size, 6, "강서대 모집단위 ID 중복 금지");
-assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강서대 신학과 제외 정원 내 정시 일반학생 25명");
+assert.equal(gangseoRows.length, 7, "강서대 정시 신학과 제외 일반학생 6개 + 결원 조건부 자유전공 1개");
+assert.equal(new Set(gangseoRows.map((row) => row[1])).size, 7, "강서대 모집단위 ID 중복 금지");
+assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강서대 신학과 제외 정원 내 정시 일반학생 25명(조건부 자유전공 0명)");
+assert.match(seoulBatchSource, /free-major-conditional[\s\S]*?count:0[\s\S]*?conditional:true/);
 assert.deepEqual(gangseoRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); return totals; }, { 가:0, 나:0, 다:0 }), { 가:0, 나:0, 다:25 });
 assert.match(seoulBatchSource, /schoolViolencePenaltyByLevel: GANGSEO_VIOLENCE/);
 assert.match(seoulBatchSource, /schoolViolenceMultipleActionHandlingRequired: true/);
