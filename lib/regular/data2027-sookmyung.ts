@@ -77,7 +77,8 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     : field === "composition" ? { koreanWeight:60, mathWeight:0, englishWeight:40, inquiryWeight:0 }
     : { koreanWeight:60, mathWeight:0, englishWeight:40, inquiryWeight:0 };
   const csatShare = field === "sports" ? 60 : field === "design" ? 60 : field === "painting" ? 30 : field === "music" ? 20 : field === "composition" ? 40 : field === "dance" ? 30 : 100;
-  const inquirySubjects = ["sports","design"].includes(field) ? 1 : ["painting","music","composition","dance"].includes(field) ? 0 : 2;
+  const inquirySubjects = ["sports","design"].includes(field) ? 1 : 2;
+  const inquiryUsed = !["painting","music","composition","dance"].includes(field);
   const inquiryTypeBonusRate = humanities ? { 사탐:0.03, 과탐:0, 직탐:0 }
     : natural ? { 사탐:0, 과탐:0.03, 직탐:0 } : undefined;
   const majorGroup = ["sports"].includes(field) ? "예체능·체육"
@@ -97,7 +98,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     scoreMetric: "표준점수" as const,
     subjectMetrics: { korean:"표준점수" as const, math:"표준점수" as const, inquiry:"백분위" as const },
     ...weights,
-    inquiryWeight: inquirySubjects === 0 ? 0 : weights.inquiryWeight,
+    inquiryWeight: inquiryUsed ? weights.inquiryWeight : 0,
     inquirySubjects,
     inquiryAggregation: ["sports","design"].includes(field) ? "best" as const : "sum" as const,
     calculationMode: "normalized-standard-sum" as const,
@@ -107,8 +108,8 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     englishMaximumScore: 100,
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: HISTORY,
-    inquiryConversionRequired: inquirySubjects === 2 && weights.inquiryWeight > 0,
-    inquiryConversionPending: inquirySubjects === 2 && weights.inquiryWeight > 0,
+    inquiryConversionRequired: inquiryUsed,
+    inquiryConversionPending: inquiryUsed,
     inquiryTypeBonusRequired: Boolean(inquiryTypeBonusRate),
     inquiryTypeBonusRate,
     practicalEvaluationRequired: practical,
