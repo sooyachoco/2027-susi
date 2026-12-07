@@ -1045,7 +1045,7 @@ assert.ok(Math.abs(hufsHistoryGradeOne.totalScore - hufsHistoryGradeFour.totalSc
 assert.equal(hufsHistoryGradeFour.calculationVerified, true, "한국외대 한국사 감점 산식 적용");
 
 const sungshinDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url)));
-const sungshinFormulaRow = sungshinDataModule.sungshinAdmissions2027.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
+const sungshinFormulaRow = sungshinDataModule.regularAdmissions2027SeoulExtra.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
 assert.ok(sungshinFormulaRow);
 const sungshinViolenceBase = calculateRegularAdmission(sungshinFormulaRow, {
   ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음",
