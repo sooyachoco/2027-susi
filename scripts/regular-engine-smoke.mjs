@@ -3524,7 +3524,7 @@ assert.ok(Math.abs(swuTop3Score.totalScore - expectedSwuTop3) < 0.000001, `서�
 assert.equal(swuTop3Score.calculationVerified, false, "실기 점수 미입력 시 서울여대 실기계열 최종 계산 보류");
 assert.ok(swuTop3Score.missingRules.some((rule) => rule.includes("실기평가")));
 const swuStandardScore = {
-  ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70,
+  ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70, inquiry2Percentile:undefined,
   englishGrade:2, koreanHistoryGrade:5, schoolViolenceStatus:"해당 없음",
 };
 const swuStandardResult = calculateRegularAdmission({
