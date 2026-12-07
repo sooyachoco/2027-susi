@@ -2685,7 +2685,8 @@ assert.equal(knsuRows.reduce((sum, row) => sum + Number(row[3]), 0), 166, "한�
 assert.match(seoulBatchSource, /const KNSU_ENGLISH = \{ 1:100, 2:95, 3:90, 4:85, 5:80, 6:75, 7:70, 8:65, 9:60 \}/);
 assert.match(seoulBatchSource, /topAreaWeights: \{ areas:\["korean","math","english"\], count:2, weight:35 \}/);
 assert.match(seoulBatchSource, /inquiryWeight: 30/);
-assert.match(seoulBatchSource, /finalScoreMultiplier: 1000/);
+assert.match(seoulBatchSource, /finalScoreMultiplier: row\.csat \* 10/, "한국체육대는 모집단위별 수능 반영비율만 부분점수로 계산");
+assert.match(seoulBatchSource, /수능 \$\{row\.csat\}% 반영분만 최대 \$\{row\.csat \* 10\}점으로 계산/, "한국체육대 일반학생전형은 수능 외 전형요소 미입력 시 부분점수임을 명시");
 assert.match(seoulBatchSource, /note: row\.csat === 100[\s\S]*?수능성적우수자전형[\s\S]*?수능 100%/,
   "수능성적우수자전형은 수능 100% 반영으로 표시하고 판정 보류");
 assert.match(seoulBatchSource, /특수체육교육과 면접 100점/);
