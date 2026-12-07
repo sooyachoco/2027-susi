@@ -1,6 +1,9 @@
 import type { RegularAdmission } from "./types";
 
-const SOURCE = "https://admission.sookmyung.ac.kr/upload/BBS0021/20260901143304EF2RTS.PDF";
+// 숙명여자대학교 2027 정시모집요강 p.5-6, p.36-37, p.40 공식 원문 재대조 (2026-12-07).
+// 일반학생전형 52개 유효 모집단위: 가군 648명, 나군 408명.
+// 탐구 변환표준점수표는 수능 성적 발표 후 별도 공개되므로 계산 확정은 보류한다.
+const SOURCE = "https://admission.sookmyung.ac.kr/upload/info/20260917113840MB3D2W.PDF";
 const ENGLISH = { 1:100, 2:98, 3:94, 4:88, 5:80, 6:70, 7:60, 8:40, 9:20 } as const;
 const HISTORY = { 1:3, 2:3, 3:3, 4:3, 5:2, 6:2, 7:1, 8:1, 9:1 } as const;
 const VIOLENCE = "학교폭력 정량감점(전형총점 1,000점 기준): 1호 1점, 2~3호 각 10점, 4호 30점, 5호 40점, 6~7호 각 50점, 8~9호 각 100점 감점. 복수 조치는 전형별 최대 100점 범위 내 중복 감점.";
@@ -115,7 +118,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     schoolViolencePenaltyNote: VIOLENCE,
     calculationVerified: false,
     sourceUrl: SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
     note: field === "dance"
       ? "정시 가군 무용과는 수시 미충원 인원 발생 시 선발. 모집인원 0은 미확정 조건부 표기이며 현재 추천 인원에 포함하지 않음."
       : practical
