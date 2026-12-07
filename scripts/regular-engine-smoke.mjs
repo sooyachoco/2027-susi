@@ -3097,6 +3097,10 @@ assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.ur
 const cauSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
 assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57개");
+assert.equal(cauRows.filter(row=>row[2] === "서울").length, 44, "중앙대 서울캠퍼스 44개 모집단위");
+assert.equal(cauRows.filter(row=>row[2] === "다빈치").length, 13, "중앙대 다빈치캠퍼스 기존 데이터 13개");
+assert.match(cauSource,/CAU_SOURCE = "https:\/\/admission\.cau\.ac\.kr\/file\/pdfDown\.pdf\?ofn=cau2027\.pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2\.pdf"/);
+assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-07" : "2026-12-01"/);
 const cauTotals = cauRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);totals[row[2]]+=Number(row[4]);totals.total+=Number(row[4]);return totals;},{가:0,나:0,다:0,서울:0,다빈치:0,total:0});
 assert.deepEqual(cauTotals,{가:601,나:670,다:447,서울:1444,다빈치:274,total:1718});
 assert.match(cauSource,/CAU_ENGLISH = \{ 1:100, 2:98, 3:95, 4:92, 5:86, 6:75, 7:64, 8:58, 9:50 \}/);
