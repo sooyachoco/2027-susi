@@ -1014,6 +1014,27 @@ const sampleScore = {
   unexcusedAbsenceDays: 4,
 };
 
+// Hongik's official school-violence table: levels 1-3 are individual percentage deductions,
+// level 4 removes 100% of the score, and levels 5-9 are disqualifying.
+const hongikAdmissionsModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hongik.ts", import.meta.url)));
+const hongikNaturalAdmission = hongikAdmissionsModule.hongikSeoulAdmissions2027.find((row) => row.id === "hongik-seoul-da-electrical-electronics");
+assert.ok(hongikNaturalAdmission);
+const hongikNoViolence = calculateRegularAdmission(hongikNaturalAdmission, {
+  ...sampleScore, schoolViolenceStatus: "해당 없음",
+});
+const hongikTwoMinorActions = calculateRegularAdmission(hongikNaturalAdmission, {
+  ...sampleScore, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1,2],
+});
+assert.ok(Math.abs(hongikTwoMinorActions.totalScore - hongikNoViolence.totalScore * 0.97) < 0.000001, "홍익대 학교폭력 1호·2호는 1%+2% 개별 감점");
+const hongikLevelFour = calculateRegularAdmission(hongikNaturalAdmission, {
+  ...sampleScore, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [4],
+});
+assert.equal(hongikLevelFour.totalScore, 0, "홍익대 학교폭력 4호는 전형 총점 100% 감점");
+const hongikLevelFive = calculateRegularAdmission(hongikNaturalAdmission, {
+  ...sampleScore, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [5],
+});
+assert.equal(hongikLevelFive.disqualified, true, "홍익대 학교폭력 5호는 부적합 처리");
+
 // Sejong creative arts uses Korean 50% + English 50% on a 500-point CSAT scale.
 // Korean history and inquiry are eligibility requirements, not scored components.
 const sejongCreativeFixture = {
@@ -3110,6 +3131,11 @@ const hongikTotals = hongikRows.reduce((totals, row) => {
   return totals;
 }, { 가:0, 나:0, 다:0, total:0 });
 assert.deepEqual(hongikTotals, { 가:0, 나:80, 다:770, total:850 });
+assert.match(hongikSource, /HONGIK_SOURCE = "https:\/\/www\.hongik\.ac\.kr\/kr\/admission\/recruitment-regular\.do\?articleNo=155914&attachNo=94256&mode=download"/);
+assert.equal((hongikSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "홍익대 공통 매핑 공식 원문 재대조일");
+assert.match(hongikSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.02, 3:0\.03, 4:1 \}/);
+assert.match(hongikSource, /schoolViolenceDisqualificationLevels: \[5,6,7,8,9\]/);
+assert.match(hongikSource, /4호 100%\(0점 부여\), 5~9호 부적합/);
 assert.match(hongikSource, /HONGIK_ENGLISH = \{ 1:100, 2:95, 3:88, 4:79, 5:68, 6:55, 7:40, 8:23, 9:4 \}/);
 assert.match(hongikSource, /HONGIK_HISTORY = \{ 1:10, 2:10, 3:10, 4:9\.9, 5:9\.8, 6:9\.7, 7:9\.6, 8:9\.5, 9:9\.4 \}/);
 assert.match(hongikSource, /topAreaWeights: art \? \{ areas:\["korean","math","inquiry"\], count:2, weight:40 \}/);
