@@ -1368,6 +1368,17 @@ const snuWithScienceLevels = calculateRegularAdmission(snuGeneral, {
 assert.ok(Math.abs(snuWithScienceLevels.totalScore - 403.7) < 0.000001);
 assert.ok(snuWithScienceLevels.appliedComponents.includes("과학탐구 조합별 조정점수"));
 assert.ok(!snuWithScienceLevels.missingRules.some((rule) => rule.includes("과학탐구")));
+const snuHumanitiesNoScienceBonus = calculateRegularAdmission({
+  ...snuGeneral,
+  scienceCombinationAdjustmentRequired:false,
+  scienceCombinationBonusPoints:undefined,
+}, {
+  ...sampleScore,
+  inquiry1ScienceLevel:"I",
+  inquiry2ScienceLevel:"II",
+});
+assert.ok(!snuHumanitiesNoScienceBonus.appliedComponents.includes("과학탐구 조합별 조정점수"),
+  "서울대 인문계열 등 유형 Ⅰ 모집단위에는 과학탐구 조정점수를 적용하지 않음");
 
 
 const koreaNatural = {
@@ -2871,7 +2882,7 @@ assert.match(gachonData, /calculationVerified: false/);
 // 2027 서울대 정시 일반전형: 공식 요강의 모집단위별 일반전형 인원과 군·환산 보류 조건 검증
 const snuData = readFileSync(new URL("../lib/regular/data2027-snu.ts", import.meta.url), "utf8");
 const snuRowsText = snuData.slice(snuData.indexOf("const SNU_ROWS: SnuRow[] = ["), snuData.indexOf("];"));
-const snuRows = [...snuRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), additionalEligibilityRequired: (true|false)/g)];
+const snuRows = [...snuRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), (?:scienceCombinationAdjustmentRequired: (true|false), )?additionalEligibilityRequired: (true|false)/g)];
 assert.equal(snuRows.length, 68);
 assert.equal(new Set(snuRows.map((row) => row[1])).size, 68);
 assert.equal(snuRows.reduce((sum, row) => sum + Number(row[4]), 0), 1221);
@@ -2881,7 +2892,14 @@ assert.equal(snuCount("재료공학부"), 36);
 assert.equal(snuCount("화학생물공학부"), 31);
 assert.equal(snuCount("바이오시스템·소재학부"), 18);
 assert.equal(snuCount("학부대학 광역"), 36);
-assert.ok(snuRows.every((row) => row[5] === "true" || row[5] === "false"));
+assert.ok(snuRows.every((row) => row[6] === "true" || row[6] === "false"));
+const snuScienceRows = snuRows.filter((row) => row[5] === "true");
+assert.equal(snuScienceRows.length, 39, "서울대 과학탐구 조정점수 적용 대상은 유형 Ⅱ-1·Ⅱ-2 모집단위만");
+assert.ok(snuScienceRows.some((row) => row[1] === "physics"));
+assert.ok(snuScienceRows.some((row) => row[1] === "nursing"));
+assert.ok(!snuScienceRows.some((row) => row[1] === "humanities"));
+assert.ok(!snuScienceRows.some((row) => row[1] === "agri-economics"));
+assert.ok(!snuScienceRows.some((row) => row[1] === "vocal-music"));
 // 일반 모집단위의 기본 가중치(수학 120·탐구 80)는 아래 분기별 가중치 검사에서 확인한다.
 assert.match(snuData, /studentRecordWeight: row\.practicalEvaluationRequired \? 0 : 20/);
 assert.match(snuData, /cohortNormalizationRequired: true/);
