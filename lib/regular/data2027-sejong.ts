@@ -1,8 +1,9 @@
 import type { RegularAdmission } from "./types";
 
-// 2027학년도 세종대학교 정시 수능(일반학생 전형) 모집단위.
-// 공식 모집요강 p.4의 모집군별 정원 내 일반학생 인원: 가군 294, 나군 362, 다군 214, 합계 870명.
-// 농어촌·특성화고·군계약 특별전형, 실기우수자, 학생부종합 전형은 이 자료 범위에서 제외.
+// 세종대학교 2027 정시모집요강 p.4, p.11, p.46-49 공식 원문 재대조 (2026-12-07).
+// 수능(일반학생) 38개 모집단위: 가군 294명, 나군 362명, 다군 214명, 합계 870명.
+// 창의소프트학부는 예체능계열로 국어·영어 각 50%(수능총점 500점), 한국사 가산점 및 수학·탐구 가산점 제외.
+// 탐구 변환표준점수표는 수능 성적 발표 후 공개되므로 해당 계열의 계산 확정은 보류.
 const SEJONG_SOURCE = "https://ipsi.sejong.ac.kr/ipsi/regular/notice.do?articleNo=2779&attachNo=2887&mode=download";
 const SEJONG_ENGLISH_HUMANITIES = { 1:200, 2:195, 3:190, 4:185, 5:170, 6:150, 7:120, 8:100, 9:0 } as const;
 const SEJONG_ENGLISH_NATURAL = { 1:200, 2:198, 3:196, 4:194, 5:170, 6:150, 7:120, 8:100, 9:0 } as const;
@@ -284,9 +285,9 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
   const free = row.field === "free";
   const creative = row.field === "creative";
   const sports = row.field === "sports";
-  const weights = sports
+  const weights = sports || creative
     ? { koreanWeight:50, mathWeight:0, englishWeight:50, inquiryWeight:0 }
-    : free || creative
+    : free
       ? { koreanWeight:35, mathWeight:35, englishWeight:20, inquiryWeight:10 }
       : natural
         ? { koreanWeight:20, mathWeight:35, englishWeight:20, inquiryWeight:25 }
@@ -309,13 +310,15 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
     subjectMaximumScores: { korean:200, math:200, inquiry:200 },
-    finalScoreMultiplier: sports ? 500 : 1000,
+    finalScoreMultiplier: sports || creative ? 500 : 1000,
     englishMaximumScore: 200,
     englishGradeTable: englishTable,
-    inquiryConversionRequired: !sports,
-    inquiryConversionPending: !sports,
-    koreanHistoryRequired: !sports,
-    koreanHistoryGradePoints: !sports ? SEJONG_HISTORY : undefined,
+    inquiryConversionRequired: !sports && !creative,
+    inquiryConversionPending: !sports && !creative,
+    koreanHistoryRequired: !sports && !creative,
+    koreanHistoryGradePoints: !sports && !creative ? SEJONG_HISTORY : undefined,
+    additionalEligibilityRequired: creative,
+    additionalEligibilityNote: creative ? "창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격. 수능 점수는 국어 50% + 영어 50%(총점 500점)만 반영하며 한국사 가산점과 자연계열 가산점은 적용하지 않음." : undefined,
     mathChoiceBonusRequired: natural,
     mathChoiceBonusRate: bonusRate ? { "미적분":bonusRate, "기하":bonusRate, "확률과통계":0 } : undefined,
     inquiryTypeBonusRequired: natural,
@@ -334,15 +337,17 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
     curriculumEvaluationRequired: sports,
     calculationVerified: false,
     sourceUrl: SEJONG_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-07",
     note: sports
       ? "2027 세종대 정시 수능(일반학생) 나군 체육학과 23명. 국어·영어 각 50%의 수능 반영총점 500점 외 실기 30%·학생부 교과 20% 반영. 실기·학생부·학교폭력 조치사항 미입력으로 최종 판정 보류."
-      : natural5
-        ? "2027 세종대 정시 일반학생 자연생명계열·자연과학대학·생명과학대학: 국어20·수학35·영어20·탐구25. 미적분·기하 선택 시 수학 반영점수 5%, 과탐 과목당 탐구 반영점수 5% 가산."
+      : creative
+        ? "2027 세종대 정시 일반학생 다군 창의소프트학부 4명. 예체능계열로 수능은 국어 50% + 영어 50%(총점 500점), 한국사 가산점·수학 및 과탐 가산점 미적용. 국어·수학·영어·탐구 2과목·한국사 응시자격 확인 필요."
+        : natural5
+          ? "2027 세종대 정시 일반학생 자연생명계열·자연과학대학·생명과학대학: 국어20·수학35·영어20·탐구25. 미적분·기하 선택 시 수학 반영점수 5%, 과탐 과목당 탐구 반영점수 5% 가산."
         : natural3
           ? "2027 세종대 정시 일반학생 IT·인공지능융합·첨단융합·공과 계열: 국어20·수학35·영어20·탐구25. 미적분·기하 선택 시 수학 반영점수 3%, 과탐 과목당 탐구 반영점수 3% 가산."
-          : free || creative
-            ? "2027 세종대 정시 일반학생 자유전공학부·창의소프트학부: 국어35·수학35·영어20·탐구10. 창의소프트학부는 예체능계열로 자연계열 가산점 미적용."
+          : free
+            ? "2027 세종대 정시 일반학생 자유전공학부: 국어35·수학35·영어20·탐구10. 한국사 가산점 적용."
             : "2027 세종대 정시 일반학생 인문계열: 국어30·수학30·영어20·탐구20. 영어 200점 기준 등급 환산, 한국사 등급별 가산점 적용."
   };
 });
