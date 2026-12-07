@@ -3476,7 +3476,7 @@ const swuTopThree = calculateRegularAdmission({
   englishGradeTable:{1:100,2:97,3:93,4:85,5:70,6:50,7:35,8:20,9:0},
   koreanHistoryGradePoints:{1:5,2:5,3:5,4:5,5:4.95,6:4.8,7:4.5,8:4,9:0},
   schoolViolencePenaltyRequired:true, practicalEvaluationRequired:true,
-}, {...sampleScore,koreanPercentile:90,mathPercentile:80,inquiry1Percentile:70,englishGrade:2,koreanHistoryGrade:5});
+}, {...sampleScore,koreanPercentile:90,mathPercentile:80,inquiry1Percentile:70,inquiry2Percentile:undefined,englishGrade:2,koreanHistoryGrade:5});
 assert.ok(Math.abs(swuTopThree.baseScore-(0.9*0.4+0.97*0.4+0.8*0.2)*60)<0.000001);
 assert.equal(swuTopThree.calculationVerified,false);
 assert.ok(swuTopThree.missingRules.some(rule=>rule.includes("실기평가")));
