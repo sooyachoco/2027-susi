@@ -98,6 +98,20 @@ assert.match(sookmyungSource, /sookmyungAdmissions2027/);
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
+const hansungSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const HANSUNG_ROWS = ["), extraSeoulSource.indexOf("// 서울여자대학교"));
+const hansungRows = [...hansungSection.matchAll(/\{\s*"key":"([^"]+)","department":"([^"]+)","majorGroup":"([^"]+)","group":"([가나다])","recruitmentCount":(\d+),"field":"([^"]+)"(?:,"conditional":true)?\s*\}/g)];
+assert.equal(hansungRows.length, 17, "한성대 정시 모집단위 행 17개(조건부 2개 포함)");
+const hansungActiveRows = hansungRows.filter((row) => Number(row[5]) > 0);
+assert.equal(hansungActiveRows.length, 15, "한성대 확정 모집단위 15개");
+assert.equal(hansungActiveRows.reduce((sum, row) => sum + Number(row[5]), 0), 507, "한성대 확정 모집인원 507명");
+assert.deepEqual(hansungActiveRows.reduce((totals, row) => { totals[row[4]] += Number(row[5]); return totals; }, { 가:0, 나:0, 다:0 }), { 가:247, 나:75, 다:185 }, "한성대 군별 모집인원");
+assert.match(hansungSection, /const HANSUNG_ENGLISH = \{ 1:100, 2:97, 3:94, 4:80, 5:70, 6:55, 7:40, 8:25, 9:10 \}/);
+assert.match(hansungSection, /const HANSUNG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:8, 6:6, 7:4, 8:2, 9:0 \}/);
+assert.match(hansungSection, /calculationVerified: row\.field !== "practical"/);
+assert.match(hansungSection, /practicalEvaluationRequired:true/);
+assert.match(hansungSection, /schoolViolenceDisqualificationLevels: \[8,9\]/);
+assert.match(hansungSection, /...hansungAdmissions2027/);
+
 const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
 const myongjiSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const MYONGJI_ROWS = ["), extraSeoulSource.indexOf("export const regularAdmissions2027SeoulExtra"));
 assert.ok(myongjiSection.includes('universityId: "myongji-seoul"'));
