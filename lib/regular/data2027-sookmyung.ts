@@ -97,6 +97,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     scoreMetric: "표준점수" as const,
     subjectMetrics: { korean:"표준점수" as const, math:"표준점수" as const, inquiry:"백분위" as const },
     ...weights,
+    inquiryWeight: inquirySubjects === 0 ? 0 : weights.inquiryWeight,
     inquirySubjects,
     inquiryAggregation: ["sports","design"].includes(field) ? "best" as const : "sum" as const,
     calculationMode: "normalized-standard-sum" as const,
