@@ -40,3 +40,11 @@ export const snueAdmissions2027: RegularAdmission[] = [
     verifiedAt: "2026-12-07",
   },
 ];
+
+if (
+  snueAdmissions2027.length !== 1 ||
+  snueAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 108 ||
+  snueAdmissions2027.some((row) => row.group !== "나" || row.universityId !== "snue-seoul")
+) {
+  throw new Error("서울교육대학교 2027 정시 일반전형 모집단위·군·인원 검증 실패");
+}
