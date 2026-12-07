@@ -102,7 +102,7 @@ const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seo
 const myongjiSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const MYONGJI_ROWS = ["), extraSeoulSource.indexOf("export const regularAdmissions2027SeoulExtra"));
 assert.ok(myongjiSection.includes('universityId: "myongji-seoul"'));
 assert.ok(myongjiSection.includes('sourceUrl: MYONGJI_SOURCE'));
-assert.match(myongjiSection, /const MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
+assert.match(extraSeoulSource, /const MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
 assert.match(myongjiSection, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.10, "직탐":0 \}/);
 assert.match(myongjiSection, /calculationVerified: true/);
 assert.match(myongjiSection, /myongjiAdmissions2027\.length !== 6/);
