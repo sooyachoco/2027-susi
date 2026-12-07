@@ -1,7 +1,9 @@
 import type { RegularAdmission } from "./types";
 
-// 2027학년도 홍익대학교 서울캠퍼스 수능우수자전형.
-// 공식 정시모집요강 p.26~27, p.82~83 기준. 세종캠퍼스 및 특별전형은 제외.
+// 홍익대학교 2027 정시 최종 모집요강 p.26~27, p.82~83 공식 원문 재대조 (2026-12-07).
+// 서울캠퍼스 수능우수자전형 34개 모집단위 850명: 나군 미술 80명, 다군 인문·자연 770명.
+// 학교폭력은 1~3호 전형 총점 대비 개별 비율 감점, 4호 100% 감점, 5~9호 부적합이며 복수 조치는 개별 건별 적용.
+// 2027 수능 표준점수 최고점과 미술계열 서류평가 결과가 없어 최종 환산·판정은 보류한다.
 const HONGIK_SOURCE = "https://www.hongik.ac.kr/kr/admission/recruitment-regular.do?articleNo=155914&attachNo=94256&mode=download";
 const HONGIK_ENGLISH = { 1:100, 2:95, 3:88, 4:79, 5:68, 6:55, 7:40, 8:23, 9:4 } as const;
 const HONGIK_HISTORY = { 1:10, 2:10, 3:10, 4:9.9, 5:9.8, 6:9.7, 7:9.6, 8:9.5, 9:9.4 } as const;
@@ -74,12 +76,12 @@ export const hongikSeoulAdmissions2027: RegularAdmission[] = HONGIK_ROWS.map(([k
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: HONGIK_HISTORY,
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.02, 3:0.03, 4:1, 5:1 },
-    schoolViolenceDisqualificationLevels: [6,7,8,9],
-    schoolViolencePenaltyNote: "2027 홍익대 서울 정시 전형 총점 대비 감점: 1호 1%, 2호 2%, 3호 3%, 4~5호 100%(0점 부여), 6~9호 부적합. 복수 조치사항은 각 조치사항별 개별 감점 적용.",
+    schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.02, 3:0.03, 4:1 },
+    schoolViolenceDisqualificationLevels: [5,6,7,8,9],
+    schoolViolencePenaltyNote: "2027 홍익대 서울 정시 전형 총점 대비 감점: 1호 1%, 2호 2%, 3호 3%, 4호 100%(0점 부여), 5~9호 부적합. 복수 조치사항은 각 조치사항별 개별 감점 적용.",
     calculationVerified: false,
     sourceUrl: HONGIK_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-07",
     note: art
       ? "2027 홍익대 서울 수능우수자 미술계열 나군. 국어·수학·탐구 중 상위 2개 영역 각 40%, 영어 20%, 1단계 수능 100%로 3배수 선발 후 2단계 1단계 성적 60%+서류평가 40%. 2027 수능 표준점수 최고점과 서류평가 입력이 없어 최종 환산·판정 보류."
       : natural
