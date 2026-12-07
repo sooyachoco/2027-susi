@@ -1572,6 +1572,17 @@ const dongdukPharmacyExample=calculateRegularAdmission({
   englishGrade:1,koreanHistoryGrade:1,mathType:"미적분",inquiry1Type:"과탐",inquiry2Type:"과탐",schoolViolenceStatus:"해당 없음",
 });
 assert.equal(dongdukPharmacyExample.totalScore,930.5,"동덕여대 약학과 수학·과탐 지정 및 탐구 2과목 평균 검증");
+const kwangwoonHistoryFixture = {
+  ...normFixture, finalScoreMultiplier:1000, gradeAdjustmentsAfterFinalMultiplier:true,
+  koreanHistoryRequired:true,
+  koreanHistoryGradePoints:{1:10,2:10,3:10,4:10,5:9.8,6:9.6,7:9.4,8:9.2,9:9},
+  schoolViolencePenaltyRequired:false,calculationVerified:true,
+};
+const kwangwoonHistoryBase=calculateRegularAdmission({...kwangwoonHistoryFixture,koreanHistoryRequired:false},sampleScore);
+const kwangwoonHistoryGrade1=calculateRegularAdmission(kwangwoonHistoryFixture,{...sampleScore,koreanHistoryGrade:1});
+const kwangwoonHistoryGrade5=calculateRegularAdmission(kwangwoonHistoryFixture,{...sampleScore,koreanHistoryGrade:5});
+assert.equal(kwangwoonHistoryGrade1.totalScore-kwangwoonHistoryBase.totalScore,10,"광운대 한국사 1~4등급은 총점에 10점 가산");
+assert.equal(kwangwoonHistoryGrade5.totalScore-kwangwoonHistoryBase.totalScore,9.8,"광운대 한국사 5등급은 총점에 9.8점 가산");
 const dongdukViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:10,2:10,3:10,4:30,5:30,6:100,7:100,8:200,9:400}, schoolViolenceMultipleActionHandlingRequired:true };
 const dongdukViolenceBase = calculateRegularAdmission({...dongdukViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [level, penalty] of [[1,10],[2,10],[3,10],[4,30],[5,30],[6,100],[7,100],[8,200],[9,400]]) {
@@ -3313,7 +3324,7 @@ const chugyeRepositorySource = readFileSync(new URL("../lib/regular/repository.t
 assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
 
 
-assert.match(seoulExtraSource, /KWANGWOON_HISTORY = \{ 1:1, 2:1, 3:1, 4:1, 5:0\.98, 6:0\.96, 7:0\.94, 8:0\.92, 9:0\.9 \}/, "광운대 한국사 가산점은 엔진 단위에 맞게 정규화");
+assert.match(seoulExtraSource, /KWANGWOON_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:9\.8, 6:9\.6, 7:9\.4, 8:9\.2, 9:9 \}/, "광운대 한국사 가산점은 1,000점 총점에 10~9점 가산");
 assert.match(seoulExtraSource, /SANGMYUNG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:9\.8, 6:9\.6, 7:9\.4, 8:9\.2, 9:9 \}/, "상명대 한국사 가산점은 공식 총점 기준 10~9점");
 assert.match(seoulExtraSource, /SANGMYUNG_SOURCE = "https:\/\/admission\.smu\.ac\.kr\/_seoul\/board\/bbs\.html\?bbsid=seoul_notice&bltn_seq=62349/, "상명대 서울캠퍼스 공식 정시 공지 출처");
 const sangmyungFormulaStart = seoulExtraSource.indexOf("const sangmyungAdmissions2027");
