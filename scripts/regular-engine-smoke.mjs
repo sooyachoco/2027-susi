@@ -81,6 +81,8 @@ assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url),
 
 const sookmyungSource = readFileSync(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url), "utf8");
 assert.match(sookmyungSource, /recruitmentCount/);
+assert.match(sookmyungSource, /https:\/\/admission\.sookmyung\.ac\.kr\/upload\/info\/20260917113840MB3D2W\.PDF/, "숙명여대 2027 공식 정시모집요강 링크");
+assert.equal((sookmyungSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "숙명여대 공통 매핑 공식 원문 재대조일");
 assert.ok(sookmyungSource.includes("activeRows.length !== 52 || totals.가 !== 648 || totals.나 !== 408 || totals.다 !== 0"));
 assert.match(sookmyungSource, /학교폭력 정량감점/);
 assert.match(sookmyungSource, /schoolViolencePenaltyByLevel: \{ 1:1, 2:10, 3:10, 4:30, 5:40, 6:50, 7:50, 8:100, 9:100 \}/);
