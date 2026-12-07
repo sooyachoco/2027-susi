@@ -2751,11 +2751,11 @@ const gangseoEnglishFixture = {
   schoolViolencePenaltyRequired:false,calculationVerified:true,
 };
 const gangseoOfficialHumanitiesExample = calculateRegularAdmission(gangseoEnglishFixture,{
-  ...sampleScore,koreanPercentile:70,mathPercentile:60,inquiry1Percentile:80,englishGrade:1,schoolViolenceStatus:"해당 없음",
+  ...sampleScore,koreanPercentile:70,mathPercentile:60,inquiry1Percentile:80,inquiry2Percentile:80,englishGrade:1,schoolViolenceStatus:"해당 없음",
 });
 assert.equal(gangseoOfficialHumanitiesExample.totalScore,790,"강서대 공식 인문계 산식 예시 790점 재현");
 const gangseoOfficialNursingExample = calculateRegularAdmission({...gangseoEnglishFixture, koreanWeight:30,mathWeight:40,finalScoreMultiplier:800},{
-  ...sampleScore,koreanPercentile:70,mathPercentile:60,inquiry1Percentile:80,englishGrade:1,schoolViolenceStatus:"해당 없음",
+  ...sampleScore,koreanPercentile:70,mathPercentile:60,inquiry1Percentile:80,inquiry2Percentile:80,englishGrade:1,schoolViolenceStatus:"해당 없음",
 });
 assert.equal(gangseoOfficialNursingExample.totalScore,624,"강서대 공식 간호학과 수능 80% 적용 예시 624점 재현");
 const gangseoViolenceFixture = { ...normFixture, schoolViolencePenaltyRequired: true, schoolViolencePenaltyByLevel: {1:0,2:0,3:0,4:100,5:100,6:200,7:200,8:300,9:400}, schoolViolenceMultipleActionHandlingRequired: true, calculationVerified: false };
