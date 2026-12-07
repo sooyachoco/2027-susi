@@ -252,7 +252,9 @@ assert.match(hufsSource, /inquiryConversionRequired: true/);
 assert.match(hufsSource, /inquiryConversionPending: true/);
 assert.match(hufsSource, /HUFS_ENGLISH_20 = \{ 1:200, 2:198, 3:194, 4:188, 5:180, 6:170, 7:150, 8:120, 9:0 \}/);
 assert.match(hufsSource, /HUFS_ENGLISH_15 = \{ 1:150, 2:148\.5, 3:145\.5, 4:141, 5:135, 6:127\.5, 7:112\.5, 8:90, 9:0 \}/);
-assert.match(hufsSource, /HUFS_HISTORY = \{ 1:0, 2:0, 3:0, 4:-0\.02, 5:-0\.04, 6:-0\.06, 7:-0\.08, 8:-0\.1, 9:-0\.2 \}/);
+assert.match(hufsSource, /HUFS_HISTORY = \{ 1:0, 2:0, 3:0, 4:-0\.2, 5:-0\.4, 6:-0\.6, 7:-0\.8, 8:-1, 9:-2 \}/);
+assert.match(hufsSource, /koreanHistoryRequired: true/);
+assert.match(hufsSource, /verifiedAt: row\.campus === "seoul" \? "2026-12-07" : "2026-11-25"/);
 assert.match(hufsSource, /schoolViolencePenaltyRequired: true/);
 assert.match(hufsSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.01, 3:0\.01, 4:0\.10, 5:0\.10, 6:0\.20, 7:0\.20, 8:1, 9:1 \}/);
 assert.match(hufsSource, /schoolViolencePenaltyBaseScore: 1000/);
@@ -1016,6 +1018,29 @@ const sampleScore = {
   inquiryType: "과탐",
   unexcusedAbsenceDays: 4,
 };
+
+// HUFS uses fixed-point Korean-history deductions after the 1,000-point multiplier.
+const hufsDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hufs.ts", import.meta.url)));
+const hufsHistoryRow = hufsDataModule.hufsAdmissions2027.find((row) => row.id === "hufs-seoul-가-malay-indonesia");
+assert.ok(hufsHistoryRow);
+const hufsHistoryFixture = {
+  ...hufsHistoryRow,
+  subjectMaximumScores: { korean:200, math:200, inquiry:400 },
+  inquiryConversionRequired: false,
+  inquiryConversionPending: false,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+};
+const hufsHistoryGradeOne = calculateRegularAdmission(hufsHistoryFixture, {
+  ...sampleScore, koreanHistoryGrade:1,
+});
+const hufsHistoryGradeFour = calculateRegularAdmission(hufsHistoryFixture, {
+  ...sampleScore, koreanHistoryGrade:4,
+});
+assert.ok(Math.abs(hufsHistoryGradeOne.totalScore - hufsHistoryGradeFour.totalScore - 0.2) < 0.000001, "한국외대 한국사 4등급은 총점에서 0.2점 감점");
+assert.equal(hufsHistoryGradeFour.calculationVerified, true, "한국외대 한국사 감점 산식 적용");
+
+
 
 // Hongik's official school-violence table: levels 1-3 are individual percentage deductions,
 // level 4 removes 100% of the score, and levels 5-9 are disqualifying.
