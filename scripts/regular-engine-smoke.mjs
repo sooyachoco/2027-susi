@@ -3397,6 +3397,26 @@ const samyukPharmacy = calculateRegularAdmission({
 assert.ok(samyukPharmacy.appliedComponents.includes("수학 선택과목 가산율"));
 assert.ok(samyukPharmacy.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
 
+const samyukViolenceAdmission = {
+  ...normFixture,
+  schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1: 5, 2: 5, 3: 5, 4: 10, 5: 10, 6: 20, 7: 20, 8: 100, 9: 100 },
+  schoolViolenceMultipleActionHandlingRequired: true,
+  calculationVerified: true,
+};
+const samyukViolenceNoAction = calculateRegularAdmission(samyukViolenceAdmission, {
+  ...sampleScore, schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
+});
+const samyukViolenceOneAction = calculateRegularAdmission(samyukViolenceAdmission, {
+  ...sampleScore, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [4],
+});
+assert.ok(Math.abs(samyukViolenceNoAction.totalScore - samyukViolenceOneAction.totalScore - 10) < 0.000001, "삼육대 학교폭력 4호 10점 감점");
+const samyukViolenceMultiple = calculateRegularAdmission(samyukViolenceAdmission, {
+  ...sampleScore, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [4, 6],
+});
+assert.ok(samyukViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"), "삼육대 복수 조치 처리 기준 미확인 시 판정 보류");
+assert.equal(samyukViolenceMultiple.calculationVerified, false);
+
 const catholicSeonguiSource = readFileSync(new URL("../lib/regular/data2027-catholic-seongui.ts", import.meta.url), "utf8");
 assert.match(catholicSeonguiSource, /id: "catholic-seongui-nursing-na"[\s\S]*?group: "나"[\s\S]*?recruitmentCount: 32/);
 assert.match(catholicSeonguiSource, /id: "catholic-seongui-medicine-ga"[\s\S]*?group: "가"[\s\S]*?recruitmentCount: 37/);
