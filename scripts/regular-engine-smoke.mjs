@@ -545,6 +545,9 @@ const sogangAdmissionsRows2027Match = sogangSource.match(/const SOGANG_ROWS = (\
 assert.ok(sogangAdmissionsRows2027Match);
 const sogangAdmissionsRows2027 = JSON.parse(sogangAdmissionsRows2027Match[1]);
 assert.equal(sogangAdmissionsRows2027.length, 23);
+const sogangAuditBlock = sogangSource.slice(sogangSource.indexOf("// 서강대학교 2027 정시"), sogangSource.indexOf("// 2027학년도 숭실대"));
+assert.match(sogangAuditBlock, /최종 모집요강 p\.5, p\.8, p\.11, p\.34 공식 원문 재대조 \(2026-12-07\)/);
+assert.match(sogangAuditBlock, /verifiedAt: "2026-12-07"/);
 assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
