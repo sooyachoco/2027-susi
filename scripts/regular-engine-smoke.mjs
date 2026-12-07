@@ -3211,6 +3211,8 @@ assert.equal(swuTopThree.calculationVerified,false);
 assert.ok(swuTopThree.missingRules.some(rule=>rule.includes("실기평가")));
 assert.ok(swuTopThree.missingRules.some(rule=>rule.includes("학교폭력")));
 const swuData=readFileSync(new URL("../lib/regular/data2027-seoulwomen.ts",import.meta.url),"utf8");
+assert.ok(swuData.includes('const SOURCE="https://admission.swu.ac.kr/bbs/pdf_view.php?bo_table=flashpaper&no=0&sca=%EC%A0%95%EC%8B%9C&wr_id=27980"'),"서울여대 공식 2027 정시 모집요강 원문 링크 유지");
+assert.ok(swuData.includes('verifiedAt:"2026-12-07"'),"서울여대 공식 원문 재대조일 갱신");
 const swuRows=[...swuData.matchAll(/\["([^"]+)","([^"]+)","([^"]+)","([가나다])",(\d+),"([^"]+)"\]/g)];
 assert.equal(swuRows.length,44);
 const swuActiveRows=swuRows.filter((row)=>Number(row[5])>0);
