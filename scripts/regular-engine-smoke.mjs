@@ -377,7 +377,47 @@ assert.deepEqual(sejongRows.reduce((totals, row) => {
 assert.match(sejongSource, /SEJONG_ENGLISH_HUMANITIES = \{ 1:200, 2:195, 3:190, 4:185, 5:170, 6:150, 7:120, 8:100, 9:0 \}/);
 assert.match(sejongSource, /SEJONG_ENGLISH_NATURAL = \{ 1:200, 2:198, 3:196, 4:194, 5:170, 6:150, 7:120, 8:100, 9:0 \}/);
 assert.match(sejongSource, /SEJONG_HISTORY = \{ 1:10, 2:10, 3:10, 4:9\.8, 5:9\.6, 6:9\.4, 7:9\.2, 8:9, 9:8\.8 \}/);
-assert.match(sejongSource, /inquiryConversionPending: !sports/);
+assert.match(sejongSource, /inquiryConversionPending: !sports && !creative/);
+assert.match(sejongSource, /const weights = sports \|\| creative/);
+assert.match(sejongSource, /finalScoreMultiplier: sports \|\| creative \? 500 : 1000/);
+assert.match(sejongSource, /koreanHistoryRequired: !sports && !creative/);
+assert.match(sejongSource, /additionalEligibilityRequired: creative/);
+assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);
+assert.match(sejongSource, /verifiedAt: "2026-12-07"/);
+assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/regular\/notice\.do\?articleNo=2779&attachNo=2887&mode=download/);
+
+// Sejong creative arts uses Korean 50% + English 50% on a 500-point CSAT scale.
+// Korean history and inquiry are eligibility requirements, not scored components.
+const sejongCreativeFixture = {
+  id: "sejong-creative-smoke",
+  universityName: "세종대학교",
+  scoreMetric: "표준점수",
+  calculationMode: "normalized-standard-sum",
+  subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
+  koreanWeight: 50, mathWeight: 0, englishWeight: 50, inquiryWeight: 0,
+  inquirySubjects: 2, inquiryAggregation: "sum",
+  finalScoreMultiplier: 500,
+  englishMaximumScore: 200,
+  englishGradeTable: { 1: 200, 2: 195, 3: 190, 4: 185, 5: 170, 6: 150, 7: 120, 8: 100, 9: 0 },
+  additionalEligibilityRequired: true,
+  additionalEligibilityNote: "창의소프트학부 필수 수능영역 응시 여부 확인 필요",
+  koreanHistoryRequired: false,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+};
+const sejongCreativeUnknown = calculateRegularAdmission(sejongCreativeFixture, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 1, additionalEligibilityStatus: "미확인",
+});
+assert.ok(sejongCreativeUnknown.missingRules.includes("창의소프트학부 필수 수능영역 응시 여부 확인 필요"));
+const sejongCreativeResult = calculateRegularAdmission(sejongCreativeFixture, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 1, additionalEligibilityStatus: "충족",
+});
+const sejongCreativeExpected = ((134 / 200 * 50 + 195 / 200 * 50) / 100) * 500;
+assert.ok(Math.abs(sejongCreativeResult.totalScore - sejongCreativeExpected) < 0.000001);
+const sejongCreativeHistoryIndependent = calculateRegularAdmission(sejongCreativeFixture, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 9, additionalEligibilityStatus: "충족",
+});
+assert.ok(Math.abs(sejongCreativeResult.totalScore - sejongCreativeHistoryIndependent.totalScore) < 0.000001, "창의소프트학부는 한국사 가산점 미적용");
 assert.match(sejongSource, /mathChoiceBonusRate: bonusRate \? \{ "미적분":bonusRate, "기하":bonusRate, "확률과통계":0 \}/);
 assert.match(sejongSource, /inquiryTypeBonusRate: bonusRate \? \{ "사탐":0, "과탐":bonusRate, "직탐":0 \}/);
 assert.match(sejongSource, /schoolViolencePenaltyRequired: true/);
