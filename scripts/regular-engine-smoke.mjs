@@ -98,6 +98,8 @@ assert.match(sookmyungSource, /sookmyungAdmissions2027/);
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
+const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
+
 const hansungSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const HANSUNG_ROWS = ["), extraSeoulSource.indexOf("// 서울여자대학교"));
 const hansungRows = [...hansungSection.matchAll(/\{\s*"key":"([^"]+)","department":"([^"]+)","majorGroup":"([^"]+)","group":"([가나다])","recruitmentCount":(\d+),"field":"([^"]+)"(?:,"conditional":true)?\s*\}/g)];
 assert.equal(hansungRows.length, 18, "한성대 정시 모집단위 행 18개(조건부 3개 포함)");
@@ -112,7 +114,6 @@ assert.match(hansungSection, /practicalEvaluationRequired:true/);
 assert.match(hansungSection, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hansungSection, /export const hansungAdmissions2027: RegularAdmission\[\] = HANSUNG_ROWS\.map/);
 
-const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
 const myongjiSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const MYONGJI_ROWS = ["), extraSeoulSource.indexOf("export const regularAdmissions2027SeoulExtra"));
 assert.ok(myongjiSection.includes('universityId: "myongji-seoul"'));
 assert.ok(myongjiSection.includes('sourceUrl: MYONGJI_SOURCE'));
