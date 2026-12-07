@@ -1,6 +1,8 @@
 import type { RegularAdmission } from "./types";
 
-// 서울교대 2027 정시 일반전형: 공식 모집요강(2026.08.20) 기준
+// 서울교육대학교 2027 정시 최종 모집요강 p.2, p.5, p.13, p.16 공식 원문 재대조 (2026-12-07).
+// 수능 일반전형 초등교육과 108명, 나군. 영어 3등급 이내·한국사 4등급 이내 최저, 1단계 수능 800점(1.5배수)+2단계 면접 200점.
+// 학교폭력 조치 1~9호는 모두 1단계에서 부적격 처리. 2027 표준점수 최고점·정확한 영역별 산식은 미확정이므로 계산 확정 보류.
 const SNUE_SOURCE = "https://admission.snue.ac.kr/pdfjs-2.12.313-dist/web/viewer.html?file=2027%ED%95%99%EB%85%84%EB%8F%84_%EC%84%9C%EC%9A%B8%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91_%EC%8B%A0%EC%9E%85%EC%83%9D_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf";
 
 export const snueAdmissions2027: RegularAdmission[] = [
@@ -25,6 +27,9 @@ export const snueAdmissions2027: RegularAdmission[] = [
     subjectMaximumScores: { korean: 160, math: 160, inquiry: 160 },
     finalScoreMultiplier: 800,
     calculationVerified: false,
+    schoolViolencePenaltyRequired: true,
+    schoolViolenceDisqualificationLevels: [1,2,3,4,5,6,7,8,9],
+    schoolViolencePenaltyNote: "2027 정시 일반전형: 학교폭력 조치 제1호~제9호 모두 1단계 평가 시 부적격 처리.",
     benchmarkComparable: false,
     additionalEligibilityRequired: true,
     additionalEligibilityNote: "수능최저학력기준 확인 필요: 영어 3등급 이내 및 한국사 4등급 이내",
@@ -32,6 +37,6 @@ export const snueAdmissions2027: RegularAdmission[] = [
     interviewEvaluationNote: "2단계 면접평가 200점 입력 필요. 최종 전형은 1단계 수능 800점과 면접 200점 합산이며 면접 결시 시 불합격",
     note: "2027 정시 나군 일반전형 초등교육과 108명. 1단계 수능 800점으로 1.5배수 선발, 2단계에서 수능 800점+면접 200점 합산. 국어·수학·탐구(사회/과학 2과목) 표준점수를 각 266.7점 배점으로 반영(영어·한국사는 점수 가산이 아닌 최저학력기준). 탐구 변환표는 별도 요구하지 않으며, 면접 점수와 최저학력기준을 입력하기 전 최종 합격판정 보류.",
     sourceUrl: SNUE_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
   },
 ];
