@@ -98,6 +98,22 @@ assert.match(sookmyungSource, /sookmyungAdmissions2027/);
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
+const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
+const myongjiSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const MYONGJI_ROWS = ["), extraSeoulSource.indexOf("export const regularAdmissions2027SeoulExtra"));
+assert.ok(myongjiSection.includes('universityId: "myongji-seoul"'));
+assert.ok(myongjiSection.includes('sourceUrl: MYONGJI_SOURCE'));
+assert.match(myongjiSection, /const MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
+assert.match(myongjiSection, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.10, "직탐":0 \}/);
+assert.match(myongjiSection, /calculationVerified: true/);
+assert.match(myongjiSection, /myongjiAdmissions2027\.length !== 6/);
+assert.match(myongjiSection, /reduce\(\(sum,row\)=>sum\+\(row\.recruitmentCount \?\? 0\),0\) !== 428/);
+assert.match(myongjiSection, /"자율전공학부\(인문\)"/);
+assert.match(myongjiSection, /"인문대학\[광역\]"/);
+assert.match(myongjiSection, /"사회과학대학\[광역\]"/);
+assert.match(myongjiSection, /"미디어·휴먼라이프대학\[광역\]"/);
+assert.match(myongjiSection, /"경영대학\[광역\]"/);
+assert.match(myongjiSection, /"인공지능·소프트웨어융합대학\[광역\]"/);
+
 const duksungSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
 for (const id of [
   "duksung-seoul-ga-science-technology",
