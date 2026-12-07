@@ -89,11 +89,11 @@ assert.match(sookmyungSource, /schoolViolencePenaltyByLevel: \{ 1:1, 2:10, 3:10,
 assert.match(sookmyungSource, /schoolViolencePenaltyCap: 100/);
 assert.match(sookmyungSource, /const HISTORY = \{ 1:3, 2:3, 3:3, 4:3, 5:2, 6:2, 7:1, 8:1, 9:1 \}/, "숙명여대 한국사 가산점 1~4등급 +3, 5~6등급 +2, 7~9등급 +1");
 assert.ok(!sookmyungSource.includes("subjectMaximumScores:"), "숙명여대 국어·수학·탐구 최고점은 해당 연도 공식 점수 미확보 상태에서 임의값을 넣지 않음");
-assert.match(sookmyungSource, /const inquirySubjects = \["sports","design"\]\.includes\(field\) \? 1 : \["painting","music","composition","dance"\]\.includes\(field\) \? 0 : 2;/, "숙명여대 모집단위별 탐구 반영 과목 수");
+assert.match(sookmyungSource, /const inquirySubjects = \["sports","design"\]\.includes\(field\) \? 1 : 2;/, "숙명여대 체육·미술은 상위 1과목, 일반계열은 2과목");
+assert.match(sookmyungSource, /const inquiryUsed = !\["painting","music","composition","dance"\]\.includes\(field\);/, "숙명여대 예체능2 탐구 미반영");
 assert.match(sookmyungSource, /inquiryAggregation: \["sports","design"\]\.includes\(field\) \? "best"/, "숙명여대 체육교육과·미술대학은 탐구 상위 1과목 반영");
-assert.match(sookmyungSource, /inquiryWeight: inquirySubjects === 0 \? 0 : weights\.inquiryWeight/, "숙명여대 예체능2 탐구 미반영");
 assert.match(sookmyungSource, /전형별 최대 100점 범위 내 중복 감점/);
-assert.match(sookmyungSource, /inquiryConversionPending: inquirySubjects === 2/);
+assert.match(sookmyungSource, /inquiryConversionPending: inquiryUsed/);
 assert.match(sookmyungSource, /수능 성적 발표 후 공개 예정/);
 assert.match(sookmyungSource, /practicalEvaluationNote: practical/);
 assert.ok(sookmyungSource.includes('const csatShare = field === "sports" ? 60 : field === "design" ? 60 : field === "painting" ? 30 : field === "music" ? 20 : field === "composition" ? 40 : field === "dance" ? 30 : 100;'), "숙명여대 실기계열별 수능 반영비율이 유지되어야 함");
