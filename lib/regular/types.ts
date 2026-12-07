@@ -56,6 +56,8 @@ export type RegularAdmission = {
   subjectGradeTables?: { korean?: GradeConversionTable; math?: GradeConversionTable; inquiry?: GradeConversionTable };
   /** Published maximum standard/conversion score for each domain; never substitute prior-year maxima. */
   subjectMaximumScores?: { korean?: number; math?: number; inquiry?: number };
+  /** Cap normalized subject values at their configured maximum when the official formula specifies a ceiling. */
+  capSubjectScoresAtMaximum?: boolean;
   koreanWeight: number;
   mathWeight: number;
   englishWeight: number;
