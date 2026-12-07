@@ -110,7 +110,7 @@ assert.match(hansungSection, /const HANSUNG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10,
 assert.match(hansungSection, /calculationVerified: row\.field !== "practical"/);
 assert.match(hansungSection, /practicalEvaluationRequired:true/);
 assert.match(hansungSection, /schoolViolenceDisqualificationLevels: \[8,9\]/);
-assert.match(hansungSection, /...hansungAdmissions2027/);
+assert.match(hansungSection, /export const hansungAdmissions2027: RegularAdmission\[\] = HANSUNG_ROWS\.map/);
 
 const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
 const myongjiSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const MYONGJI_ROWS = ["), extraSeoulSource.indexOf("export const regularAdmissions2027SeoulExtra"));
