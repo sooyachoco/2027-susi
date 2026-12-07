@@ -104,6 +104,8 @@ for (const id of [
   "duksung-seoul-ga-virtual-reality",
   "duksung-seoul-ga-data-science",
   "duksung-seoul-ga-ai-drug",
+  "duksung-seoul-na-global-humanities",
+  "duksung-seoul-na-early-childhood",
 ]) {
   const row = duksungSource.split("\n").find((line) => line.includes(`id:"${id}"`));
   assert.ok(row, `덕성여대 정시 모집단위 누락: ${id}`);
