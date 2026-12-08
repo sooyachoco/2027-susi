@@ -643,7 +643,7 @@ assert.match(seoulExtraSource, /schoolViolenceDisqualificationLevels: \[7,8,9\]/
 assert.match(seoulExtraSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(seoulExtraSource, /calculationVerified: !practical && !nursing/);
 assert.match(seoulExtraSource, /간호학과.*사회탐구 2과목 또는 사회·과학 각 1과목/);
-assert.match(seoulExtraSource, /복수 조치 적용기준은 모집요강에 별도 명시되지 않아 복수 조치 입력 시 판정 보류/);
+assert.match(seoulExtraSource, /복수 조치 시 7~9호 결격이 없으면 공식 처리 기준 미명시로 판정 보류/);
 assert.match(seoulExtraSource, /과목 조합 자동검증 미지원으로 판정 보류/);
 assert.match(seoulExtraSource, /자연·AI·공학계열은 과탐 최상위 1과목 백분위의 10%를 환산 후 가산/);
 assert.ok(sangmyungRowsMatch);
