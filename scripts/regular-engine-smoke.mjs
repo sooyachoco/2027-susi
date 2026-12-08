@@ -3622,8 +3622,8 @@ assert.equal(swuMultipleViolence.calculationVerified, false, "서울여대 복�
 
 // 서울시립대 2027: 모집인원·계열별 반영식·학교폭력 상한·추가평가 보류 검증
 const uosDataSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
-const uosRowsBlock = uosDataSource.match(/const UOS_ROWS = \\[([\\s\\S]*?)\\] as const;/)?.[1] ?? "";
-const uosRows = [...uosRowsBlock.matchAll(/id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\\d+), kind: "([^"]+)", group: "([가나다])"/g)]
+const uosRowsBlock = uosDataSource.match(/const UOS_ROWS = \[([\s\S]*?)\] as const;/)?.[1] ?? "";
+const uosRows = [...uosRowsBlock.matchAll(/id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), kind: "([^"]+)", group: "([가나다])"/g)]
   .map((row) => ({ id: row[1], count: Number(row[4]), kind: row[5], group: row[6] }));
 assert.equal(uosRows.length, 45, "서울시립대 2027 정시 모집단위 45개");
 assert.equal(uosRows.reduce((sum, row) => sum + row.count, 0), 785, "서울시립대 정시 모집인원 785명");
@@ -3631,13 +3631,13 @@ assert.deepEqual(uosRows.reduce((totals, row) => { totals[row.group] += row.coun
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row.kind] = (totals[row.kind] ?? 0) + 1; return totals; }, {}), {
   humanities1:6, humanities2:8, natural:24, sports:1, design:2, sculpture:1, music:3,
 }, "서울시립대 계열별 모집단위 분류");
-assert.match(uosDataSource, /https:\\/\\/file\\.uos\\.ac\\.kr\\/upload\\/admission\\/2027/);
-assert.match(uosDataSource, /UOS_ENGLISH_I = \\{ 1: 100, 2: 97\\.3333, 3: 90, 4: 80, 5: 63\\.3333, 6: 50, 7: 30, 8: 10, 9: 0 \\}/);
-assert.match(uosDataSource, /UOS_ENGLISH_II = \\{ 1: 100, 2: 97, 3: 92, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 \\}/);
-assert.match(uosDataSource, /UOS_ENGLISH_NATURAL = \\{ 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 \\}/);
-assert.match(uosDataSource, /UOS_ENGLISH_DESIGN = \\{ 1: 100, 2: 97\\.5, 3: 90, 4: 80, 5: 63\\.3333, 6: 50, 7: 30, 8: 10, 9: 0 \\}/);
-assert.match(uosDataSource, /UOS_ENGLISH_SPORTS = \\{ 1: 100, 2: 96\\.8, 3: 89\\.6, 4: 80, 5: 63\\.2, 6: 49\\.6, 7: 29\\.6, 8: 9\\.6, 9: 0 \\}/);
-assert.match(uosDataSource, /UOS_HISTORY = \\{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 \\}/);
+assert.match(uosDataSource, /https:\/\/file\.uos\.ac\.kr\/upload\/admission\/2027/);
+assert.match(uosDataSource, /UOS_ENGLISH_I = \{ 1: 100, 2: 97\.3333, 3: 90, 4: 80, 5: 63\.3333, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
+assert.match(uosDataSource, /UOS_ENGLISH_II = \{ 1: 100, 2: 97, 3: 92, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
+assert.match(uosDataSource, /UOS_ENGLISH_NATURAL = \{ 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
+assert.match(uosDataSource, /UOS_ENGLISH_DESIGN = \{ 1: 100, 2: 97\.5, 3: 90, 4: 80, 5: 63\.3333, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
+assert.match(uosDataSource, /UOS_ENGLISH_SPORTS = \{ 1: 100, 2: 96\.8, 3: 89\.6, 4: 80, 5: 63\.2, 6: 49\.6, 7: 29\.6, 8: 9\.6, 9: 0 \}/);
+assert.match(uosDataSource, /UOS_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 \}/);
 assert.match(uosDataSource, /schoolViolencePenaltyCap: 30/);
 assert.match(uosDataSource, /schoolViolenceCommitteeReviewRequired: true/);
 assert.match(uosDataSource, /복수 조치는 중복 감점하되 최대 30점까지 적용/);
