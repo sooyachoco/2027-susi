@@ -17,6 +17,13 @@ const KNSU_ROWS = [
   { key:"csat-senior-sports-welfare", department:"노인체육복지학과(수능성적우수자)", count:3, csat:100, record:0, practical:0, interview:0, field:"health" },
 ] as const;
 
+const KNSU_GENERAL_COUNT = KNSU_ROWS.filter((row) => row.csat !== 100).reduce((sum, row) => sum + row.count, 0);
+const KNSU_CSAT_COUNT = KNSU_ROWS.filter((row) => row.csat === 100).reduce((sum, row) => sum + row.count, 0);
+if (KNSU_ROWS.length !== 9 || KNSU_GENERAL_COUNT !== 152 || KNSU_CSAT_COUNT !== 14
+  || KNSU_ROWS.reduce((sum, row) => sum + row.count, 0) !== 166) {
+  throw new Error("한국체육대학교 2027 정시 모집인원 검증 실패");
+}
+
 export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   id: `knsu-seoul-${row.key}`,
   universityId: "knsu-seoul",
@@ -53,13 +60,13 @@ export const knsuAdmissions2027: RegularAdmission[] = KNSU_ROWS.map((row) => ({
   calculationVerified: row.csat === 100,
   benchmarkComparable: false,
   sourceUrl: KNSU_SOURCE,
-  verifiedAt: "2026-12-04",
+  verifiedAt: "2026-12-08",
   note: row.csat === 100
     ? "가군 수능성적우수자전형. 수능 100% 반영으로 수능 환산 최대 1,000점. 복수 학교폭력 조치가 입력되면 대학 기준 미확인으로 판정 보류."
     : `가군 일반학생전형. 수능 ${row.csat}% 반영분만 최대 ${row.csat * 10}점으로 계산. 학생부 ${row.record}% + 실기 ${row.practical}% + 면접 ${row.interview}% 점수는 미입력 상태이므로 총점·합격판정 보류.`,
 }));
 
-// 공식 2027 정시모집요강 p.14, 16, 18, 26, 29 대조: 모집인원·전형방법·수능·학교폭력.
+// 공식 2027 정시모집요강 p.8~9, 30, 38 대조: 모집인원·전형요소·일반/수능우수자·수능산식·학교폭력.
 const GANGSEO_SOURCE = "https://entrance.gangseo.ac.kr/template/2027jungsi.pdf";
 const GANGSEO_ENGLISH = { 1:9, 2:8, 3:7, 4:6, 5:5, 6:4, 7:3, 8:2, 9:1 } as const;
 const GANGSEO_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 } as const;
