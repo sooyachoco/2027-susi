@@ -1107,6 +1107,25 @@ const sungshinViolenceLevelSeven = calculateRegularAdmission(sungshinFormulaRow,
 });
 assert.equal(sungshinViolenceLevelSeven.disqualified, true, "성신여대 학교폭력 7호 불합격 처리");
 
+const sungshinRows = sungshinDataModule.regularAdmissions2027SeoulExtra.filter((row) => row.universityId === "sungshin-seoul");
+assert.equal(sungshinRows.length, 51, "성신여대 2027 일반학생전형 모집단위 51개");
+assert.equal(sungshinRows.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 721, "성신여대 일반학생전형 모집인원 합계 721명");
+assert.deepEqual(sungshinRows.reduce((totals, row) => {
+  totals[row.group] += row.recruitmentCount ?? 0;
+  return totals;
+}, { 가: 0, 나: 0, 다: 0 }), { 가: 411, 나: 274, 다: 36 }, "성신여대 가·나·다군 모집인원 합계");
+for (const level of [8, 9]) {
+  const result = calculateRegularAdmission(sungshinFormulaRow, {
+    ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[level],
+  });
+  assert.equal(result.disqualified, true, `성신여대 학교폭력 ${level}호 불합격 처리`);
+}
+const sungshinMultipleMinorActions = calculateRegularAdmission(sungshinFormulaRow, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1, 2],
+});
+assert.ok(sungshinMultipleMinorActions.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"), "성신여대 복수 조치 기준 미확인 시 판정 보류");
+assert.equal(sungshinMultipleMinorActions.calculationVerified, false, "성신여대 복수 조치 입력은 자동 확정하지 않음");
+
 
 
 // Hongik's official school-violence table: levels 1-3 are individual percentage deductions,
