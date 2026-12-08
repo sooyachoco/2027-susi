@@ -3622,13 +3622,13 @@ assert.equal(swuMultipleViolence.calculationVerified, false, "서울여대 복�
 
 // 서울시립대 2027: 모집인원·계열별 반영식·학교폭력 상한·추가평가 보류 검증
 const uosDataSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
-const uosRowsBlock = uosDataSource.match(/const UOS_ROWS = \[([\s\S]*?)\] as const;/)?.[1] ?? "";
-const uosRows = [...uosRowsBlock.matchAll(/id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), kind: "([^"]+)", group: "([가나다])"/g)]
+const uosSourceRowsBlock2027 = uosDataSource.match(/const UOS_ROWS = \[([\s\S]*?)\] as const;/)?.[1] ?? "";
+const uosSourceRows2027 = [...uosSourceRowsBlock2027.matchAll(/id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), kind: "([^"]+)", group: "([가나다])"/g)]
   .map((row) => ({ id: row[1], count: Number(row[4]), kind: row[5], group: row[6] }));
-assert.equal(uosRows.length, 45, "서울시립대 2027 정시 모집단위 45개");
-assert.equal(uosRows.reduce((sum, row) => sum + row.count, 0), 785, "서울시립대 정시 모집인원 785명");
-assert.deepEqual(uosRows.reduce((totals, row) => { totals[row.group] += row.count; return totals; }, { 가:0, 나:0, 다:0 }), { 가:219, 나:566, 다:0 });
-assert.deepEqual(uosRows.reduce((totals, row) => { totals[row.kind] = (totals[row.kind] ?? 0) + 1; return totals; }, {}), {
+assert.equal(uosSourceRows2027.length, 45, "서울시립대 2027 정시 모집단위 45개");
+assert.equal(uosSourceRows2027.reduce((sum, row) => sum + row.count, 0), 785, "서울시립대 정시 모집인원 785명");
+assert.deepEqual(uosSourceRows2027.reduce((totals, row) => { totals[row.group] += row.count; return totals; }, { 가:0, 나:0, 다:0 }), { 가:219, 나:566, 다:0 });
+assert.deepEqual(uosSourceRows2027.reduce((totals, row) => { totals[row.kind] = (totals[row.kind] ?? 0) + 1; return totals; }, {}), {
   humanities1:6, humanities2:8, natural:24, sports:1, design:2, sculpture:1, music:3,
 }, "서울시립대 계열별 모집단위 분류");
 assert.match(uosDataSource, /https:\/\/file\.uos\.ac\.kr\/upload\/admission\/2027/);
@@ -3642,9 +3642,9 @@ assert.match(uosDataSource, /schoolViolencePenaltyCap: 30/);
 assert.match(uosDataSource, /schoolViolenceCommitteeReviewRequired: true/);
 assert.match(uosDataSource, /복수 조치는 중복 감점하되 최대 30점까지 적용/);
 const uosModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-uos.ts", import.meta.url)));
-const uosRowsMapped = uosModule.uosAdmissions2027;
-assert.equal(uosRowsMapped.length, 45);
-const uosById = (id) => uosRowsMapped.find((row) => row.id === id);
+const uosMappedAdmissions2027 = uosModule.uosAdmissions2027;
+assert.equal(uosMappedAdmissions2027.length, 45);
+const uosById = (id) => uosMappedAdmissions2027.find((row) => row.id === id);
 const uosHumanitiesI = uosById("uos-seoul-가-city-administration");
 const uosHumanitiesII = uosById("uos-seoul-나-administration");
 const uosNatural = uosById("uos-seoul-가-artificial-intelligence");
@@ -3665,7 +3665,7 @@ assert.equal(uosDesign.additionalEligibilityRequired, true);
 assert.equal(uosSculpture.finalScoreMultiplier, 300);
 assert.equal(uosSculpture.additionalEligibilityRequired, true);
 assert.equal(uosMusic.finalScoreMultiplier, 300);
-for (const row of uosRowsMapped) {
+for (const row of uosMappedAdmissions2027) {
   assert.equal(row.schoolViolencePenaltyCap, 30, `서울시립대 학교폭력 감점 상한 30점: ${row.id}`);
   assert.equal(row.schoolViolenceCommitteeReviewRequired, true, `서울시립대 위원회 심의 확인: ${row.id}`);
   assert.equal(row.calculationVerified, false, `탐구 변환표·추가평가 확인 전 최종 계산 보류: ${row.id}`);
