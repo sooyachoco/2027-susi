@@ -1107,10 +1107,10 @@ const sungshinViolenceLevelSeven = calculateRegularAdmission(sungshinFormulaRow,
 });
 assert.equal(sungshinViolenceLevelSeven.disqualified, true, "성신여대 학교폭력 7호 불합격 처리");
 
-const sungshinRows = sungshinDataModule.regularAdmissions2027SeoulExtra.filter((row) => row.universityId === "sungshin-seoul");
-assert.equal(sungshinRows.length, 51, "성신여대 2027 일반학생전형 모집단위 51개");
-assert.equal(sungshinRows.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 721, "성신여대 일반학생전형 모집인원 합계 721명");
-assert.deepEqual(sungshinRows.reduce((totals, row) => {
+const sungshinAdmissionRows = sungshinDataModule.regularAdmissions2027SeoulExtra.filter((row) => row.universityId === "sungshin-seoul");
+assert.equal(sungshinAdmissionRows.length, 51, "성신여대 2027 일반학생전형 모집단위 51개");
+assert.equal(sungshinAdmissionRows.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 721, "성신여대 일반학생전형 모집인원 합계 721명");
+assert.deepEqual(sungshinAdmissionRows.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount ?? 0;
   return totals;
 }, { 가: 0, 나: 0, 다: 0 }), { 가: 411, 나: 274, 다: 36 }, "성신여대 가·나·다군 모집인원 합계");
