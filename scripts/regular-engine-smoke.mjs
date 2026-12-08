@@ -160,7 +160,7 @@ for (const id of [
 }
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
 assert.match(duksungSource, /finalScoreMultiplier:1000/);
-const duksungAuditSection = duksungSource.slice(duksungSource.indexOf("// 덕성여자대학교 2027 정시 최종"), duksungSource.indexOf("// 광운대학교 2027 정시"));
+const duksungAuditSection = duksungSource.slice(duksungSource.indexOf("// 덕성여자대학교 2027 정시모집요강"), duksungSource.indexOf("// 광운대학교 2027 정시"));
 assert.match(duksungAuditSection, /2026-12-08/);
 assert.match(duksungAuditSection, /10개 모집단위, 484명 \(가159·나225·다100\)/);
 assert.match(duksungAuditSection, /https:\/\/enter\.duksung\.ac\.kr\/notice\/view\.php\?bn=7910/);
