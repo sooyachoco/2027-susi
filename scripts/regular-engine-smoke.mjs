@@ -3111,7 +3111,7 @@ const knsuRows = [...knsuRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department
 assert.equal(knsuRows.length, 9, "한국체육대 정시 일반학생·수능성적우수자 모집단위 9개");
 assert.equal(new Set(knsuRows.map((row) => row[1])).size, 9, "한국체육대 모집단위 ID 중복 금지");
 assert.equal(knsuRows.reduce((sum, row) => sum + Number(row[3]), 0), 166, "한국체육대 정원 내 일반학생 152명 + 수능성적우수자 14명");
-assert.match(seoulBatchSource, /공식 2027 정시모집요강 p\\.8~9, 30, 38 대조/);
+assert.match(seoulBatchSource, /공식 2027 정시모집요강 p\.8~9, 30, 38 대조/);
 assert.match(seoulBatchSource, /verifiedAt: "2026-12-08"/);
 assert.match(seoulBatchSource, /topAreaWeights: \{ areas:\["korean","math","english"\], count:2, weight:35 \}/);
 assert.match(seoulBatchSource, /inquiryWeight: 30/);
