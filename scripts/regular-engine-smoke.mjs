@@ -3760,6 +3760,29 @@ assert.match(chugyeSource, /koreanWeight: row\.koreanWeight/);
 assert.match(chugyeSource, /englishGradeTable: CHUGYE_ENGLISH/);
 assert.match(chugyeSource, /schoolViolencePenaltyRequired: true/);
 assert.match(chugyeSource, /calculationVerified: false/);
+
+assert.match(chugyeSource, /CHUGYE_SOURCE = "https:\\/\\/enter\\.chugye\\.ac\\.kr\\/BoardView\\.do\\?categorySeq=236&dataSeq=218/);
+assert.doesNotMatch(chugyeSource, /1682143878/, "추계예대 정시 데이터가 수시 모집요강 URL을 출처로 사용하지 않음");
+assert.match(chugyeSource, /koreanHistoryRequired: true/);
+assert.match(chugyeSource, /koreanHistoryGradePoints: \\{ 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 \}/);
+const chugyeModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-chugye.ts", import.meta.url)));
+const chugyeRow = chugyeModule.chugyeAdmissions2027.find((row) => row.id === "chugye-literary-creation-ga");
+assert.ok(chugyeRow);
+const chugyeHistoryGradeOne = calculateRegularAdmission(chugyeRow, {
+  ...sampleScore, koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음",
+});
+const chugyeHistoryGradeNine = calculateRegularAdmission(chugyeRow, {
+  ...sampleScore, koreanHistoryGrade:9, schoolViolenceStatus:"해당 없음",
+});
+assert.equal(chugyeHistoryGradeOne.totalScore, chugyeHistoryGradeNine.totalScore, "추계예대 한국사는 응시 필수이나 등급별 점수 미반영");
+const chugyeMissingHistory = calculateRegularAdmission(chugyeRow, {
+  ...sampleScore, koreanHistoryGrade:undefined, schoolViolenceStatus:"해당 없음",
+});
+assert.ok(chugyeMissingHistory.missingRules.includes("한국사 등급 입력 필요"), "추계예대 한국사 미응시/등급 미입력은 판정 보류");
+const chugyeUnknownViolence = calculateRegularAdmission(chugyeRow, {
+  ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1],
+});
+assert.ok(chugyeUnknownViolence.missingRules.includes(chugyeRow.schoolViolencePenaltyNote), "추계예대 학교폭력 감점 기준 미확보 시 판정 보류");
 const chugyeRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
 
