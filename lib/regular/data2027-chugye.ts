@@ -4,7 +4,7 @@ import type { RegularAdmission } from "./types";
 // 공식 모집요강: https://enter.chugye.ac.kr/file/pdfView.do?seq=1682143878
 // 모집단위·군·정원은 공식 요강 정원내 모집인원표, 수능 반영비율은 세부전형 안내 기준.
 // 실기 중심 모집단위는 별도 실기점수 없이는 엔진의 최종점수로 계산하지 않으므로 여기서는 수능위주 전형만 등록.
-const CHUGYE_SOURCE = "https://enter.chugye.ac.kr/file/pdfView.do?seq=1682143878";
+const CHUGYE_SOURCE = "https://enter.chugye.ac.kr/BoardView.do?categorySeq=236&dataSeq=218&idx=1732891403&menuSeq=114";
 const CHUGYE_ENGLISH = {
   1: 100, 2: 98, 3: 95, 4: 90, 5: 85, 6: 80, 7: 60, 8: 30, 9: 0,
 } as const;
@@ -51,7 +51,8 @@ export const chugyeAdmissions2027: RegularAdmission[] = CHUGYE_ROWS.map((row) =>
   calculationMode: "normalized-standard-sum",
   finalScoreMultiplier: 1000,
   englishGradeTable: CHUGYE_ENGLISH,
-  koreanHistoryRequired: false,
+  koreanHistoryRequired: true,
+  koreanHistoryGradePoints: { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 },
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyNote: "추계예대 2027 정시 학교폭력 조치사항별 모집단위별 감점·결격 기준을 지원자별로 확인해야 함. 조치사항 입력·반영 기능 확인 전 최종 합격판정 보류.",
   calculationVerified: false,
