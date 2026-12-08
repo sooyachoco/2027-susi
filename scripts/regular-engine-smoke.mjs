@@ -3332,6 +3332,12 @@ assert.match(skhuSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(skhuSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(skhuSource, /calculationVerified: true/);
 assert.equal((skhuSource.match(/verifiedAt: "2026-12-08"/g) ?? []).length, 1, "성공회대 2027 정시 공식 재검증일");
+const skhuViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:0,2:0,3:0,4:5,5:5,6:7.5,7:7.5,8:10,9:10}, schoolViolenceUseMostSevereOnly:true, schoolViolenceMultipleActionHandlingRequired:true };
+const skhuViolenceBase = calculateRegularAdmission({...skhuViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
+for (const [levels, penalty] of [[[1,4],5],[[4,7],7.5],[[5,8],10],[[3,9],10]]) {
+  const result = calculateRegularAdmission(skhuViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:levels});
+  assert.equal(skhuViolenceBase.totalScore-result.totalScore,penalty,"성공회대 복수 학교폭력 조치는 가장 높은 호수 1건만 반영");
+}
 
 
 const hongikSource = readFileSync(new URL("../lib/regular/data2027-hongik.ts", import.meta.url), "utf8");
