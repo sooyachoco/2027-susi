@@ -3761,10 +3761,10 @@ assert.match(chugyeSource, /englishGradeTable: CHUGYE_ENGLISH/);
 assert.match(chugyeSource, /schoolViolencePenaltyRequired: true/);
 assert.match(chugyeSource, /calculationVerified: false/);
 
-assert.match(chugyeSource, /CHUGYE_SOURCE = "https:\\/\\/enter\\.chugye\\.ac\\.kr\\/BoardView\\.do\\?categorySeq=236&dataSeq=218/);
+assert.match(chugyeSource, /CHUGYE_SOURCE = "https:\/\/enter\.chugye\.ac\.kr\/BoardView\.do\?categorySeq=236&dataSeq=218/);
 assert.doesNotMatch(chugyeSource, /1682143878/, "추계예대 정시 데이터가 수시 모집요강 URL을 출처로 사용하지 않음");
 assert.match(chugyeSource, /koreanHistoryRequired: true/);
-assert.match(chugyeSource, /koreanHistoryGradePoints: \\{ 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 \}/);
+assert.match(chugyeSource, /koreanHistoryGradePoints: \{ 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 \}/);
 const chugyeModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-chugye.ts", import.meta.url)));
 const chugyeRow = chugyeModule.chugyeAdmissions2027.find((row) => row.id === "chugye-literary-creation-ga");
 assert.ok(chugyeRow);
