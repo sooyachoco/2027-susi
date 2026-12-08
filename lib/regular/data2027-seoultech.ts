@@ -354,6 +354,22 @@ const rows = [
   ]
 ] as const;
 
+const seoultechGroupTotals = rows.reduce((totals, row) => {
+  totals[row[2]] += row[3];
+  return totals;
+}, { 가: 0, 나: 0, 다: 0 });
+const seoultechPracticalTotal = rows
+  .filter((row) => row[4] === "sportsPractical" || row[4] === "artsPractical")
+  .reduce((sum, row) => sum + row[3], 0);
+const seoultechRegularTotal = rows
+  .filter((row) => row[4] !== "sportsPractical" && row[4] !== "artsPractical")
+  .reduce((sum, row) => sum + row[3], 0);
+if (rows.length !== 49 || seoultechGroupTotals.가 !== 304 || seoultechGroupTotals.나 !== 403 ||
+  seoultechGroupTotals.다 !== 61 || seoultechPracticalTotal !== 126 || seoultechRegularTotal !== 642 ||
+  seoultechPracticalTotal + seoultechRegularTotal !== 768) {
+  throw new Error("서울과기대 2027 정시 모집단위·군별·전형별 모집인원 검증 실패");
+}
+
 function weights(type: string) {
   if (type === "humanities") return [30,25,20,25] as const;
   if (type === "tech") return [25,30,20,25] as const;
