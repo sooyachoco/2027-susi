@@ -524,6 +524,54 @@ assert.deepEqual(donggukRows.reduce((totals, row) => {
 assert.equal(donggukRows.filter((row) => row.group === "다").length, 10);
 assert.match(donggukSource, /studentRecordWeight: row.group === "다" \? 10/);
 assert.match(donggukSource, /practicalEvaluationRequired: practical/);
+const donggukModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-dongguk.ts", import.meta.url)));
+const donggukMappedRows2027 = donggukModule2027.donggukAdmissions2027;
+assert.equal(donggukMappedRows2027.length, 55, "동국대 실제 매핑 모집단위 55개");
+assert.equal(donggukMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1166, "동국대 실제 매핑 모집인원 1,166명");
+const donggukMappedById2027 = (id) => donggukMappedRows2027.find((row) => row.id === id);
+const donggukHumanities2027 = donggukMappedById2027("dongguk-seoul-ga-ga-cultural-heritage");
+const donggukNaturalMath2027 = donggukMappedById2027("dongguk-seoul-ga-ga-physics");
+const donggukNaturalScience2027 = donggukMappedById2027("dongguk-seoul-ga-ga-chemistry");
+const donggukNaturalBoth2027 = donggukMappedById2027("dongguk-seoul-ga-ga-electrical-electronics");
+const donggukSports2027 = donggukMappedById2027("dongguk-seoul-ga-ga-physical-education");
+const donggukSculpture2027 = donggukMappedById2027("dongguk-seoul-na-na-sculpture");
+const donggukDa2027 = donggukMappedById2027("dongguk-seoul-da-da-business");
+assert.deepEqual(
+  [donggukHumanities2027.koreanWeight, donggukHumanities2027.mathWeight, donggukHumanities2027.englishWeight, donggukHumanities2027.inquiryWeight, donggukHumanities2027.finalScoreMultiplier],
+  [35, 25, 15, 25, 1000],
+  "동국대 가·나군 인문계열 반영비율 및 수능 1,000점 환산"
+);
+assert.deepEqual(
+  [donggukNaturalMath2027.koreanWeight, donggukNaturalMath2027.mathWeight, donggukNaturalMath2027.englishWeight, donggukNaturalMath2027.inquiryWeight],
+  [25, 35, 15, 25],
+  "동국대 자연계열 반영비율"
+);
+assert.equal(donggukNaturalMath2027.mathChoiceBonusRequired, true, "동국대 자연1 수학 선택과목 가산");
+assert.equal(donggukNaturalScience2027.inquiryTypeBonusRequired, true, "동국대 자연2 과탐 가산");
+assert.equal(donggukNaturalBoth2027.mathChoiceBonusRequired, true, "동국대 자연3 수학 가산");
+assert.equal(donggukNaturalBoth2027.inquiryTypeBonusRequired, true, "동국대 자연3 과탐 가산");
+assert.deepEqual(
+  [donggukSports2027.koreanWeight, donggukSports2027.mathWeight, donggukSports2027.englishWeight, donggukSports2027.inquiryWeight, donggukSports2027.finalScoreMultiplier],
+  [35, 25, 15, 25, 600],
+  "동국대 체육교육과 수능 60% 반영"
+);
+assert.deepEqual(
+  [donggukSculpture2027.koreanWeight, donggukSculpture2027.mathWeight, donggukSculpture2027.englishWeight, donggukSculpture2027.inquiryWeight, donggukSculpture2027.finalScoreMultiplier],
+  [45, 0, 15, 40, 600],
+  "동국대 조소전공 수능 60% 반영"
+);
+assert.deepEqual(
+  [donggukDa2027.finalScoreMultiplier, donggukDa2027.studentRecordWeight, donggukDa2027.curriculumEvaluationRequired],
+  [900, 10, true],
+  "동국대 다군 수능 90% 및 학생부평가 10%"
+);
+assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true),
+  "동국대 탐구 변환표 미공개 상태에서 모든 모집단위 최종 환산 보류");
+assert.equal(donggukMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum, row) => sum + row.recruitmentCount, 0), 26,
+  "동국대 체육교육과·조소전공 실기 모집인원 26명");
+assert.ok(donggukMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true),
+  "동국대 복수 학교폭력 조치는 최상위 조치 적용");
+
 assert.match(donggukSource, /inquiryConversionRequired: true/);
 assert.match(donggukSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:0, 3:0, 4:100, 5:200, 6:300, 7:400 \}/);
 assert.match(donggukSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
