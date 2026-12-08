@@ -3331,6 +3331,8 @@ assert.match(skhuSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:0, 3:0, 4:5, 5
 assert.match(skhuSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(skhuSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(skhuSource, /calculationVerified: true/);
+assert.doesNotMatch(skhuSource, /학교폭력 조치사항 반영 및 지원자별 감점 적용 전 최종 판정 보류/);
+assert.match(skhuSource, /지원자별 최종 판정에는 학교폭력 해당 여부 입력 필요/);
 assert.equal((skhuSource.match(/verifiedAt: "2026-12-08"/g) ?? []).length, 1, "성공회대 2027 정시 공식 재검증일");
 const skhuViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:0,2:0,3:0,4:5,5:5,6:7.5,7:7.5,8:10,9:10}, schoolViolenceUseMostSevereOnly:true, schoolViolenceMultipleActionHandlingRequired:true };
 const skhuViolenceBase = calculateRegularAdmission({...skhuViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
