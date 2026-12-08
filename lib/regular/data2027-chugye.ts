@@ -1,7 +1,7 @@
 import type { RegularAdmission } from "./types";
 
 // 추계예술대학교 2027 정시 수능위주 일반학생전형
-// 공식 모집요강: https://enter.chugye.ac.kr/file/pdfView.do?seq=1682143878
+// 공식 정시 모집요강 공지 및 최종 첨부파일: https://enter.chugye.ac.kr/BoardView.do?categorySeq=236&dataSeq=218&idx=1732891403&menuSeq=114
 // 모집단위·군·정원은 공식 요강 정원내 모집인원표, 수능 반영비율은 세부전형 안내 기준.
 // 실기 중심 모집단위는 별도 실기점수 없이는 엔진의 최종점수로 계산하지 않으므로 여기서는 수능위주 전형만 등록.
 const CHUGYE_SOURCE = "https://enter.chugye.ac.kr/BoardView.do?categorySeq=236&dataSeq=218&idx=1732891403&menuSeq=114";
