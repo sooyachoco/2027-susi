@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-// 2027학년도 성공회대학교 정시 일반전형: 공식 모집요강 p.9, p.18~19
+// 2027학년도 성공회대학교 정시 일반전형: 공식 모집요강 p.9, p.12, p.18~19 (2026-12-08 재검증)
 // 모집인원은 최초 공지 기준이며 수시 미충원 이월 인원은 추후 변경될 수 있음.
 const SKHU_SOURCE = "https://enter.skhu.ac.kr/viewer/enter/7/fileDown1/fileDownload.do";
 const SKHU_ENGLISH = { 1:100, 2:97, 3:93, 4:86, 5:77, 6:66, 7:53, 8:38, 9:21 } as const;
@@ -44,13 +44,16 @@ export const skhuAdmissions2027: RegularAdmission[] = SKHU_ROWS.map((row) => ({
   koreanHistoryRequired: true,
   koreanHistoryGradePoints: SKHU_HISTORY,
   schoolViolencePenaltyRequired: true,
-  schoolViolencePenaltyNote: "전 전형 학교폭력 조치사항 반영: 1~3호 감점 없음, 4~5호 전형별 환산점수 만점기준 1%(-5점), 6~7호 1.5%(-7.5점), 8~9호 2%(-10점). 복수 조치는 최대 호 기준. 현 엔진의 지원자별 감점 적용 검증 전 최종 판정 보류.",
-  calculationVerified: false,
+  schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:5, 5:5, 6:7.5, 7:7.5, 8:10, 9:10 },
+  schoolViolenceUseMostSevereOnly: true,
+  schoolViolenceMultipleActionHandlingRequired: true,
+  schoolViolencePenaltyNote: "2027 정시 전 전형: 1~3호 감점 없음, 4~5호 500점 만점의 1%인 5점, 6~7호 1.5%인 7.5점, 8~9호 2%인 10점 감점. 복수 조치 시 최대 호 기준 1건만 반영(공식 모집요강 p.12).",
+  calculationVerified: true,
   benchmarkComparable: false,
   sourceUrl: SKHU_SOURCE,
-  verifiedAt: "2026-11-30",
+  verifiedAt: "2026-12-08",
   note: row.mathBonus
-    ? "2027 정시 일반전형 수능 100%. 영어 33.3% + 국어·수학 중 백분위 고득점 1개 영역 33.4%(수학 선택 시 수학 백분위 10% 가산, 영역 반영 상한 33.4%) + 탐구 1과목 33.3%, 한국사 등급별 가산점. 학교폭력 조치사항 반영 및 지원자별 감점 적용 전 최종 판정 보류."
+    ? "2027 정시 일반전형 수능 100%. 영어 33.3% + 국어·수학 중 백분위 고득점 1개 영역 33.4%(수학 선택 시 수학 백분위 10% 가산, 영역 반영 상한 33.4%) + 탐구 1과목 33.3%, 한국사 등급별 가산점. 학교폭력 조치사항 최대 호 기준 감점까지 공식 산식에 반영."
     : "2027 정시 일반전형 수능 100%. 영어 33.3% + 국어·수학 중 백분위 고득점 1개 영역 33.4% + 탐구 1과목 33.3%, 한국사 등급별 가산점. 학교폭력 조치사항 반영 및 지원자별 감점 적용 전 최종 판정 보류.",
 }));
 
