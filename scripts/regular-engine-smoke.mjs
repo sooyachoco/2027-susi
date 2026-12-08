@@ -161,10 +161,14 @@ for (const id of [
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
 assert.match(duksungSource, /finalScoreMultiplier:1000/);
 const duksungAuditSection = duksungSource.slice(duksungSource.indexOf("// 덕성여자대학교 2027 정시 최종"), duksungSource.indexOf("// 2027학년도 광운대학교"));
-assert.match(duksungAuditSection, /2026-12-07/);
+assert.match(duksungAuditSection, /2026-12-08/);
 assert.match(duksungAuditSection, /10개 모집단위, 484명 \(가159·나225·다100\)/);
 assert.match(duksungAuditSection, /https:\/\/enter\.duksung\.ac\.kr\/notice\/view\.php\?bn=7910/);
-assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-07"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
+assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-08"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
+assert.match(duksungAuditSection, /DUKSUNG_PENDING_ROWS\.length !== 3/);
+assert.match(duksungAuditSection, /2026-10-06 체육실기 배점표/);
+assert.match(duksungAuditSection, /notice\/view\.php\?bn=7720/);
+assert.match(duksungAuditSection, /20m 왕복달리기 4종목 각 25점/);
 
 
 assert.ok(snueSource.includes("https://admission.snue.ac.kr/pdfjs-2.12.313-dist/web/viewer.html?file=2027%ED%95%99%EB%85%84%EB%8F%84_%EC%84%9C%EC%9A%B8%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91_%EC%8B%A0%EC%9E%85%EC%83%9D_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf"), "서울교대 source URL must open the official 2027 regular-guide PDF viewer");
