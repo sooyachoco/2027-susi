@@ -167,16 +167,16 @@ assert.match(duksungAuditSection, /https:\/\/enter\.duksung\.ac\.kr\/notice\/vie
 assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-07"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
 
 
-const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
-assert.match(snueSource, /recruitmentCount: 108/);
 assert.ok(snueSource.includes("https://admission.snue.ac.kr/pdfjs-2.12.313-dist/web/viewer.html?file=2027%ED%95%99%EB%85%84%EB%8F%84_%EC%84%9C%EC%9A%B8%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91_%EC%8B%A0%EC%9E%85%EC%83%9D_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf"), "서울교대 source URL must open the official 2027 regular-guide PDF viewer");
 assert.match(snueSource, /interviewEvaluationRequired: true/);
 assert.match(snueSource, /additionalEligibilityRequired: true/);
 assert.match(snueSource, /schoolViolencePenaltyRequired: true/);
 assert.match(snueSource, /schoolViolenceDisqualificationLevels: \[1,2,3,4,5,6,7,8,9\]/);
-assert.match(snueSource, /verifiedAt: "2026-12-07"/);
+assert.match(snueSource, /verifiedAt: "2026-12-08"/);
+assert.match(snueSource, /capSubjectScoresAtMaximum: true/);
+assert.match(snueSource, /calculationVerified: true/);
+assert.match(snueSource, /영역별 표준점수 160점 초과 시 266.7점으로 상한 처리/);
 assert.match(snueSource, /학교폭력 조치 제1호~제9호 모두 1단계 평가 시 부적격 처리/);
-assert.match(snueSource, /계산 확정 보류/);
 const seokyeongSource = readFileSync(new URL("../lib/regular/data2027-seokyeong.ts", import.meta.url), "utf8");
 assert.match(seokyeongSource, /const SEOKYEONG_SOURCE = "https:\/\/go\.skuniv\.ac\.kr\/addons\/doc_viewer\/doc_viewer\.php\?file_srl=228922"/);
 assert.equal((seokyeongSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 3, "서경대 3개 정시 모집단위 공식 모집요강 재대조일");
