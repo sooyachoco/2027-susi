@@ -1070,10 +1070,10 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     schoolViolencePenaltyByLevel: { 1:3, 2:6, 3:9, 4:12, 5:15, 6:20 },
     schoolViolenceDisqualificationLevels: [7,8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
-    schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 복수 조치 적용기준은 모집요강에 별도 명시되지 않아 복수 조치 입력 시 판정 보류.",
+    schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 복수 조치 시 7~9호 결격이 없으면 공식 처리 기준 미명시로 판정 보류.",
     calculationVerified: !practical && !nursing,
     sourceUrl: SUNGSHIN_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-08",
     note: practical
       ? `2027 정시 일반학생전형 실기 모집단위. 수능 ${csatShare}%와 실기 ${100-csatShare}% 반영, 수능은 국어·수학·영어·탐구 중 상위 3개 영역 각 1/3. 실기 점수 미입력으로 판정 보류.`
       : nursing
