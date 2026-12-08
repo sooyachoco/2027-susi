@@ -529,13 +529,13 @@ const donggukMappedRows2027 = donggukModule2027.donggukAdmissions2027;
 assert.equal(donggukMappedRows2027.length, 55, "동국대 실제 매핑 모집단위 55개");
 assert.equal(donggukMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1166, "동국대 실제 매핑 모집인원 1,166명");
 const donggukMappedById2027 = (id) => donggukMappedRows2027.find((row) => row.id === id);
-const donggukHumanities2027 = donggukMappedById2027("dongguk-seoul-ga-ga-cultural-heritage");
-const donggukNaturalMath2027 = donggukMappedById2027("dongguk-seoul-ga-ga-physics");
-const donggukNaturalScience2027 = donggukMappedById2027("dongguk-seoul-ga-ga-chemistry");
-const donggukNaturalBoth2027 = donggukMappedById2027("dongguk-seoul-ga-ga-electrical-electronics");
-const donggukSports2027 = donggukMappedById2027("dongguk-seoul-ga-ga-physical-education");
-const donggukSculpture2027 = donggukMappedById2027("dongguk-seoul-na-na-sculpture");
-const donggukDa2027 = donggukMappedById2027("dongguk-seoul-da-da-business");
+const donggukHumanities2027 = donggukMappedById2027("dongguk-seoul-ga-cultural-heritage");
+const donggukNaturalMath2027 = donggukMappedById2027("dongguk-seoul-ga-physics");
+const donggukNaturalScience2027 = donggukMappedById2027("dongguk-seoul-ga-chemistry");
+const donggukNaturalBoth2027 = donggukMappedById2027("dongguk-seoul-ga-electrical-electronics");
+const donggukSports2027 = donggukMappedById2027("dongguk-seoul-ga-physical-education");
+const donggukSculpture2027 = donggukMappedById2027("dongguk-seoul-na-sculpture");
+const donggukDa2027 = donggukMappedById2027("dongguk-seoul-da-business");
 assert.deepEqual(
   [donggukHumanities2027.koreanWeight, donggukHumanities2027.mathWeight, donggukHumanities2027.englishWeight, donggukHumanities2027.inquiryWeight, donggukHumanities2027.finalScoreMultiplier],
   [35, 25, 15, 25, 1000],
