@@ -3144,6 +3144,79 @@ assert.match(hanyangData, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hanyangData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류/);
 assert.match(hanyangData, /calculationVerified: false/);
+const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
+const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
+assert.equal(hanyangMappedAdmissions2027.length, 60);
+assert.equal(hanyangMappedAdmissions2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1297);
+const hanyangMappedById2027 = (id) => hanyangMappedAdmissions2027.find((row) => row.id === id);
+const hanyangNatural2027 = hanyangMappedById2027("hanyang-seoul-가-mechanical");
+const hanyangHumanities2027 = hanyangMappedById2027("hanyang-seoul-가-korean-language");
+const hanyangBusiness2027 = hanyangMappedById2027("hanyang-seoul-가-economics-finance");
+const hanyangContract2027 = hanyangMappedById2027("hanyang-seoul-나-semiconductor");
+const hanyangSportsManagement2027 = hanyangMappedById2027("hanyang-seoul-가-sports-management");
+const hanyangSportsScience2027 = hanyangMappedById2027("hanyang-seoul-나-sports-science");
+const hanyangVocal2027 = hanyangMappedById2027("hanyang-seoul-가-vocal");
+const hanyangComposition2027 = hanyangMappedById2027("hanyang-seoul-가-composition");
+const hanyangPiano2027 = hanyangMappedById2027("hanyang-seoul-가-piano");
+const hanyangOrchestra2027 = hanyangMappedById2027("hanyang-seoul-가-orchestral");
+const hanyangDrama2027 = hanyangMappedById2027("hanyang-seoul-가-drama-directing");
+const hanyangIntercollege2027 = hanyangMappedById2027("hanyang-seoul-다-intercollege");
+for (const [label, row] of [
+  ["자연계", hanyangNatural2027], ["인문계", hanyangHumanities2027], ["상경계", hanyangBusiness2027],
+  ["계약학과", hanyangContract2027], ["스포츠매니지먼트", hanyangSportsManagement2027],
+  ["스포츠사이언스", hanyangSportsScience2027], ["성악", hanyangVocal2027],
+  ["작곡", hanyangComposition2027], ["피아노", hanyangPiano2027], ["관현악", hanyangOrchestra2027],
+  ["연극영화", hanyangDrama2027], ["인터칼리지", hanyangIntercollege2027],
+]) assert.ok(row, `한양대 ${label} 실제 매핑 행 누락`);
+assert.deepEqual(
+  [hanyangNatural2027.koreanWeight, hanyangNatural2027.mathWeight, hanyangNatural2027.englishWeight, hanyangNatural2027.inquiryWeight, hanyangNatural2027.finalScoreMultiplier],
+  [25, 40, 10, 25, 900],
+  "한양대 자연계 수능 90% 반영"
+);
+assert.deepEqual(
+  [hanyangHumanities2027.koreanWeight, hanyangHumanities2027.mathWeight, hanyangHumanities2027.englishWeight, hanyangHumanities2027.inquiryWeight],
+  [35, 30, 10, 25],
+  "한양대 인문계 반영비율"
+);
+assert.deepEqual(
+  [hanyangBusiness2027.koreanWeight, hanyangBusiness2027.mathWeight, hanyangBusiness2027.englishWeight, hanyangBusiness2027.inquiryWeight],
+  [35, 35, 10, 20],
+  "한양대 상경계 반영비율"
+);
+assert.deepEqual(
+  [hanyangContract2027.finalScoreMultiplier, hanyangContract2027.additionalEligibilityRequired, hanyangContract2027.inquiryConversionRequired],
+  [900, true, true],
+  "한양대 반도체공학과 계약학과 자격 확인"
+);
+assert.deepEqual(
+  [hanyangSportsManagement2027.koreanWeight, hanyangSportsManagement2027.mathWeight, hanyangSportsManagement2027.englishWeight, hanyangSportsManagement2027.inquiryWeight, hanyangSportsManagement2027.inquirySubjects],
+  [40, 30, 10, 20, 1],
+  "한양대 스포츠매니지먼트 탐구 1과목 반영"
+);
+assert.deepEqual(
+  [hanyangSportsScience2027.finalScoreMultiplier, hanyangSportsScience2027.practicalEvaluationRequired, hanyangSportsScience2027.inquirySubjects],
+  [0.7, true, 1],
+  "한양대 스포츠사이언스 수능 70%·실기 30%"
+);
+assert.deepEqual(
+  [hanyangVocal2027.koreanWeight, hanyangVocal2027.englishWeight, hanyangVocal2027.finalScoreMultiplier, hanyangVocal2027.practicalEvaluationRequired],
+  [80, 20, 0.2, true],
+  "한양대 성악 실기 80%·수능 20%"
+);
+assert.equal(hanyangComposition2027.finalScoreMultiplier, 0.3, "한양대 작곡 실기 70%·수능 30%");
+assert.equal(hanyangPiano2027.finalScoreMultiplier, 0.3, "한양대 피아노 실기 70%·수능 30%");
+assert.equal(hanyangOrchestra2027.finalScoreMultiplier, 0.2, "한양대 관현악 실기 80%·수능 20%");
+assert.equal(hanyangDrama2027.finalScoreMultiplier, 0.55, "한양대 연극영화 실기 45%·수능 55%");
+assert.deepEqual(
+  [hanyangIntercollege2027.koreanWeight, hanyangIntercollege2027.mathWeight, hanyangIntercollege2027.englishWeight, hanyangIntercollege2027.inquiryWeight],
+  [35, 35, 10, 20],
+  "한양대 인터칼리지 상경계 반영비율"
+);
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.schoolViolenceMultipleActionHandlingRequired === true),
+  "한양대 학교폭력 복수 조치사항 미명시 시 판정 보류");
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false),
+  "한양대 탐구 변환표·학생부·실기 자료 미확정 상태 유지");
+
 
 // 2027 서울시립대 정시 일반전형: 모집단위별 가·나군 인원 및 예체능 별도요소 검증
 const uosData = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
