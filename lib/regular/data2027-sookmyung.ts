@@ -56,7 +56,7 @@ const ROWS = [
   ["ga-crafts","공예과","가",23,"design"],
   ["ga-piano","피아노과","가",32,"music"],
   ["ga-vocal","성악과","가",26,"music"],
-  ["ga-orchestra","관현악과(확정 악기)","가",16,"music"],
+  ["ga-orchestra","관현악과(확정 악기)","가",16,"orchestra"],
   ["ga-composition","작곡과","가",10,"composition"],
   ["ga-painting-korean","회화과(한국화)","가",6,"painting"],
   ["ga-painting-western","회화과(서양화)","가",7,"painting"],
