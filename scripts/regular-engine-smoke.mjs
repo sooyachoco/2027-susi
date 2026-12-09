@@ -714,7 +714,7 @@ assert.match(seoulExtraSource, /실기평가 점수 미입력\(수능/);
 assert.match(seoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:3, 2:6, 3:9, 4:12, 5:15, 6:20 \}/);
 assert.match(seoulExtraSource, /schoolViolenceDisqualificationLevels: \[7,8,9\]/);
 assert.match(seoulExtraSource, /schoolViolenceMultipleActionHandlingRequired: true/);
-assert.match(seoulExtraSource, /calculationVerified: !practical && !nursing/);
+assert.match(seoulExtraSource, /calculationVerified: !nursing/);
 assert.match(seoulExtraSource, /간호학과.*사회탐구 2과목 또는 사회·과학 각 1과목/);
 assert.match(seoulExtraSource, /복수 조치 시 7~9호 결격이 없으면 공식 처리 기준 미명시로 판정 보류/);
 assert.match(seoulExtraSource, /과목 조합 자동검증 미지원으로 판정 보류/);
