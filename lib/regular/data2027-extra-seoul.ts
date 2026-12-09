@@ -1071,7 +1071,7 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     schoolViolenceDisqualificationLevels: [7,8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 복수 조치 시 7~9호 결격이 없으면 공식 처리 기준 미명시로 판정 보류.",
-    calculationVerified: !practical && !nursing,
+    calculationVerified: !nursing,
     sourceUrl: SUNGSHIN_SOURCE,
     verifiedAt: "2026-12-08",
     note: practical
