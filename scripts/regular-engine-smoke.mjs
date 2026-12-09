@@ -4245,7 +4245,7 @@ const hufsMappedLanguageBundle2027 = hufsMappedSeoulBundleRows2027.find((row) =>
 const hufsMappedBusinessBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-나-economics");
 const hufsMappedScienceBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-가-ai-convergence-seoul");
 assert.ok(hufsMappedLanguageBundle2027 && hufsMappedBusinessBundle2027 && hufsMappedScienceBundle2027);
-assert.deepEqual([hufsMappedLanguageBundle2027.koreanWeight, hufsMappedLanguageBundle2027.mathWeight, hufsMappedLanguageBundle2027.englishWeight, hufsMappedLanguageBundle2027.inquiryWeight, hufsMappedLanguageBundle2027.englishMaximumScore], [30,30,20,20,150]);
+assert.deepEqual([hufsMappedLanguageBundle2027.koreanWeight, hufsMappedLanguageBundle2027.mathWeight, hufsMappedLanguageBundle2027.englishWeight, hufsMappedLanguageBundle2027.inquiryWeight, hufsMappedLanguageBundle2027.englishMaximumScore], [30,30,20,20,200]);
 assert.deepEqual([hufsMappedBusinessBundle2027.koreanWeight, hufsMappedBusinessBundle2027.mathWeight, hufsMappedBusinessBundle2027.englishWeight, hufsMappedBusinessBundle2027.inquiryWeight, hufsMappedBusinessBundle2027.englishMaximumScore], [30,35,15,20,150]);
 assert.deepEqual([hufsMappedScienceBundle2027.koreanWeight, hufsMappedScienceBundle2027.mathWeight, hufsMappedScienceBundle2027.englishWeight, hufsMappedScienceBundle2027.inquiryWeight, hufsMappedScienceBundle2027.englishMaximumScore], [20,35,15,30,150]);
 assert.equal(hufsMappedLanguageBundle2027.schoolViolenceDisqualificationLevels.includes(8), true);
