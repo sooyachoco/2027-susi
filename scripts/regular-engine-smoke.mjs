@@ -2393,7 +2393,7 @@ const kookminRowsBlock = kookminDataSource.slice(kookminDataSource.indexOf("cons
 const kookminRows = [...kookminRowsBlock.matchAll(/key:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)"/g)];
 assert.equal(kookminRows.length, 62, "국민대 2027 일반학생전형 모집단위 62개");
 assert.match(kookminDataSource, /https:\/\/admission\.kookmin\.ac\.kr\/datafiles\/contents\/1791954308_2027%ED%95%99%EB%85%84%EB%8F%84_%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%95%EC%8B%9C_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%B5%9C%EC%A2%85%EB%B3%B8\.pdf/, "국민대 2027 정시 최종 모집요강 공식 원문");
-assert.equal((kookminDataSource.match(/verifiedAt:"2026-12-07"/g) ?? []).length, 1, "국민대 공통 매핑 공식 원문 재대조일");
+assert.equal((kookminDataSource.match(/verifiedAt:"2026-12-09"/g) ?? []).length, 1, "국민대 공통 매핑 공식 원문 재대조일");
 assert.equal(kookminRows.reduce((sum,row)=>sum+Number(row[4]),0), 1175, "국민대 2027 일반학생전형 1,175명");
 assert.deepEqual(kookminRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);return totals;},{가:0,나:0,다:0}),{가:510,나:481,다:184},"국민대 2027 군별 모집인원");
 assert.ok(kookminRows.some(row=>row[2]==="인문기술융합학부 자유전공(A)" && row[4]==="120" && row[5]==="freeA"));
