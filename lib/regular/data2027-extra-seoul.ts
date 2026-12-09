@@ -392,6 +392,8 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     practicalEvaluationRequired: sports,
     practicalEvaluationNote: sports ? "실기평가 점수 미입력(전형 총점의 30%)" : undefined,
     studentRecordWeight: sports ? 30 : undefined,
+    studentRecordEvaluationRequired: sports,
+    studentRecordEvaluationNote: sports ? "학생부 30% 반영 점수 미입력(대학별 산출자료 필요)" : undefined,
     calculationVerified: true,
     sourceUrl: KWANGWOON_SOURCE,
     verifiedAt: "2026-12-09",
