@@ -27,7 +27,7 @@ assert.match(engineSource, /지원자격 미충족으로 해당 전형 지원 �
 assert.match(regularProfileFormSource, /학교폭력 조치사항/);
 assert.match(regularProfileFormSource, /별도 지원자격/);
 assert.match(regularMainPageSource, /rec\.formulaVerified/);
-assert.match(regularMainPageSource, /최종 요소 입력 대기/);
+assert.match(regularMainPageSource, /최종 점수 산출 보류/);
 assert.match(regularAuditSource, /const effectiveTotal = fixedAreas\.reduce/);
 assert.match(regularAuditSource, /\+ config\.count \* config\.weight/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedAreas\.length !== item\.fixedAreaRankedWeights\.rankedWeights\.length/);
