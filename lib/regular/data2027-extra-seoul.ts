@@ -38,7 +38,7 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
     inquirySubjects: 1 as const,
     inquiryAggregation: "best" as const,
     calculationMode: "normalized-standard-sum" as const,
-    finalScoreMultiplier: sports ? 400 : 1000,
+    finalScoreMultiplier: 1000,
     gradeAdjustmentsAfterFinalMultiplier: true,
     englishGradeTable: HANSUNG_ENGLISH,
     koreanHistoryRequired: true,
@@ -51,7 +51,7 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
     schoolViolencePenaltyNote: "2027 한성대 정시: 총점 1,000점 기준 1~3호 감점 없음, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격(사정제외). 모집요강에 복수 조치사항 처리 방식이 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: true,
     sourceUrl: HANSUNG_SOURCE,
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-07",
   };
   if (row.field === "engineering") return {
     ...common, koreanWeight:25, mathWeight:35, englishWeight:20, inquiryWeight:20,
@@ -379,7 +379,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     englishGradeTable: KWANGWOON_ENGLISH,
     englishMaximumScore: 200,
     koreanHistoryGradePoints: KWANGWOON_HISTORY,
-    finalScoreMultiplier: 1000,
+    finalScoreMultiplier: sports ? 400 : 1000,
     gradeAdjustmentsAfterFinalMultiplier: true,
     mathChoiceBonusRequired: natural && !info,
     mathChoiceBonusRate: natural && !info ? { "미적분":0.03, "기하":0.03, "확률과통계":0 } : undefined,
@@ -394,7 +394,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     studentRecordWeight: sports ? 30 : undefined,
     calculationVerified: true,
     sourceUrl: KWANGWOON_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-09",
     note: sports
       ? "스포츠융합과학과 일반학생전형: 수능40%·학생부30%·실기30%, 국어40·영어30·탐구30(수학 미반영). 탐구 변환점수, 학생부, 실기 및 학교폭력 반영까지 엔진 검증 전 최종 판정 보류."
       : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부 제외). 탐구 변환표와 가산 처리, 학교폭력 조치사항 처리 검증 전 최종 판정 보류."
