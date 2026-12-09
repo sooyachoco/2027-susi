@@ -3435,7 +3435,7 @@ assert.match(skkuData, /SKKU_SOURCE = "https:\\/\\/grad\\.skku\\.edu\\/upload\\/
 assert.match(skkuData, /mathInquiryMode: groupA40 \? "고득점 우선" : undefined/);
 assert.match(skkuData, /koreanWeight: 15, mathWeight: 40, englishWeight: 15, inquiryWeight: 30/);
 assert.match(skkuData, /department: "글로벌융합학부"/);
-assert.doesNotMatch(skkuData, /"global-convergence"[^\n]*inquiryTypeBonusRequired/);
+assert.match(skkuData, /const scienceBonus = \[[^\]]*\]\.includes\(row\.id\);/);
 
 
 const seoulBatchSource = readFileSync(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url), "utf8");
