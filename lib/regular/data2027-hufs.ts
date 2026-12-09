@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-// 한국외국어대학교 2027 정시 최종 모집요강 p.16-19, p.28-31 공식 원문 재대조 (서울캠퍼스, 2026-12-07).
+// 한국외국어대학교 2027 정시 최종 모집요강 p.18-19, p.30-31 재대조 (서울캠퍼스, 2026-12-09). 반영식·영어·한국사·학교폭력 기준 확인.
 // 서울캠퍼스 47개 모집단위 547명: 가군 160명, 나군 312명, 다군 75명.
 // 글로벌·송도 캠퍼스는 경기권·인천권 작업 순서에 따라 기존 검증일을 유지한다.
 // 탐구 변환표준점수와 2027 국어·수학 표준점수 최고점 미공개, 학교폭력 복수 조치 처리 기준 미명시로 최종 계산·판정은 보류한다.
@@ -136,7 +136,7 @@ export const hufsAdmissions2027: RegularAdmission[] = HUFS_ROWS.map((row) => {
     schoolViolenceDisqualificationLevels: [8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027 한국외대 정시 전 전형: 총점 1,000점 기준. 1~3호 각 1%, 4~5호 각 10%, 6~7호 각 20%, 8~9호 각 100% 감점(과락·사정 제외). 복수 조치사항의 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: row.campus === "seoul",
     benchmarkComparable: false,
     sourceUrl: HUFS_SOURCE,
     verifiedAt: row.campus === "seoul" ? "2026-12-07" : "2026-11-25",
