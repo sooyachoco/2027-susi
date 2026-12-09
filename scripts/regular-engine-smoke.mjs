@@ -4342,6 +4342,10 @@ const sookmyungMappedNaturalBundle2027 = sookmyungMappedBundleRows2027.find((row
 const sookmyungMappedSportBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-na-physical-education");
 const sookmyungMappedMusicBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-ga-vocal");
 const sookmyungMappedDanceBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-ga-dance-conditional");
+const sookmyungMappedOrchestraBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-ga-orchestra");
+assert.ok(sookmyungMappedOrchestraBundle2027);
+assert.deepEqual([sookmyungMappedOrchestraBundle2027.finalScoreMultiplier, sookmyungMappedOrchestraBundle2027.practicalEvaluationRequired], [300,true], "숙명여대 관현악과는 수능 30% + 실기 70%");
+assert.equal(sookmyungMappedOrchestraBundle2027.calculationVerified, false, "탐구 변환표 공개 전 최종 산출식 보류");
 assert.ok(sookmyungMappedHumanitiesBundle2027 && sookmyungMappedNaturalBundle2027 && sookmyungMappedSportBundle2027 && sookmyungMappedMusicBundle2027 && sookmyungMappedDanceBundle2027);
 assert.deepEqual([sookmyungMappedHumanitiesBundle2027.koreanWeight, sookmyungMappedHumanitiesBundle2027.mathWeight, sookmyungMappedHumanitiesBundle2027.englishWeight, sookmyungMappedHumanitiesBundle2027.inquiryWeight], [35,25,15,25]);
 assert.equal(sookmyungMappedHumanitiesBundle2027.inquiryTypeBonusRate["사탐"], 0.03);
@@ -4349,6 +4353,7 @@ assert.deepEqual([sookmyungMappedNaturalBundle2027.koreanWeight, sookmyungMapped
 assert.equal(sookmyungMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.03);
 assert.deepEqual([sookmyungMappedSportBundle2027.finalScoreMultiplier, sookmyungMappedSportBundle2027.inquirySubjects, sookmyungMappedSportBundle2027.inquiryAggregation, sookmyungMappedSportBundle2027.practicalEvaluationRequired], [600,1,"best",true]);
 assert.deepEqual([sookmyungMappedMusicBundle2027.finalScoreMultiplier, sookmyungMappedMusicBundle2027.inquiryWeight, sookmyungMappedMusicBundle2027.practicalEvaluationRequired], [200,0,true]);
+assert.equal(sookmyungMappedOrchestraBundle2027.finalScoreMultiplier, 300);
 assert.equal(sookmyungMappedDanceBundle2027.recruitmentCount, 0, "숙명여대 무용과는 미충원 발생 시 선발하는 조건부 0명 행");
 assert.equal(sookmyungMappedHumanitiesBundle2027.schoolViolencePenaltyCap, 100);
 
