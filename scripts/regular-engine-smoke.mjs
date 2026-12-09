@@ -312,7 +312,7 @@ assert.match(hufsSource, /HUFS_ENGLISH_20 = \{ 1:200, 2:198, 3:194, 4:188, 5:180
 assert.match(hufsSource, /HUFS_ENGLISH_15 = \{ 1:150, 2:148\.5, 3:145\.5, 4:141, 5:135, 6:127\.5, 7:112\.5, 8:90, 9:0 \}/);
 assert.match(hufsSource, /HUFS_HISTORY = \{ 1:0, 2:0, 3:0, 4:-0\.2, 5:-0\.4, 6:-0\.6, 7:-0\.8, 8:-1, 9:-2 \}/);
 assert.match(hufsSource, /koreanHistoryRequired: true/);
-assert.match(hufsSource, /verifiedAt: row\.campus === "seoul" \? "2026-12-07" : "2026-11-25"/);
+assert.match(hufsSource, /verifiedAt: row\.campus === "seoul" \? "2026-12-09" : "2026-11-25"/);
 assert.match(hufsSource, /schoolViolencePenaltyRequired: true/);
 assert.match(hufsSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.01, 3:0\.01, 4:0\.10, 5:0\.10, 6:0\.20, 7:0\.20, 8:1, 9:1 \}/);
 assert.match(hufsSource, /schoolViolencePenaltyBaseScore: 1000/);
