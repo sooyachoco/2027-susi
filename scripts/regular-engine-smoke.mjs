@@ -3086,10 +3086,10 @@ assert.match(snuData, /studentRecordWeight: row\.practicalEvaluationRequired \? 
 assert.match(snuData, /cohortNormalizationRequired: true/);
 assert.match(snuData, /scienceCombinationAdjustmentRequired: row\.scienceCombinationAdjustmentRequired \?\? false/);
 assert.match(snuData, /scienceCombinationBonusPoints: row\.scienceCombinationAdjustmentRequired \? \{ "I\+I": 0, "I\+II": 3, "II\+II": 5 \} : undefined/);
-assert.match(snuData, /서울대학교 2027 정시 최종 모집요강 p\.12~13, p\.20~22, p\.26~31, p\.75~76 공식 원문 재대조 \(2026-12-07\)/);
-assert.match(snuData, /verifiedAt: "2026-12-07"/);
+assert.match(snuData, /서울대학교 2027 정시 최종 모집요강 p\.12~13, p\.20~22, p\.26~31, p\.75~76 공식 원문 재대조 \(2026-12-09\)/);
+assert.match(snuData, /verifiedAt: "2026-12-09"/);
 assert.match(snuData, /SNU_SOURCE = "https:\/\/admission\.snu\.ac\.kr\/webdata\/admission\/files\/2027jungsi\.pdf"/);
-assert.match(snuData, /calculationVerified: false/);
+assert.match(snuData, /calculationVerified: !row\.practicalEvaluationRequired/);
 assert.match(snuData, /2단계 1단계 성적 80점\+교과평가 20점/);
 assert.match(snuData, /additionalEligibilityRequired: row.additionalEligibilityRequired/);
 assert.match(snuData, /practicalEvaluationRequired: row.practicalEvaluationRequired \?\? false/);
@@ -3187,7 +3187,7 @@ const snuMappedRows2027 = snuMappedModule2027.snuAdmissions2027;
 assert.equal(snuMappedRows2027.length, 68);
 assert.equal(snuMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1221);
 assert.ok(snuMappedRows2027.every((row) => row.group === "나" && row.cohortNormalizationRequired === true));
-assert.ok(snuMappedRows2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false));
+assert.ok(snuMappedRows2027.every((row) => row.calculationVerified === !row.practicalEvaluationRequired && row.benchmarkComparable === false));
 const snuMappedByDepartment2027 = (department) => snuMappedRows2027.find((row) => row.department === department);
 const snuHumanitiesMapped2027 = snuMappedByDepartment2027("인문계열");
 const snuPhysicsMapped2027 = snuMappedByDepartment2027("물리학전공");
@@ -3204,6 +3204,21 @@ assert.deepEqual(Object.entries(snuPhysicsMapped2027.scienceCombinationBonusPoin
 assert.deepEqual([snuVocalMapped2027.mathWeight, snuVocalMapped2027.inquiryWeight, snuVocalMapped2027.practicalEvaluationRequired, snuVocalMapped2027.interviewEvaluationRequired], [0, 100, true, true]);
 assert.deepEqual([snuDesignMapped2027.mathWeight, snuDesignMapped2027.inquiryWeight, snuDesignMapped2027.practicalEvaluationRequired, snuDesignMapped2027.interviewEvaluationRequired], [0, 100, true, true]);
 assert.deepEqual([snuPhysicalMapped2027.practicalEvaluationRequired, snuPhysicalMapped2027.interviewEvaluationRequired], [true, true]);
+assert.equal(snuHumanitiesMapped2027.calculationVerified, true);
+assert.equal(snuVocalMapped2027.calculationVerified, false);
+assert.equal(snuDesignMapped2027.calculationVerified, false);
+assert.equal(snuPhysicalMapped2027.calculationVerified, false);
+const snuEnglishGrade1 = calculateRegularAdmission(snuHumanitiesMapped2027, {
+  ...sampleScore, englishGrade: 1, koreanHistoryGrade: 1,
+});
+const snuEnglishGrade2 = calculateRegularAdmission(snuHumanitiesMapped2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 1,
+});
+assert.ok(Math.abs((snuEnglishGrade1.totalScore - snuEnglishGrade2.totalScore) - 0.5) < 0.000001, "서울대 영어 2등급 감점 0.5점 반영");
+assert.ok(snuEnglishGrade2.appliedComponents.includes("영어 등급 가산점"));
+assert.equal(snuEnglishGrade2.calculationVerified, false, "서울대 모집단위별 상대 환산·교과평가 입력 전 최종 계산 보류");
+assert.ok(snuEnglishGrade2.missingRules.some((rule) => rule.includes("모집단위별 수능 최고·최저점 기반 상대 환산 자료 미확보")));
+assert.ok(snuEnglishGrade2.missingRules.some((rule) => rule.includes("대학별 교과평가 점수 미입력")));
 
 const yonseiMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url)));
 const yonseiMappedRows2027 = yonseiMappedModule2027.yonseiAdmissions2027;
