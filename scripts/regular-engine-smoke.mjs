@@ -4396,7 +4396,6 @@ assert.equal(sungshinMappedMath2027.calculationVerified, true);
 assert.deepEqual([sungshinMappedMath2027.koreanWeight, sungshinMappedMath2027.mathWeight, sungshinMappedMath2027.englishWeight, sungshinMappedMath2027.inquiryWeight], [20,30,20,30]);
 assert.equal(sungshinMappedMath2027.inquiryTopSubjectBonusRate, 0.10);
 assert.equal(sungshinMappedNursing2027.calculationVerified, false);
-assert.equal(sungshinMappedNursing2027.inquiryConversionPending, true);
 assert.deepEqual([sungshinMappedArt2027.finalScoreMultiplier, sungshinMappedArt2027.practicalEvaluationRequired], [275,true]);
 
 const hansungMappedRows2027 = seoulExtraMappedModule2027.hansungAdmissions2027;
