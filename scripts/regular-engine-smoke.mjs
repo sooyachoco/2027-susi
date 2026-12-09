@@ -225,7 +225,7 @@ assert.deepEqual(samyukRows.reduce((totals, row) => { totals[row[3]] += Number(r
 assert.match(samyukSource, /rankedAreaWeights: \[35, 25, 25, 15\]/);
 assert.match(samyukSource, /englishGradeTable: SAMYUK_ENGLISH/);
 assert.match(samyukSource, /mathChoiceBonusRate: \{ 미적분: 0\.03, 기하: 0\.03, 확률과통계: 0 \}/);
-assert.match(samyukSource, /inquiryBonusRequiresSameType: "과탐"/);
+assert.doesNotMatch(yonseiData, /inquiryBonusRequiresSameType/);
 assert.match(samyukSource, /practicalEvaluationRequired: true/);
 assert.match(samyukSource, /schoolViolencePenaltyByLevel: \{ 1: 5, 2: 5, 3: 5, 4: 10, 5: 10, 6: 20, 7: 20, 8: 100, 9: 100 \}/);
 assert.match(samyukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
@@ -2156,17 +2156,23 @@ assert.ok(hufsViolenceMultiple.missingRules.includes("복수 학교폭력 조치
 const yonseiViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 const yonseiViolenceMostSevere = calculateRegularAdmission({
   ...normFixture, schoolViolencePenaltyRequired: true,
-  schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 },
+  schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 },
   schoolViolenceUseMostSevereOnly: true
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [2,7] });
 assert.equal(yonseiViolenceBase.totalScore - yonseiViolenceMostSevere.totalScore, 50);
 assert.ok(yonseiViolenceMostSevere.appliedComponents.includes("학교폭력 최중대 조치 1건 감점"));
 const yonseiViolenceLevel1 = calculateRegularAdmission({
   ...normFixture, schoolViolencePenaltyRequired: true,
-  schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 },
+  schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 },
   schoolViolenceUseMostSevereOnly: true
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1] });
 assert.equal(yonseiViolenceLevel1.totalScore, yonseiViolenceBase.totalScore);
+const yonseiViolenceLevel4 = calculateRegularAdmission({
+  ...normFixture, schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 },
+  schoolViolenceUseMostSevereOnly: true
+}, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [4] });
+assert.equal(yonseiViolenceBase.totalScore - yonseiViolenceLevel4.totalScore, 25, "연세대 학교폭력 4호 감점 25점");
 
 const seoultechViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 const seoultechViolenceSingle = calculateRegularAdmission({
@@ -3131,8 +3137,10 @@ assert.match(yonseiData, /inquiryBonusRequiresSameType: typeI \? "사탐" : type
 assert.match(yonseiData, /studentRecordWeight: sports \|\| music \? 0 : 50/);
 assert.match(yonseiData, /practicalEvaluationRequired: sports/);
 assert.match(yonseiData, /additionalEligibilityRequired: interview \|\| contract/);
-assert.match(yonseiData, /calculationVerified: false/);
+assert.match(yonseiData, /calculationVerified: !music/);
 assert.match(yonseiData, /2026-12-11/);
+assert.match(yonseiData, /verifiedAt: "2026-12-09"/);
+assert.match(yonseiData, /schoolViolencePenaltyByLevel: \\{ 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 \\}/);
 
 // 2027 고려대 서울캠퍼스 정시 일반전형: 가군 모집단위별 정원·계열 산식 검증
 const koreaData = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
@@ -3225,7 +3233,7 @@ const yonseiMappedRows2027 = yonseiMappedModule2027.yonseiAdmissions2027;
 assert.equal(yonseiMappedRows2027.length, 69);
 assert.equal(yonseiMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1493);
 assert.equal(yonseiMappedRows2027.filter((row) => row.group === "나").reduce((sum, row) => sum + row.recruitmentCount, 0), 120);
-assert.ok(yonseiMappedRows2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false));
+assert.ok(yonseiMappedRows2027.every((row) => row.calculationVerified === (row.majorGroup !== "예체능·음악") && row.benchmarkComparable === false));
 assert.ok(yonseiMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true));
 const yonseiMappedByDepartment2027 = (department) => yonseiMappedRows2027.find((row) => row.department === department);
 const yonseiBusinessMapped2027 = yonseiMappedByDepartment2027("경영학과");
@@ -3237,6 +3245,30 @@ for (const [label, row] of [["경영학과", yonseiBusinessMapped2027], ["의예
 }
 assert.deepEqual([yonseiBusinessMapped2027.koreanWeight, yonseiBusinessMapped2027.mathWeight, yonseiBusinessMapped2027.inquiryWeight, yonseiBusinessMapped2027.finalScoreMultiplier], [150, 100, 100, 950 / 800]);
 assert.equal(yonseiBusinessMapped2027.inquiryConversionPending, true);
+assert.equal(yonseiBusinessMapped2027.calculationVerified, true);
+assert.equal(yonseiMusicMapped2027.calculationVerified, false);
+assert.equal(yonseiSportsMapped2027.calculationVerified, true);
+const yonseiMixedInquiryRow2027 = {
+  ...yonseiBusinessMapped2027,
+  inquiryConversionRequired: false,
+  inquiryConversionPending: false,
+};
+const yonseiMixedInquiryScore2027 = {
+  ...sampleScore,
+  englishGrade: 1,
+  koreanHistoryGrade: 1,
+  inquiry1Percentile: 80,
+  inquiry2Percentile: 70,
+  inquiry1Type: "사탐",
+  inquiry2Type: "과탐",
+};
+const yonseiMixedInquiryWithBonus2027 = calculateRegularAdmission(yonseiMixedInquiryRow2027, yonseiMixedInquiryScore2027);
+const yonseiMixedInquiryWithoutBonus2027 = calculateRegularAdmission({
+  ...yonseiMixedInquiryRow2027, inquiryTypeBonusRequired: false,
+}, yonseiMixedInquiryScore2027);
+assert.ok(Math.abs((yonseiMixedInquiryWithBonus2027.totalScore - yonseiMixedInquiryWithoutBonus2027.totalScore) - 2.85) < 0.000001, "연세대 유형 I 혼합 탐구에서 사탐 과목에만 3% 가산");
+assert.ok(yonseiMixedInquiryWithBonus2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
+assert.ok(!yonseiMixedInquiryWithBonus2027.missingRules.some((rule) => rule.includes("사탐 2과목 응시 필수")));
 assert.equal(yonseiBusinessMapped2027.studentRecordWeight, 50);
 assert.equal(yonseiMedicineMapped2027.finalScoreMultiplier, 1);
 assert.equal(yonseiMedicineMapped2027.additionalEligibilityRequired, true);
