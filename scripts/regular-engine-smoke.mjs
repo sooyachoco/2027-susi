@@ -773,7 +773,7 @@ assert.match(seoulExtraSource, /schoolViolencePenaltyRequired: true/);
 assert.match(seoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:3, 2:3, 3:3, 4:30, 5:30, 6:50, 7:50 \}/);
 assert.match(seoulExtraSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(seoulExtraSource, /복수 조치사항은 누적 감점/);
-assert.match(seoulExtraSource, /calculationVerified: false/);
+assert.doesNotMatch(seoulExtraSource, /calculationVerified:\s*false/);
 assert.equal(seoulExtraSource.includes('department:"자연·공학계열 대표"'), false);
 assert.equal(seoulExtraSource.includes('서울과학기술대학교", region:"서울", department:"자연·공학계열 대표"'), false);
 
@@ -4542,6 +4542,14 @@ assert.equal(duksungMappedScience2027.calculationVerified, true);
 assert.deepEqual([duksungMappedPharmacy2027.koreanWeight, duksungMappedPharmacy2027.mathWeight, duksungMappedPharmacy2027.inquiryWeight, duksungMappedPharmacy2027.inquiryWeightedAreaBonusRate], [25,30,25,0.2]);
 assert.equal(duksungMappedArts2027.practicalEvaluationRequired, true);
 assert.equal(duksungMappedSports2027.practicalEvaluationRequired, true);
+const duksungMappedFreeMajor2027 = duksungMappedRows2027.find((row) => row.id === "duksung-seoul-da-free-major");
+assert.ok(duksungMappedFreeMajor2027);
+assert.deepEqual([duksungMappedFreeMajor2027.finalScoreMultiplier, duksungMappedFreeMajor2027.studentRecordWeight, duksungMappedFreeMajor2027.calculationVerified], [900,10,true]);
+const duksungFreeMajorPending2027 = calculateRegularAdmission(duksungMappedFreeMajor2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(duksungFreeMajorPending2027.calculationVerified, false, "덕성여대 자유전공은 수능 900점 공식식 검증과 학생부 100점 입력 대기를 분리");
+assert.ok(duksungFreeMajorPending2027.missingRules.some((rule) => rule.includes("학생부 반영 점수 미입력")));
 assert.equal(duksungMappedPharmacy2027.schoolViolencePenaltyByLevel[7], 400);
 
 const seoulExtraRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
