@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-// 숙명여자대학교 2027 정시모집요강 p.5-6, p.36-37, p.40 공식 원문 재대조 (2026-12-07).
+// 숙명여자대학교 2027 정시모집요강 p.5-6, p.16-20, p.36-37, p.40 공식 원문 재대조 (2026-12-09).
 // 일반학생전형 52개 유효 모집단위: 가군 648명, 나군 408명.
 // 탐구 변환표준점수표는 수능 성적 발표 후 별도 공개되므로 계산 확정은 보류한다.
 const SOURCE = "https://admission.sookmyung.ac.kr/upload/BBS0021/20260917112125PB7VLW.PDF";
@@ -66,7 +66,7 @@ const ROWS = [
 export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, department, group, recruitmentCount, field]) => {
   const humanities = field === "humanities";
   const natural = field === "natural";
-  const practical = ["sports","design","music","composition","painting","dance"].includes(field);
+  const practical = ["sports","design","music","orchestra","composition","painting","dance"].includes(field);
   const weights = humanities ? { koreanWeight:35, mathWeight:25, englishWeight:15, inquiryWeight:25 }
     : natural ? { koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25 }
     : field === "free" ? { koreanWeight:30, mathWeight:30, englishWeight:15, inquiryWeight:25 }
@@ -76,13 +76,13 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     : field === "music" ? { koreanWeight:60, mathWeight:0, englishWeight:40, inquiryWeight:0 }
     : field === "composition" ? { koreanWeight:60, mathWeight:0, englishWeight:40, inquiryWeight:0 }
     : { koreanWeight:60, mathWeight:0, englishWeight:40, inquiryWeight:0 };
-  const csatShare = field === "sports" ? 60 : field === "design" ? 60 : field === "painting" ? 30 : field === "music" ? 20 : field === "composition" ? 40 : field === "dance" ? 30 : 100;
+  const csatShare = field === "sports" ? 60 : field === "design" ? 60 : field === "painting" ? 30 : field === "music" ? 20 : field === "orchestra" ? 30 : field === "composition" ? 40 : field === "dance" ? 30 : 100;
   const inquirySubjects = ["sports","design"].includes(field) ? 1 : 2;
   const inquiryUsed = !["painting","music","composition","dance"].includes(field);
   const inquiryTypeBonusRate = humanities ? { 사탐:0.03, 과탐:0, 직탐:0 }
     : natural ? { 사탐:0, 과탐:0.03, 직탐:0 } : undefined;
   const majorGroup = ["sports"].includes(field) ? "예체능·체육"
-    : ["design","painting","music","composition","dance"].includes(field) ? "예체능"
+    : ["design","painting","music","orchestra","composition","dance"].includes(field) ? "예체능"
     : natural ? "자연·공학"
     : field === "free" ? "자율전공"
     : "인문·사회";
@@ -120,7 +120,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     schoolViolencePenaltyNote: VIOLENCE,
     calculationVerified: false,
     sourceUrl: SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-09",
     note: field === "dance"
       ? "정시 가군 무용과는 수시 미충원 인원 발생 시 선발. 모집인원 0은 미확정 조건부 표기이며 현재 추천 인원에 포함하지 않음."
       : practical
