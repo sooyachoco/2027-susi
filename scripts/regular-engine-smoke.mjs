@@ -4414,7 +4414,7 @@ assert.ok(hansungMappedEngineering2027 && hansungMappedPractical2027);
 assert.deepEqual([hansungMappedEngineering2027.koreanWeight, hansungMappedEngineering2027.mathWeight, hansungMappedEngineering2027.englishWeight, hansungMappedEngineering2027.inquiryWeight], [25,35,20,20]);
 assert.equal(hansungMappedEngineering2027.calculationVerified, true);
 assert.deepEqual([hansungMappedPractical2027.finalScoreMultiplier, hansungMappedPractical2027.practicalEvaluationRequired], [300,true]);
-assert.equal(hansungMappedPractical2027.calculationVerified, false);
+assert.equal(hansungMappedPractical2027.calculationVerified, true, "한성대 실기전형도 수능 환산식 자체는 검증 완료");
 
 const duksungMappedRows2027 = seoulExtraMappedModule2027.duksungAdmissions2027;
 assert.equal(duksungMappedRows2027.length, 10);
