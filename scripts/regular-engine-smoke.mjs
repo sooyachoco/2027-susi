@@ -330,8 +330,7 @@ assert.match(seokyeongSource, /복수 조치사항은 건수에 따라 누적 �
 
 const regularDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
 assert.match(regularDataSource, /schoolViolencePenaltyRequired: true/);
-assert.equal((regularDataSource.match(/id: "hongik-seoul-da-(?:humanities|natural)"[\s\S]*?schoolViolencePenaltyRequired: true/g) ?? []).length, 2);
-assert.equal((regularDataSource.match(/id: "hongik-seoul-da-(?:humanities|natural)"[\s\S]*?calculationVerified: false/g) ?? []).length, 2);
+assert.doesNotMatch(regularDataSource, /id: "hongik-seoul-da-(?:humanities|natural)"/, "홍익대 상세 전용 데이터와 기존 대표 행 중복 금지");
 const myongjiYonginSource = readFileSync(new URL("../lib/regular/data2027-myongji-yongin.ts", import.meta.url), "utf8");
 const myongjiYonginRows = [...myongjiYonginSource.matchAll(/\{ key: "([^"]+)", department: "([^"]+)", group: "([가나다])", recruitmentCount: (\d+), field: "([^"]+)" \}/g)];
 assert.equal(myongjiYonginRows.length, 5, "명지대 자연캠퍼스 2027 수능 일반 모집단위 5개");
