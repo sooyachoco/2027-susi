@@ -65,8 +65,8 @@ export default function Page() {
             <h3>{rec.universityName}</h3>
             <div className="candidateDepartment">{rec.department}{rec.recruitmentCount != null ? ` · 모집인원 ${rec.recruitmentCount}명` : ""}</div>
             <div className="candidateScore">
-              <strong>{rec.calculationVerified ? rec.score.toLocaleString("ko-KR") : rec.formulaVerified ? "입력 대기" : "검증 전"}</strong>
-              <span>{rec.calculationVerified ? "대학별 환산 참고점수" : rec.formulaVerified ? "수능 환산식 확인 · 최종 요소 입력 대기" : "공식 환산식 확인 필요"}</span>
+              <strong>{rec.calculationVerified ? rec.score.toLocaleString("ko-KR") : rec.formulaVerified ? "산출 보류" : "검증 전"}</strong>
+              <span>{rec.calculationVerified ? "대학별 환산 참고점수" : rec.formulaVerified ? "수능 환산식 확인 · 최종 점수 산출 보류" : "공식 환산식 확인 필요"}</span>
             </div>
             <div className={`verificationLine ${rec.calculationVerified || rec.formulaVerified ? "verified" : "unverified"}`}>
               <span>{rec.calculationVerified ? "✓ 최종 환산 계산 검증 완료" : rec.formulaVerified ? "✓ 수능 환산식 검증 완료" : "△ 수능 환산식 검증 미완료"}</span>
