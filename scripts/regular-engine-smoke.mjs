@@ -355,10 +355,9 @@ for (const legacyUniversityId of ["hufs-seoul-ga-humanities", "snu-seoul", "yons
 const batch2Source = readFileSync(new URL("../lib/regular/data2027Batch2.ts", import.meta.url), "utf8");
 assert.match(batch2Source, /regularAdmissions2027Batch2: RegularAdmission\[\] = \[\]/);
 
-assert.match(regularDataSource, /\[전공개방\] 창의ICT공과대학/);
-assert.match(regularDataSource, /id: "cau-seoul-ga-psychology"[\s\S]*?recruitmentCount: 19/);
-assert.match(regularDataSource, /id: "cau-seoul-na-industrial-security"[\s\S]*?recruitmentCount: 28/);
-assert.equal((regularDataSource.match(/id: "cau-seoul-/g) ?? []).length, 3);
+for (const legacySeoulId of ["cau-seoul-ga-psychology","cau-seoul-na-industrial-security","cau-seoul-da-changict","khu-seoul-ga-humanities","khu-seoul-ga-social","khu-seoul-ga-natural","ewha-seoul-ga-humanities","ewha-seoul-na-natural","sookmyung-seoul-ga-humanities","sookmyung-seoul-ga-natural","sookmyung-seoul-na-free-major","sejong-seoul-ga-humanities","sejong-seoul-ga-natural","sejong-seoul-na-free-major","hongik-seoul-da-humanities","hongik-seoul-da-natural"]) {
+  assert.equal(regularDataSource.includes(legacySeoulId), false, `legacy representative row remains in base data: ${legacySeoulId}`);
+}
 const khuInternationalSource = readFileSync(new URL("../lib/regular/data2027-khu-international.ts", import.meta.url), "utf8");
 assert.match(khuInternationalSource, /schoolViolencePenaltyRequired: true/);
 assert.match(khuInternationalSource, /1~3호 전형 총점의 1%, 4~5호 5%, 6~7호 20%, 8호 40% 감점, 9호 결격/);
