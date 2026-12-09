@@ -3635,7 +3635,7 @@ assert.match(regularAuditRoute, /practical: admissions\.filter\(\(item\) => item
 assert.match(regularAuditRoute, /interview: admissions\.filter\(\(item\) => item\.interviewEvaluationRequired === true\)/);
 assert.match(regularAuditRoute, /additionalEligibility: admissions\.filter\(\(item\) => item\.additionalEligibilityRequired === true\)/);
 
-console.log("Regular scoring smoke tests passed: Seoul SNU, Yonsei, Korea, Hanyang, UOS, SKKU, SNUE, Seokyeong, Samyook and HUFS coverage, including campus/group recruitment totals, scoring weights, pending conversion guards and missing-rule checks.");
+console.log("Regular scoring smoke tests passed: Seoul admissions coverage including SNU, Yonsei, Korea, Sogang, Soongsil, Hanyang, UOS, SKKU, Kwangwoon, Sangmyung, Sungshin, Dongduk, Myongji, Hansung, Duksung, SNUE, Seokyeong, Samyook and HUFS, with mapped rows, group totals, weights, bonuses and pending-conversion guards.");
 
 const hansungTopTwo = calculateRegularAdmission({
   ...normFixture,
@@ -4289,4 +4289,144 @@ assert.equal(sookmyungMappedHumanitiesBundle2027.schoolViolencePenaltyCap, 100);
 const seoulBatchRepositoryBundleSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 for (const token of ["...skkuAdmissions2027","...ewhaAdmissions2027","...hufsAdmissions2027","...sookmyungAdmissions2027"]) {
   assert.ok(seoulBatchRepositoryBundleSource2027.includes(token), `서울권 정시 저장소 연결 누락: ${token}`);
+}
+
+
+// Exercise mapped Seoul-campus datasets, not only their source-row literals.
+// The unresolved annual conversion tables remain explicitly pending.
+const seoulCoreMappedModule2027 = loadTsModule(
+  fileURLToPath(new URL("../lib/regular/data2027.ts", import.meta.url)),
+  { "./data2027-kookmin": { kookminAdmissions2027: [] } },
+);
+const seoulCoreMappedRows2027 = seoulCoreMappedModule2027.regularAdmissions2027;
+const sogangMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.universityId === "sogang-seoul");
+assert.equal(sogangMappedRows2027.length, 23);
+assert.equal(sogangMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 623);
+assert.deepEqual(["가","나","다"].map((group) => sogangMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [0,513,110]);
+assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true));
+const sogangMappedBusiness2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-business");
+const sogangMappedNatural2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-computer");
+assert.ok(sogangMappedBusiness2027 && sogangMappedNatural2027);
+assert.deepEqual([sogangMappedBusiness2027.koreanWeight, sogangMappedBusiness2027.mathWeight, sogangMappedBusiness2027.englishWeight, sogangMappedBusiness2027.inquiryWeight], [110,130,100,60]);
+assert.equal(sogangMappedBusiness2027.languageMathMode, "고득점 우선");
+assert.equal(sogangMappedBusiness2027.schoolViolenceUseMostSevereOnly, true);
+assert.equal(Array.from(sogangMappedBusiness2027.schoolViolenceDisqualificationLevels).join(","), "2,3,4,5,6,7,8,9");
+assert.equal(sogangMappedNatural2027.inquiryConversionPending, true);
+
+const soongsilMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.universityId === "soongsil-seoul");
+assert.equal(soongsilMappedRows2027.length, 43);
+assert.equal(soongsilMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1168);
+assert.deepEqual(["가","나","다"].map((group) => soongsilMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [433,323,412]);
+assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true && row.inquirySubjects === 2));
+const soongsilMappedHumanities2027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-korean-language-ga");
+const soongsilMappedBusiness2027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-business-ga");
+const soongsilMappedNatural12027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-math-da");
+const soongsilMappedNatural22027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-information-statistics-da");
+const soongsilMappedFreeHumanities2027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-free-humanities-da");
+assert.ok(soongsilMappedHumanities2027 && soongsilMappedBusiness2027 && soongsilMappedNatural12027 && soongsilMappedNatural22027 && soongsilMappedFreeHumanities2027);
+assert.deepEqual([soongsilMappedHumanities2027.koreanWeight, soongsilMappedHumanities2027.mathWeight, soongsilMappedHumanities2027.englishWeight, soongsilMappedHumanities2027.inquiryWeight], [35,20,20,25]);
+assert.deepEqual([soongsilMappedBusiness2027.koreanWeight, soongsilMappedBusiness2027.mathWeight, soongsilMappedBusiness2027.englishWeight, soongsilMappedBusiness2027.inquiryWeight], [25,35,15,25]);
+assert.equal(soongsilMappedBusiness2027.inquiryTypeBonusRate["사탐"], 0.03);
+assert.deepEqual([soongsilMappedNatural12027.mathChoiceBonusRate["미적분"], soongsilMappedNatural12027.inquiryTypeBonusRate["과탐"]], [0.07,0.03]);
+assert.deepEqual([soongsilMappedNatural22027.mathChoiceBonusRate["미적분"], soongsilMappedNatural22027.inquiryTypeBonusRate["과탐"]], [0.05,0.03]);
+assert.deepEqual([soongsilMappedFreeHumanities2027.koreanWeight, soongsilMappedFreeHumanities2027.mathWeight, soongsilMappedFreeHumanities2027.englishWeight, soongsilMappedFreeHumanities2027.inquiryWeight], [30,30,15,25]);
+assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -4);
+
+const seoulExtraMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url)));
+const seoulExtraMappedRows2027 = seoulExtraMappedModule2027.regularAdmissions2027SeoulExtra;
+const getSeoulExtraRows2027 = (universityId) => seoulExtraMappedRows2027.filter((row) => row.universityId === universityId);
+const assertSeoulExtraTotals2027 = (universityId, count, total, groups) => {
+  const rows = getSeoulExtraRows2027(universityId);
+  assert.equal(rows.length, count, universityId + " mapped 모집단위 수");
+  assert.equal(rows.reduce((sum, row) => sum + row.recruitmentCount, 0), total, universityId + " mapped 모집인원");
+  assert.deepEqual(["가","나","다"].map((group) => rows.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), groups, universityId + " 군별 모집인원");
+  assert.ok(rows.every((row) => row.region === "서울"), universityId + " 서울캠퍼스 범위");
+  assert.equal(new Set(rows.map((row) => row.id)).size, rows.length, universityId + " 모집단위 ID 중복 금지");
+  return rows;
+};
+
+const kwangwoonMappedRows2027 = assertSeoulExtraTotals2027("kwangwoon-seoul",31,700,[164,111,425]);
+assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true));
+const kwangwoonMappedHumanities2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-ga-electronic");
+const kwangwoonMappedNatural2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-autonomous-natural");
+const kwangwoonMappedSports2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-sports");
+assert.ok(kwangwoonMappedHumanities2027 && kwangwoonMappedNatural2027 && kwangwoonMappedSports2027);
+assert.deepEqual([kwangwoonMappedHumanities2027.koreanWeight, kwangwoonMappedHumanities2027.mathWeight, kwangwoonMappedHumanities2027.englishWeight, kwangwoonMappedHumanities2027.inquiryWeight], [30,25,20,25]);
+assert.equal(kwangwoonMappedHumanities2027.englishMaximumScore, 200);
+assert.equal(kwangwoonMappedNatural2027.mathChoiceBonusRate["미적분"], 0.03);
+assert.equal(kwangwoonMappedNatural2027.inquiryTypeBonusRate["과탐"], 0.03);
+assert.deepEqual([kwangwoonMappedSports2027.koreanWeight, kwangwoonMappedSports2027.mathWeight, kwangwoonMappedSports2027.englishWeight, kwangwoonMappedSports2027.inquiryWeight, kwangwoonMappedSports2027.studentRecordWeight, kwangwoonMappedSports2027.practicalEvaluationRequired], [40,0,30,30,30,true]);
+
+const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",28,489,[0,489,0]);
+assert.ok(sangmyungMappedRows2027.every((row) => row.calculationVerified === true));
+const sangmyungMappedHumanities2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-free-humanities");
+const sangmyungMappedNatural2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-free-science");
+const sangmyungMappedAnimation2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-animation");
+assert.ok(sangmyungMappedHumanities2027 && sangmyungMappedNatural2027 && sangmyungMappedAnimation2027);
+assert.deepEqual([sangmyungMappedHumanities2027.koreanWeight, sangmyungMappedHumanities2027.mathWeight, sangmyungMappedHumanities2027.englishWeight, sangmyungMappedHumanities2027.inquiryWeight], [35,25,20,20]);
+assert.deepEqual([sangmyungMappedNatural2027.mathChoiceBonusRate["미적분"], sangmyungMappedNatural2027.inquiryTypeBonusRate["과탐"]], [0.10,0.05]);
+assert.equal(sangmyungMappedAnimation2027.mathChoiceBonusRequired, false);
+assert.equal(sangmyungMappedHumanities2027.schoolViolencePenaltyCap, 10);
+
+const dongdukMappedRows2027 = assertSeoulExtraTotals2027("dongduk-seoul",7,328,[160,168,0]);
+assert.ok(dongdukMappedRows2027.every((row) => row.calculationVerified === true));
+const dongdukMappedPharmacy2027 = dongdukMappedRows2027.find((row) => row.id === "dongduk-seoul-ga-pharmacy");
+const dongdukMappedStandard2027 = dongdukMappedRows2027.find((row) => row.id === "dongduk-seoul-na-humanities-social-culture");
+assert.ok(dongdukMappedPharmacy2027 && dongdukMappedStandard2027);
+assert.deepEqual([dongdukMappedPharmacy2027.koreanWeight, dongdukMappedPharmacy2027.mathWeight, dongdukMappedPharmacy2027.inquirySubjects, dongdukMappedPharmacy2027.inquiryAggregation], [25,35,2,"mean"]);
+assert.equal(dongdukMappedPharmacy2027.inquiryBonusRequiresSameType, "과탐");
+assert.equal(dongdukMappedStandard2027.languageMathMode, "고득점 우선");
+assert.equal(dongdukMappedStandard2027.inquiryAggregation, "best");
+assert.equal(dongdukMappedStandard2027.schoolViolenceMultipleActionHandlingRequired, true);
+
+const myongjiMappedRows2027 = assertSeoulExtraTotals2027("myongji-seoul",6,428,[150,196,82]);
+const myongjiMappedHumanities2027 = myongjiMappedRows2027.find((row) => row.id === "myongji-seoul-ga-autonomous-humanities");
+const myongjiMappedNatural2027 = myongjiMappedRows2027.find((row) => row.id === "myongji-seoul-da-ai-software-college");
+assert.ok(myongjiMappedHumanities2027 && myongjiMappedNatural2027);
+assert.deepEqual([myongjiMappedHumanities2027.koreanWeight, myongjiMappedHumanities2027.mathWeight, myongjiMappedHumanities2027.englishWeight, myongjiMappedHumanities2027.inquiryWeight], [35,25,20,20]);
+assert.deepEqual([myongjiMappedNatural2027.koreanWeight, myongjiMappedNatural2027.mathWeight, myongjiMappedNatural2027.inquiryTypeBonusRate["과탐"]], [25,35,0.10]);
+assert.equal(myongjiMappedNatural2027.calculationVerified, true);
+
+const sungshinMappedRows2027 = assertSeoulExtraTotals2027("sungshin-seoul",51,721,[411,274,36]);
+const sungshinMappedMath2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
+const sungshinMappedNursing2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-ga-nursing-natural");
+const sungshinMappedArt2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-na-craft");
+assert.ok(sungshinMappedMath2027 && sungshinMappedNursing2027 && sungshinMappedArt2027);
+assert.equal(sungshinMappedMath2027.calculationVerified, true);
+assert.deepEqual([sungshinMappedMath2027.koreanWeight, sungshinMappedMath2027.mathWeight, sungshinMappedMath2027.englishWeight, sungshinMappedMath2027.inquiryWeight], [20,30,20,30]);
+assert.equal(sungshinMappedMath2027.inquiryTopSubjectBonusRate, 0.10);
+assert.equal(sungshinMappedNursing2027.calculationVerified, false);
+assert.equal(sungshinMappedNursing2027.inquiryConversionPending, true);
+assert.deepEqual([sungshinMappedArt2027.finalScoreMultiplier, sungshinMappedArt2027.practicalEvaluationRequired], [275,true]);
+
+const hansungMappedRows2027 = seoulExtraMappedModule2027.hansungAdmissions2027;
+assert.equal(hansungMappedRows2027.length, 18);
+assert.equal(hansungMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 507);
+assert.deepEqual(["가","나","다"].map((group) => hansungMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [247,75,185]);
+const hansungMappedEngineering2027 = hansungMappedRows2027.find((row) => row.id === "hansung-seoul-ga-it-engineering");
+const hansungMappedPractical2027 = hansungMappedRows2027.find((row) => row.id === "hansung-seoul-da-painting-oriental");
+assert.ok(hansungMappedEngineering2027 && hansungMappedPractical2027);
+assert.deepEqual([hansungMappedEngineering2027.koreanWeight, hansungMappedEngineering2027.mathWeight, hansungMappedEngineering2027.englishWeight, hansungMappedEngineering2027.inquiryWeight], [25,35,20,20]);
+assert.equal(hansungMappedEngineering2027.calculationVerified, true);
+assert.deepEqual([hansungMappedPractical2027.finalScoreMultiplier, hansungMappedPractical2027.practicalEvaluationRequired], [300,true]);
+assert.equal(hansungMappedPractical2027.calculationVerified, false);
+
+const duksungMappedRows2027 = seoulExtraMappedModule2027.duksungAdmissions2027;
+assert.equal(duksungMappedRows2027.length, 10);
+assert.equal(duksungMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 484);
+assert.deepEqual(["가","나","다"].map((group) => duksungMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [159,225,100]);
+const duksungMappedScience2027 = duksungMappedRows2027.find((row) => row.id === "duksung-seoul-ga-science-technology");
+const duksungMappedPharmacy2027 = duksungMappedRows2027.find((row) => row.id === "duksung-seoul-ga-pharmacy");
+const duksungMappedArts2027 = duksungMappedRows2027.find((row) => row.id === "duksung-seoul-na-art");
+const duksungMappedSports2027 = duksungMappedRows2027.find((row) => row.id === "duksung-seoul-na-sports");
+assert.ok(duksungMappedScience2027 && duksungMappedPharmacy2027 && duksungMappedArts2027 && duksungMappedSports2027);
+assert.equal(duksungMappedScience2027.calculationVerified, true);
+assert.deepEqual([duksungMappedPharmacy2027.koreanWeight, duksungMappedPharmacy2027.mathWeight, duksungMappedPharmacy2027.inquiryWeight, duksungMappedPharmacy2027.inquiryWeightedAreaBonusRate], [25,30,25,0.2]);
+assert.equal(duksungMappedArts2027.practicalEvaluationRequired, true);
+assert.equal(duksungMappedSports2027.practicalEvaluationRequired, true);
+assert.equal(duksungMappedPharmacy2027.schoolViolencePenaltyByLevel[7], 400);
+
+const seoulExtraRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+for (const token of ["...regularAdmissions2027SeoulExtra","...hansungAdmissions2027","...duksungAdmissions2027"]) {
+  assert.ok(seoulExtraRepositoryCoverageSource2027.includes(token), "서울권 정시 저장소 연결 누락: " + token);
 }
