@@ -115,7 +115,7 @@ const kookminAdmissions2027: RegularAdmission[] = KOOKMIN_ROWS.map((row) => {
     schoolViolencePenaltyNote:"2027 정시 수능위주전형: 1~3호 각 2점, 4~5호 각 10점, 6~7호 각 30점 감점, 8~9호 부적격. 복수 조치 시 가장 중한 조치만 적용.",
     ...(practical ? { practicalEvaluationRequired:true, practicalEvaluationNote:"실기/실적 평가가 포함된 모집단위. 수능 환산과 별도 실기점수 입력 전 최종 점수·합격 판정 보류." } : {}),
     ...(interview ? { interviewEvaluationRequired:true, interviewEvaluationNote:"2단계 면접고사(사고력평가) 200점 반영. 면접 결과 미입력으로 최종 판정 보류." } : {}),
-    calculationVerified:!practical && !studentRecord,
+    calculationVerified:!studentRecord,
     benchmarkComparable:false,
     sourceUrl:KOOKMIN_SOURCE, verifiedAt:"2026-12-07",
     note: futureC
