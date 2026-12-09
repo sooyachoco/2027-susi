@@ -225,7 +225,7 @@ assert.deepEqual(samyukRows.reduce((totals, row) => { totals[row[3]] += Number(r
 assert.match(samyukSource, /rankedAreaWeights: \[35, 25, 25, 15\]/);
 assert.match(samyukSource, /englishGradeTable: SAMYUK_ENGLISH/);
 assert.match(samyukSource, /mathChoiceBonusRate: \{ 미적분: 0\.03, 기하: 0\.03, 확률과통계: 0 \}/);
-assert.doesNotMatch(yonseiData, /inquiryBonusRequiresSameType/);
+assert.match(samyukSource, /inquiryBonusRequiresSameType: "과탐"/);
 assert.match(samyukSource, /practicalEvaluationRequired: true/);
 assert.match(samyukSource, /schoolViolencePenaltyByLevel: \{ 1: 5, 2: 5, 3: 5, 4: 10, 5: 10, 6: 20, 7: 20, 8: 100, 9: 100 \}/);
 assert.match(samyukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
@@ -3133,14 +3133,14 @@ assert.deepEqual(yonseiGeneralRows.reduce((totals, row) => { totals[row[4]] = (t
 assert.match(yonseiData, /inquiryConversionRequired: !music/);
 assert.match(yonseiData, /inquiryConversionPending: !music/);
 assert.match(yonseiData, /inquiryTypeBonusRate: inquiryBonus/);
-assert.match(yonseiData, /inquiryBonusRequiresSameType: typeI \? "사탐" : typeII \? "과탐"/);
+assert.doesNotMatch(yonseiData, /inquiryBonusRequiresSameType/);
 assert.match(yonseiData, /studentRecordWeight: sports \|\| music \? 0 : 50/);
 assert.match(yonseiData, /practicalEvaluationRequired: sports/);
 assert.match(yonseiData, /additionalEligibilityRequired: interview \|\| contract/);
 assert.match(yonseiData, /calculationVerified: !music/);
 assert.match(yonseiData, /2026-12-11/);
 assert.match(yonseiData, /verifiedAt: "2026-12-09"/);
-assert.match(yonseiData, /schoolViolencePenaltyByLevel: \\{ 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 \\}/);
+assert.ok(yonseiData.includes("schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 }"));
 
 // 2027 고려대 서울캠퍼스 정시 일반전형: 가군 모집단위별 정원·계열 산식 검증
 const koreaData = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
