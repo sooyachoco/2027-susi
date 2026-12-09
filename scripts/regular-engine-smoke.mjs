@@ -4430,6 +4430,14 @@ assert.deepEqual([sungshinMappedMath2027.koreanWeight, sungshinMappedMath2027.ma
 assert.equal(sungshinMappedMath2027.inquiryTopSubjectBonusRate, 0.10);
 assert.equal(sungshinMappedNursing2027.calculationVerified, false);
 assert.deepEqual([sungshinMappedArt2027.finalScoreMultiplier, sungshinMappedArt2027.practicalEvaluationRequired], [275,true]);
+const sungshinPracticalRows2027 = sungshinMappedRows2027.filter((row) => row.practicalEvaluationRequired === true);
+assert.ok(sungshinPracticalRows2027.length > 0);
+assert.ok(sungshinPracticalRows2027.every((row) => row.calculationVerified === true), "성신여대 실기 모집단위도 수능 환산식은 검증 완료");
+const sungshinPracticalFormulaResult2027 = calculateRegularAdmission(sungshinMappedArt2027, {
+  ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(sungshinPracticalFormulaResult2027.calculationVerified, false, "성신여대 실기점수 미입력 시 최종 계산은 계속 보류");
+assert.ok(sungshinPracticalFormulaResult2027.missingRules.some((rule) => rule.includes("실기")));
 
 const hansungMappedRows2027 = seoulExtraMappedModule2027.hansungAdmissions2027;
 assert.equal(hansungMappedRows2027.length, 18);
