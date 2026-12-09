@@ -441,14 +441,14 @@ assert.match(sejongSource, /finalScoreMultiplier: sports \|\| creative \? 500 : 
 assert.match(sejongSource, /koreanHistoryRequired: !sports && !creative/);
 assert.match(sejongSource, /additionalEligibilityRequired: creative/);
 assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);
-assert.match(sejongSource, /verifiedAt: "2026-12-07"/);
+assert.match(sejongSource, /verifiedAt: "2026-12-09"/);
 assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/regular\/notice\.do\?articleNo=2779&attachNo=2887&mode=download/);
 
 assert.match(sejongSource, /mathChoiceBonusRate: bonusRate \? \{ "미적분":bonusRate, "기하":bonusRate, "확률과통계":0 \}/);
 assert.match(sejongSource, /inquiryTypeBonusRate: bonusRate \? \{ "사탐":0, "과탐":bonusRate, "직탐":0 \}/);
 assert.match(sejongSource, /schoolViolencePenaltyRequired: true/);
 assert.match(sejongSource, /practicalEvaluationRequired: sports/);
-assert.match(sejongSource, /calculationVerified: false/);
+assert.match(sejongSource, /calculationVerified: true/);
 const sejongRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(sejongRepositorySource, /import \{ sejongAdmissions2027 \} from "\.\/data2027-sejong"/);
 assert.match(sejongRepositorySource, /\.\.\.sejongAdmissions2027/);
@@ -4270,10 +4270,20 @@ assert.equal(sejongMappedNaturalBundle2027.mathChoiceBonusRate["미적분"], 0.0
 assert.equal(sejongMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.05);
 assert.equal(sejongMappedNaturalBundle2027.inquiryConversionPending, true);
 assert.deepEqual([sejongMappedSportsBundle2027.finalScoreMultiplier, sejongMappedSportsBundle2027.practicalEvaluationRequired, sejongMappedSportsBundle2027.studentRecordWeight], [500,true,20]);
-assert.equal(sejongMappedSportsBundle2027.calculationVerified, false);
+assert.equal(sejongMappedSportsBundle2027.calculationVerified, true);
 assert.deepEqual([sejongMappedCreativeBundle2027.koreanWeight, sejongMappedCreativeBundle2027.englishWeight, sejongMappedCreativeBundle2027.finalScoreMultiplier], [50,50,500]);
 assert.equal(sejongMappedCreativeBundle2027.additionalEligibilityRequired, true);
 assert.equal(sejongMappedCreativeBundle2027.koreanHistoryRequired, false);
+assert.ok(sejongMappedBundleRows2027.every((row) => row.calculationVerified === true), "세종대 정시 공식 수능 환산식은 전 모집단위 검증 완료");
+const sejongNaturalPending2027 = calculateRegularAdmission(sejongMappedNaturalBundle2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(sejongNaturalPending2027.calculationVerified, false, "세종대 탐구 변환표 미공개로 최종 계산 보류");
+assert.ok(sejongNaturalPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+const sejongSportsPending2027 = calculateRegularAdmission(sejongMappedSportsBundle2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(sejongSportsPending2027.calculationVerified, false, "세종대 체육학과 실기·학생부 입력 전 최종 계산 보류");
 
 const hongikMappedBundleModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hongik.ts", import.meta.url)));
 const hongikMappedBundleRows2027 = hongikMappedBundleModule2027.hongikSeoulAdmissions2027;
