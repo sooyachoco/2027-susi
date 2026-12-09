@@ -34,6 +34,8 @@ export type RegularCalculation = {
   bonus: number;
   totalScore: number;
   metric: ScoreMetric;
+  /** Subject conversion and bonus rules are checked, even if applicant-specific inputs remain missing. */
+  formulaVerified: boolean;
   calculationVerified: boolean;
   disqualified: boolean;
   missingRules: string[];
@@ -761,8 +763,9 @@ export function calculateRegularAdmission(
   const totalScore = admission.finalScoreCap != null
     ? Math.min(uncappedTotalScore, admission.finalScoreCap)
     : uncappedTotalScore;
+  const formulaVerified = admission.calculationVerified === true;
   const calculationVerified =
-    admission.calculationVerified === true &&
+    formulaVerified &&
     missingRules.length === 0 &&
     Number.isFinite(totalScore);
 
@@ -772,6 +775,7 @@ export function calculateRegularAdmission(
     bonus: bonusScore + postMultiplierBonus,
     totalScore,
     metric: admission.scoreMetric,
+    formulaVerified,
     calculationVerified,
     disqualified,
     missingRules,
