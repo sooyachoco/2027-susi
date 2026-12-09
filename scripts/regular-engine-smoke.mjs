@@ -3183,7 +3183,8 @@ assert.deepEqual([koreaHumanitiesRow.englishGradeTable[2], koreaHumanitiesRow.ko
 assert.deepEqual([koreaCyberRow.englishGradeTable[2], koreaCyberRow.koreanHistoryGradePoints[5]], [-2.4,-0.16]);
 assert.deepEqual([koreaPhysicalRow.englishGradeTable[2], koreaPhysicalRow.koreanHistoryGradePoints[5]], [-2.1,-0.14]);
 assert.deepEqual([koreaDesignRow.englishGradeTable[2], koreaDesignRow.koreanHistoryGradePoints[5]], [-2.1,-0.14]);
-assert.ok(koreaDataModule.koreaAdmissions2027.filter((row) => row.id !== "korea-seoul-ga-cyber-defense").every((row) => row.calculationVerified === true));\nassert.equal(koreaCyberRow.calculationVerified, false);
+assert.ok(koreaDataModule.koreaAdmissions2027.filter((row) => row.id !== "korea-seoul-ga-cyber-defense").every((row) => row.calculationVerified === true));
+assert.equal(koreaCyberRow.calculationVerified, false);
 assert.ok(koreaDataModule.koreaCurriculumAdmissions2027.every((row) => row.calculationVerified === true));
 const koreaGeneralPending = calculateRegularAdmission(koreaHumanitiesRow, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
