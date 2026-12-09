@@ -3119,6 +3119,56 @@ const koreaDesignResult = calculateRegularAdmission({
 });
 assert.equal(koreaDesignResult.calculationVerified, true, "고려대 디자인조형학부는 수학 성적 없이 환산 가능");
 assert.ok(Math.abs(koreaDesignResult.totalScore - ((140 + (70 + 60) * 0.8) * 700 / 360)) < 0.000001, "고려대 디자인조형학부 공식 수능 70% 환산식");
+// 서울대·연세대 실제 매핑 결과까지 검증: 모집인원·계열별 가중치·평가요소·미확정 보호.
+const snuMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-snu.ts", import.meta.url)));
+const snuMappedRows2027 = snuMappedModule2027.snuAdmissions2027;
+assert.equal(snuMappedRows2027.length, 68);
+assert.equal(snuMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1221);
+assert.ok(snuMappedRows2027.every((row) => row.group === "나" && row.cohortNormalizationRequired === true));
+assert.ok(snuMappedRows2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false));
+const snuMappedByDepartment2027 = (department) => snuMappedRows2027.find((row) => row.department === department);
+const snuHumanitiesMapped2027 = snuMappedByDepartment2027("인문계열");
+const snuPhysicsMapped2027 = snuMappedByDepartment2027("물리학과");
+const snuVocalMapped2027 = snuMappedByDepartment2027("성악과");
+const snuDesignMapped2027 = snuMappedByDepartment2027("디자인과");
+const snuPhysicalMapped2027 = snuMappedByDepartment2027("체육교육과");
+for (const [label, row] of [["인문계열", snuHumanitiesMapped2027], ["물리학과", snuPhysicsMapped2027], ["성악과", snuVocalMapped2027], ["디자인과", snuDesignMapped2027], ["체육교육과", snuPhysicalMapped2027]]) {
+  assert.ok(row, `서울대 실제 매핑 누락: ${label}`);
+}
+assert.deepEqual([snuHumanitiesMapped2027.koreanWeight, snuHumanitiesMapped2027.mathWeight, snuHumanitiesMapped2027.inquiryWeight, snuHumanitiesMapped2027.studentRecordWeight], [100, 120, 80, 20]);
+assert.equal(snuHumanitiesMapped2027.curriculumEvaluationRequired, true);
+assert.equal(snuPhysicsMapped2027.scienceCombinationAdjustmentRequired, true);
+assert.deepEqual(snuPhysicsMapped2027.scienceCombinationBonusPoints, { "I+I": 0, "I+II": 3, "II+II": 5 });
+assert.deepEqual([snuVocalMapped2027.mathWeight, snuVocalMapped2027.inquiryWeight, snuVocalMapped2027.practicalEvaluationRequired, snuVocalMapped2027.interviewEvaluationRequired], [0, 100, true, true]);
+assert.deepEqual([snuDesignMapped2027.mathWeight, snuDesignMapped2027.inquiryWeight, snuDesignMapped2027.practicalEvaluationRequired, snuDesignMapped2027.interviewEvaluationRequired], [0, 100, true, true]);
+assert.deepEqual([snuPhysicalMapped2027.practicalEvaluationRequired, snuPhysicalMapped2027.interviewEvaluationRequired], [true, true]);
+
+const yonseiMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url)));
+const yonseiMappedRows2027 = yonseiMappedModule2027.yonseiAdmissions2027;
+assert.equal(yonseiMappedRows2027.length, 69);
+assert.equal(yonseiMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1493);
+assert.equal(yonseiMappedRows2027.filter((row) => row.group === "나").reduce((sum, row) => sum + row.recruitmentCount, 0), 120);
+assert.ok(yonseiMappedRows2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false));
+assert.ok(yonseiMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true));
+const yonseiMappedByDepartment2027 = (department) => yonseiMappedRows2027.find((row) => row.department === department);
+const yonseiBusinessMapped2027 = yonseiMappedByDepartment2027("경영학과");
+const yonseiMedicineMapped2027 = yonseiMappedByDepartment2027("의예과");
+const yonseiMusicMapped2027 = yonseiMappedByDepartment2027("성악과");
+const yonseiSportsMapped2027 = yonseiMappedByDepartment2027("체육교육학과");
+for (const [label, row] of [["경영학과", yonseiBusinessMapped2027], ["의예과", yonseiMedicineMapped2027], ["성악과", yonseiMusicMapped2027], ["체육교육학과", yonseiSportsMapped2027]]) {
+  assert.ok(row, `연세대 실제 매핑 누락: ${label}`);
+}
+assert.deepEqual([yonseiBusinessMapped2027.koreanWeight, yonseiBusinessMapped2027.mathWeight, yonseiBusinessMapped2027.inquiryWeight, yonseiBusinessMapped2027.finalScoreMultiplier], [150, 100, 100, 950 / 800]);
+assert.equal(yonseiBusinessMapped2027.inquiryConversionPending, true);
+assert.equal(yonseiBusinessMapped2027.studentRecordWeight, 50);
+assert.equal(yonseiMedicineMapped2027.finalScoreMultiplier, 1);
+assert.equal(yonseiMedicineMapped2027.additionalEligibilityRequired, true);
+assert.match(yonseiMedicineMapped2027.additionalEligibilityNote, /면접 50점/);
+assert.equal(yonseiMusicMapped2027.practicalEvaluationRequired, true);
+assert.equal(yonseiMusicMapped2027.inquiryConversionPending, false);
+assert.equal(yonseiSportsMapped2027.practicalEvaluationRequired, true);
+assert.equal(yonseiSportsMapped2027.additionalEligibilityRequired, true);
+
 const koreaCurriculumCountsText = koreaData.slice(koreaData.indexOf("const KOREA_CURRICULUM_COUNTS"), koreaData.indexOf("};", koreaData.indexOf("const KOREA_CURRICULUM_COUNTS")));
 const koreaCurriculumCounts = [...koreaCurriculumCountsText.matchAll(/(?:"([^"]+)"|([a-z-]+)): (\d+)/g)];
 assert.equal(koreaCurriculumCounts.length, 58);
