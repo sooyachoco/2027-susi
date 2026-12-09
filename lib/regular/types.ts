@@ -192,6 +192,8 @@ export type RegularRecommendation = {
   recruitmentCount?: number;
   tier: RegularTier;
   reason: string;
+  /** University subject-conversion formula is verified; final applicant-specific inputs may still be pending. */
+  formulaVerified: boolean;
   calculationVerified: boolean;
   hasComparableBenchmark: boolean;
   benchmarkGap: number | null;
