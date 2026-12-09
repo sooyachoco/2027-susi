@@ -226,8 +226,27 @@ assert.match(samyukSource, /practicalEvaluationRequired: true/);
 assert.match(samyukSource, /schoolViolencePenaltyByLevel: \{ 1: 5, 2: 5, 3: 5, 4: 10, 5: 10, 6: 20, 7: 20, 8: 100, 9: 100 \}/);
 assert.match(samyukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.equal((samyukSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "삼육대 공통 모집 데이터 공식 원문 재대조일은 공통 매핑에서 1회 선언");
-assert.match(samyukSource, /calculationVerified: false/);
+assert.match(samyukSource, /calculationVerified: true/);
 assert.match(samyukSource, /음악학과·아트앤디자인학과 27명/);
+const samyukModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-samyuk.ts", import.meta.url)));
+const samyukMappedRows2027 = samyukModule2027.samyukAdmissions2027;
+assert.equal(samyukMappedRows2027.length, 23);
+assert.ok(samyukMappedRows2027.every((row) => row.calculationVerified === true), "삼육대 수능 환산식은 검증 완료");
+const samyukHumanities2027 = samyukMappedRows2027.find((row) => row.id === "samyuk-ga-business");
+assert.ok(samyukHumanities2027);
+const samyukNoViolence2027 = calculateRegularAdmission(samyukHumanities2027, {
+  ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(samyukNoViolence2027.calculationVerified, true, "삼육대 학교폭력 조치 없음은 검증된 수능 환산식으로 계산");
+const samyukSingleAction2027 = calculateRegularAdmission(samyukHumanities2027, {
+  ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2],
+});
+assert.equal(samyukSingleAction2027.calculationVerified, true, "삼육대 단일 학교폭력 조치는 공식 감점 적용 후 계산");
+const samyukMultipleActions2027 = calculateRegularAdmission(samyukHumanities2027, {
+  ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2,5],
+});
+assert.equal(samyukMultipleActions2027.calculationVerified, false, "삼육대 복수 조치 누적 기준 미확인 시 최종 계산 보류");
+assert.ok(samyukMultipleActions2027.missingRules.some((rule) => rule.includes("복수")));
 
 const gyeonggiSource = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts", import.meta.url), "utf8");
 assert.match(gyeonggiSource, /schoolViolencePenaltyRequired: true/);
