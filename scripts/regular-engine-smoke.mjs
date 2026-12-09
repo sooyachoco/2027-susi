@@ -3269,6 +3269,12 @@ const yonseiMixedInquiryWithoutBonus2027 = calculateRegularAdmission({
 assert.ok(Math.abs((yonseiMixedInquiryWithBonus2027.totalScore - yonseiMixedInquiryWithoutBonus2027.totalScore) - 2.85) < 0.000001, "연세대 유형 I 혼합 탐구에서 사탐 과목에만 3% 가산");
 assert.ok(yonseiMixedInquiryWithBonus2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
 assert.ok(!yonseiMixedInquiryWithBonus2027.missingRules.some((rule) => rule.includes("사탐 2과목 응시 필수")));
+const yonseiFinalScorePending2027 = calculateRegularAdmission(yonseiBusinessMapped2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(yonseiFinalScorePending2027.calculationVerified, false, "연세대 공식 환산식 검증과 탐구 변환표·학생부 미입력에 따른 최종 계산 보류 분리");
+assert.ok(yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.ok(yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("대학별 교과평가 점수 미입력")));
 assert.equal(yonseiBusinessMapped2027.studentRecordWeight, 50);
 assert.equal(yonseiMedicineMapped2027.finalScoreMultiplier, 1);
 assert.equal(yonseiMedicineMapped2027.additionalEligibilityRequired, true);
