@@ -28,6 +28,7 @@ assert.match(regularProfileFormSource, /학교폭력 조치사항/);
 assert.match(regularProfileFormSource, /별도 지원자격/);
 assert.match(regularMainPageSource, /rec\.formulaVerified/);
 assert.match(regularMainPageSource, /최종 점수 산출 보류/);
+assert.match(regularMainPageSource, /공식 환산식 확인 여부와 최종 점수 산출 가능 여부를 구분/);
 assert.match(regularAuditSource, /const effectiveTotal = fixedAreas\.reduce/);
 assert.match(regularAuditSource, /\+ config\.count \* config\.weight/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedAreas\.length !== item\.fixedAreaRankedWeights\.rankedWeights\.length/);
