@@ -1,8 +1,13 @@
 import type { RegularAdmission, RegularTrackPolicy } from "./types";
 
-// 고려대학교 서울캠퍼스 2027 정시 공식 모집요강 p.2-3, p.16-18 및 교과점수 산출예시 재대조 (2026-12-09).\nconst KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
+// 고려대학교 서울캠퍼스 2027 정시 공식 모집요강 p.2-3, p.16-18 및 교과점수 산출예시 재대조 (2026-12-09).
+const KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
 const KOREA_ENGLISH = { 1: 0, 2: -3, 3: -6, 4: -9, 5: -12, 6: -15, 7: -18, 8: -21, 9: -24 } as const;
-const KOREA_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -2 } as const;\nconst KOREA_ENGLISH_80 = { 1: 0, 2: -2.4, 3: -4.8, 4: -7.2, 5: -9.6, 6: -12, 7: -14.4, 8: -16.8, 9: -19.2 } as const;\nconst KOREA_ENGLISH_70 = { 1: 0, 2: -2.1, 3: -4.2, 4: -6.3, 5: -8.4, 6: -10.5, 7: -12.6, 8: -14.7, 9: -16.8 } as const;\nconst KOREA_HISTORY_80 = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.16, 6: -0.32, 7: -0.48, 8: -0.64, 9: -1.6 } as const;\nconst KOREA_HISTORY_70 = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.14, 6: -0.28, 7: -0.42, 8: -0.56, 9: -1.4 } as const;
+const KOREA_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -2 } as const;
+const KOREA_ENGLISH_80 = { 1: 0, 2: -2.4, 3: -4.8, 4: -7.2, 5: -9.6, 6: -12, 7: -14.4, 8: -16.8, 9: -19.2 } as const;
+const KOREA_ENGLISH_70 = { 1: 0, 2: -2.1, 3: -4.2, 4: -6.3, 5: -8.4, 6: -10.5, 7: -12.6, 8: -14.7, 9: -16.8 } as const;
+const KOREA_HISTORY_80 = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.16, 6: -0.32, 7: -0.48, 8: -0.64, 9: -1.6 } as const;
+const KOREA_HISTORY_70 = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.14, 6: -0.28, 7: -0.42, 8: -0.56, 9: -1.4 } as const;
 const KOREA_SCHOOL_VIOLENCE = "2027 정시 전형별 총점에서 학교폭력 조치사항별로 개별 감점: 1~3호 각 1점, 4~5호 각 3점, 6~7호 각 7점, 8~9호 각 20점. 복수 조치사항은 각 조치별 감점을 합산.";
 const KOREA_SCHOOL_VIOLENCE_PENALTY = { 1: 1, 2: 1, 3: 1, 4: 3, 5: 3, 6: 7, 7: 7, 8: 20, 9: 20 } as const;
 
