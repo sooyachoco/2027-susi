@@ -12,6 +12,7 @@ const regularAuditSource = readFileSync(new URL("../app/api/regular-audit/route.
 const regularAuditPageSource = readFileSync(new URL("../app/regular-audit/page.tsx", import.meta.url), "utf8");
 const regularRecommendationSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
 const regularProfileFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
+const regularMainPageSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?\n\}/)?.[0] ?? "";
 assert.match(cutlineFunctionSource, /benchmarkCutline70 \?\? admission\.expectedCutline70 \?\? admission\.expectedCutline/);
 assert.doesNotMatch(cutlineFunctionSource, /benchmarkCutline95|expectedCutline95/);
@@ -25,6 +26,8 @@ assert.match(engineSource, /additionalEligibilityStatus !== "충족"/);
 assert.match(engineSource, /지원자격 미충족으로 해당 전형 지원 불가/);
 assert.match(regularProfileFormSource, /학교폭력 조치사항/);
 assert.match(regularProfileFormSource, /별도 지원자격/);
+assert.match(regularMainPageSource, /rec\.formulaVerified/);
+assert.match(regularMainPageSource, /최종 요소 입력 대기/);
 assert.match(regularAuditSource, /const effectiveTotal = fixedAreas\.reduce/);
 assert.match(regularAuditSource, /\+ config\.count \* config\.weight/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedAreas\.length !== item\.fixedAreaRankedWeights\.rankedWeights\.length/);
@@ -1152,6 +1155,7 @@ const samyukMultipleActions2027 = calculateRegularAdmission(samyukHumanities2027
   ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2,5],
 });
 assert.equal(samyukMultipleActions2027.calculationVerified, false, "삼육대 복수 조치 누적 기준 미확인 시 최종 계산 보류");
+assert.equal(samyukMultipleActions2027.formulaVerified, true, "삼육대 수능 환산식은 확인됐지만 복수 조치 기준만 대기");
 assert.ok(samyukMultipleActions2027.missingRules.some((rule) => rule.includes("복수")));
 
 // HUFS uses fixed-point Korean-history deductions after the 1,000-point multiplier.
@@ -4437,6 +4441,7 @@ const sungshinPracticalFormulaResult2027 = calculateRegularAdmission(sungshinMap
   ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
 });
 assert.equal(sungshinPracticalFormulaResult2027.calculationVerified, false, "성신여대 실기점수 미입력 시 최종 계산은 계속 보류");
+assert.equal(sungshinPracticalFormulaResult2027.formulaVerified, true, "성신여대 수능 환산식 검증 상태는 실기 입력과 분리");
 assert.ok(sungshinPracticalFormulaResult2027.missingRules.some((rule) => rule.includes("실기")));
 
 const hansungMappedRows2027 = seoulExtraMappedModule2027.hansungAdmissions2027;
