@@ -118,7 +118,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     schoolViolencePenaltyByLevel: { 1:1, 2:10, 3:10, 4:30, 5:40, 6:50, 7:50, 8:100, 9:100 },
     schoolViolencePenaltyCap: 100,
     schoolViolencePenaltyNote: VIOLENCE,
-    calculationVerified: false,
+    calculationVerified: !inquiryUsed,
     sourceUrl: SOURCE,
     verifiedAt: "2026-12-09",
     note: field === "dance"
