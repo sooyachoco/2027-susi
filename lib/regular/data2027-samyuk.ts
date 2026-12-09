@@ -91,7 +91,7 @@ export const samyukAdmissions2027: RegularAdmission[] = SAMYUK_ROWS.map((row) =>
     schoolViolencePenaltyByLevel: { 1: 5, 2: 5, 3: 5, 4: 10, 5: 10, 6: 20, 7: 20, 8: 100, 9: 100 },
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "삼육대 2027 정시 학교폭력 조치사항: 1~3호 5점, 4~5호 10점, 6~7호 20점, 8~9호 100점 감점(총점 1,000점 기준). 복수 조치사항의 누적 여부는 요강에 명시되지 않아 추가 확인 전 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: true,
     benchmarkComparable: false,
     sourceUrl: SAMYUK_SOURCE,
     verifiedAt: "2026-12-07",
