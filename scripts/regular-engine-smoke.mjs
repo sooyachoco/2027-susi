@@ -3128,7 +3128,7 @@ assert.ok(snuMappedRows2027.every((row) => row.group === "나" && row.cohortNorm
 assert.ok(snuMappedRows2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false));
 const snuMappedByDepartment2027 = (department) => snuMappedRows2027.find((row) => row.department === department);
 const snuHumanitiesMapped2027 = snuMappedByDepartment2027("인문계열");
-const snuPhysicsMapped2027 = snuMappedByDepartment2027("물리학과");
+const snuPhysicsMapped2027 = snuMappedByDepartment2027("물리학전공");
 const snuVocalMapped2027 = snuMappedByDepartment2027("성악과");
 const snuDesignMapped2027 = snuMappedByDepartment2027("디자인과");
 const snuPhysicalMapped2027 = snuMappedByDepartment2027("체육교육과");
