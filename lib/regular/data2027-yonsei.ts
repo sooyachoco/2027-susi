@@ -4,7 +4,7 @@ const YONSEI_SOURCE = "https://admission.yonsei.ac.kr/seoul/upload/guide/2026090
 const YONSEI_ENGLISH = { 1: 100, 2: 95, 3: 87.5, 4: 75, 5: 60, 6: 40, 7: 25, 8: 12.5, 9: 5 } as const;
 const YONSEI_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -1 } as const;
 
-// 2027 서울캠퍼스 정시 일반전형. 모집단위별 '가'군 인원만 수록하며, 신학·예능은 별도 제외한다.
+// 연세대학교 서울캠퍼스 2027 정시 최종 모집요강 p.3, p.6~7, p.17~30 재대조 (2026-12-09). 신학과는 제외하고 예능계열 음악대학은 나군으로 포함한다.
 const YONSEI_ROWS: { id: string; department: string; majorGroup: string; kind: string; recruitmentCount: number; group?: "가" | "나" | "다" }[] = [
   { id: "korean-language", department: "국어국문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 18 },
   { id: "chinese-language", department: "중어중문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 13 },
@@ -123,25 +123,24 @@ export const yonseiAdmissions2027: RegularAdmission[] = YONSEI_ROWS.map((row) =>
     inquiryConversionPending: !music,
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
-    inquiryBonusRequiresSameType: typeI ? "사탐" : typeII ? "과탐" : undefined,
     englishGradeTable: YONSEI_ENGLISH,
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: YONSEI_HISTORY,
     studentRecordWeight: sports || music ? 0 : 50,
     curriculumEvaluationRequired: !sports && !music,
     schoolViolencePenaltyRequired: true,
-    schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 },
+    schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 },
     schoolViolenceUseMostSevereOnly: true,
-    schoolViolencePenaltyNote: "2027 연세대 서울 정시 전 전형(1,000점 만점 기준): 1호 0점, 2~4호 10점, 5~6호 25점, 7~8호 50점, 9호 100점 감점. 복수 조치사항은 가장 높은 호수 1건만 적용.",
+    schoolViolencePenaltyNote: "2027 연세대 서울 정시 전 전형(1,000점 만점 기준): 1호 0점, 2~3호 10점, 4~5호 25점, 6~7호 50점, 8~9호 100점 감점. 복수 조치사항은 가장 높은 호수 1건만 적용.",
     practicalEvaluationRequired: sports || music,
     practicalEvaluationNote: physicalEducation ? "체육교육학과: 수능 850점+기본 운동능력 실기 100점+면접 50점. 실기점수 미입력으로 최종 환산 불가." : sportsIndustry ? "스포츠응용산업학과: 수능 900점+선택 실기능력 100점. 선택 종목 실기점수 미입력으로 최종 환산 불가." : music ? row.id === "church-music" ? "교회음악과: 전공별 실기고사 총점 700점으로 모집인원의 상위 150% 선발 후 수능 300점+실기 700점 합산. 실기점수 미입력으로 최종 환산 보류." : row.id === "composition" ? "작곡과: 1단계 수능 400점+피아노 실기 600점으로 300% 선발, 2단계 수능 300점+1단계 피아노 250점+작곡실기·청음 450점. 단계별 실기점수 미입력으로 최종 환산 보류." : "성악과·피아노과·관현악과: 실기 예심으로 본심 대상자를 선발한 뒤 수능 300점+실기 700점 합산. 실기점수 미입력으로 최종 환산 보류." : undefined,
     additionalEligibilityRequired: interview || contract,
     additionalEligibilityNote: medicine ? "의예과: 1단계 2.5배수 선발 후 면접 50점 반영. 면접 미응시 시 불합격." : international ? "국제계열: 1단계 3배수 선발 후 영어 제시문 기반 면접 50점 반영. 면접 미응시 시 불합격." : physicalEducation ? "체육교육학과: 교원의 자질·적성·인성을 확인하는 면접 50점 필수." : contract ? "계약학과(시스템반도체공학과·디스플레이융합공학과): 산학협력 계약 및 별도 지원자격·장학·취업연계 조건 확인 필요." : undefined,
-    calculationVerified: false,
+    calculationVerified: !music,
     benchmarkComparable: false,
     note: music ? `2027 서울캠퍼스 정시 일반전형 예능계열 나군 ${row.recruitmentCount}명. 수능 유형 IV: 국어 표준점수+영어 등급 환산점수(총 300점). 실기평가 비중 및 단계별 선발 절차가 필수이며 실기 결과 미입력으로 최종 환산·합격판정 보류.` : `2027 서울캠퍼스 정시 일반전형 ${row.kind} 유형 가군 ${row.recruitmentCount}명. ${typeI ? "유형 I: 국어 표준점수×1.5+수학 표준점수+탐구 변환점수 합, 총점×950/800. 사탐 과목별 변환점수 3% 가산." : typeII ? `유형 II: 국어 표준점수+수학 표준점수×1.5+탐구 변환점수 합×1.5, 총점×${medicine ? "1" : "950/900"}. 과탐 과목별 변환점수 3% 가산.` : "유형 III: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.5, 총점×950/600(국제계열은 900/600)."} 영어 등급점수 및 한국사 감점 반영. 탐구 변환점수표는 2026-12-11 수능 성적 통지 후 공지 예정이며 학생부 교과·출결, 학교폭력 및 별도 면접·실기 자료가 미입력되어 최종 판정 보류.`,
     sourceUrl: YONSEI_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-09",
   };
 });
 
