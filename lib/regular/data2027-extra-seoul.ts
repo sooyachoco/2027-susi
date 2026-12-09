@@ -114,8 +114,8 @@ export const duksungAdmissions2027: RegularAdmission[] = [
 const DUKSUNG_PENDING_ROWS = duksungAdmissions2027.filter((row) => row.calculationVerified !== true);
 if (duksungAdmissions2027.length !== 10
   || duksungAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 484
-  || DUKSUNG_PENDING_ROWS.length !== 1
-  || !DUKSUNG_PENDING_ROWS.some((row) => row.id === "duksung-seoul-da-free-major" && row.finalScoreMultiplier === 900 && row.studentRecordWeight === 10)
+  || DUKSUNG_PENDING_ROWS.length !== 0
+  || !duksungAdmissions2027.some((row) => row.id === "duksung-seoul-da-free-major" && row.calculationVerified === true && row.finalScoreMultiplier === 900 && row.studentRecordWeight === 10)
   || !duksungAdmissions2027.some((row) => row.id === "duksung-seoul-na-art" && row.calculationVerified === true && row.practicalEvaluationRequired === true)
   || !duksungAdmissions2027.some((row) => row.id === "duksung-seoul-na-sports" && row.calculationVerified === true && row.practicalEvaluationRequired === true)) {
   throw new Error("덕성여대 2027 정시 모집인원 또는 미완성 전형요소 검증 실패");
