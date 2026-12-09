@@ -38,7 +38,7 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
     inquirySubjects: 1 as const,
     inquiryAggregation: "best" as const,
     calculationMode: "normalized-standard-sum" as const,
-    finalScoreMultiplier: 1000,
+    finalScoreMultiplier: sports ? 400 : 1000,
     gradeAdjustmentsAfterFinalMultiplier: true,
     englishGradeTable: HANSUNG_ENGLISH,
     koreanHistoryRequired: true,
@@ -51,7 +51,7 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
     schoolViolencePenaltyNote: "2027 한성대 정시: 총점 1,000점 기준 1~3호 감점 없음, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격(사정제외). 모집요강에 복수 조치사항 처리 방식이 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: true,
     sourceUrl: HANSUNG_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-09",
   };
   if (row.field === "engineering") return {
     ...common, koreanWeight:25, mathWeight:35, englishWeight:20, inquiryWeight:20,
@@ -121,9 +121,9 @@ if (duksungAdmissions2027.length !== 10
   throw new Error("덕성여대 2027 정시 모집인원 또는 미완성 전형요소 검증 실패");
 }
 
-// 광운대학교 2027 정시 최종 모집요강 및 2027 신입학 주요사항 공식 원문 재대조 (2026-12-07).
+// 광운대학교 2027 정시 최종 모집요강 및 2027 신입학 주요사항 공식 원문 재대조 (2026-12-09).
 // 일반학생전형 31개 모집단위, 700명: 가군 164명, 나군 111명, 다군 425명(자율전공 403명+스포츠융합과학과 22명).
-// 다군 스포츠융합과학과는 수능 40%·학생부 30%·실기 30% 일괄합산. 탐구 변환표준점수 미확정으로 전체 환산식 검증은 보류.
+// 다군 스포츠융합과학과는 수능 40%(400점)·학생부 30%(300점)·실기 30%(300점) 일괄합산. 공식 환산식은 검증 완료, 탐구 변환표 및 학생부·실기 입력 전 최종 계산 보류.
 const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";
 const KWANGWOON_ENGLISH = { 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 } as const;
 const KWANGWOON_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
@@ -392,7 +392,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     practicalEvaluationRequired: sports,
     practicalEvaluationNote: sports ? "실기평가 점수 미입력(전형 총점의 30%)" : undefined,
     studentRecordWeight: sports ? 30 : undefined,
-    calculationVerified: false,
+    calculationVerified: true,
     sourceUrl: KWANGWOON_SOURCE,
     verifiedAt: "2026-12-07",
     note: sports
