@@ -496,7 +496,12 @@ assert.equal(ewhaMappedFormulaRows2027.filter((row) => row.calculationVerified).
 assert.equal(ewhaMappedFormulaRows2027.filter((row) => !row.calculationVerified).length, 2, "이화여대 복수 산식·한국사 분기 미지원 2개 모집단위 판정 보류");
 const ewhaMappedHumanitiesFormula2027 = ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities");
 assert.ok(ewhaMappedHumanitiesFormula2027?.calculationVerified && ewhaMappedHumanitiesFormula2027.inquiryConversionPending);
-const ewhaMappedFormulaPending2027 = calculateRegularAdmission(ewhaMappedHumanitiesFormula2027, sampleScore);
+const ewhaMappedFormulaPending2027 = calculateRegularAdmission(ewhaMappedHumanitiesFormula2027, {
+  korean:128, math:131, englishGrade:2, inquiry1:67.11, inquiry2:65.71,
+  inquiry1Percentile:99, inquiry2Percentile:97, koreanHistoryGrade:3,
+  mathType:"미적분", inquiry1Type:"사탐", inquiry2Type:"사탐",
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
 assert.equal(ewhaMappedFormulaPending2027.formulaVerified, true, "이화여대 공식 산식 확인과 실제 변환표 입력 상태를 분리");
 assert.equal(ewhaMappedFormulaPending2027.calculationVerified, false, "이화여대 당해 연도 최고점·탐구 변환표 미확보 시 최종 환산 보류");
 const ewhaRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
