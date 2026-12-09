@@ -495,6 +495,16 @@ assert.match(ewhaRepositorySource, /\.\.\.ewhaAdmissions2027/);
 
 const hongikViolenceSource = readFileSync(new URL("../lib/regular/data2027-hongik.ts", import.meta.url), "utf8");
 assert.match(hongikViolenceSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.02, 3:0\.03, 4:1 \}/);
+assert.match(hongikViolenceSource, /calculationVerified: true/);
+assert.match(hongikViolenceSource, /HONGIK_ENGLISH = \{ 1:100, 2:95, 3:88, 4:79, 5:68, 6:55, 7:40, 8:23, 9:4 \}/);
+assert.match(hongikViolenceSource, /HONGIK_HISTORY = \{ 1:10, 2:10, 3:10, 4:9\.9, 5:9\.8, 6:9\.7, 7:9\.6, 8:9\.5, 9:9\.4 \}/);
+assert.match(hongikViolenceSource, /koreanWeight: art \? 0 : natural \? 20 : 30/);
+assert.match(hongikViolenceSource, /mathWeight: art \? 0 : natural \? 35 : 30/);
+assert.match(hongikViolenceSource, /inquiryWeight: art \? 0 : natural \? 30 : 25/);
+assert.match(hongikViolenceSource, /topAreaWeights: art \? \{ areas:\["korean","math","inquiry"\], count:2, weight:40 \} : undefined/);
+assert.match(hongikViolenceSource, /mathChoiceBonusRate: natural \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/);
+assert.match(hongikViolenceSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.03, "직탐":0 \}/);
+assert.equal((hongikViolenceSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "홍익대 서울 2027 정시 공식 원문 재대조일");
 assert.equal(hongikViolenceSource.includes("schoolViolencePenaltyBaseScore"), false);
 assert.match(hongikViolenceSource, /schoolViolenceDisqualificationLevels: \[5,6,7,8,9\]/);
 assert.match(hongikViolenceSource, /복수 조치사항은 각 조치사항별 개별 감점 적용/);
