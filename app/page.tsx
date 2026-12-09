@@ -37,7 +37,7 @@ export default function Page() {
           <p>수능 성적을 입력하면 서울·경기·인천 대학의 반영 방식과 모집군을 비교해 나에게 맞는 지원 후보를 살펴볼 수 있어요.</p>
           <div className="heroPills"><span>✦ 가·나·다군 한눈에</span><span>⌁ 대학별 환산식 반영</span><span>♡ 수도권 집중 분석</span></div>
           <div className="heroDataLine"><strong>{universityCount}개 대학</strong><i /> <strong>{admissions.length}개 모집단위</strong><span>2027 정시 데이터</span></div>
-          <div className="notice">현재는 대학별 공식 환산식 검증 전 단계입니다. 검증되지 않은 전형은 합격등급을 산출하지 않고 참고 후보로만 표시합니다.</div>
+          <div className="notice">대학별 공식 환산식 확인 여부와 최종 점수 산출 가능 여부를 구분해 표시합니다. 수능 환산식이 확인된 전형도 실기·면접·지원자격 등 별도 입력이 필요한 경우 최종 점수 산출을 보류합니다.</div>
         </div>
         <div className="panel scoreHero"><div className="scoreCardTop"><span className="scoreCardIcon">✦</span><span className="scoreCardLabel">MY ADMISSION</span></div><div className="muted">나의 정시 분석 준비</div><div className="bigScore">{started ? (portfolio?.recommendations.length ?? 0) : "—"}</div><div className="scoreCardCaption">{started ? "분석된 지원 후보" : "성적을 입력하고 시작해요"}</div><div className="scoreCardFoot"><span>가군</span><span>나군</span><span>다군</span></div></div>
       </section>
