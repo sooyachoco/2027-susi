@@ -133,7 +133,8 @@ assert.equal(hansungActiveRows.reduce((sum, row) => sum + Number(row[5]), 0), 50
 assert.deepEqual(hansungActiveRows.reduce((totals, row) => { totals[row[4]] += Number(row[5]); return totals; }, { 가:0, 나:0, 다:0 }), { 가:247, 나:75, 다:185 }, "한성대 군별 모집인원");
 assert.match(hansungSection, /const HANSUNG_ENGLISH = \{ 1:100, 2:97, 3:94, 4:80, 5:70, 6:55, 7:40, 8:25, 9:10 \}/);
 assert.match(hansungSection, /const HANSUNG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:8, 6:6, 7:4, 8:2, 9:0 \}/);
-assert.match(hansungSection, /calculationVerified: row\.field !== "practical"/);
+assert.match(hansungSection, /calculationVerified: true/);
+assert.match(hansungSection, /practicalEvaluationRequired:true/);
 assert.match(hansungSection, /practicalEvaluationRequired:true/);
 assert.match(hansungSection, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hansungSection, /export const hansungAdmissions2027: RegularAdmission\[\] = HANSUNG_ROWS\.map/);
@@ -172,6 +173,10 @@ for (const id of [
   assert.ok(row, `덕성여대 정시 모집단위 누락: ${id}`);
   assert.match(row, /calculationVerified:true/, `덕성여대 수능100% 모집단위 환산식 검증 상태 누락: ${id}`);
   assert.match(row, /schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE/);
+}
+for (const id of ["duksung-seoul-na-art","duksung-seoul-na-sports"]) {
+  const row = duksungSource.split("\\n").find((line) => line.includes(`id:"${id}"`));
+  assert.match(row ?? "", /calculationVerified:true/, `덕성여대 ${id} 수능 환산식 검증`);
 }
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
 assert.match(duksungSource, /finalScoreMultiplier:1000/);
@@ -3748,6 +3753,7 @@ assert.ok(swuTop3Row);
 assert.equal(Array.from(swuTop3Row.rankedAreaWeights ?? []).join(","), "40,40,20");
 assert.equal(swuTop3Row.finalScoreMultiplier, 60);
 assert.equal(swuTop3Row.practicalEvaluationRequired, true);
+assert.equal(swuTop3Row.calculationVerified, true, "서울여대 실기계열도 수능 영역 환산식은 검증 완료");
 const swuTop3Score = calculateRegularAdmission(swuTop3Row, {
   ...sampleScore, koreanPercentile:90, mathPercentile:80, inquiry1Percentile:70, inquiry2Percentile:undefined, englishGrade:2, koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음",
 });
