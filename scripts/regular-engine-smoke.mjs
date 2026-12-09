@@ -335,7 +335,7 @@ assert.match(sejongViolenceSource, /schoolViolencePenaltyByLevel: sports \|\| cr
 assert.match(sejongViolenceSource, /schoolViolenceDisqualificationLevels: sports \|\| creative \? \[6,7,8,9\] : undefined/);
 assert.match(sejongViolenceSource, /복수 조치사항은 누적 반영/);
 const yonseiSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
-assert.match(yonseiSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:10, 3:10, 4:10, 5:25, 6:25, 7:50, 8:50, 9:100 \}/);
+assert.match(yonseiSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 \}/);
 assert.match(yonseiSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(yonseiSource, /복수 조치사항은 가장 높은 호수 1건만 적용/);
 
