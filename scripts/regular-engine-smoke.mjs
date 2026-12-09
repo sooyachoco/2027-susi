@@ -1660,16 +1660,17 @@ const sogangSchoolViolenceDisqualified = calculateRegularAdmission({
   schoolViolenceDisqualificationLevels:[2,3,4,5,6,7,8,9], schoolViolenceUseMostSevereOnly:true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2] });
 assert.equal(sogangSchoolViolenceDisqualified.disqualified, true, "서강대 학교폭력 2~9호 부적격");
-const uosCappedViolence = calculateRegularAdmission({
+const uosMultipleViolencePending = calculateRegularAdmission({
   ...sogang,
-  id: "uos-capped-violence-smoke",
+  id: "uos-multiple-violence-pending-smoke",
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyByLevel: {1:1,2:1,3:1,4:10,5:10,6:20,7:20,8:30,9:30},
-  schoolViolencePenaltyCap: 30,
+  schoolViolenceMultipleActionHandlingRequired: true,
   schoolViolenceCommitteeReviewRequired: true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,8] });
-assert.ok(Math.abs(uosCappedViolence.totalScore - (sogangResult.totalScore - 30)) < 0.000001, "서울시립대 복수 조치는 중복 감점하되 최대 30점");
-assert.ok(uosCappedViolence.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대는 정량 감점과 별개로 위원회 심의 확인 필요");
+assert.ok(Math.abs(uosMultipleViolencePending.totalScore - sogangResult.totalScore) < 0.000001, "서울시립대 복수 조치는 공식 처리 방식 미확인으로 감점 보류");
+assert.ok(uosMultipleViolencePending.missingRules.some((rule) => rule.includes("복수 학교폭력 조치의 대학별 반영 기준 확인")), "서울시립대 복수 조치 처리 방식 확인 필요");
+assert.ok(uosMultipleViolencePending.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대 위원회 심의 별도 확인 필요");
 
 const sookmyungCappedViolence = calculateRegularAdmission({
   ...sogang, schoolViolencePenaltyRequired:true,
@@ -3339,11 +3340,11 @@ const uosRows = [...uosRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)
 assert.equal(uosRows.length, 45);
 assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
-assert.match(uosData, /서울시립대학교 2027 정시 최종 모집요강 p\.14~18, p\.43 공식 원문 재대조 \(2026-12-07\)/);
-assert.match(uosData, /verifiedAt: "2026-12-07"/);
+assert.match(uosData, /서울시립대학교 2027 정시 최종 모집요강 p\.14~18, p\.43 공식 원문 재대조 \(2026-12-09\)/);
+assert.match(uosData, /verifiedAt: "2026-12-09"/);
 assert.match(uosData, /UOS_SOURCE = "https:\/\/file\.uos\.ac\.kr\/upload\/admission\/2027/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
-assert.match(uosData, /calculationVerified: false/);
+assert.match(uosData, /calculationVerified: true/);
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 219, 나: 566 });
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { humanities1: 217, natural: 356, humanities2: 95, sports: 30, design: 29, sculpture: 36, music: 22 });
 assert.match(uosData, /inquiryBonusRequiresSameType: typeI \? "사탐" : natural \? "과탐"/);
@@ -3901,10 +3902,15 @@ assert.equal(uosDesign.additionalEligibilityRequired, true);
 assert.equal(uosSculpture.finalScoreMultiplier, 300);
 assert.equal(uosSculpture.additionalEligibilityRequired, true);
 assert.equal(uosMusic.finalScoreMultiplier, 300);
+assert.deepEqual([uosSports.inquiryWeight, uosSports.inquirySubjects], [0,0]);
+assert.deepEqual([uosMusic.inquiryWeight, uosMusic.inquirySubjects], [0,0]);
+assert.equal(uosHumanitiesI.calculationMode, "normalized-standard-sum");
+assert.deepEqual(uosHumanitiesI.englishGradeTable, {1:100,2:97.33333333333333,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
+assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, true);
 for (const row of uosMappedAdmissions2027) {
-  assert.equal(row.schoolViolencePenaltyCap, 30, `서울시립대 학교폭력 감점 상한 30점: ${row.id}`);
+  assert.equal(row.schoolViolenceMultipleActionHandlingRequired, true, `서울시립대 복수 학교폭력 조치 수동 확인: ${row.id}`);
   assert.equal(row.schoolViolenceCommitteeReviewRequired, true, `서울시립대 위원회 심의 확인: ${row.id}`);
-  assert.equal(row.calculationVerified, false, `탐구 변환표·추가평가 확인 전 최종 계산 보류: ${row.id}`);
+  assert.equal(row.calculationVerified, true, `서울시립대 공식 환산식 검증: ${row.id}`);
   assert.equal(row.benchmarkComparable, false, `전년도 비교 기준 미확보: ${row.id}`);
 }
 assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8").includes("...uosAdmissions2027"), "서울시립대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
