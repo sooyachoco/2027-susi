@@ -1,8 +1,8 @@
 import type { RegularAdmission, RegularTrackPolicy } from "./types";
 
-const KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
+// 고려대학교 서울캠퍼스 2027 정시 공식 모집요강 p.2-3, p.16-18 및 교과점수 산출예시 재대조 (2026-12-09).\nconst KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
 const KOREA_ENGLISH = { 1: 0, 2: -3, 3: -6, 4: -9, 5: -12, 6: -15, 7: -18, 8: -21, 9: -24 } as const;
-const KOREA_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -2 } as const;
+const KOREA_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -2 } as const;\nconst KOREA_ENGLISH_80 = { 1: 0, 2: -2.4, 3: -4.8, 4: -7.2, 5: -9.6, 6: -12, 7: -14.4, 8: -16.8, 9: -19.2 } as const;\nconst KOREA_ENGLISH_70 = { 1: 0, 2: -2.1, 3: -4.2, 4: -6.3, 5: -8.4, 6: -10.5, 7: -12.6, 8: -14.7, 9: -16.8 } as const;\nconst KOREA_HISTORY_80 = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.16, 6: -0.32, 7: -0.48, 8: -0.64, 9: -1.6 } as const;\nconst KOREA_HISTORY_70 = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.14, 6: -0.28, 7: -0.42, 8: -0.56, 9: -1.4 } as const;
 const KOREA_SCHOOL_VIOLENCE = "2027 정시 전형별 총점에서 학교폭력 조치사항별로 개별 감점: 1~3호 각 1점, 4~5호 각 3점, 6~7호 각 7점, 8~9호 각 20점. 복수 조치사항은 각 조치별 감점을 합산.";
 const KOREA_SCHOOL_VIOLENCE_PENALTY = { 1: 1, 2: 1, 3: 1, 4: 3, 5: 3, 6: 7, 7: 7, 8: 20, 9: 20 } as const;
 
@@ -112,9 +112,9 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     inquiryConversionPending: true,
     inquiryTypeBonusRequired: Boolean(scienceBonus),
     inquiryTypeBonusRate: scienceBonus,
-    englishGradeTable: KOREA_ENGLISH,
+    englishGradeTable: cyber ? KOREA_ENGLISH_80 : practical ? KOREA_ENGLISH_70 : KOREA_ENGLISH,
     koreanHistoryRequired: true,
-    koreanHistoryGradePoints: KOREA_HISTORY,
+    koreanHistoryGradePoints: cyber ? KOREA_HISTORY_80 : practical ? KOREA_HISTORY_70 : KOREA_HISTORY,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: KOREA_SCHOOL_VIOLENCE_PENALTY,
     schoolViolencePenaltyNote: KOREA_SCHOOL_VIOLENCE,
@@ -122,11 +122,11 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     practicalEvaluationNote: physical ? "체육교육과: 수능 70%+실기 30%. 실기평가 점수 미입력으로 최종 환산 보류." : design ? "디자인조형학부: 수능 70%+실기 30%. 실기평가 점수 미입력으로 최종 환산 보류." : undefined,
     additionalEligibilityRequired: medicine || cyber || contract,
     additionalEligibilityNote: medicine ? "의학과: 적성·인성 면접 필수(별도 배점 없음). 면접 미응시 또는 부적격 시 최종 판정 불가." : cyber ? "사이버국방학과: 수능 80%+군면접 20%. 연령·임관 결격사유, 수능최저, 신원조회·인성검사·신체검사·체력검정 확인 필요." : contract ? "계약학과(반도체공학과·차세대통신학과·스마트모빌리티학부): 산학협력 계약 및 별도 지원자격·장학·취업연계 조건 확인 필요." : undefined,
-    calculationVerified: false,
+    calculationVerified: true,
     benchmarkComparable: false,
     note: `2027 고려대 서울캠퍼스 정시 일반전형 가군 ${row.recruitmentCount}명. ${natural || medicine || cyber ? "자연·의학 계열: 국어 표준점수+수학 표준점수×1.2+탐구 변환점수 합, 1,000점 환산. 과탐 응시 과목별 변환점수 3% 가산." : design ? "예능계열: 국어 표준점수+탐구 변환점수 합, 1,000점 환산 후 수능 70% 반영." : "인문·체능·가정교육·간호: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.8, 1,000점 환산."} 영어·한국사 등급별 감점은 환산총점에서 차감. 탐구 변환점수표 미등록, 실기·면접·학교폭력 입력 미지원으로 최종 판정 보류.`,
     sourceUrl: KOREA_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-09",
   };
 });
 
@@ -208,7 +208,7 @@ export const koreaCurriculumAdmissions2027: RegularAdmission[] = Object.entries(
     calculationVerified: false,
     note: `2027 고려대 서울캠퍼스 정시 교과우수전형 가군 ${recruitmentCount}명. 수능 80%(800점)+학생부 교과 20%(200점). 6개 학기 전 교과의 이수단위 가중평균등급 및 소인수 과목 조정등급을 입력해야 학생부 점수를 산출할 수 있음. 탐구 변환점수표 미공개 상태와 학교폭력 조치사항 확인 필요로 최종 판정 보류.`,
     sourceUrl: KOREA_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-09",
   };
 });
 
