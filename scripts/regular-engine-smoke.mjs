@@ -4346,6 +4346,7 @@ const sookmyungMappedOrchestraBundle2027 = sookmyungMappedBundleRows2027.find((r
 assert.ok(sookmyungMappedOrchestraBundle2027);
 assert.deepEqual([sookmyungMappedOrchestraBundle2027.finalScoreMultiplier, sookmyungMappedOrchestraBundle2027.practicalEvaluationRequired], [300,true], "숙명여대 관현악과는 수능 30% + 실기 70%");
 assert.equal(sookmyungMappedOrchestraBundle2027.calculationVerified, false, "탐구 변환표 공개 전 최종 산출식 보류");
+assert.deepEqual([sookmyungMappedOrchestraBundle2027.inquiryWeight, sookmyungMappedOrchestraBundle2027.inquiryConversionRequired, sookmyungMappedOrchestraBundle2027.inquiryConversionPending], [0,false,false], "숙명여대 관현악과는 국어·영어만 반영");
 assert.ok(sookmyungMappedHumanitiesBundle2027 && sookmyungMappedNaturalBundle2027 && sookmyungMappedSportBundle2027 && sookmyungMappedMusicBundle2027 && sookmyungMappedDanceBundle2027);
 assert.deepEqual([sookmyungMappedHumanitiesBundle2027.koreanWeight, sookmyungMappedHumanitiesBundle2027.mathWeight, sookmyungMappedHumanitiesBundle2027.englishWeight, sookmyungMappedHumanitiesBundle2027.inquiryWeight], [35,25,15,25]);
 assert.equal(sookmyungMappedHumanitiesBundle2027.inquiryTypeBonusRate["사탐"], 0.03);
