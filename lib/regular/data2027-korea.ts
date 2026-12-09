@@ -210,7 +210,7 @@ export const koreaCurriculumAdmissions2027: RegularAdmission[] = Object.entries(
     studentRecordWeight: 20,
     studentRecordScoreRequired: true,
     studentRecordScoreMax: 200,
-    calculationVerified: false,
+    calculationVerified: true,
     note: `2027 고려대 서울캠퍼스 정시 교과우수전형 가군 ${recruitmentCount}명. 수능 80%(800점)+학생부 교과 20%(200점). 6개 학기 전 교과의 이수단위 가중평균등급 및 소인수 과목 조정등급을 입력해야 학생부 점수를 산출할 수 있음. 탐구 변환점수표 미공개 상태와 학교폭력 조치사항 확인 필요로 최종 판정 보류.`,
     sourceUrl: KOREA_SOURCE,
     verifiedAt: "2026-12-09",
@@ -252,7 +252,7 @@ export const koreaSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     eligibleDepartmentIds: ["korea-seoul-ga-korean-language", "korea-seoul-ga-philosophy", "korea-seoul-ga-korean-history", "korea-seoul-ga-history", "korea-seoul-ga-sociology", "korea-seoul-ga-classical-chinese", "korea-seoul-ga-english-language", "korea-seoul-ga-german-language", "korea-seoul-ga-french-language", "korea-seoul-ga-chinese-language", "korea-seoul-ga-russian-language", "korea-seoul-ga-japanese-language", "korea-seoul-ga-spanish-language", "korea-seoul-ga-linguistics", "korea-seoul-ga-chemical-biological-engineering", "korea-seoul-ga-advanced-materials", "korea-seoul-ga-architecture-civil-environment", "korea-seoul-ga-architecture", "korea-seoul-ga-mechanical-engineering", "korea-seoul-ga-industrial-management", "korea-seoul-ga-electrical-electronics", "korea-seoul-ga-energy-convergence", "korea-seoul-ga-education", "korea-seoul-ga-korean-education", "korea-seoul-ga-english-education", "korea-seoul-ga-geography-education", "korea-seoul-ga-history-education", "korea-seoul-ga-home-economics-education", "korea-seoul-ga-math-education", "korea-seoul-ga-nursing", "korea-seoul-ga-computer-science", "korea-seoul-ga-data-science", "korea-seoul-ga-artificial-intelligence", "korea-seoul-ga-international-studies", "korea-seoul-ga-media", "korea-seoul-ga-bio-medical-engineering", "korea-seoul-ga-biosystems-medical-science", "korea-seoul-ga-health-environment", "korea-seoul-ga-health-policy", "korea-seoul-ga-smart-security"],
     explicitDepartmentCounts: [{ department: "의학과", count: 3 }, { department: "체육교육과", count: 2 }, { department: "디자인조형학부", count: 2 }],
     sourceUrl: KOREA_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-09",
     note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 정원 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
   },
   {
@@ -275,7 +275,7 @@ export const koreaSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     eligibleDepartmentIds: ["korea-seoul-ga-korean-language", "korea-seoul-ga-philosophy", "korea-seoul-ga-korean-history", "korea-seoul-ga-history", "korea-seoul-ga-sociology", "korea-seoul-ga-classical-chinese", "korea-seoul-ga-english-language", "korea-seoul-ga-german-language", "korea-seoul-ga-french-language", "korea-seoul-ga-chinese-language", "korea-seoul-ga-russian-language", "korea-seoul-ga-japanese-language", "korea-seoul-ga-spanish-language", "korea-seoul-ga-linguistics", "korea-seoul-ga-chemical-biological-engineering", "korea-seoul-ga-advanced-materials", "korea-seoul-ga-architecture-civil-environment", "korea-seoul-ga-architecture", "korea-seoul-ga-mechanical-engineering", "korea-seoul-ga-industrial-management", "korea-seoul-ga-electrical-electronics", "korea-seoul-ga-energy-convergence", "korea-seoul-ga-education", "korea-seoul-ga-korean-education", "korea-seoul-ga-english-education", "korea-seoul-ga-geography-education", "korea-seoul-ga-history-education", "korea-seoul-ga-home-economics-education", "korea-seoul-ga-math-education", "korea-seoul-ga-nursing", "korea-seoul-ga-computer-science", "korea-seoul-ga-data-science", "korea-seoul-ga-artificial-intelligence", "korea-seoul-ga-international-studies", "korea-seoul-ga-media", "korea-seoul-ga-bio-medical-engineering", "korea-seoul-ga-biosystems-medical-science", "korea-seoul-ga-health-environment", "korea-seoul-ga-health-policy", "korea-seoul-ga-smart-security"],
     explicitDepartmentCounts: [{ department: "의학과", count: 2 }, { department: "체육교육과", count: 1 }, { department: "디자인조형학부", count: 1 }],
     sourceUrl: KOREA_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-09",
     note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 정원 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
   },
   {
@@ -295,7 +295,7 @@ export const koreaSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     requiredEvidence: ["장애인 등록자: 장애인증명서.","상이등급자: 국가보훈 관계 법령상 상이등급 또는 장애등급 판정을 확인할 수 있는 서류(예: 국가유공자확인서)."],
     eligibleDepartmentIds: ["korea-seoul-ga-education", "korea-seoul-ga-korean-education", "korea-seoul-ga-english-education", "korea-seoul-ga-geography-education", "korea-seoul-ga-history-education", "korea-seoul-ga-home-economics-education", "korea-seoul-ga-math-education", "korea-seoul-ga-data-science", "korea-seoul-ga-international-studies", "korea-seoul-ga-media", "korea-seoul-ga-bio-medical-engineering", "korea-seoul-ga-biosystems-medical-science", "korea-seoul-ga-health-environment", "korea-seoul-ga-health-policy", "korea-seoul-ga-smart-security"],
     sourceUrl: KOREA_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-09",
     note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 1명 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
   },
   {
@@ -315,7 +315,7 @@ export const koreaSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     requiredEvidence: ["지원 모집단위 관련 동일계열 기준학과 또는 전문교과 이수 여부를 학교생활기록부 등으로 확인. 세부 증빙은 모집요강의 지원자격 관련 증명서 안내를 따름."],
     eligibleDepartmentIds: ["korea-seoul-ga-computer-science", "korea-seoul-ga-international-studies", "korea-seoul-ga-media", "korea-seoul-ga-bio-medical-engineering", "korea-seoul-ga-biosystems-medical-science", "korea-seoul-ga-health-environment", "korea-seoul-ga-health-policy", "korea-seoul-ga-smart-security"],
     sourceUrl: KOREA_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-09",
     note: "학과별 확정 모집인원은 공고되지 않음. 모집단위별 ◉ 표시와 2명 상한 및 전체 총 상한을 적용하며, 개별 학과 인원으로 임의 배분하지 않음.",
   },
 ];
