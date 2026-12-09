@@ -1,9 +1,9 @@
 import type { RegularAdmission } from "./types";
 
 // 2027 이화여자대학교 서울캠퍼스 정시 수능(수능전형) 22개 모집단위.
-// 모집단위·모집군·모집인원은 공식 모집요강 p.8~9, 반영식·등급표는 p.13~15를 대조.
-// 2026-12-11 수능 성적 발표 후 탐구 변환표와 당해 연도 최고점이 공지되므로 현재는 최종환산 보류.
-const EWHA_SOURCE = "https://admission.ewha.ac.kr/admission/html/regular/guide.asp";
+// 모집단위·모집군·모집인원은 공식 정시모집요강 p.8~9, 반영식·등급표 p.13~15, 학교폭력 기준 p.35 재대조.
+// 2026-12-09 공식 PDF 재검증: 일반 인문·자연 산식은 확인 완료. 당해 연도 영역별 최고점·탐구 변환표 발표 전까지 실제 환산은 보류.
+const EWHA_SOURCE = "https://admission.ewha.ac.kr/upload/BBS0012/20260901163445DCYX54.PDF";
 const EWHA_ENGLISH = { 1:100, 2:98, 3:94, 4:88, 5:84, 6:80, 7:76, 8:72, 9:68 } as const;
 const EWHA_HISTORY_HUMANITIES = { 1:10, 2:10, 3:10, 4:9.8, 5:9.6, 6:9.4, 7:9.2, 8:9, 9:8.5 } as const;
 const EWHA_HISTORY_NATURAL = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:8.5 } as const;
@@ -225,9 +225,9 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     schoolViolenceDisqualificationLevels: [8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027 이화여대 정시 전체 전형 총점 대비 감점: 1호 10%, 2~3호 각 20%, 4~5호 각 40%, 6~7호 각 60%, 8~9호 부적격. 복수 조치사항의 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: !dual,
     sourceUrl: EWHA_SOURCE,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-09",
     note: nursingDual
       ? "간호학부 29명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영. 자연계열 과탐 과목당 변환표준점수 6% 가산의 조건부 분기와 2개 산식의 개별 한국사 점수 적용은 엔진 미지원. 해당 규칙을 임의로 한쪽에 맞추지 않고 한국사표 입력을 보류함. 탐구 변환표·당해 연도 최고점 미확보 및 학교폭력 조치사항 입력 및 복수 조치 적용기준 확인 전 최종 판정 보류."
       : dual
