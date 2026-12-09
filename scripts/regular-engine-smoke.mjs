@@ -3161,13 +3161,44 @@ assert.match(koreaData, /practicalEvaluationRequired: practical/);
 assert.match(koreaData, /additionalEligibilityRequired: medicine \|\| cyber \|\| contract/);
 assert.match(koreaData, /학교폭력 조치사항별로 개별 감점: 1~3호 각 1점, 4~5호 각 3점, 6~7호 각 7점, 8~9호 각 20점/);
 assert.match(koreaData, /schoolViolencePenaltyByLevel: KOREA_SCHOOL_VIOLENCE_PENALTY/);
-assert.match(koreaData, /calculationVerified: false/);
+assert.match(koreaData, /calculationVerified: true/);
+assert.match(koreaData, /KOREA_ENGLISH_80 = \{ 1: 0, 2: -2\.4/);
+assert.match(koreaData, /KOREA_ENGLISH_70 = \{ 1: 0, 2: -2\.1/);
+assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.16/);
+assert.match(koreaData, /KOREA_HISTORY_70 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.14/);
+assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practical \? KOREA_ENGLISH_70 : KOREA_ENGLISH/);
+assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
+assert.match(koreaData, /verifiedAt: "2026-12-09"/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
-assert.match(koreaData, /verifiedAt: "2026-12-07"/);
+assert.match(koreaData, /verifiedAt: "2026-12-09"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
 const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
 const koreaSmartMobilityRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-smart-mobility");
 assert.ok(koreaDesignRow && koreaSmartMobilityRow);
+const koreaCyberRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-cyber-defense");
+const koreaPhysicalRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-physical-education");
+const koreaHumanitiesRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-business");
+assert.ok(koreaCyberRow && koreaPhysicalRow && koreaHumanitiesRow);
+assert.deepEqual([koreaHumanitiesRow.englishGradeTable[2], koreaHumanitiesRow.koreanHistoryGradePoints[5]], [-3,-0.2]);
+assert.deepEqual([koreaCyberRow.englishGradeTable[2], koreaCyberRow.koreanHistoryGradePoints[5]], [-2.4,-0.16]);
+assert.deepEqual([koreaPhysicalRow.englishGradeTable[2], koreaPhysicalRow.koreanHistoryGradePoints[5]], [-2.1,-0.14]);
+assert.deepEqual([koreaDesignRow.englishGradeTable[2], koreaDesignRow.koreanHistoryGradePoints[5]], [-2.1,-0.14]);
+assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.calculationVerified === true));
+assert.ok(koreaDataModule.koreaCurriculumAdmissions2027.every((row) => row.calculationVerified === true));
+const koreaGeneralPending = calculateRegularAdmission(koreaHumanitiesRow, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(koreaGeneralPending.formulaVerified, true);
+assert.equal(koreaGeneralPending.calculationVerified, false, "고려대 탐구 변환표 미공개 상태에서는 최종 점수 계산 보류");
+assert.ok(koreaGeneralPending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+const koreaCurriculumRow = koreaDataModule.koreaCurriculumAdmissions2027.find((row) => row.id === "korea-seoul-ga-curriculum-business");
+assert.ok(koreaCurriculumRow);
+const koreaCurriculumPending = calculateRegularAdmission(koreaCurriculumRow, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(koreaCurriculumPending.formulaVerified, true);
+assert.equal(koreaCurriculumPending.calculationVerified, false, "고려대 교과우수전형은 학생부·탐구 입력 전 최종 계산 보류");
+assert.ok(koreaCurriculumPending.missingRules.some((rule) => rule.includes("고려대 교과우수전형 교과평균등급 입력 필요")));
 assert.equal(koreaSmartMobilityRow.additionalEligibilityRequired, true);
 assert.match(koreaSmartMobilityRow.additionalEligibilityNote, /스마트모빌리티학부/);
 const koreaDesignResult = calculateRegularAdmission({
