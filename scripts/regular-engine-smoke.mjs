@@ -536,6 +536,8 @@ assert.match(konkukSource, /topAreaWeights: arts/);
 assert.match(konkukSource, /schoolViolencePenaltyRateByLevel: \{ 1:0, 2:0\.02, 3:0\.03, 4:0\.20, 5:0\.30, 6:0\.50, 7:0\.50, 8:0\.50, 9:0\.50 \}/);
 assert.match(konkukSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(konkukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(konkukSource, /calculationVerified: true/);
+assert.match(konkukSource, /verifiedAt: "2026-12-09"/);
 assert.equal(konkukSource.includes("대표"), false);
 assert.match(konkukSource, /const KONKUK_SOURCE = "https:\/\/www\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1204956\/artclView\.do"/);
 const donggukRowsMatch = donggukSource.match(/const DONGGUK_ROWS = (\[[\s\S]*?\]) as const;/);
@@ -4337,7 +4339,14 @@ assert.equal(konkukMappedNaturalBundle2027.inquiryConversionPending, true);
 assert.equal(konkukMappedFreeBundle2027.languageMathMode, "고득점 우선");
 assert.ok(konkukMappedFreeBundle2027.alternateWeighting);
 assert.deepEqual([konkukMappedPracticalBundle2027.koreanWeight, konkukMappedPracticalBundle2027.englishWeight, konkukMappedPracticalBundle2027.finalScoreMultiplier, konkukMappedPracticalBundle2027.practicalEvaluationRequired], [45,25,600,true]);
-assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified === false), true);
+assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified === true), true);
+assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === true), true);
+const konkukNaturalPending2027 = calculateRegularAdmission(konkukMappedNaturalBundle2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(konkukNaturalPending2027.formulaVerified, true);
+assert.equal(konkukNaturalPending2027.calculationVerified, false, "건국대 탐구 변환표 공개 전 최종 환산 보류");
+assert.ok(konkukNaturalPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 
 const kookminMappedBundleRows2027 = kookminRowsForFormula;
 assert.equal(kookminMappedBundleRows2027.length, 62, "국민대 실제 매핑 모집단위 62개");
