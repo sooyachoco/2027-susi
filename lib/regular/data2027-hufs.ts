@@ -139,7 +139,7 @@ export const hufsAdmissions2027: RegularAdmission[] = HUFS_ROWS.map((row) => {
     calculationVerified: row.campus === "seoul",
     benchmarkComparable: false,
     sourceUrl: HUFS_SOURCE,
-    verifiedAt: row.campus === "seoul" ? "2026-12-07" : "2026-11-25",
+    verifiedAt: row.campus === "seoul" ? "2026-12-09" : "2026-11-25",
     note: "2027 정시 일반전형 수능 100%(총점 1,000). 국어·수학 표준점수, 탐구 2과목 백분위 활용 자체 변환표준점수 합산. 한국사 4~9등급 총점 감점 적용. 탐구 변환표와 2027 표준점수 최고점 미공개, 학교폭력 복수 조치 처리 기준 미명시로 최종 판정 보류. 모집인원은 수시 이월 전 기준.",
   };
 });
