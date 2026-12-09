@@ -4347,7 +4347,7 @@ const assertSeoulExtraTotals2027 = (universityId, count, total, groups) => {
 
 const kwangwoonMappedRows2027 = assertSeoulExtraTotals2027("kwangwoon-seoul",31,700,[164,111,425]);
 assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true));
-const kwangwoonMappedHumanities2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-ga-electronic");
+const kwangwoonMappedHumanities2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-na-korean");
 const kwangwoonMappedNatural2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-autonomous-natural");
 const kwangwoonMappedSports2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-sports");
 assert.ok(kwangwoonMappedHumanities2027 && kwangwoonMappedNatural2027 && kwangwoonMappedSports2027);
