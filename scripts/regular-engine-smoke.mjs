@@ -1915,7 +1915,7 @@ assert.ok(Math.abs((kwangwoonHistoryGrade5.totalScore-kwangwoonHistoryBase.total
 const hansungFormulaStart = seoulExtraSource.indexOf("export const hansungAdmissions2027");
 const hansungFormulaEnd = seoulExtraSource.indexOf("// 서울여자대학교", hansungFormulaStart);
 const hansungFormulaBlock = seoulExtraSource.slice(hansungFormulaStart, hansungFormulaEnd);
-assert.match(hansungFormulaBlock, /calculationVerified: row\.field !== "practical"/);
+assert.match(hansungFormulaBlock, /calculationVerified: true/);
 assert.match(hansungFormulaBlock, /schoolViolenceMultipleActionHandlingRequired: true/);
 const hansungRowsBlock=seoulExtraSource.slice(seoulExtraSource.indexOf("const HANSUNG_ROWS"),seoulExtraSource.indexOf("] as const",seoulExtraSource.indexOf("const HANSUNG_ROWS")));
 const hansungCounts=[...hansungRowsBlock.matchAll(/recruitmentCount":(\d+)/g)].map(m=>Number(m[1]));
