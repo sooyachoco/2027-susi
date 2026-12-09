@@ -761,12 +761,12 @@ assert.equal(kwangwoonRows.reduce((sum,row)=>sum+row.recruitmentCount,0),700,"�
 assert.equal(kwangwoonRows.find(row=>row.key==="da-sports").recruitmentCount,22,"광운대 스포츠융합과학과 다군 22명");
 assert.equal(kwangwoonRows.find(row=>row.key==="da-autonomous-natural").recruitmentCount+kwangwoonRows.find(row=>row.key==="da-autonomous-humanities").recruitmentCount,403,"광운대 자율전공학부 다군 403명");
 const kwangwoonAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 광운대학교 2027 정시 최종"), seoulExtraSource.indexOf("// 2027학년도 상명대학교"));
-assert.match(kwangwoonAuditSection, /2026-12-07/);
+assert.match(kwangwoonAuditSection, /2026-12-09/);
 assert.match(kwangwoonAuditSection, /31개 모집단위, 700명/);
 assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.php\?m_type=JEONGSI&m_year=2027/);
-assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-07"/);
+assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-09"/);
 assert.match(kwangwoonAuditSection, /inquiryConversionPending: true/);
-assert.match(kwangwoonAuditSection, /calculationVerified: false/);
+assert.match(kwangwoonAuditSection, /calculationVerified: true/);
 assert.match(seoulExtraSource, /KWANGWOON_ENGLISH = \{ 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 \}/);
 assert.match(seoulExtraSource, /englishMaximumScore: 200/);
 assert.match(seoulExtraSource, /schoolViolencePenaltyRequired: true/);
@@ -4449,7 +4449,7 @@ const assertSeoulExtraTotals2027 = (universityId, count, total, groups) => {
 };
 
 const kwangwoonMappedRows2027 = assertSeoulExtraTotals2027("kwangwoon-seoul",31,700,[164,111,425]);
-assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true));
+assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === true));
 const kwangwoonMappedHumanities2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-na-korean");
 const kwangwoonMappedNatural2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-autonomous-natural");
 const kwangwoonMappedSports2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-sports");
@@ -4458,7 +4458,14 @@ assert.deepEqual([kwangwoonMappedHumanities2027.koreanWeight, kwangwoonMappedHum
 assert.equal(kwangwoonMappedHumanities2027.englishMaximumScore, 200);
 assert.equal(kwangwoonMappedNatural2027.mathChoiceBonusRate["미적분"], 0.03);
 assert.equal(kwangwoonMappedNatural2027.inquiryTypeBonusRate["과탐"], 0.03);
-assert.deepEqual([kwangwoonMappedSports2027.koreanWeight, kwangwoonMappedSports2027.mathWeight, kwangwoonMappedSports2027.englishWeight, kwangwoonMappedSports2027.inquiryWeight, kwangwoonMappedSports2027.studentRecordWeight, kwangwoonMappedSports2027.practicalEvaluationRequired], [40,0,30,30,30,true]);
+assert.deepEqual([kwangwoonMappedSports2027.koreanWeight, kwangwoonMappedSports2027.mathWeight, kwangwoonMappedSports2027.englishWeight, kwangwoonMappedSports2027.inquiryWeight, kwangwoonMappedSports2027.studentRecordWeight, kwangwoonMappedSports2027.practicalEvaluationRequired, kwangwoonMappedSports2027.finalScoreMultiplier], [40,0,30,30,30,true,400]);
+const kwangwoonSportsPending2027 = calculateRegularAdmission(kwangwoonMappedSports2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(kwangwoonSportsPending2027.calculationVerified, false, "광운대 스포츠융합과학과는 수능 400점 환산식 검증과 학생부·실기 입력 대기를 분리");
+assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("실기평가 점수 미입력")));
+assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("학생부 반영 점수 미입력")));
 
 const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",28,489,[0,489,0]);
 assert.ok(sangmyungMappedRows2027.every((row) => row.calculationVerified === true));
