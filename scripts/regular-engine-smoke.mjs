@@ -3905,6 +3905,17 @@ assert.equal(uosMusic.finalScoreMultiplier, 300);
 assert.deepEqual([uosSports.inquiryWeight, uosSports.inquirySubjects], [0,0]);
 assert.deepEqual([uosMusic.inquiryWeight, uosMusic.inquirySubjects], [0,0]);
 assert.equal(uosHumanitiesI.calculationMode, "normalized-standard-sum");
+assert.deepEqual(uosHumanitiesII.englishGradeTable, {1:100,2:97,3:92,4:80,5:65,6:50,7:30,8:10,9:0});
+assert.deepEqual(uosNatural.englishGradeTable, {1:100,2:97,3:90,4:80,5:65,6:50,7:30,8:10,9:0});
+assert.deepEqual(uosSports.englishGradeTable, {1:100,2:96.8,3:89.6,4:80,5:63.2,6:49.6,7:29.6,8:9.6,9:0});
+assert.deepEqual(uosDesign.englishGradeTable, {1:100,2:97.5,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
+assert.deepEqual(uosSculpture.englishGradeTable, uosDesign.englishGradeTable);
+const uosFinalScorePending = calculateRegularAdmission(uosHumanitiesI, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(uosFinalScorePending.calculationVerified, false, "서울시립대 공식식 검증과 입력자료 미확보에 따른 최종 산출 보류는 분리");
+assert.ok(uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
+assert.ok(uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.deepEqual(uosHumanitiesI.englishGradeTable, {1:100,2:97.33333333333333,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
 assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, true);
 for (const row of uosMappedAdmissions2027) {
