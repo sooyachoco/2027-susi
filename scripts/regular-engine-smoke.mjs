@@ -3431,7 +3431,7 @@ assert.match(skkuData, /practicalEvaluationRequired: hasPractical/);
 assert.match(skkuData, /학교폭력 조치사항: 1호 100점 감점, 2~9호는 전형 총점 0점 처리/);
 assert.match(skkuData, /calculationVerified: true/);
 assert.match(skkuData, /verifiedAt: "2026-12-09"/);
-assert.match(skkuData, /SKKU_SOURCE = "https:\\/\\/grad\\.skku\\.edu\\/upload\\/guide\\/202611300952065AMGA7\\.pdf"/);
+assert.ok(skkuData.includes('const SKKU_SOURCE = "https://grad.skku.edu/upload/guide/202611300952065AMGA7.pdf";'));
 assert.match(skkuData, /mathInquiryMode: groupA40 \? "고득점 우선" : undefined/);
 assert.match(skkuData, /koreanWeight: 15, mathWeight: 40, englishWeight: 15, inquiryWeight: 30/);
 assert.match(skkuData, /department: "글로벌융합학부"/);
