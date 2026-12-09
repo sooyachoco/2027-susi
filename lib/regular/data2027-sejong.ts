@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-// 세종대학교 2027 정시모집요강 p.4, p.11, p.46-49 공식 원문 재대조 (2026-12-07).
+// 세종대학교 2027 정시모집요강 최종본(2026.10.02.) p.4, p.11, p.46-49 공식 원문 재대조 (2026-12-09).
 // 수능(일반학생) 38개 모집단위: 가군 294명, 나군 362명, 다군 214명, 합계 870명.
 // 창의소프트학부는 예체능계열로 국어·영어 각 50%(수능총점 500점), 한국사 가산점 및 수학·탐구 가산점 제외.
 // 탐구 변환표준점수표는 수능 성적 발표 후 공개되므로 해당 계열의 계산 확정은 보류.
@@ -335,9 +335,9 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
     practicalEvaluationNote: sports ? "체육학과는 수능 50%(500점)+실기 30%+학생부 교과 20% 반영. 실기 및 학생부 점수 미입력으로 최종 환산 보류." : undefined,
     studentRecordWeight: sports ? 20 : undefined,
     curriculumEvaluationRequired: sports,
-    calculationVerified: false,
+    calculationVerified: true,
     sourceUrl: SEJONG_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-09",
     note: sports
       ? "2027 세종대 정시 수능(일반학생) 나군 체육학과 23명. 국어·영어 각 50%의 수능 반영총점 500점 외 실기 30%·학생부 교과 20% 반영. 실기·학생부·학교폭력 조치사항 미입력으로 최종 판정 보류."
       : creative
