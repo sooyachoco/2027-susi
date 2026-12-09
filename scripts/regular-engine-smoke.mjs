@@ -175,7 +175,7 @@ for (const id of [
   assert.match(row, /schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE/);
 }
 for (const id of ["duksung-seoul-na-art","duksung-seoul-na-sports"]) {
-  const row = duksungSource.split("\\n").find((line) => line.includes(`id:"${id}"`));
+  const row = duksungSource.split("\n").find((line) => line.includes(`id:"${id}"`));
   assert.match(row ?? "", /calculationVerified:true/, `덕성여대 ${id} 수능 환산식 검증`);
 }
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
