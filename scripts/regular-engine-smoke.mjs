@@ -3614,7 +3614,7 @@ assert.match(hongikSource, /mathChoiceBonusRate: natural \? \{ "미적분":0\.03
 assert.match(hongikSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.03, "직탐":0 \}/);
 assert.match(hongikSource, /미적분·기하 수학 표준점수 3%, 과학탐구 과목별 표준점수 3% 가산/);
 assert.match(hongikSource, /schoolViolencePenaltyRequired: true/);
-assert.match(hongikSource, /calculationVerified: false/);
+assert.match(hongikSource, /calculationVerified: true/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.hongikSeoulAdmissions2027/);
 
 const repositoryRegistrationSource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
