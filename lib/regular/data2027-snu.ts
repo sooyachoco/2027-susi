@@ -4,9 +4,9 @@ const SNU_SOURCE = "https://admission.snu.ac.kr/webdata/admission/files/2027jung
 const SNU_ENGLISH = { 1: 0, 2: -0.5, 3: -2, 4: -4, 5: -6, 6: -8, 7: -10, 8: -12, 9: -14 } as const;
 const SNU_HISTORY = { 1: 0, 2: 0, 3: 0, 4: -0.4, 5: -0.8, 6: -1.2, 7: -1.6, 8: -2, 9: -2.4 } as const;
 
-// 서울대학교 2027 정시 최종 모집요강 p.12~13, p.20~22, p.26~31, p.75~76 공식 원문 재대조 (2026-12-07).
+// 서울대학교 2027 정시 최종 모집요강 p.12~13, p.20~22, p.26~31, p.75~76 공식 원문 재대조 (2026-12-09).
 // 일반전형 68개 모집단위 1,221명. 과학탐구 조정점수는 수능 응시영역기준 유형 Ⅱ-1·Ⅱ-2 모집단위에만 적용: I+II 3점, II+II 5점.
-// 모집단위별 최고·최저점 환산, 교과평가, 면접·실기 결과가 필요하므로 최종 계산·판정은 보류한다.
+// 일반 학과의 수능 산식·영어/한국사 감점·과탐 조정점수는 검증 완료. 모집단위별 최고·최저점 환산, 교과평가, 면접 결과가 필요하므로 최종 계산·판정은 보류하며, 단계별 실기 산식이 엔진에 미구현된 예체능·체육은 별도 미검증으로 둔다.
 type SnuRow = {
   id: string;
   department: string;
@@ -135,10 +135,10 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
     : undefined,
   additionalEligibilityRequired: row.additionalEligibilityRequired,
   additionalEligibilityNote: row.additionalEligibilityNote,
-  calculationVerified: false,
+  calculationVerified: !row.practicalEvaluationRequired,
   benchmarkComparable: false,
   note: row.id === "vocal-music"
-    ? "2027 정시 일반전형 나군 성악과 25명. 수능은 국어·탐구 표준점수 반영, 수학·영어·한국사 등급 감점. 1단계 수능 51%+실기 49%, 3배수 선발 후 2단계 1단계 성적 40%+실기 40%+면접 20%. 단계별 점수 및 등급 감점표의 엔진 적용 검증 전 판정 보류."
+    ? "2027 정시 일반전형 나군 성악과 25명. 수능은 국어·탐구 표준점수 반영, 수학·영어·한국사 등급 감점. 1단계 수능 51%+실기 49%, 3배수 선발 후 2단계 1단계 성적 40%+실기 40%+면접 20%. 단계별 점수 및 등급 감점표 적용 및 단계별 평가점수 입력 전 최종 판정 보류."
     : row.id === "composition-music"
       ? "2027 정시 일반전형 나군 작곡과 10명. 수능은 국어·탐구 표준점수 반영, 수학·영어·한국사 등급 감점. 1단계 수능 55%+실기 45%, 2배수 선발 후 2단계 1단계 성적 40%+실기 40%+면접 20%. 단계별 점수 및 등급 감점표의 엔진 적용 검증 전 판정 보류."
       : row.id === "musicology"
@@ -151,7 +151,7 @@ export const snuAdmissions2027: RegularAdmission[] = SNU_ROWS.map((row) => ({
               ? `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 실기·면접 등 모집단위별 별도 평가가 포함되어 수능 참고점수만으로 최종 환산 불가. 실기·면접 세부 배점과 평가결과 미입력으로 최종 판정 보류.`
           : `2027 정시 일반전형 나군 ${row.recruitmentCount}명. 1단계 수능 100%(2배수), 2단계 1단계 성적 80점+교과평가 20점. 국어 표준점수 + 수학 표준점수×1.2 + 탐구 2과목 표준점수 합×0.8, 영어·한국사 감점. 과탐 조합별 조정점수(I+I 0점, I+II 3점, II+II 5점). 모집단위별 1단계 최고·최저점 기반 환산 및 학생부 교과평가가 남아 있어 최종 환산·합격판정 보류.`,
   sourceUrl: SNU_SOURCE,
-  verifiedAt: "2026-12-07",
+  verifiedAt: "2026-12-09",
 }));
 
 if (snuAdmissions2027.length !== 68 || snuAdmissions2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0) !== 1221) {
