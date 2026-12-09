@@ -3254,7 +3254,10 @@ assert.match(hanyangData, /schoolViolencePenaltyByLevel: \{ 1:30, 2:100, 3:100, 
 assert.match(hanyangData, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hanyangData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류/);
-assert.match(hanyangData, /calculationVerified: false/);
+assert.match(hanyangData, /calculationVerified: true/);
+assert.match(hanyangData, /calculationMode: "normalized-standard-sum"/);
+assert.match(hanyangData, /verifiedAt: "2026-12-09"/);
+assert.ok(!hanyangData.includes("subjectMaximumScores:"), "한양대 2027 표준점수 최고점 미공개 상태에서 임의 상한을 넣지 않음");
 const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
 assert.equal(hanyangMappedAdmissions2027.length, 60);
@@ -3306,18 +3309,18 @@ assert.deepEqual(
 );
 assert.deepEqual(
   [hanyangSportsScience2027.finalScoreMultiplier, hanyangSportsScience2027.practicalEvaluationRequired, hanyangSportsScience2027.inquirySubjects],
-  [0.7, true, 1],
+  [700, true, 1],
   "한양대 스포츠사이언스 수능 70%·실기 30%"
 );
 assert.deepEqual(
   [hanyangVocal2027.koreanWeight, hanyangVocal2027.englishWeight, hanyangVocal2027.finalScoreMultiplier, hanyangVocal2027.practicalEvaluationRequired],
-  [80, 20, 0.2, true],
+  [80, 20, 200, true],
   "한양대 성악 실기 80%·수능 20%"
 );
-assert.equal(hanyangComposition2027.finalScoreMultiplier, 0.3, "한양대 작곡 실기 70%·수능 30%");
-assert.equal(hanyangPiano2027.finalScoreMultiplier, 0.3, "한양대 피아노 실기 70%·수능 30%");
-assert.equal(hanyangOrchestra2027.finalScoreMultiplier, 0.2, "한양대 관현악 실기 80%·수능 20%");
-assert.equal(hanyangDrama2027.finalScoreMultiplier, 0.55, "한양대 연극영화 실기 45%·수능 55%");
+assert.equal(hanyangComposition2027.finalScoreMultiplier, 300, "한양대 작곡 실기 70%·수능 30%");
+assert.equal(hanyangPiano2027.finalScoreMultiplier, 300, "한양대 피아노 실기 70%·수능 30%");
+assert.equal(hanyangOrchestra2027.finalScoreMultiplier, 200, "한양대 관현악 실기 80%·수능 20%");
+assert.equal(hanyangDrama2027.finalScoreMultiplier, 550, "한양대 연극영화 실기 45%·수능 55%");
 assert.deepEqual(
   [hanyangIntercollege2027.koreanWeight, hanyangIntercollege2027.mathWeight, hanyangIntercollege2027.englishWeight, hanyangIntercollege2027.inquiryWeight],
   [35, 35, 10, 20],
@@ -3325,8 +3328,8 @@ assert.deepEqual(
 );
 assert.ok(hanyangMappedAdmissions2027.every((row) => row.schoolViolenceMultipleActionHandlingRequired === true),
   "한양대 학교폭력 복수 조치사항 미명시 시 판정 보류");
-assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false),
-  "한양대 탐구 변환표·학생부·실기 자료 미확정 상태 유지");
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === true && row.calculationMode === "normalized-standard-sum" && row.benchmarkComparable === false),
+  "한양대 공식 수능 환산식은 검증하되 당해 연도 최고점·탐구 변환표·학생부·실기 입력 전 최종 계산은 보류");
 
 
 // 2027 서울시립대 정시 일반전형: 모집단위별 가·나군 인원 및 예체능 별도요소 검증
