@@ -2218,6 +2218,12 @@ assert.equal(kookminSportsIndustryRow.studentRecordEvaluationRequired, true, "�
 assert.equal(kookminVisualDesignRow.interviewEvaluationRequired, true, "국민대 시각디자인은 2단계 면접 반영");
 assert.equal(kookminIndustrialDesignRow.interviewEvaluationRequired, undefined, "국민대 공업디자인은 일괄합산으로 면접 미반영");
 assert.equal(kookminSpatialDesignRow.interviewEvaluationRequired, undefined, "국민대 공간디자인은 일괄합산으로 면접 미반영");
+const kookminPracticalOnlyRows = kookminRowsForFormula.filter((row) => row.practicalEvaluationRequired === true && row.studentRecordEvaluationRequired !== true);
+assert.equal(kookminPracticalOnlyRows.length, 9, "국민대 실기전형 중 학생부 별도 반영이 없는 9개 모집단위");
+assert.ok(kookminPracticalOnlyRows.every((row) => row.calculationVerified === true), "국민대 실기전형도 수능 환산식은 검증 완료");
+assert.equal(kookminVisualDesignRow.calculationVerified, true);
+assert.equal(kookminIndustrialDesignRow.calculationVerified, true);
+assert.equal(kookminSpatialDesignRow.calculationVerified, true);
 const kookminStudentRecordHold = calculateRegularAdmission({
   ...kookminVocalRow, calculationVerified:true,
 }, { ...sampleScore, englishGrade:2, koreanHistoryGrade:5 });
@@ -2370,7 +2376,7 @@ assert.ok(kookminDataSource.includes('mathChoiceBonusRate:{ "미적분":0.05, "�
 assert.ok(kookminDataSource.includes('inquiryTypeBonusRate:{ "사탐":0, "과탐":0.05, "직탐":0 }'));
 assert.ok(kookminDataSource.includes('schoolViolencePenaltyByLevel:{ 1:2, 2:2, 3:2, 4:10, 5:10, 6:30, 7:30 }'));
 assert.ok(kookminDataSource.includes("practicalEvaluationRequired:true"));
-assert.match(kookminDataSource, /calculationVerified:!practical && !studentRecord/);
+assert.match(kookminDataSource, /calculationVerified:!studentRecord/);
 assert.equal(kookminHumanitiesRow.calculationVerified, true, "국민대 인문계 수능 환산식 검증 완료");
 assert.equal(kookminNaturalRow.calculationVerified, true, "국민대 자연계 수능 환산식 검증 완료");
 assert.equal(kookminFutureCRow.calculationVerified, true, "국민대 미래융합전공(C) 수능 환산식 검증 완료");
