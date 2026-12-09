@@ -3138,7 +3138,7 @@ for (const [label, row] of [["인문계열", snuHumanitiesMapped2027], ["물리�
 assert.deepEqual([snuHumanitiesMapped2027.koreanWeight, snuHumanitiesMapped2027.mathWeight, snuHumanitiesMapped2027.inquiryWeight, snuHumanitiesMapped2027.studentRecordWeight], [100, 120, 80, 20]);
 assert.equal(snuHumanitiesMapped2027.curriculumEvaluationRequired, true);
 assert.equal(snuPhysicsMapped2027.scienceCombinationAdjustmentRequired, true);
-assert.deepEqual(snuPhysicsMapped2027.scienceCombinationBonusPoints, { "I+I": 0, "I+II": 3, "II+II": 5 });
+assert.deepEqual(Object.entries(snuPhysicsMapped2027.scienceCombinationBonusPoints).sort(([a], [b]) => a.localeCompare(b)), [["I+I", 0], ["I+II", 3], ["II+II", 5]].sort(([a], [b]) => a.localeCompare(b)));
 assert.deepEqual([snuVocalMapped2027.mathWeight, snuVocalMapped2027.inquiryWeight, snuVocalMapped2027.practicalEvaluationRequired, snuVocalMapped2027.interviewEvaluationRequired], [0, 100, true, true]);
 assert.deepEqual([snuDesignMapped2027.mathWeight, snuDesignMapped2027.inquiryWeight, snuDesignMapped2027.practicalEvaluationRequired, snuDesignMapped2027.interviewEvaluationRequired], [0, 100, true, true]);
 assert.deepEqual([snuPhysicalMapped2027.practicalEvaluationRequired, snuPhysicalMapped2027.interviewEvaluationRequired], [true, true]);
