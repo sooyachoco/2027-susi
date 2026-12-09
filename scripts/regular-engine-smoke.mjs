@@ -185,11 +185,11 @@ for (const id of ["duksung-seoul-na-art","duksung-seoul-na-sports"]) {
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
 assert.match(duksungSource, /finalScoreMultiplier:1000/);
 const duksungAuditSection = duksungSource.slice(duksungSource.indexOf("// 덕성여자대학교 2027 정시모집요강"), duksungSource.indexOf("// 광운대학교 2027 정시"));
-assert.match(duksungAuditSection, /2026-12-08/);
+assert.match(duksungAuditSection, /2026-12-09/);
 assert.match(duksungAuditSection, /10개 모집단위, 484명 \(가159·나225·다100\)/);
 assert.match(duksungAuditSection, /https:\/\/enter\.duksung\.ac\.kr\/notice\/view\.php\?bn=7910/);
-assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-08"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
-assert.match(duksungAuditSection, /DUKSUNG_PENDING_ROWS\.length !== 1/);
+assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-09"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
+assert.match(duksungAuditSection, /DUKSUNG_PENDING_ROWS\.length !== 0/);
 assert.match(duksungAuditSection, /2026-10-06 체육실기 배점표/);
 assert.match(duksungAuditSection, /notice\/view\.php\?bn=7720/);
 assert.match(duksungAuditSection, /20m 왕복달리기 4종목 각 25점/);
