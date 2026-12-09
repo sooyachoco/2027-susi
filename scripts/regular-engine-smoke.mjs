@@ -3602,7 +3602,7 @@ const hongikTotals = hongikRows.reduce((totals, row) => {
 }, { 가:0, 나:0, 다:0, total:0 });
 assert.deepEqual(hongikTotals, { 가:0, 나:80, 다:770, total:850 });
 assert.match(hongikSource, /HONGIK_SOURCE = "https:\/\/www\.hongik\.ac\.kr\/kr\/admission\/recruitment-regular\.do\?articleNo=155914&attachNo=94256&mode=download"/);
-assert.equal((hongikSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "홍익대 공통 매핑 공식 원문 재대조일");
+assert.equal((hongikSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "홍익대 공통 매핑 공식 원문 재대조일");
 assert.match(hongikSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.02, 3:0\.03, 4:1 \}/);
 assert.match(hongikSource, /schoolViolenceDisqualificationLevels: \[5,6,7,8,9\]/);
 assert.match(hongikSource, /4호 100%\(0점 부여\), 5~9호 부적합/);
