@@ -4336,7 +4336,7 @@ const sookmyungMappedActiveBundleRows2027 = sookmyungMappedBundleRows2027.filter
 assert.equal(sookmyungMappedActiveBundleRows2027.length, 52);
 assert.equal(sookmyungMappedActiveBundleRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1056);
 assert.deepEqual(["가","나","다"].map((group) => sookmyungMappedActiveBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [648,408,0]);
-assert.ok(sookmyungMappedBundleRows2027.every((row) => row.calculationVerified === false));
+assert.ok(sookmyungMappedBundleRows2027.every((row) => row.calculationVerified === (row.inquiryConversionRequired !== true)), "숙명여대 탐구 미사용 실기 모집단위는 환산식 검증 완료, 탐구 사용 모집단위는 변환표 공개 전 보류");
 const sookmyungMappedHumanitiesBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-ga-korean");
 const sookmyungMappedNaturalBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-ga-chemistry");
 const sookmyungMappedSportBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-na-physical-education");
@@ -4354,6 +4354,7 @@ assert.deepEqual([sookmyungMappedNaturalBundle2027.koreanWeight, sookmyungMapped
 assert.equal(sookmyungMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.03);
 assert.deepEqual([sookmyungMappedSportBundle2027.finalScoreMultiplier, sookmyungMappedSportBundle2027.inquirySubjects, sookmyungMappedSportBundle2027.inquiryAggregation, sookmyungMappedSportBundle2027.practicalEvaluationRequired], [600,1,"best",true]);
 assert.deepEqual([sookmyungMappedMusicBundle2027.finalScoreMultiplier, sookmyungMappedMusicBundle2027.inquiryWeight, sookmyungMappedMusicBundle2027.practicalEvaluationRequired], [200,0,true]);
+assert.equal(sookmyungMappedMusicBundle2027.calculationVerified, true, "피아노·성악은 탐구 미반영이므로 환산식 검증 완료");
 assert.equal(sookmyungMappedOrchestraBundle2027.finalScoreMultiplier, 300);
 assert.equal(sookmyungMappedDanceBundle2027.recruitmentCount, 0, "숙명여대 무용과는 미충원 발생 시 선발하는 조건부 0명 행");
 assert.equal(sookmyungMappedHumanitiesBundle2027.schoolViolencePenaltyCap, 100);
