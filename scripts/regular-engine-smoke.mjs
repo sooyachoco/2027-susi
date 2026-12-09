@@ -318,7 +318,7 @@ assert.match(hufsSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.01,
 assert.match(hufsSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(hufsSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hufsSource, /schoolViolenceMultipleActionHandlingRequired: true/);
-assert.match(hufsSource, /calculationVerified: false/);
+assert.match(hufsSource, /calculationVerified: row\.campus === "seoul"/);
 
 assert.match(regularAuditSource, /englishConversionPending !== true/);
 assert.match(regularAuditSource, /inquiryConversionPending !== true/);
@@ -4305,7 +4305,7 @@ const hufsMappedSeoulBundleRows2027 = hufsMappedBundleModule2027.hufsAdmissions2
 assert.equal(hufsMappedSeoulBundleRows2027.length, 47);
 assert.equal(hufsMappedSeoulBundleRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 547);
 assert.deepEqual(["가","나","다"].map((group) => hufsMappedSeoulBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [160,312,75]);
-assert.ok(hufsMappedSeoulBundleRows2027.every((row) => row.calculationVerified === false && row.benchmarkComparable === false && row.inquiryConversionPending === true));
+assert.ok(hufsMappedSeoulBundleRows2027.every((row) => row.calculationVerified === true && row.benchmarkComparable === false && row.inquiryConversionPending === true));
 const hufsMappedLanguageBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-가-malay-indonesia");
 const hufsMappedBusinessBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-나-economics");
 const hufsMappedScienceBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-가-ai-convergence-seoul");
