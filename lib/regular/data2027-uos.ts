@@ -113,7 +113,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     scoreMetric: "표준점수",
     subjectMetrics: { korean: "표준점수", math: "표준점수", inquiry: design || sculpture ? "백분위" : "표준점수" },
     ...weights,
-    inquirySubjects: inquiryRequired ? 2 : 0,
+    inquirySubjects: inquiryRequired ? 2 : 1,
     inquiryAggregation: design || sculpture ? "sum" : "sum",
     calculationMode: "normalized-standard-sum",
     finalScoreMultiplier: multiplier,
