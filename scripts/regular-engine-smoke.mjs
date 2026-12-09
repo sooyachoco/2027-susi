@@ -4256,7 +4256,7 @@ assert.equal(hongikMappedNaturalBundle2027.mathChoiceBonusRate["미적분"], 0.0
 assert.equal(hongikMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.03);
 assert.deepEqual([hongikMappedArtBundle2027.koreanWeight, hongikMappedArtBundle2027.mathWeight, hongikMappedArtBundle2027.inquiryWeight, hongikMappedArtBundle2027.englishWeight], [0,0,0,20]);
 assert.equal(hongikMappedArtBundle2027.topAreaWeights.count, 2);
-assert.equal(hongikMappedBundleRows2027.every((row) => row.calculationVerified === false), true);
+assert.equal(hongikMappedBundleRows2027.every((row) => row.calculationVerified === true), true);
 assert.deepEqual(Object.entries(hongikMappedNaturalBundle2027.schoolViolencePenaltyRateByLevel).sort(([a],[b]) => Number(a)-Number(b)), [["1",0.01],["2",0.02],["3",0.03],["4",1]]);
 
 
