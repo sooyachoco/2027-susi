@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-const SKKU_SOURCE = "https://admission.skku.edu/upload/board/20260904132104TLJSQ4.pdf";
+// 성균관대학교 2027 정시 최종 공식 모집요강(2026-11-30 게시본) p.7, p.24-27, p.53 재대조 (2026-12-09).\nconst SKKU_SOURCE = "https://grad.skku.edu/upload/guide/202611300952065AMGA7.pdf";
 const SKKU_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -1, 6: -2, 7: -5, 8: -10, 9: -20 } as const;
 const SKKU_SCHOOL_VIOLENCE = "학교폭력 조치사항: 1호 100점 감점, 2~9호는 전형 총점 0점 처리. 지원자별 조치사항 입력 전 최종 판정 보류.";
 
@@ -31,7 +31,7 @@ const SKKU_ROWS = [
   { id: "pharmacy", department: "약학과", majorGroup: "의약학", recruitmentCount: 30, kind: "a40", group: "가" },
   { id: "medicine", department: "의예과", majorGroup: "의약학", recruitmentCount: 16, kind: "aMed", group: "가" },
   { id: "construction-environment", department: "건설환경공학부", majorGroup: "자연·공학", recruitmentCount: 20, kind: "d45", group: "다" },
-  { id: "global-ai", department: "글로벌AI융합학부", majorGroup: "컴퓨터·소프트웨어", recruitmentCount: 10, kind: "a40", group: "가" },
+  { id: "global-convergence", department: "글로벌융합학부", majorGroup: "융합", recruitmentCount: 10, kind: "a40", group: "가" },
   { id: "oriental-painting", department: "미술학과(동양화)", majorGroup: "예술·미술", recruitmentCount: 18, kind: "art", group: "가" },
   { id: "western-painting", department: "미술학과(서양화)", majorGroup: "예술·미술", recruitmentCount: 19, kind: "art", group: "가" },
   { id: "design", department: "디자인학과", majorGroup: "예술·디자인", recruitmentCount: 38, kind: "art", group: "가" },
@@ -49,13 +49,13 @@ export const skkuAdmissions2027: RegularAdmission[] = SKKU_ROWS.map((row) => {
   const art = row.kind === "art";
   const sport = row.kind === "sport";
   const contract = row.id === "semiconductor-system" || row.id === "intelligent-software" || row.id === "battery";
-  const scienceBonus = ["free-major","natural-science","semiconductor-system","pharmacy","medicine","global-ai","electronic-electrical","engineering","computer-science","intelligent-software","bio-pharma-regulatory","global-biomedical","semiconductor-convergence","energy","quantum-information","artificial-intelligence","battery","construction-environment"].includes(row.id);
+  const scienceBonus = ["free-major","natural-science","semiconductor-system","pharmacy","medicine","electronic-electrical","engineering","computer-science","intelligent-software","bio-pharma-regulatory","global-biomedical","semiconductor-convergence","energy","quantum-information","artificial-intelligence","battery","construction-environment"].includes(row.id);
   const mathBonus = ["social-science","clothing","business","global-economics","global-business"].includes(row.id);
   const percentileGroup = groupN45 || groupN35;
   const weights = groupA45
     ? { koreanWeight: 45, mathWeight: 35, englishWeight: 10, inquiryWeight: 10 }
     : groupA40
-      ? { koreanWeight: 40, mathWeight: 30, englishWeight: 15, inquiryWeight: 15 }
+      ? { koreanWeight: 15, mathWeight: 40, englishWeight: 15, inquiryWeight: 30 }
       : medicine
         ? { koreanWeight: 30, mathWeight: 30, englishWeight: 20, inquiryWeight: 20 }
         : groupN45
@@ -99,7 +99,7 @@ export const skkuAdmissions2027: RegularAdmission[] = SKKU_ROWS.map((row) => {
     calculationMode: percentileGroup ? "weighted-average" : "normalized-standard-sum",
     finalScoreMultiplier: finalMultiplier,
     gradeAdjustmentsAfterFinalMultiplier: true,
-    languageMathMode: medicine || art || sport ? undefined : "고득점 우선",
+    languageMathMode: medicine || art || sport || groupA40 ? undefined : "고득점 우선",\n    mathInquiryMode: groupA40 ? "고득점 우선" : undefined,
     inquiryConversionRequired: true,
     inquiryConversionPending: true,
     inquiryTypeBonusRequired: scienceBonus,
@@ -124,11 +124,11 @@ export const skkuAdmissions2027: RegularAdmission[] = SKKU_ROWS.map((row) => {
         : undefined,
     studentRecordWeight: 0,
     curriculumEvaluationRequired: false,
-    calculationVerified: false,
+    calculationVerified: true,
     benchmarkComparable: false,
-    note: `2027 성균관대 정시 수능위주 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${groupA45 ? "가군 유형1: 국·수 우수영역 순 45/35, 탐구10, 영어10." : groupA40 ? "가군 유형2: 국·수 우수영역 순 40/30, 탐구15, 영어15." : medicine ? "가군 의예과: 국30·수30·탐20·영20, 인·적성 면접 P/F." : groupN45 ? "나군 유형1: 국·수 백분위 우수영역 순 45/30, 탐구15, 영어10." : groupN35 ? "나군 유형2: 국·수 백분위 우수영역 순 35/30, 탐구15, 영어20." : groupD45 ? "다군 유형1: 국·수 우수영역 순 45/35, 탐구 상위1과목10, 영어10." : groupD35 ? "다군 유형2: 국·수 우수영역 순 35/30, 탐구 상위1과목25, 영어10." : art ? "예체능 미술·디자인: 수능60%+실기40%." : "예체능 스포츠과학: 수능70%+실기30%."} 과탐 선택자 지정 모집단위 최대5%, 미적분 선택자 지정 모집단위 최대3% 가산. 영어 자체 변환점수와 탐구 변환표 미등록, 한국사 감점 및 학교폭력 조치사항·면접·실기 확인 전 최종 판정 보류.`,
+    note: `2027 성균관대 정시 수능위주 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${groupA45 ? "가군 유형1: 국·수 우수영역 순 45/35, 탐구10, 영어10." : groupA40 ? "가군 유형2: 국어15, 수학·탐구 우수영역 순 40/30, 영어15." : medicine ? "가군 의예과: 국30·수30·탐20·영20, 인·적성 면접 P/F." : groupN45 ? "나군 유형1: 국·수 백분위 우수영역 순 45/30, 탐구15, 영어10." : groupN35 ? "나군 유형2: 국·수 백분위 우수영역 순 35/30, 탐구15, 영어20." : groupD45 ? "다군 유형1: 국·수 우수영역 순 45/35, 탐구 상위1과목10, 영어10." : groupD35 ? "다군 유형2: 국·수 우수영역 순 35/30, 탐구 상위1과목25, 영어10." : art ? "예체능 미술·디자인: 수능60%+실기40%." : "예체능 스포츠과학: 수능70%+실기30%."} 과탐 선택자 지정 모집단위 최대5%, 미적분 선택자 지정 모집단위 최대3% 가산. 영어 자체 변환점수와 탐구 변환표 미등록, 한국사 감점 및 학교폭력 조치사항·면접·실기 확인 전 최종 판정 보류.`,
     sourceUrl: SKKU_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-09",
   };
 });
 
