@@ -3161,7 +3161,7 @@ assert.match(koreaData, /practicalEvaluationRequired: practical/);
 assert.match(koreaData, /additionalEligibilityRequired: medicine \|\| cyber \|\| contract/);
 assert.match(koreaData, /학교폭력 조치사항별로 개별 감점: 1~3호 각 1점, 4~5호 각 3점, 6~7호 각 7점, 8~9호 각 20점/);
 assert.match(koreaData, /schoolViolencePenaltyByLevel: KOREA_SCHOOL_VIOLENCE_PENALTY/);
-assert.match(koreaData, /calculationVerified: true/);
+assert.match(koreaData, /calculationVerified: !cyber/);
 assert.match(koreaData, /KOREA_ENGLISH_80 = \{ 1: 0, 2: -2\.4/);
 assert.match(koreaData, /KOREA_ENGLISH_70 = \{ 1: 0, 2: -2\.1/);
 assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.16/);
@@ -3183,7 +3183,7 @@ assert.deepEqual([koreaHumanitiesRow.englishGradeTable[2], koreaHumanitiesRow.ko
 assert.deepEqual([koreaCyberRow.englishGradeTable[2], koreaCyberRow.koreanHistoryGradePoints[5]], [-2.4,-0.16]);
 assert.deepEqual([koreaPhysicalRow.englishGradeTable[2], koreaPhysicalRow.koreanHistoryGradePoints[5]], [-2.1,-0.14]);
 assert.deepEqual([koreaDesignRow.englishGradeTable[2], koreaDesignRow.koreanHistoryGradePoints[5]], [-2.1,-0.14]);
-assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.calculationVerified === true));
+assert.ok(koreaDataModule.koreaAdmissions2027.filter((row) => row.id !== "korea-seoul-ga-cyber-defense").every((row) => row.calculationVerified === true));\nassert.equal(koreaCyberRow.calculationVerified, false);
 assert.ok(koreaDataModule.koreaCurriculumAdmissions2027.every((row) => row.calculationVerified === true));
 const koreaGeneralPending = calculateRegularAdmission(koreaHumanitiesRow, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
@@ -3199,6 +3199,11 @@ const koreaCurriculumPending = calculateRegularAdmission(koreaCurriculumRow, {
 assert.equal(koreaCurriculumPending.formulaVerified, true);
 assert.equal(koreaCurriculumPending.calculationVerified, false, "고려대 교과우수전형은 학생부·탐구 입력 전 최종 계산 보류");
 assert.ok(koreaCurriculumPending.missingRules.some((rule) => rule.includes("고려대 교과우수전형 교과평균등급 입력 필요")));
+const koreaCyberPending = calculateRegularAdmission(koreaCyberRow, {
+  ...sampleScore, englishGrade: 1, koreanHistoryGrade: 1, additionalEligibilityStatus: "충족",
+});
+assert.equal(koreaCyberPending.formulaVerified, false, "고려대 사이버국방학과 기타 20% 군면접 등 점수 계산 미지원");
+assert.equal(koreaCyberPending.calculationVerified, false);
 assert.equal(koreaSmartMobilityRow.additionalEligibilityRequired, true);
 assert.match(koreaSmartMobilityRow.additionalEligibilityNote, /스마트모빌리티학부/);
 const koreaDesignResult = calculateRegularAdmission({
