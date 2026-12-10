@@ -3848,6 +3848,33 @@ assert.match(skhuSource, /calculationVerified: true/);
 assert.doesNotMatch(skhuSource, /학교폭력 조치사항 반영 및 지원자별 감점 적용 전 최종 판정 보류/);
 assert.match(skhuSource, /지원자별 최종 판정에는 학교폭력 해당 여부 입력 필요/);
 assert.equal((skhuSource.match(/verifiedAt: "2026-12-08"/g) ?? []).length, 1, "성공회대 2027 정시 공식 재검증일");
+
+const skhuBestSubjectBase = {
+  ...normFixture,
+  scoreMetric:"백분위",
+  subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  koreanWeight:16.7,
+  mathWeight:16.7,
+  englishWeight:0,
+  inquiryWeight:0,
+  subjectMaximumScores:{korean:100,math:100,inquiry:100},
+  finalScoreMultiplier:500,
+  finalScoreCap:500,
+  languageMathBestSubjectOnly:true,
+  mathScoreBonusRate:0,
+  koreanHistoryRequired:false,
+  schoolViolencePenaltyRequired:false,
+};
+const skhuBestSubjectScore = {...sampleScore,koreanPercentile:80,mathPercentile:90};
+const skhuBestSubjectWithoutBonus = calculateRegularAdmission(skhuBestSubjectBase,skhuBestSubjectScore);
+const skhuBestSubjectWithBonus = calculateRegularAdmission({...skhuBestSubjectBase,mathScoreBonusRate:0.10},skhuBestSubjectScore);
+assert.ok(Math.abs((skhuBestSubjectWithBonus.totalScore-skhuBestSubjectWithoutBonus.totalScore)-15.03)<1e-9,
+  "성공회대 자연계열 수학 백분위 10% 가산이 국어·수학 고득점 1개 영역 선택에 반영");
+const skhuBestSubjectCapped = calculateRegularAdmission({...skhuBestSubjectBase,mathScoreBonusRate:0.10},
+  {...skhuBestSubjectScore,koreanPercentile:90,mathPercentile:100});
+assert.ok(skhuBestSubjectCapped.totalScore <= 500,
+  "성공회대 수학 10% 가산은 백분위 100 및 500점 만점 상한을 초과하지 않음");
+
 const skhuViolenceAdmission = { ...normFixture, schoolViolencePenaltyRequired:true, schoolViolencePenaltyByLevel:{1:0,2:0,3:0,4:5,5:5,6:7.5,7:7.5,8:10,9:10}, schoolViolenceUseMostSevereOnly:true, schoolViolenceMultipleActionHandlingRequired:true };
 const skhuViolenceBase = calculateRegularAdmission({...skhuViolenceAdmission,schoolViolencePenaltyRequired:false},{...sampleScore,schoolViolenceStatus:"해당 없음"});
 for (const [levels, penalty] of [[[1,4],5],[[4,7],7.5],[[5,8],10],[[3,9],10]]) {
