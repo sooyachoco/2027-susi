@@ -2518,6 +2518,37 @@ const dankookNatural = calculateRegularAdmission({
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(dankookNatural.calculationVerified, true);
 
+// 단국대 죽전 자연계열의 수학·과탐 각 5% 가산이 실제 환산점수에 반영되는지 수치 검증.
+// 탐구는 대학별 변환표 대신 백분위 fixture로 엔진의 가산 처리만 분리해 확인한다.
+const dankookBonusBaseAdmission = {
+  ...normFixture,
+  scoreMetric:"백분위",
+  subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  koreanWeight:20, mathWeight:35, englishWeight:20, inquiryWeight:25,
+  subjectMaximumScores:{korean:100,math:100,inquiry:100},
+  inquiryConversionRequired:false,
+  inquiryAggregation:"mean",
+  mathChoiceBonusRequired:false,
+  inquiryTypeBonusRequired:false,
+  englishGradeTable:{1:100,2:98,3:95,4:85,5:70,6:40,7:15,8:5,9:0},
+  koreanHistoryGradePoints:{1:5,2:5,3:5,4:5,5:4,6:3,7:2,8:1,9:0},
+};
+const dankookBonusFixture = {...sampleScore,mathType:"미적분",inquiry1Type:"과탐",inquiry2Type:"과탐",englishGrade:2,koreanHistoryGrade:5};
+const dankookBonusBase = calculateRegularAdmission(dankookBonusBaseAdmission,dankookBonusFixture);
+const dankookMathBonus = calculateRegularAdmission({
+  ...dankookBonusBaseAdmission,
+  mathChoiceBonusRequired:true,
+  mathChoiceBonusRate:{미적분:0.05,기하:0.05,확률과통계:0},
+},dankookBonusFixture);
+const dankookInquiryBonus = calculateRegularAdmission({
+  ...dankookBonusBaseAdmission,
+  inquiryTypeBonusRequired:true,
+  inquiryTypeBonusRate:{사탐:0,과탐:0.05,직탐:0},
+},dankookBonusFixture);
+assert.ok(Math.abs((dankookMathBonus.totalScore-dankookBonusBase.totalScore)-17.15)<1e-9,
+  "단국대 자연계열 미적분·기하 5% 가산이 수학 반영 35%에 적용");
+assert.ok(Math.abs((dankookInquiryBonus.totalScore-dankookBonusBase.totalScore)-12.1875)<1e-9,
+  "단국대 과탐 2과목 각각 5% 가산이 탐구 평균 및 반영 25%에 적용");
 
 // 2027 Gachon, Kyonggi, Myongji and Sangmyung percentiles and bonus fixtures.
 const gachonGeneral = calculateRegularAdmission({
