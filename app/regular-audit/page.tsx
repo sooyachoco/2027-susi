@@ -16,6 +16,7 @@ type AuditData = {
 };
 
 const LABELS: Record<string, string> = {
+  calculationUnverified: "환산식 검증 미완료",
   missingSource: "공식 출처 누락",
   missingRecruitmentCount: "모집인원 누락",
   zeroRecruitmentCount: "모집인원 0명 · 조건부/미모집",
