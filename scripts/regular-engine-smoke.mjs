@@ -3698,6 +3698,20 @@ const cauPendingScore2027 = calculateRegularAdmission(cauMappedHumanities2027, {
 });
 assert.equal(cauPendingScore2027.calculationVerified, false, "중앙대 탐구 변환표 미공개로 최종 계산은 보류");
 assert.ok(cauPendingScore2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표")));
+const cauMappedBusiness2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-business");
+assert.ok(cauMappedBusiness2027);
+const cauFormulaFixture2027 = calculateRegularAdmission({
+  ...cauMappedBusiness2027,
+  inquiryConversionTable: { "80":65.34, "85":67.24 },
+}, {
+  ...sampleScore,
+  korean:134, math:136, inquiry1Percentile:80, inquiry2Percentile:85,
+  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:5,
+  schoolViolenceStatus:"해당 없음",
+});
+assert.equal(cauFormulaFixture2027.calculationVerified, true, "중앙대 공식 예시 점수로 수능·출결 환산식 확인");
+assert.equal(Number(cauFormulaFixture2027.totalScore.toFixed(3)), 801.023, "중앙대 공식 예시 수능 701.523점 + 출결 99.5점");
+
 const cauMappedSports2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-physical-education");
 assert.ok(cauMappedSports2027);
 assert.equal(cauMappedSports2027.calculationVerified, true);
