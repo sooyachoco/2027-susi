@@ -3670,6 +3670,11 @@ assert.match(euljiSource, /calculationVerified: false/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.euljiAdmissions2027/);
 
 const cauSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
+assert.match(cauSource, /inquiryTypeBonusRequired: weightType === "humanities" \|\| natural/);
+assert.match(cauSource, /"사탐":0\.05, "과탐":0/);
+assert.match(cauSource, /"사탐":0, "과탐":0\.05/);
+assert.match(cauSource, /inquiryConversionPending: true/);
+assert.match(cauSource, /cauTotals\.서울 !== 1444/);
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
 assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57개");
 assert.equal(cauRows.filter(row=>row[2] === "서울").length, 44, "중앙대 서울캠퍼스 44개 모집단위");
