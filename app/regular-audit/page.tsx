@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-type AuditItem = { id: string; university: string; region: string; department: string; group: string; sourceUrl?: string };
+type AuditItem = { id: string; university: string; region: string; department: string; group: string; sourceUrl?: string; verifiedAt?: string };
 type AuditData = {
   generatedAt: string;
   scope: string;
@@ -208,7 +208,7 @@ export default function RegularAuditPage() {
                   {items.map((item, index) => {
                     const entry = item as AuditItem | { id: string; count: number; region: string } | { id: string; count: number; region: string; universityName: string; trackName: string; invalidEligibleDepartmentIds: string[] };
                     return <div key={entry.id ?? index} className="balanceText" style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
-                      {"university" in entry ? <><strong>{entry.university}</strong> · {entry.region} · {entry.group}군<br />{entry.department}{(key === "genericSourceUrl" || key === "nonUniversitySourceDomain") && entry.sourceUrl ? <><br /><a href={entry.sourceUrl} target="_blank" rel="noreferrer">현재 등록된 출처 열기</a></> : null}</> : "invalidEligibleDepartmentIds" in entry ? <><strong>{entry.universityName}</strong> · {entry.region}<br />{entry.trackName} · 잘못된 모집단위 ID: {entry.invalidEligibleDepartmentIds.join(" · ")}</> : <>{entry.id} · {entry.count}회 · {entry.region}</>}
+                      {"university" in entry ? <><strong>{entry.university}</strong> · {entry.region} · {entry.group}군<br />{entry.department}{entry.verifiedAt ? <><br /><span className="muted">마지막 확인일 {entry.verifiedAt}</span></> : null}{entry.sourceUrl ? <><br /><a href={entry.sourceUrl} target="_blank" rel="noreferrer">등록된 출처 열기</a></> : null}</> : "invalidEligibleDepartmentIds" in entry ? <><strong>{entry.universityName}</strong> · {entry.region}<br />{entry.trackName} · 잘못된 모집단위 ID: {entry.invalidEligibleDepartmentIds.join(" · ")}</> : <>{entry.id} · {entry.count}회 · {entry.region}</>}
                     </div>;
                   })}
                 </div>}
