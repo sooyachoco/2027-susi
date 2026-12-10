@@ -71,6 +71,11 @@ assert.match(regularAuditSource, /const hasComparableBenchmark70/);
 assert.match(regularAuditSource, /benchmarkCutline70 \?\? item\.expectedCutline70 \?\? item\.expectedCutline/);
 assert.match(regularAuditSource, /benchmarkComparable: admissions\.filter\(hasComparableBenchmark70\)\.length/);
 assert.match(regularAuditSource, /requiresInterviewEvaluation/);
+assert.match(regularAuditSource, /studentRecordEvaluationRequired/);
+assert.match(regularAuditSource, /requiresStudentRecordEvaluation/);
+assert.match(regularAuditPageSource, /requiresStudentRecordEvaluation/);
+assert.match(regularAuditPageSource, /recruitmentByEvaluation\.studentRecord/);
+assert.match(regularAuditPageSource, /학생부 별도 산출 점수 입력 필요/);
 
 const dankookSource = readFileSync(new URL("../lib/regular/data2027-dankook.ts", import.meta.url), "utf8");
 const dankookLegacyRowsText = dankookSource.slice(dankookSource.indexOf("const ROWS = ["), dankookSource.indexOf("] as const;"));
