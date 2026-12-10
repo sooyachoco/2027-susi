@@ -357,6 +357,7 @@ export async function GET() {
       requiresAdditionalEligibilityInput: admissions.filter((item) => item.additionalEligibilityRequired === true).length,
     },
     issueCounts: {
+      calculationUnverified: unverifiedCalculation.length,
       missingSource: missingSource.length,
       missingRecruitmentCount: missingRecruitment.length,
       zeroRecruitmentCount: zeroRecruitment.length,
@@ -388,6 +389,7 @@ export async function GET() {
       requiresStudentRecordEvaluation: admissions.filter((item) => item.studentRecordEvaluationRequired === true).length,
     },
     issues: {
+      calculationUnverified: summarize(unverifiedCalculation),
       missingSource: summarize(missingSource),
       missingRecruitmentCount: summarize(missingRecruitment),
       zeroRecruitmentCount: summarize(zeroRecruitment),
