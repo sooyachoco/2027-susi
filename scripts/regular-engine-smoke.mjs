@@ -3663,7 +3663,7 @@ assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57�
 assert.equal(cauRows.filter(row=>row[2] === "서울").length, 44, "중앙대 서울캠퍼스 44개 모집단위");
 assert.equal(cauRows.filter(row=>row[2] === "다빈치").length, 13, "중앙대 다빈치캠퍼스 기존 데이터 13개");
 assert.match(cauSource,/CAU_SOURCE = "https:\/\/admission\.cau\.ac\.kr\/file\/pdfDown\.pdf\?ofn=cau2027\.pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2\.pdf"/);
-assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-07" : "2026-12-01"/);
+assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-10" : "2026-12-01"/);
 const cauTotals = cauRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);totals[row[2]]+=Number(row[4]);totals.total+=Number(row[4]);return totals;},{가:0,나:0,다:0,서울:0,다빈치:0,total:0});
 assert.deepEqual(cauTotals,{가:601,나:670,다:447,서울:1444,다빈치:274,total:1718});
 assert.match(cauSource,/CAU_ENGLISH = \{ 1:100, 2:98, 3:95, 4:92, 5:86, 6:75, 7:64, 8:58, 9:50 \}/);
@@ -3679,7 +3679,33 @@ assert.match(cauSource,/schoolViolencePenaltyByLevel: \{ 1:10, 2:10, 3:10, 4:50,
 assert.match(cauSource,/schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(cauSource,/schoolViolenceUseMostSevereOnly: true/);
 assert.match(cauSource,/복수 조치는 높은 호수 기준 적용/);
-assert.match(cauSource,/calculationVerified: false/);
+assert.match(cauSource,/calculationVerified: campus === "서울"/);
+assert.equal(cauRows.filter((row) => row[2] === "서울").length, 44);
+assert.equal(cauRows.filter((row) => row[2] === "다빈치").length, 13);
+assert.match(cauSource,/attendanceScoreByAbsenceDays: sportsDocument \? undefined : CAU_ATTENDANCE/);
+assert.match(cauSource,/curriculumEvaluationRequired: sportsDocument/);
+assert.match(cauSource,/inquiryConversionPending: true/);
+const cauModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-cau.ts", import.meta.url)));
+const cauMappedRows2027 = cauModule2027.cauAdmissions2027;
+assert.equal(cauMappedRows2027.filter((row) => row.region === "서울" && row.calculationVerified === true).length, 44);
+assert.equal(cauMappedRows2027.filter((row) => row.region === "경기" && row.calculationVerified === false).length, 13);
+const cauMappedHumanities2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-korean-literature");
+assert.ok(cauMappedHumanities2027);
+assert.equal(cauMappedHumanities2027.calculationVerified, true, "중앙대 서울 일반전형의 공식 수능·출결 환산식 검증");
+const cauPendingScore2027 = calculateRegularAdmission(cauMappedHumanities2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, unexcusedAbsenceDays: 0,
+  schoolViolenceStatus: "해당 없음",
+});
+assert.equal(cauPendingScore2027.calculationVerified, false, "중앙대 탐구 변환표 미공개로 최종 계산은 보류");
+assert.ok(cauPendingScore2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표")));
+const cauMappedSports2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-physical-education");
+assert.ok(cauMappedSports2027);
+assert.equal(cauMappedSports2027.calculationVerified, true);
+const cauSportsPending2027 = calculateRegularAdmission(cauMappedSports2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "해당 없음",
+});
+assert.equal(cauSportsPending2027.calculationVerified, false, "중앙대 체육교육과 서류평가 점수 입력 전 최종 계산 보류");
+assert.ok(cauSportsPending2027.missingRules.some((rule) => rule.includes("대학별 교과평가 점수 미입력")));
 assert.doesNotMatch(cauSource,/inquiryTypeBonusRequired|inquiryTypeBonusRate/, "탐구 5% 가산은 변환표준점수표 확보 전 백분위에 선적용하지 않음");
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"),/\.\.\.cauAdmissions2027/);
 
