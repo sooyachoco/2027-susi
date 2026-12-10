@@ -340,7 +340,9 @@ export function calculateRegularAdmission(
       } else {
         englishNormalized = english / (admission.englishMaximumScore ?? 100);
         if (admission.englishBonusRequired) {
-          postMultiplierBonus += englishNormalized * (admission.englishMaximumScore ?? 100) * finalMultiplier / 100;
+          postMultiplierBonus += admission.gradeAdjustmentsAfterFinalMultiplier
+            ? english * 10
+            : englishNormalized * (admission.englishMaximumScore ?? 100) * finalMultiplier / 100;
           appliedComponents.push("영어 등급별 가산점");
         } else {
           appliedComponents.push("영어 등급 환산");
