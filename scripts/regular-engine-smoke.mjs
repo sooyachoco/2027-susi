@@ -4584,7 +4584,7 @@ const kwangwoonSportsPending2027 = calculateRegularAdmission(kwangwoonMappedSpor
 assert.equal(kwangwoonSportsPending2027.calculationVerified, false, "광운대 스포츠융합과학과는 수능 400점 환산식 검증과 학생부·실기 입력 대기를 분리");
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("실기평가 점수 미입력")));
-assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("학생부 30% 반영 점수 미입력(대학별 산출자료 필요)")));
+assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("학생부 성적 미입력")));
 
 const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",28,489,[0,489,0]);
 assert.ok(sangmyungMappedRows2027.every((row) => row.calculationVerified === true));
