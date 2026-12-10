@@ -73,6 +73,9 @@ assert.match(regularAuditSource, /benchmarkComparable: admissions\.filter\(hasCo
 assert.match(regularAuditSource, /requiresInterviewEvaluation/);
 assert.match(regularAuditSource, /studentRecordEvaluationRequired/);
 assert.match(regularAuditSource, /requiresStudentRecordEvaluation/);
+assert.match(regularAuditSource, /calculationUnverified: unverifiedCalculation\.length/);
+assert.match(regularAuditSource, /calculationUnverified: summarize\(unverifiedCalculation\)/);
+assert.match(regularAuditPageSource, /calculationUnverified: "환산식 검증 미완료"/);
 assert.match(regularAuditPageSource, /requiresStudentRecordEvaluation/);
 assert.match(regularAuditPageSource, /recruitmentByEvaluation\.studentRecord/);
 assert.match(regularAuditPageSource, /학생부 별도 산출 점수 입력 필요/);
