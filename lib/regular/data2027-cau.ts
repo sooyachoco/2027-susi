@@ -104,6 +104,10 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
     koreanHistoryGradePoints: arts || sportsDocument ? CAU_HISTORY_ARTS : CAU_HISTORY_HUMANITIES_NATURAL,
     inquiryConversionRequired: true,
     inquiryConversionPending: true,
+    inquiryTypeBonusRequired: weightType === "humanities" || natural,
+    inquiryTypeBonusRate: weightType === "humanities"
+      ? { "사탐":0.05, "과탐":0, "직탐":0 }
+      : natural ? { "사탐":0, "과탐":0.05, "직탐":0 } : undefined,
     studentRecordWeight: sportsDocument ? 20 : 10,
     attendanceScoreByAbsenceDays: sportsDocument ? undefined : CAU_ATTENDANCE.map(row=>({...row})),
     curriculumEvaluationRequired: sportsDocument,
