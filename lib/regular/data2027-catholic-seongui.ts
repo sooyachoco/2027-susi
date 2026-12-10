@@ -29,6 +29,7 @@ const common = {
   finalScoreMultiplier: 5,
   gradeAdjustmentsAfterFinalMultiplier: true,
   englishGradeTable: CATHOLIC_ENGLISH_DEDUCTIONS,
+  englishBonusRequired: true,
   inquiryConversionRequired: true,
   inquiryConversionPending: true,
   koreanHistoryRequired: true,
