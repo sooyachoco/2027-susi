@@ -2257,6 +2257,40 @@ const donggukNatural = calculateRegularAdmission({
 assert.equal(donggukNatural.calculationVerified, true);
 assert.ok(donggukNatural.appliedComponents.includes("수학 선택과목 가산율"));
 
+// 동국대 3% 가산율 엔진 회귀검증.
+// 탐구 변환표 자체는 아직 미등록이므로, 여기서는 표준점수 입력값을 이용해
+// 가산율 계산 순서와 과목별 적용 여부만 분리 검증한다.
+const donggukBonusBaseAdmission = {
+  ...normFixture,
+  koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25,
+  inquirySubjects:2, inquiryAggregation:"sum",
+  inquiryConversionRequired:false,
+  mathChoiceBonusRequired:false,
+  inquiryTypeBonusRequired:false,
+  englishGradeTable:{1:200,2:199,3:197,4:190,5:180,6:140,7:90,8:20,9:0},
+  englishMaximumScore:200,
+  koreanHistoryGradePoints:{1:0,2:0,3:0,4:0,5:-2,6:-4,7:-6,8:-8,9:-10},
+};
+const donggukBonusScore = {
+  ...sampleScore, mathType:"미적분", inquiryType:"과탐",
+  englishGrade:2, koreanHistoryGrade:5,
+};
+const donggukBonusBase = calculateRegularAdmission(donggukBonusBaseAdmission, donggukBonusScore);
+const donggukMathBonus = calculateRegularAdmission({
+  ...donggukBonusBaseAdmission,
+  mathChoiceBonusRequired:true,
+  mathChoiceBonusRate:{미적분:0.03,기하:0.03,확률과통계:0},
+}, donggukBonusScore);
+const donggukInquiryBonus = calculateRegularAdmission({
+  ...donggukBonusBaseAdmission,
+  inquiryTypeBonusRequired:true,
+  inquiryTypeBonusRate:{사탐:0,과탐:0.03,직탐:0},
+}, donggukBonusScore);
+assert.ok(Math.abs((donggukMathBonus.totalScore - donggukBonusBase.totalScore) - 7.14) < 1e-9,
+  "동국대 수학 미적분·기하 3% 가산은 수학 반영비율 35%에 정확히 적용");
+assert.ok(Math.abs((donggukInquiryBonus.totalScore - donggukBonusBase.totalScore) - 4.9125) < 1e-9,
+  "동국대 과탐 2과목 각각 3% 가산은 탐구 합산 후 반영비율 25%에 정확히 적용");
+
 const kookminNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 30, mathWeight: 40, englishWeight: 10, inquiryWeight: 20,
   mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.05, 기하: 0.05, 확률과통계: 0 },
