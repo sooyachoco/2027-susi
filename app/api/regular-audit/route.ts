@@ -268,6 +268,8 @@ export async function GET() {
       .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
     interview: admissions.filter((item) => item.interviewEvaluationRequired === true)
       .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
+    studentRecord: admissions.filter((item) => item.studentRecordEvaluationRequired === true)
+      .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
     additionalEligibility: admissions.filter((item) => item.additionalEligibilityRequired === true)
       .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
   };
@@ -283,6 +285,8 @@ export async function GET() {
         practical: rows.filter((item) => item.practicalEvaluationRequired === true)
           .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
         interview: rows.filter((item) => item.interviewEvaluationRequired === true)
+          .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
+        studentRecord: rows.filter((item) => item.studentRecordEvaluationRequired === true)
           .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
         additionalEligibility: rows.filter((item) => item.additionalEligibilityRequired === true)
           .reduce((sum, item) => sum + (item.recruitmentCount ?? 0), 0),
@@ -348,6 +352,7 @@ export async function GET() {
       withSource: admissions.length - missingSource.length,
       requiresPracticalEvaluation: admissions.filter((item) => item.practicalEvaluationRequired === true).length,
       requiresInterviewEvaluation: admissions.filter((item) => item.interviewEvaluationRequired === true).length,
+      requiresStudentRecordEvaluation: admissions.filter((item) => item.studentRecordEvaluationRequired === true).length,
       requiresSchoolViolenceInput: admissions.filter((item) => item.schoolViolencePenaltyRequired === true).length,
       requiresAdditionalEligibilityInput: admissions.filter((item) => item.additionalEligibilityRequired === true).length,
     },
@@ -380,6 +385,7 @@ export async function GET() {
       duplicateIds: duplicateIds.length,
       integrityErrors: integrityErrors.length,
       invalidSpecialTrackEligibilityIds: invalidSpecialTrackEligibilityIds.length,
+      requiresStudentRecordEvaluation: admissions.filter((item) => item.studentRecordEvaluationRequired === true).length,
     },
     issues: {
       missingSource: summarize(missingSource),
@@ -410,6 +416,7 @@ export async function GET() {
       duplicateIds,
       integrityErrors: summarize(integrityErrors),
       invalidSpecialTrackEligibilityIds,
+      requiresStudentRecordEvaluation: summarize(admissions.filter((item) => item.studentRecordEvaluationRequired === true)),
     },
   });
 }
