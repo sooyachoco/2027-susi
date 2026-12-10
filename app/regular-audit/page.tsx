@@ -6,11 +6,11 @@ type AuditItem = { id: string; university: string; region: string; department: s
 type AuditData = {
   generatedAt: string;
   scope: string;
-  totals: { admissions: number; universities: number; byRegion: Record<string, number>; byGroup: Record<string, number>; recruitmentTotal: number; recruitmentTotalsByGroup: Record<string, number>; recruitmentTotalsByRegion: Record<string, number>; recruitmentByEvaluation: { practical: number; interview: number; additionalEligibility: number } };
-  universityCoverage: Array<{ universityId: string; universityName: string; region: string; admissions: number; departments: number; withRecruitmentCount: number; missingRecruitmentCount: number; sourceCoverage: { missing: number; generic: number; externalDomain: number }; formulaCoverage: { missingEnglishTable: number; pendingEnglishTable: number; missingHistoryTable: number; missingInquiryConversion: number; pendingInquiryConversion: number; pendingMaximumScores: number; untrackedSchoolViolence: number; missingBenchmark: number }; recruitmentTotal: number; recruitmentByGroup: Record<string, number>; recruitmentByEvaluation: { practical: number; interview: number; additionalEligibility: number }; calculationVerified: number; benchmarkComparable: number }>;
+  totals: { admissions: number; universities: number; byRegion: Record<string, number>; byGroup: Record<string, number>; recruitmentTotal: number; recruitmentTotalsByGroup: Record<string, number>; recruitmentTotalsByRegion: Record<string, number>; recruitmentByEvaluation: { practical: number; interview: number; studentRecord: number; additionalEligibility: number } };
+  universityCoverage: Array<{ universityId: string; universityName: string; region: string; admissions: number; departments: number; withRecruitmentCount: number; missingRecruitmentCount: number; sourceCoverage: { missing: number; generic: number; externalDomain: number }; formulaCoverage: { missingEnglishTable: number; pendingEnglishTable: number; missingHistoryTable: number; missingInquiryConversion: number; pendingInquiryConversion: number; pendingMaximumScores: number; untrackedSchoolViolence: number; missingBenchmark: number }; recruitmentTotal: number; recruitmentByGroup: Record<string, number>; recruitmentByEvaluation: { practical: number; interview: number; studentRecord: number; additionalEligibility: number }; calculationVerified: number; benchmarkComparable: number }>;
   specialTrackPolicies: Array<{ id: string; trackName: string; totalRecruitmentCap: number; departmentRecruitmentRule: string; eligibleDepartmentNames: string[]; eligibilityCriteria?: string[]; requiredEvidence?: string[]; note: string }>;
   genericSourceUniversitySummary: Array<{ universityId: string; universityName: string; region: string; count: number; sourceUrl: string; departments: string[] }>;
-  quality: { calculationVerified: number; calculationUnverified: number; benchmarkComparable: number; withRecruitmentCount: number; withSource: number; requiresPracticalEvaluation: number; requiresInterviewEvaluation: number; requiresSchoolViolenceInput: number; requiresAdditionalEligibilityInput: number };
+  quality: { calculationVerified: number; calculationUnverified: number; benchmarkComparable: number; withRecruitmentCount: number; withSource: number; requiresPracticalEvaluation: number; requiresInterviewEvaluation: number; requiresStudentRecordEvaluation: number; requiresSchoolViolenceInput: number; requiresAdditionalEligibilityInput: number };
   issueCounts: Record<string, number>;
   issues: Record<string, AuditItem[] | { id: string; count: number; region: string }[] | { id: string; count: number; region: string; universityName: string; trackName: string; invalidEligibleDepartmentIds: string[] }[]>;
 };
@@ -36,6 +36,7 @@ const LABELS: Record<string, string> = {
   missingSubjectMaximumScores: "영역별 최고점 미확보",
   pendingSubjectMaximumScores: "2027 수능 영역별 최고점 발표 대기",
   missingComparableBenchmark: "비교 가능한 전년도 기준점 누락",
+  requiresStudentRecordEvaluation: "학생부 별도 산출 점수 입력 필요",
   untrackedSchoolViolencePolicy: "학교폭력 반영 규칙 검토 상태 미기록",
   missingMethodNotes: "전형 설명 누락",
   duplicateIds: "중복 데이터 ID",
@@ -131,7 +132,7 @@ export default function RegularAuditPage() {
             {data.universityCoverage.filter((school) => (universityRegion === "전체" || school.region === universityRegion) && school.universityName.toLocaleLowerCase("ko-KR").includes(universityQuery.trim().toLocaleLowerCase("ko-KR"))).map((school) => <article className="panel" key={school.universityId} style={{ padding: "14px 18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}><strong>{school.universityName}</strong><span className="muted">{school.region} · {school.admissions}개 모집단위 / {school.departments}개 학과명</span></div>
               <div className="muted" style={{ marginTop: 7 }}>모집인원 {school.withRecruitmentCount}/{school.admissions} · 총 {school.recruitmentTotal.toLocaleString("ko-KR")}명 · 가군 {school.recruitmentByGroup["가"]?.toLocaleString("ko-KR") ?? 0}명 / 나군 {school.recruitmentByGroup["나"]?.toLocaleString("ko-KR") ?? 0}명 / 다군 {school.recruitmentByGroup["다"]?.toLocaleString("ko-KR") ?? 0}명</div>
-              <div className="muted" style={{ marginTop: 5 }}>실기 {school.recruitmentByEvaluation.practical.toLocaleString("ko-KR")}명 · 면접 {school.recruitmentByEvaluation.interview.toLocaleString("ko-KR")}명 · 별도 자격 확인 {school.recruitmentByEvaluation.additionalEligibility.toLocaleString("ko-KR")}명</div>
+              <div className="muted" style={{ marginTop: 5 }}>실기 {school.recruitmentByEvaluation.practical.toLocaleString("ko-KR")}명 · 면접 {school.recruitmentByEvaluation.interview.toLocaleString("ko-KR")}명 · 학생부 별도 산출 {school.recruitmentByEvaluation.studentRecord.toLocaleString("ko-KR")}명 · 별도 자격 확인 {school.recruitmentByEvaluation.additionalEligibility.toLocaleString("ko-KR")}명</div>
               <div className="muted" style={{ marginTop: 5 }}>환산식 검증 {school.calculationVerified}/{school.admissions} · 비교 기준점 {school.benchmarkComparable}/{school.admissions}</div>
               <div className="muted" style={{ marginTop: 5 }}>모집인원 미확인 {school.missingRecruitmentCount}개 · 공식 출처 누락 {school.sourceCoverage.missing}개 · 입학처 메인 주소 {school.sourceCoverage.generic}개 · 외부 도메인 {school.sourceCoverage.externalDomain}개</div>
               <div className="muted" style={{ marginTop: 5 }}>환산 보완: 영어표 미등록 {school.formulaCoverage.missingEnglishTable} · 영어표 확인 대기 {school.formulaCoverage.pendingEnglishTable} · 한국사표 미등록 {school.formulaCoverage.missingHistoryTable} · 탐구표 미등록 {school.formulaCoverage.missingInquiryConversion} · 탐구표 확인 대기 {school.formulaCoverage.pendingInquiryConversion} · 최고점 확인 대기 {school.formulaCoverage.pendingMaximumScores}</div>
@@ -164,6 +165,7 @@ export default function RegularAuditPage() {
             <article className="panel stat"><div className="muted">공식 출처 확보</div><strong>{data.quality.withSource}</strong></article>
             <article className="panel stat"><div className="muted">실기점수 입력 필요 모집단위</div><strong>{data.quality.requiresPracticalEvaluation}</strong></article>
             <article className="panel stat"><div className="muted">면접점수 입력 필요 모집단위</div><strong>{data.quality.requiresInterviewEvaluation}</strong></article>
+            <article className="panel stat"><div className="muted">학생부 별도 산출 필요 모집단위</div><strong>{data.quality.requiresStudentRecordEvaluation}</strong></article>
             <article className="panel stat"><div className="muted">학교폭력 조치 확인 필요</div><strong>{data.quality.requiresSchoolViolenceInput}</strong></article>
             <article className="panel stat"><div className="muted">별도 자격·신체검사 확인 필요</div><strong>{data.quality.requiresAdditionalEligibilityInput}</strong></article>
           </div>
