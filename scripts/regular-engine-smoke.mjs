@@ -3737,7 +3737,11 @@ const cauSportsPending2027 = calculateRegularAdmission(cauMappedSports2027, {
 });
 assert.equal(cauSportsPending2027.calculationVerified, false, "중앙대 체육교육과 서류평가 점수 입력 전 최종 계산 보류");
 assert.ok(cauSportsPending2027.missingRules.some((rule) => rule.includes("대학별 교과평가 점수 미입력")));
-assert.doesNotMatch(cauSource,/inquiryTypeBonusRequired|inquiryTypeBonusRate/, "탐구 5% 가산은 변환표준점수표 확보 전 백분위에 선적용하지 않음");
+assert.equal(cauMappedHumanities2027.inquiryTypeBonusRate["사탐"], 0.05, "중앙대 인문대·사범대 사회탐구 과목별 5% 가산 규칙");
+const cauMappedNaturalBonus2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-physics");
+assert.ok(cauMappedNaturalBonus2027);
+assert.equal(cauMappedNaturalBonus2027.inquiryTypeBonusRate["과탐"], 0.05, "중앙대 자연계열 과학탐구 과목별 5% 가산 규칙");
+assert.ok(engineSource.indexOf("let inquiry1 = inquiryValue") < engineSource.indexOf("if (admission.inquiryTypeBonusRequired)"), "탐구 가산은 대학별 변환점수 산출 이후 적용");
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"),/\.\.\.cauAdmissions2027/);
 
 const skhuSource = readFileSync(new URL("../lib/regular/data2027-skhu.ts", import.meta.url), "utf8");
