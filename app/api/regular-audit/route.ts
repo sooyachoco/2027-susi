@@ -241,6 +241,8 @@ export async function GET() {
     region: item.region,
     department: item.department,
     group: item.group,
+    sourceUrl: item.sourceUrl,
+    verifiedAt: item.verifiedAt,
   }));
 
   const integrityErrors = admissions.filter((item) =>
