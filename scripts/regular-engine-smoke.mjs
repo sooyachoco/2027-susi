@@ -1184,6 +1184,33 @@ const sampleScore = {
   unexcusedAbsenceDays: 4,
 };
 
+const catholicSeonguiDataModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-catholic-seongui.ts", import.meta.url)));
+const catholicSeonguiRows2027 = catholicSeonguiDataModule2027.catholicSeonguiAdmissions2027;
+assert.equal(catholicSeonguiRows2027.length, 2, "가톨릭대 성의교정 정시 간호·의예 2개 모집단위");
+assert.equal(catholicSeonguiRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 69, "가톨릭대 성의교정 정시 모집인원 69명");
+for (const row of catholicSeonguiRows2027) {
+  assert.equal(row.englishBonusRequired, true, row.department + " 영어 등급별 감점 규칙을 엔진에 명시");
+  assert.equal(row.englishGradeTable[1], 0);
+  assert.equal(row.englishGradeTable[2], -0.1);
+  assert.equal(row.calculationVerified, false, row.department + " 탐구 변환표 미확정 상태 유지");
+  assert.equal(row.inquiryConversionPending, true, row.department + " 탐구 변환표 미확정 상태 유지");
+  const formulaFixture = {
+    ...row,
+    inquiryConversionRequired: false,
+    inquiryConversionPending: false,
+    schoolViolencePenaltyRequired: false,
+    koreanHistoryRequired: false,
+    subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
+    calculationVerified: true,
+  };
+  const englishGradeOne = calculateRegularAdmission(formulaFixture, { ...sampleScore, englishGrade: 1 });
+  const englishGradeTwo = calculateRegularAdmission(formulaFixture, { ...sampleScore, englishGrade: 2 });
+  assert.ok(Math.abs((englishGradeOne.totalScore - englishGradeTwo.totalScore) - (row.finalScoreMultiplier ?? 1) * 0.1) < 1e-9,
+    row.department + " 영어 2등급 감점은 1등급 대비 최종 배율 적용 후 0.1점 상당");
+  assert.ok(englishGradeTwo.appliedComponents.includes("영어 등급별 가산점"),
+    row.department + " 영어 등급별 감점이 실제 계산에 적용");
+}
+
 const samyukNoViolence2027 = calculateRegularAdmission(samyukHumanities2027, {
   ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
 });
