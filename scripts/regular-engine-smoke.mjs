@@ -479,7 +479,15 @@ const sejongFormulaFixture = (row) => ({
   calculationVerified: true,
 });
 const sejongBonusScore2027 = {
-  ...sampleScore,
+  korean: 134,
+  koreanPercentile: 99,
+  math: 136,
+  mathPercentile: 98,
+  englishGrade: 2,
+  inquiry1: 64,
+  inquiry1Percentile: 96,
+  inquiry2: 67,
+  inquiry2Percentile: 99,
   mathType: "미적분",
   inquiryType: "과탐",
   inquiry1Type: "과탐",
