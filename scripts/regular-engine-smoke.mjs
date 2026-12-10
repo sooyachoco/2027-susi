@@ -4375,6 +4375,25 @@ const chugyeUnknownViolence = calculateRegularAdmission(chugyeRow, {
   ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1],
 });
 assert.ok(chugyeUnknownViolence.missingRules.includes(chugyeRow.schoolViolencePenaltyNote), "추계예대 학교폭력 감점 기준 미확보 시 판정 보류");
+
+const chugyeContentRow = chugyeModule.chugyeAdmissions2027.find((row) => row.id === "chugye-content-creation-na");
+assert.ok(chugyeContentRow);
+assert.equal(chugyeModule.chugyeAdmissions2027.length, 2, "추계예대 수능위주 정시 모집단위 2개");
+assert.equal(chugyeModule.chugyeAdmissions2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 54, "추계예대 수능위주 정시 모집인원 54명");
+const chugyeScoreFixture = {
+  ...sampleScore,
+  korean:80,
+  koreanPercentile:80,
+  englishGrade:2,
+  koreanHistoryGrade:5,
+  schoolViolenceStatus:"해당 없음",
+};
+const chugyeLiteraryNumeric = calculateRegularAdmission(chugyeRow, chugyeScoreFixture);
+const chugyeContentNumeric = calculateRegularAdmission(chugyeContentRow, chugyeScoreFixture);
+assert.equal(chugyeLiteraryNumeric.totalScore, 872, "추계예대 문예창작과 국어 60%·영어 40% 환산");
+assert.equal(chugyeContentNumeric.totalScore, 890, "추계예대 콘텐츠창작학부 국어 50%·영어 50% 환산");
+assert.equal(chugyeLiteraryNumeric.calculationVerified, false, "학교폭력 반영 기준 미확인 상태에서는 최종 계산 검증 완료로 표시하지 않음");
+
 const chugyeRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
 
