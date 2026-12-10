@@ -1205,8 +1205,8 @@ for (const row of catholicSeonguiRows2027) {
   };
   const englishGradeOne = calculateRegularAdmission(formulaFixture, { ...sampleScore, englishGrade: 1 });
   const englishGradeTwo = calculateRegularAdmission(formulaFixture, { ...sampleScore, englishGrade: 2 });
-  assert.ok(Math.abs((englishGradeOne.totalScore - englishGradeTwo.totalScore) - (row.finalScoreMultiplier ?? 1) * 0.1) < 1e-9,
-    row.department + " 영어 2등급 감점은 1등급 대비 최종 배율 적용 후 0.1점 상당");
+  assert.ok(Math.abs((englishGradeOne.totalScore - englishGradeTwo.totalScore) - 1) < 1e-9,
+    row.department + " 영어 2등급은 1등급 대비 공식 감점 1점 적용");
   assert.ok(englishGradeTwo.appliedComponents.includes("영어 등급별 가산점"),
     row.department + " 영어 등급별 감점이 실제 계산에 적용");
 }
