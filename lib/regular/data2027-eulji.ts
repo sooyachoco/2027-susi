@@ -91,10 +91,11 @@ export const euljiAdmissions2027: RegularAdmission[] = EULJI_ROWS.map(([key, dep
     studentRecordWeight: general1 ? 10 : 0,
     curriculumEvaluationRequired: general1,
     inquiryTypeBonusRequired: general1 && !humanities,
+    scienceInquiryBonusRatesByCount: general1 && !humanities ? { oneScience: 0.03, twoScience: 0.05 } : undefined,
     note: general1
       ? humanities
         ? "일반전형Ⅰ 인문사회계열: 영어 40%·국어 30% 고정, 수학·탐구(2과목 평균) 중 상위 1개 30% 반영. 수능 900점+학생부 교과 100점 구조."
-        : "일반전형Ⅰ 자연·보건계열: 수학 40%·영어 30% 고정, 국어·탐구(2과목 평균) 중 상위 1개 30% 반영. 과탐 1과목 3%·2과목 5% 가산은 유형별 엔진 반영 미완료."
+        : "일반전형Ⅰ 자연·보건계열: 수학 40%·영어 30% 고정, 국어·탐구(2과목 평균) 중 상위 1개 30% 반영. 과탐 1과목 3%·2과목 5% 가산은 응시 과탐 과목 수에 따라 과탐 과목별로 적용."
       : "일반전형Ⅱ: 국어·수학·영어·탐구 중 상위 2개 영역을 각 50% 반영. 학교폭력 조치별 감점 미적용으로 최종 판정 보류.",
   };
 });
