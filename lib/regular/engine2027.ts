@@ -209,10 +209,23 @@ export function calculateRegularAdmission(
       : undefined;
     const type1 = score.inquiry1Type ?? fallbackType;
     const type2 = score.inquiry2Type ?? fallbackType;
-    const rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
-    const rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
+    let rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
+    let rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
       ? admission.inquiryTypeBonusRate?.[type2]
       : undefined;
+    if (admission.scienceInquiryBonusRatesByCount) {
+      if (!type1 || !type2) {
+        rate1 = undefined;
+        rate2 = undefined;
+      } else {
+        const scienceCount = Number(type1 === "과탐") + Number(type2 === "과탐");
+        const scienceRate = scienceCount === 2
+          ? admission.scienceInquiryBonusRatesByCount.twoScience
+          : admission.scienceInquiryBonusRatesByCount.oneScience;
+        rate1 = type1 === "과탐" ? scienceRate : 0;
+        rate2 = type2 === "과탐" ? scienceRate : 0;
+      }
+    }
     const flat1 = type1 ? admission.inquiryTypeBonusPerSubject?.[type1] ?? 0 : undefined;
     const flat2 = type2 ? admission.inquiryTypeBonusPerSubject?.[type2] ?? 0 : undefined;
     const sameTypeRequired = admission.inquiryBonusRequiresSameType;
