@@ -478,49 +478,6 @@ const sejongFormulaFixture = (row) => ({
   schoolViolencePenaltyRequired: false,
   calculationVerified: true,
 });
-const sejongBonusScore2027 = {
-  korean: 134,
-  koreanPercentile: 99,
-  math: 136,
-  mathPercentile: 98,
-  englishGrade: 2,
-  inquiry1: 64,
-  inquiry1Percentile: 96,
-  inquiry2: 67,
-  inquiry2Percentile: 99,
-  mathType: "미적분",
-  inquiryType: "과탐",
-  inquiry1Type: "과탐",
-  inquiry2Type: "과탐",
-};
-for (const [row, rate, mathDelta, inquiryDelta, label] of [
-  [sejongNaturalFive2027, 0.05, 11.9, 12.1875, "5%"],
-  [sejongNaturalThree2027, 0.03, 7.14, 7.3125, "3%"],
-]) {
-  const baseAdmission = {
-    ...sejongFormulaFixture(row),
-    mathChoiceBonusRequired: false,
-    inquiryTypeBonusRequired: false,
-  };
-  const base = calculateRegularAdmission(baseAdmission, sejongBonusScore2027);
-  const mathBonus = calculateRegularAdmission({
-    ...baseAdmission,
-    mathChoiceBonusRequired: true,
-    mathChoiceBonusRate: row.mathChoiceBonusRate,
-  }, sejongBonusScore2027);
-  const inquiryBonus = calculateRegularAdmission({
-    ...baseAdmission,
-    inquiryTypeBonusRequired: true,
-    inquiryTypeBonusRate: row.inquiryTypeBonusRate,
-  }, sejongBonusScore2027);
-  assert.ok(Math.abs((mathBonus.totalScore - base.totalScore) - mathDelta) < 1e-9,
-    `세종대 자연계 수학 ${label} 가산은 수학 반영비율 35%에 정확히 적용`);
-  assert.ok(Math.abs((inquiryBonus.totalScore - base.totalScore) - inquiryDelta) < 1e-9,
-    `세종대 과탐 과목별 ${label} 가산은 탐구 2과목 각각에 적용`);
-  assert.equal(mathBonus.calculationVerified, true);
-  assert.equal(inquiryBonus.calculationVerified, true);
-}
-
 const ewhaSource = readFileSync(new URL("../lib/regular/data2027-ewha.ts", import.meta.url), "utf8");
 const ewhaRowsMatch = ewhaSource.match(/const EWHA_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(ewhaRowsMatch, "이화여대 모집단위 원천 행은 검증 가능해야 함");
@@ -891,6 +848,49 @@ const compiled = ts.transpileModule(source, {
 const sandbox = { exports: {}, require };
 vm.runInNewContext(compiled, sandbox, { filename: "engine2027.cjs" });
 const { calculateRegularAdmission } = sandbox.exports;
+
+const sejongBonusScore2027 = {
+  korean: 134,
+  koreanPercentile: 99,
+  math: 136,
+  mathPercentile: 98,
+  englishGrade: 2,
+  inquiry1: 64,
+  inquiry1Percentile: 96,
+  inquiry2: 67,
+  inquiry2Percentile: 99,
+  mathType: "미적분",
+  inquiryType: "과탐",
+  inquiry1Type: "과탐",
+  inquiry2Type: "과탐",
+};
+for (const [row, rate, mathDelta, inquiryDelta, label] of [
+  [sejongNaturalFive2027, 0.05, 11.9, 12.1875, "5%"],
+  [sejongNaturalThree2027, 0.03, 7.14, 7.3125, "3%"],
+]) {
+  const baseAdmission = {
+    ...sejongFormulaFixture(row),
+    mathChoiceBonusRequired: false,
+    inquiryTypeBonusRequired: false,
+  };
+  const base = calculateRegularAdmission(baseAdmission, sejongBonusScore2027);
+  const mathBonus = calculateRegularAdmission({
+    ...baseAdmission,
+    mathChoiceBonusRequired: true,
+    mathChoiceBonusRate: row.mathChoiceBonusRate,
+  }, sejongBonusScore2027);
+  const inquiryBonus = calculateRegularAdmission({
+    ...baseAdmission,
+    inquiryTypeBonusRequired: true,
+    inquiryTypeBonusRate: row.inquiryTypeBonusRate,
+  }, sejongBonusScore2027);
+  assert.ok(Math.abs((mathBonus.totalScore - base.totalScore) - mathDelta) < 1e-9,
+    `세종대 자연계 수학 ${label} 가산은 수학 반영비율 35%에 정확히 적용`);
+  assert.ok(Math.abs((inquiryBonus.totalScore - base.totalScore) - inquiryDelta) < 1e-9,
+    `세종대 과탐 과목별 ${label} 가산은 탐구 2과목 각각에 적용`);
+  assert.equal(mathBonus.calculationVerified, true);
+  assert.equal(inquiryBonus.calculationVerified, true);
+}
 
 const ewhaMappedFormulaPending2027 = calculateRegularAdmission(ewhaMappedHumanitiesFormula2027, {
   korean:128, math:131, englishGrade:2, inquiry1:67.11, inquiry2:65.71,
