@@ -4403,6 +4403,53 @@ const samyukPharmacy = calculateRegularAdmission({
 assert.ok(samyukPharmacy.appliedComponents.includes("수학 선택과목 가산율"));
 assert.ok(samyukPharmacy.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
 
+// 삼육대 실제 약학과 매핑의 가산율을 총점 변화량으로 검증한다.
+const samyukPharmacyMapped = samyukMappedRows2027.find((row) => row.id === "samyuk-na-pharmacy");
+assert.ok(samyukPharmacyMapped, "삼육대 약학과 실제 정시 매핑 존재");
+const samyukPharmacyBonusFixture = {
+  ...samyukPharmacyMapped,
+  schoolViolencePenaltyRequired: false,
+  mathChoiceBonusRequired: false,
+  mathChoiceBonusRate: undefined,
+  inquiryTypeBonusRequired: false,
+  inquiryTypeBonusRate: undefined,
+};
+const samyukPharmacyBonusScore = {
+  ...sampleScore,
+  mathType: "기하",
+  inquiry1Type: "과탐",
+  inquiry2Type: "과탐",
+};
+const samyukPharmacyBonusBase = calculateRegularAdmission(samyukPharmacyBonusFixture, samyukPharmacyBonusScore);
+const samyukPharmacyMathBonus = calculateRegularAdmission({
+  ...samyukPharmacyBonusFixture,
+  mathChoiceBonusRequired: true,
+  mathChoiceBonusRate: samyukPharmacyMapped.mathChoiceBonusRate,
+}, samyukPharmacyBonusScore);
+const samyukPharmacyInquiryBonus = calculateRegularAdmission({
+  ...samyukPharmacyBonusFixture,
+  inquiryTypeBonusRequired: true,
+  inquiryTypeBonusRate: samyukPharmacyMapped.inquiryTypeBonusRate,
+  inquiryBonusRequiresSameType: "과탐",
+}, samyukPharmacyBonusScore);
+assert.ok(Math.abs((samyukPharmacyMathBonus.totalScore - samyukPharmacyBonusBase.totalScore) - 14.7) < 0.000001,
+  "삼육대 약학과 미적분·기하 5% 가산은 수학 30% 반영에서 총점 14.7점 증가");
+assert.ok(Math.abs((samyukPharmacyInquiryBonus.totalScore - samyukPharmacyBonusBase.totalScore) - 5.85) < 0.000001,
+  "삼육대 약학과 과탐 2과목 각각 3% 가산은 탐구 평균 20% 반영에서 총점 5.85점 증가");
+const samyukPharmacyMixedInquiry = calculateRegularAdmission({
+  ...samyukPharmacyBonusFixture,
+  inquiryTypeBonusRequired: true,
+  inquiryTypeBonusRate: samyukPharmacyMapped.inquiryTypeBonusRate,
+  inquiryBonusRequiresSameType: "과탐",
+}, {
+  ...samyukPharmacyBonusScore,
+  inquiry2Type: "사탐",
+});
+assert.ok(samyukPharmacyMixedInquiry.missingRules.some((rule) => rule.includes("과탐 2과목 응시 필수")),
+  "삼육대 약학과 탐구 혼합 응시 시 과탐 2과목 요건 확인");
+assert.equal(samyukPharmacyMixedInquiry.calculationVerified, false,
+  "삼육대 약학과 과탐 2과목 요건 불충족 시 최종 계산 보류");
+
 const samyukViolenceAdmission = {
   ...normFixture,
   schoolViolencePenaltyRequired: true,
