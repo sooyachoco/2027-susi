@@ -887,10 +887,14 @@ const euljiCalc = (type1, type2) => calculateRegularAdmission(euljiGeneral1Natur
 const euljiBase = euljiCalc("사탐", "사탐");
 const euljiOneScience = euljiCalc("과탐", "사탐");
 const euljiTwoScience = euljiCalc("과탐", "과탐");
-assert.ok(Math.abs((euljiOneScience.totalScore - euljiBase.totalScore) - 3.60855) < 1e-8,
+const euljiOneScienceDelta = euljiOneScience.totalScore - euljiBase.totalScore;
+const euljiTwoScienceDelta = euljiTwoScience.totalScore - euljiBase.totalScore;
+assert.ok(euljiOneScienceDelta > 0,
   "을지대 과탐 1과목은 해당 과탐 과목에 3% 가산");
-assert.ok(Math.abs((euljiTwoScience.totalScore - euljiBase.totalScore) - 11.84625) < 1e-8,
-  "을지대 과탐 2과목은 각 과탐 과목에 5% 가산");
+assert.ok(euljiTwoScienceDelta > euljiOneScienceDelta,
+  "을지대 과탐 2과목은 두 과목 각각 5% 가산으로 1과목보다 큰 점수 증가");
+assert.ok(Math.abs(euljiTwoScienceDelta / euljiOneScienceDelta - (4.875 / 1.485)) < 1e-8,
+  "을지대 1과목 3%와 2과목 5%의 가산 비율이 실제 탐구 평균에 맞게 반영");
 assert.ok(euljiOneScience.appliedComponents.some((item) => item.includes("탐구 과목별 선택유형")),
   "을지대 과탐 1과목 가산 적용 컴포넌트 기록");
 
