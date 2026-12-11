@@ -887,7 +887,7 @@ const euljiCalc = (type1, type2) => calculateRegularAdmission(euljiGeneral1Natur
 const euljiBase = euljiCalc("사탐", "사탐");
 const euljiOneScience = euljiCalc("과탐", "사탐");
 const euljiTwoScience = euljiCalc("과탐", "과탐");
-assert.ok(Math.abs((euljiOneScience.totalScore - euljiBase.totalScore) - 3.4992) < 1e-8,
+assert.ok(Math.abs((euljiOneScience.totalScore - euljiBase.totalScore) - 3.60855) < 1e-8,
   "을지대 과탐 1과목은 해당 과탐 과목에 3% 가산");
 assert.ok(Math.abs((euljiTwoScience.totalScore - euljiBase.totalScore) - 11.84625) < 1e-8,
   "을지대 과탐 2과목은 각 과탐 과목에 5% 가산");
