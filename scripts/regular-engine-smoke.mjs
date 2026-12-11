@@ -262,8 +262,11 @@ assert.match(gachonSource, /calculationVerified: false/);
 assert.match(gachonSource, /4~5호 각 10점, 6~7호 각 20점/);
 const incheonSource = readFileSync(new URL("../lib/regular/data2027-incheon.ts", import.meta.url), "utf8");
 assert.match(incheonSource, /schoolViolencePenaltyRequired: true/);
-assert.match(incheonSource, /calculationVerified: false/);
-assert.match(incheonSource, /2~3호 5% 감점, 4~5호 10% 감점, 6~9호 부적격/);
+assert.match(incheonSource, /calculationVerified: row\.practicalMaximum == null/);
+assert.match(incheonSource, /schoolViolencePenaltyRateByLevel: \{ 1:0, 2:0\.05, 3:0\.05, 4:0\.10, 5:0\.10 \}/);
+assert.match(incheonSource, /schoolViolenceDisqualificationLevels: \[6, 7, 8, 9\]/);
+assert.match(incheonSource, /schoolViolenceUseMostSevereOnly: true/);
+assert.match(incheonSource, /2~3호 전형별·모집단위별 만점의 5%, 4~5호 10% 감점, 6~9호 부적격/);
 const inhaSource = readFileSync(new URL("../lib/regular/data2027-inha.ts", import.meta.url), "utf8");
 const inhaGeneralBlock = inhaSource.match(/const GENERAL_ROWS: InhaRow\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
 const inhaGeneralRows = [...inhaGeneralBlock.matchAll(/\{ id:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)" \}/g)];
@@ -2731,6 +2734,55 @@ const gachonViolenceMultiple = calculateRegularAdmission({
 assert.ok(gachonViolenceMultiple.missingRules.some((rule) => rule.includes("복수 학교폭력 조치")),
   "가천대 복수 학교폭력 조치의 누적 적용 여부 미명시 시 판정 보류");
 assert.equal(gachonViolenceMultiple.calculationVerified, false);
+
+const incheonHumanities = calculateRegularAdmission({
+  id:"incheon-humanities-smoke", universityName:"인천대학교", region:"인천", department:"인문계열", group:"가",
+  scoreMetric:"백분위", subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  koreanWeight:35,mathWeight:30,englishWeight:10,inquiryWeight:25,
+  inquirySubjects:2,inquiryAggregation:"mean",
+  englishGradeTable:{1:100,2:98,3:95,4:80,5:70,6:60,7:30,8:10,9:0},
+  koreanHistoryRequired:false,calculationVerified:true,schoolViolencePenaltyRequired:false,
+}, {...sampleScore,englishGrade:2});
+assert.ok(Math.abs(incheonHumanities.totalScore-982.25)<1e-9,
+  "인천대 인문계열 35·30·25·10 반영 및 탐구 2과목 평균");
+
+const incheonViolenceTwo = calculateRegularAdmission({
+  id:"incheon-violence-two",universityName:"인천대학교",region:"인천",department:"인문계열",group:"가",
+  scoreMetric:"백분위",subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  koreanWeight:35,mathWeight:30,englishWeight:10,inquiryWeight:25,inquirySubjects:2,inquiryAggregation:"mean",
+  englishGradeTable:{1:100,2:98,3:95,4:80,5:70,6:60,7:30,8:10,9:0},
+  koreanHistoryRequired:false,calculationVerified:true,schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyRateByLevel:{1:0,2:0.05,3:0.05,4:0.10,5:0.10},
+  schoolViolencePenaltyBaseScore:1000,schoolViolenceDisqualificationLevels:[6,7,8,9],
+  schoolViolenceMultipleActionHandlingRequired:true,schoolViolenceUseMostSevereOnly:true,
+}, {...sampleScore,englishGrade:2,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[2]});
+assert.ok(Math.abs(incheonHumanities.totalScore-incheonViolenceTwo.totalScore-50)<1e-9,
+  "인천대 2~3호 학교폭력 조치 5% 감점은 모집단위 만점 1,000점 기준");
+
+const incheonViolenceHighest = calculateRegularAdmission({
+  id:"incheon-violence-highest",universityName:"인천대학교",region:"인천",department:"인문계열",group:"가",
+  scoreMetric:"백분위",subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  koreanWeight:35,mathWeight:30,englishWeight:10,inquiryWeight:25,inquirySubjects:2,inquiryAggregation:"mean",
+  englishGradeTable:{1:100,2:98,3:95,4:80,5:70,6:60,7:30,8:10,9:0},
+  koreanHistoryRequired:false,calculationVerified:true,schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyRateByLevel:{1:0,2:0.05,3:0.05,4:0.10,5:0.10},
+  schoolViolencePenaltyBaseScore:1000,schoolViolenceDisqualificationLevels:[6,7,8,9],
+  schoolViolenceMultipleActionHandlingRequired:true,schoolViolenceUseMostSevereOnly:true,
+}, {...sampleScore,englishGrade:2,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[2,4]});
+assert.ok(Math.abs(incheonHumanities.totalScore-incheonViolenceHighest.totalScore-100)<1e-9,
+  "인천대 복수 학교폭력 조치는 최상위 4호 1건만 반영");
+
+const incheonViolenceDisqualified = calculateRegularAdmission({
+  id:"incheon-violence-disqualified",universityName:"인천대학교",region:"인천",department:"인문계열",group:"가",
+  scoreMetric:"백분위",subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  koreanWeight:35,mathWeight:30,englishWeight:10,inquiryWeight:25,inquirySubjects:2,inquiryAggregation:"mean",
+  englishGradeTable:{1:100,2:98,3:95,4:80,5:70,6:60,7:30,8:10,9:0},
+  koreanHistoryRequired:false,calculationVerified:true,schoolViolencePenaltyRequired:true,
+  schoolViolencePenaltyRateByLevel:{1:0,2:0.05,3:0.05,4:0.10,5:0.10},
+  schoolViolencePenaltyBaseScore:1000,schoolViolenceDisqualificationLevels:[6,7,8,9],
+  schoolViolenceMultipleActionHandlingRequired:true,schoolViolenceUseMostSevereOnly:true,
+}, {...sampleScore,englishGrade:2,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[6]});
+assert.equal(incheonViolenceDisqualified.disqualified,true,"인천대 6~9호는 부적격 처리");
 
 const gachonGeneral2 = calculateRegularAdmission({
   ...normFixture,
