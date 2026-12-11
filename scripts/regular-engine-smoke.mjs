@@ -871,7 +871,9 @@ for (const [row, rate, mathDelta, inquiryDelta, label] of [
   const baseAdmission = {
     ...sejongFormulaFixture(row),
     mathChoiceBonusRequired: false,
+    mathChoiceBonusRate: undefined,
     inquiryTypeBonusRequired: false,
+    inquiryTypeBonusRate: undefined,
   };
   const base = calculateRegularAdmission(baseAdmission, sejongBonusScore2027);
   const mathBonus = calculateRegularAdmission({
