@@ -89,6 +89,8 @@ export type RegularAdmission = {
   koreanHistoryRequired?: boolean;
   mathChoiceBonusRequired?: boolean;
   inquiryTypeBonusRequired?: boolean;
+  /** Science inquiry bonus rate depends on whether one or both selected subjects are science. */
+  scienceInquiryBonusRatesByCount?: { oneScience: number; twoScience: number };
   mathChoiceBonusPoints?: Partial<Record<"미적분" | "기하" | "확률과통계", number>>;
   /** Multiplicative bonus applied to the math standard score before weighting. */
   mathChoiceBonusRate?: Partial<Record<"미적분" | "기하" | "확률과통계", number>>;
