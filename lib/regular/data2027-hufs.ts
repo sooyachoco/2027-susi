@@ -4,7 +4,7 @@ import type { RegularAdmission } from "./types";
 // 서울캠퍼스 47개 모집단위 547명: 가군 160명, 나군 312명, 다군 75명.
 // 글로벌·송도 캠퍼스는 경기권·인천권 작업 순서에 따라 기존 검증일을 유지한다.
 // 탐구 변환표준점수와 2027 국어·수학 표준점수 최고점 미공개, 학교폭력 복수 조치 처리 기준 미명시로 최종 계산·판정은 보류한다.
-const HUFS_SOURCE = "https://ipsi.aljal.kr/univ/hufs/2027/jeongsi";
+const HUFS_SOURCE = "https://adms.hufs.ac.kr/cms/FR_CON/index.do?MENU_ID=180";
 const HUFS_ENGLISH_20 = { 1:200, 2:198, 3:194, 4:188, 5:180, 6:170, 7:150, 8:120, 9:0 } as const;
 const HUFS_ENGLISH_15 = { 1:150, 2:148.5, 3:145.5, 4:141, 5:135, 6:127.5, 7:112.5, 8:90, 9:0 } as const;
 // The normalized-standard-sum branch applies history adjustments after the final multiplier; store official point deductions directly.
