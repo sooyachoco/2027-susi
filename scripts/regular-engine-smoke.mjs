@@ -2701,6 +2701,37 @@ const gachonGeneral = calculateRegularAdmission({
 assert.equal(gachonGeneral.calculationVerified, true);
 assert.ok(gachonGeneral.appliedComponents.includes("영어·탐구 고득점 영역 가중치 선택"));
 
+const gachonViolenceSingle = calculateRegularAdmission({
+  ...normFixture,
+  scoreMetric: "백분위", subjectMetrics: { korean: "백분위", math: "백분위", inquiry: "백분위" },
+  subjectMaximumScores: { korean: 100, math: 100, inquiry: 100 },
+  koreanWeight: 40, mathWeight: 30, englishWeight: 20, inquiryWeight: 10, inquirySubjects: 1,
+  languageMathMode: "고득점 우선", englishInquiryMode: "고득점 우선",
+  englishGradeTable: { 1: 98, 2: 95, 3: 92, 4: 86, 5: 80, 6: 60, 7: 50, 8: 40, 9: 30 },
+  koreanHistoryRequired: false, calculationVerified: true,
+  schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:10, 5:10, 6:20, 7:20, 8:100, 9:100 },
+  schoolViolenceMultipleActionHandlingRequired: true,
+}, { ...sampleScore, englishGrade: 2, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [4] });
+assert.ok(Math.abs(gachonGeneral.totalScore - gachonViolenceSingle.totalScore - 10) < 1e-9,
+  "가천대 학교폭력 4·5호 단일 조치 10점 감점");
+
+const gachonViolenceMultiple = calculateRegularAdmission({
+  ...normFixture,
+  scoreMetric: "백분위", subjectMetrics: { korean: "백분위", math: "백분위", inquiry: "백분위" },
+  subjectMaximumScores: { korean: 100, math: 100, inquiry: 100 },
+  koreanWeight: 40, mathWeight: 30, englishWeight: 20, inquiryWeight: 10, inquirySubjects: 1,
+  languageMathMode: "고득점 우선", englishInquiryMode: "고득점 우선",
+  englishGradeTable: { 1: 98, 2: 95, 3: 92, 4: 86, 5: 80, 6: 60, 7: 50, 8: 40, 9: 30 },
+  koreanHistoryRequired: false, calculationVerified: true,
+  schoolViolencePenaltyRequired: true,
+  schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:10, 5:10, 6:20, 7:20, 8:100, 9:100 },
+  schoolViolenceMultipleActionHandlingRequired: true,
+}, { ...sampleScore, englishGrade: 2, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [4, 6] });
+assert.ok(gachonViolenceMultiple.missingRules.some((rule) => rule.includes("복수 학교폭력 조치")),
+  "가천대 복수 학교폭력 조치의 누적 적용 여부 미명시 시 판정 보류");
+assert.equal(gachonViolenceMultiple.calculationVerified, false);
+
 const gachonGeneral2 = calculateRegularAdmission({
   ...normFixture,
   scoreMetric: "등급",
