@@ -849,6 +849,51 @@ const sandbox = { exports: {}, require };
 vm.runInNewContext(compiled, sandbox, { filename: "engine2027.cjs" });
 const { calculateRegularAdmission } = sandbox.exports;
 
+const euljiGeneral1Natural = {
+  id: "eulji-g1-science-bonus-regression",
+  universityName: "을지대학교",
+  scoreMetric: "백분위",
+  subjectMetrics: { korean: "백분위", math: "백분위", inquiry: "백분위" },
+  subjectMaximumScores: { korean: 100, math: 100, inquiry: 100 },
+  koreanWeight: 0,
+  mathWeight: 40,
+  englishWeight: 30,
+  inquiryWeight: 30,
+  inquirySubjects: 2,
+  inquiryAggregation: "mean",
+  calculationMode: "normalized-standard-sum",
+  fixedAreaRankedWeights: {
+    fixedAreas: [{ area: "math", weight: 40 }, { area: "english", weight: 30 }],
+    rankedAreas: ["korean", "inquiry"],
+    rankedWeights: [30],
+  },
+  finalScoreMultiplier: 8.1,
+  fixedBaseScore: 90,
+  scienceInquiryBonusRatesByCount: { oneScience: 0.03, twoScience: 0.05 },
+  inquiryTypeBonusRequired: true,
+  curriculumEvaluationRequired: false,
+  calculationVerified: false,
+};
+const euljiScoreFixture = {
+  korean: 70, koreanPercentile: 70,
+  math: 95, mathPercentile: 95,
+  englishGrade: 1,
+  inquiry1: 99, inquiry1Percentile: 99,
+  inquiry2: 96, inquiry2Percentile: 96,
+};
+const euljiCalc = (type1, type2) => calculateRegularAdmission(euljiGeneral1Natural, {
+  ...euljiScoreFixture, inquiry1Type: type1, inquiry2Type: type2,
+});
+const euljiBase = euljiCalc("사탐", "사탐");
+const euljiOneScience = euljiCalc("과탐", "사탐");
+const euljiTwoScience = euljiCalc("과탐", "과탐");
+assert.ok(Math.abs((euljiOneScience.totalScore - euljiBase.totalScore) - 3.4992) < 1e-8,
+  "을지대 과탐 1과목은 해당 과탐 과목에 3% 가산");
+assert.ok(Math.abs((euljiTwoScience.totalScore - euljiBase.totalScore) - 11.84625) < 1e-8,
+  "을지대 과탐 2과목은 각 과탐 과목에 5% 가산");
+assert.ok(euljiOneScience.appliedComponents.some((item) => item.includes("탐구 과목별 선택유형")),
+  "을지대 과탐 1과목 가산 적용 컴포넌트 기록");
+
 const sejongBonusScore2027 = {
   korean: 134,
   koreanPercentile: 99,
