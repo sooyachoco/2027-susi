@@ -308,8 +308,8 @@ export function calculateRegularAdmission(
     const maxima = admission.subjectMaximumScores;
     const koreanMetricForMax = admission.subjectMetrics?.korean ?? admission.scoreMetric;
     const mathMetricForMax = admission.subjectMetrics?.math ?? admission.scoreMetric;
-    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : maxima?.korean);
-    const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : maxima?.math);
+    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : undefined));
+    const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (maxima?.math ?? (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : undefined));
     const inquiryMetricForMax = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
     const inquiryMax = admission.inquiryConversionRequired || admission.inquiryConversionTable
       ? maxima?.inquiry
@@ -353,7 +353,7 @@ export function calculateRegularAdmission(
     if (inquiryUsesRawStandard) {
       const normalizeInquirySubject = (value: number | undefined, subject: InquirySubject | undefined, fallbackMaximum: number | undefined) => {
         if (value == null) return undefined;
-        const maximum = subject ? INQUIRY_2027_MAXIMUM[subject] : fallbackMaximum;
+        const maximum = fallbackMaximum ?? (subject ? INQUIRY_2027_MAXIMUM[subject] : undefined);
         return typeof maximum === "number" && maximum > 0 ? normalizeSubjectScore(value, maximum) : undefined;
       };
       const normalized1 = normalizeInquirySubject(inquiry1, score.inquiry1Subject, maxima?.inquiry);
