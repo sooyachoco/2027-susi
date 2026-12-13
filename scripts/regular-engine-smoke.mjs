@@ -1299,6 +1299,27 @@ const sampleScore = {
   unexcusedAbsenceDays: 4,
 };
 
+// 2027학년도 선택과목별 최고점 정규화 회귀검증: 탐구 과목별 만점이 서로 다르다.
+const subjectMaxFixture2027 = {
+  id: "subject-specific-inquiry-max-regression", universityName: "과목별 최고점 검증",
+  scoreMetric: "표준점수", subjectMetrics: { korean: "표준점수", math: "표준점수", inquiry: "표준점수" },
+  koreanWeight: 0, mathWeight: 0, englishWeight: 0, inquiryWeight: 100,
+  inquirySubjects: 2, inquiryAggregation: "mean", calculationMode: "normalized-standard-sum",
+  englishGradeTable: {1:100,2:90,3:80,4:70,5:60,6:50,7:40,8:30,9:20},
+  calculationVerified: true, schoolViolencePenaltyRequired: false,
+};
+const subjectMaxScore2027 = (subject, standard) => calculateRegularAdmission(subjectMaxFixture2027, {
+  korean:0, math:0, englishGrade:1, inquiry1:standard, inquiry2:standard,
+  inquiry1Subject:subject, inquiry2Subject:subject,
+});
+const politicsMax2027 = subjectMaxScore2027("정치와 법",77);
+const lifeEthicsMax2027 = subjectMaxScore2027("생활과 윤리",65);
+assert.equal(politicsMax2027.totalScore, 1, "정치와 법 77점은 2027 최고점 기준 100%");
+assert.equal(lifeEthicsMax2027.totalScore, 1, "생활과 윤리 65점은 2027 최고점 기준 100%");
+const sameRawDifferentSubject2027 = subjectMaxScore2027("생활과 윤리",65);
+const sameRawPolitics2027 = subjectMaxScore2027("정치와 법",65);
+assert.ok(sameRawPolitics2027.totalScore < sameRawDifferentSubject2027.totalScore, "동일 표준점수라도 과목별 최고점에 따라 정규화 결과가 달라야 함");
+
 const catholicSeonguiDataModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-catholic-seongui.ts", import.meta.url)));
 const catholicSeonguiRows2027 = catholicSeonguiDataModule2027.catholicSeonguiAdmissions2027;
 assert.equal(catholicSeonguiRows2027.length, 2, "가톨릭대 성의교정 정시 간호·의예 2개 모집단위");
