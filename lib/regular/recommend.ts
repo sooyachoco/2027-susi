@@ -46,14 +46,17 @@ function normalizeMathType(value: RegularStudentProfile["mathChoice"]): RegularS
 function toEngineScore(profile: RegularStudentProfile): RegularStudentScore {
   return {
     korean: profile.koreanStandard ?? 0,
+    koreanChoice: profile.koreanChoice === "미선택" ? undefined : profile.koreanChoice,
     koreanPercentile: profile.koreanPercentile ?? 0,
     koreanGrade: profile.koreanGrade ?? undefined,
     math: profile.mathStandard ?? 0,
     mathPercentile: profile.mathPercentile ?? 0,
     mathGrade: profile.mathGrade ?? undefined,
     inquiry1: profile.inquiry1Standard ?? 0,
+    inquiry1Subject: profile.inquiry1Subject ?? undefined,
     inquiry1Percentile: profile.inquiry1Percentile ?? 0,
     inquiry2: profile.inquiry2Standard ?? 0,
+    inquiry2Subject: profile.inquiry2Subject ?? undefined,
     inquiry2Percentile: profile.inquiry2Percentile ?? 0,
     inquiry1Grade: profile.inquiry1Grade ?? undefined,
     inquiry2Grade: profile.inquiry2Grade ?? undefined,
