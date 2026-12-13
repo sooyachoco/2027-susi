@@ -2,15 +2,19 @@ export type AdmissionGroup = "가" | "나" | "다";
 export type ScoreMetric = "백분위" | "표준점수" | "등급";
 export type GradeConversionTable = Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
 export type RegularTier = "상향" | "소신" | "적정" | "안정" | "판정 보류";
+export type InquirySubject = "생활과 윤리" | "윤리와 사상" | "한국지리" | "세계지리" | "동아시아사" | "세계사" | "경제" | "정치와 법" | "사회·문화" | "물리학Ⅰ" | "화학Ⅰ" | "생명과학Ⅰ" | "지구과학Ⅰ" | "물리학Ⅱ" | "화학Ⅱ" | "생명과학Ⅱ" | "지구과학Ⅱ" | "성공적인 직업생활" | "농업 기초 기술" | "공업 일반" | "상업 경제" | "수산·해운 산업 기초" | "인간 발달";
 
 export type RegularStudentProfile = {
   desiredMajor: string;
+  koreanChoice: "화법과 작문" | "언어와 매체" | "미선택";
   koreanStandard: number | null;
   koreanPercentile: number | null;
   koreanGrade?: number | null;
   mathStandard: number | null;
   mathPercentile: number | null;
   mathGrade?: number | null;
+  inquiry1Subject: InquirySubject | null;
+  inquiry2Subject: InquirySubject | null;
   inquiry1Standard: number | null;
   inquiry2Standard: number | null;
   inquiry1Percentile: number | null;
@@ -209,12 +213,15 @@ export type RegularRecommendation = {
 
 export const DEFAULT_REGULAR_PROFILE: RegularStudentProfile = {
   desiredMajor: "",
+  koreanChoice: "미선택",
   koreanStandard: null,
   koreanPercentile: null,
   koreanGrade: null,
   mathStandard: null,
   mathPercentile: null,
   mathGrade: null,
+  inquiry1Subject: null,
+  inquiry2Subject: null,
   inquiry1Standard: null,
   inquiry2Standard: null,
   inquiry1Percentile: null,
