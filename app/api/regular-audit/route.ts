@@ -180,7 +180,7 @@ export async function GET() {
       Boolean(item.topAreaWeights?.areas.includes("inquiry")) ||
       Boolean(item.topAreaWeights?.fixedAreas?.some((area) => area.area === "inquiry"));
     const inquiryNeedsMaximum = (item.inquiryWeight > 0 || inquiryRankedAreaUsed) &&
-      (item.inquiryConversionRequired || (metrics?.inquiry ?? item.scoreMetric) === "표준점수");
+      (item.inquiryConversionRequired || item.inquiryConversionTable);
     return (koreanNeedsMaximum && !(maxima?.korean && maxima.korean > 0)) ||
       (mathNeedsMaximum && !(maxima?.math && maxima.math > 0)) ||
       (inquiryNeedsMaximum && !(maxima?.inquiry && maxima.inquiry > 0));
