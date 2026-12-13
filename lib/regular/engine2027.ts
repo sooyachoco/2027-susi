@@ -1,7 +1,8 @@
-import type { GradeConversionTable, RegularAdmission, ScoreMetric } from "./types";
+import type { GradeConversionTable, InquirySubject, RegularAdmission, ScoreMetric } from "./types";
 
 export type RegularStudentScore = {
   korean: number;
+  koreanChoice?: "화법과 작문" | "언어와 매체";
   koreanPercentile?: number;
   koreanGrade?: number;
   math: number;
@@ -9,8 +10,10 @@ export type RegularStudentScore = {
   mathGrade?: number;
   englishGrade: number;
   inquiry1: number;
+  inquiry1Subject?: InquirySubject;
   inquiry1Percentile?: number;
   inquiry2: number;
+  inquiry2Subject?: InquirySubject;
   inquiry2Percentile?: number;
   inquiry1Grade?: number;
   inquiry2Grade?: number;
@@ -43,6 +46,15 @@ export type RegularCalculation = {
 };
 
 const MAX_GRADE = 9;
+
+// 2027학년도 수능 실제 표준점수 최고점. 탐구는 과목별 최고점 차이를 개별 반영한다.
+const KOREAN_2027_MAXIMUM = { "화법과 작문": 134, "언어와 매체": 139 } as const;
+const MATH_2027_MAXIMUM = { "확률과 통계": 136, "미적분": 139, "기하": 138 } as const;
+const INQUIRY_2027_MAXIMUM: Record<InquirySubject, number> = {
+  "생활과 윤리":65, "윤리와 사상":67, "한국지리":67, "세계지리":67, "동아시아사":69, "세계사":72, "경제":68, "정치와 법":77, "사회·문화":67,
+  "물리학Ⅰ":69, "화학Ⅰ":70, "생명과학Ⅰ":70, "지구과학Ⅰ":69, "물리학Ⅱ":70, "화학Ⅱ":75, "생명과학Ⅱ":68, "지구과학Ⅱ":67,
+  "성공적인 직업생활":80, "농업 기초 기술":71, "공업 일반":64, "상업 경제":69, "수산·해운 산업 기초":65, "인간 발달":66,
+};
 
 function validGrade(value: number | undefined): value is number {
   return Number.isInteger(value) && value! >= 1 && value! <= MAX_GRADE;
@@ -296,8 +308,8 @@ export function calculateRegularAdmission(
     const maxima = admission.subjectMaximumScores;
     const koreanMetricForMax = admission.subjectMetrics?.korean ?? admission.scoreMetric;
     const mathMetricForMax = admission.subjectMetrics?.math ?? admission.scoreMetric;
-    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : maxima?.korean;
-    const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : maxima?.math;
+    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : maxima?.korean);
+    const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : maxima?.math);
     const inquiryMetricForMax = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
     const inquiryMax = admission.inquiryConversionRequired || admission.inquiryConversionTable
       ? maxima?.inquiry
@@ -335,9 +347,35 @@ export function calculateRegularAdmission(
         }
       }
     }
-    const inquiryNormalized = inquiry != null && typeof inquiryMax === "number" && inquiryMax > 0
-      ? normalizeSubjectScore(inquiry, inquiryMax)
-      : undefined;
+    let inquiryNormalized: number | undefined;
+    const inquiryUsesRawStandard = !admission.inquiryConversionRequired && !admission.inquiryConversionTable &&
+      inquiryMetricForMax === "표준점수";
+    if (inquiryUsesRawStandard) {
+      const normalizeInquirySubject = (value: number | undefined, subject: InquirySubject | undefined, fallbackMaximum: number | undefined) => {
+        if (value == null) return undefined;
+        const maximum = subject ? INQUIRY_2027_MAXIMUM[subject] : fallbackMaximum;
+        return typeof maximum === "number" && maximum > 0 ? normalizeSubjectScore(value, maximum) : undefined;
+      };
+      const normalized1 = normalizeInquirySubject(inquiry1, score.inquiry1Subject, maxima?.inquiry);
+      const normalized2 = normalizeInquirySubject(inquiry2, score.inquiry2Subject, maxima?.inquiry);
+      if (admission.inquirySubjects === 1 && admission.inquiryAggregation !== "best") {
+        inquiryNormalized = normalized1;
+      } else if (admission.inquiryAggregation === "best") {
+        const candidates = [normalized1, normalized2].filter((value): value is number => value != null);
+        inquiryNormalized = candidates.length ? Math.max(...candidates) : undefined;
+      } else if (admission.inquiryAggregation === "sum") {
+        inquiryNormalized = normalized1 != null && normalized2 != null ? normalized1 + normalized2 : undefined;
+      } else {
+        inquiryNormalized = normalized1 != null && normalized2 != null ? (normalized1 + normalized2) / 2 : undefined;
+      }
+      if (inquiry != null && inquiryNormalized == null) {
+        missingRules.push("탐구 과목 선택 필요 또는 2027 과목별 표준점수 최고점 확인 필요");
+      }
+    } else {
+      inquiryNormalized = inquiry != null && typeof inquiryMax === "number" && inquiryMax > 0
+        ? normalizeSubjectScore(inquiry, inquiryMax)
+        : undefined;
+    }
     if (admission.inquiryWeight > 0 && inquiryNormalized == null && !missingRules.some((rule) => rule.includes("탐구"))) {
       missingRules.push("탐구 영역 기준점수 미확보");
     }
