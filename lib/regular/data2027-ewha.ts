@@ -2,8 +2,10 @@ import type { RegularAdmission } from "./types";
 
 // 2027 이화여자대학교 서울캠퍼스 정시 수능(수능전형) 22개 모집단위.
 // 모집단위·모집군·모집인원은 공식 정시모집요강 p.8~9, 반영식·등급표 p.13~15, 학교폭력 기준 p.35 재대조.
-// 2026-12-14 공식 입학처 공지에서 2027 탐구 변환표 게시 확인. 원본 수치 전수 대조·입력과 당해 연도 영역별 최고점 확인 전까지 실제 환산은 보류.
+// 2026-12-14 공식 입학처 정시 공지 "2027학년도 정시모집 수능 성적 산출 방법 및 탐구영역 변환표준점수표 안내" 게시 확인.
+// 첨부 원본의 백분위별 수치 전수 대조·입력과 당해 연도 국어·수학 최고점 확인 전까지 실제 환산은 보류.
 const EWHA_SOURCE = "https://admission.ewha.ac.kr/upload/BBS0012/20260901163445DCYX54.PDF";
+const EWHA_INQUIRY_SOURCE = "https://admission.ewha.ac.kr/admission/html/regular/notice.asp";
 const EWHA_ENGLISH = { 1:100, 2:98, 3:94, 4:88, 5:84, 6:80, 7:76, 8:72, 9:68 } as const;
 const EWHA_HISTORY_HUMANITIES = { 1:10, 2:10, 3:10, 4:9.8, 5:9.6, 6:9.4, 7:9.2, 8:9, 9:8.5 } as const;
 const EWHA_HISTORY_NATURAL = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:8.5 } as const;
@@ -214,7 +216,7 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: true,
     inquiryConversionPending: true,
-    inquiryConversionSourceUrl: "https://admission.ewha.ac.kr/admission/html/regular/notice.asp",
+    inquiryConversionSourceUrl: EWHA_INQUIRY_SOURCE,
     inquiryTypeBonusRequired: natural || nursingDual,
     inquiryTypeBonusRate: natural ? { "사탐":0, "과탐":0.06, "직탐":0 } : undefined,
     englishGradeTable: EWHA_ENGLISH,
