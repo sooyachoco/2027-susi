@@ -4847,7 +4847,7 @@ assert.match(koreaTrackRecommendSource, /getKoreaSpecialTrackCandidates/);
 assert.match(koreaTrackRecommendSource, /majorFit\(profile\.desiredMajor, admission\) > 0/);
 const koreaTrackHomeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 assert.doesNotMatch(koreaTrackHomeSource, /특별전형 자격별 참고/);
-assert.match(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
+assert.doesNotMatch(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
 
 
 const khuSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-khu-special.ts", import.meta.url), "utf8");
