@@ -2623,7 +2623,7 @@ const donggukSyntheticFormulaCheck2027 = calculateRegularAdmission({
 assert.equal(donggukSyntheticFormulaCheck2027.totalScore,714.38325,
   "동국대 공식 반영비율·가산율 합성 입력의 산술 결과");
 assert.equal(donggukSyntheticFormulaCheck2027.calculationVerified,true,
-  "공식 예시 검산은 미확정 변환표와 분리된 합성 검증");
+  "합성 입력을 사용한 공식 반영식 산술 회귀검증");
 
 
 const kookminNatural = calculateRegularAdmission({
