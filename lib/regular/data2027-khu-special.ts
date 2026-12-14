@@ -141,7 +141,7 @@ export const khuSpecialTrackPolicies2027: RegularTrackPolicy[] = [
   }
 ];
 
-const totals = khuSpecialTrackPolicies2027.reduce((result, policy) => {
+const totals: Record<"가" | "나", number> = khuSpecialTrackPolicies2027.reduce((result, policy) => {
   result[policy.group] += policy.totalRecruitmentCap;
   return result;
 }, { 가: 0, 나: 0 });
