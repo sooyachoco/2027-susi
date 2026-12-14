@@ -4839,14 +4839,14 @@ assert.match(koreaDataSource, /전문교과를 30단위/);
 const koreaTrackProfileSource = readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8");
 assert.match(koreaTrackProfileSource, /koreaSpecialTrackEligibility/);
 const koreaTrackFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
-assert.match(koreaTrackFormSource, /대학별 특별전형 자격 확인/);
-assert.match(koreaTrackFormSource, /korea-seoul-ga-rural/);
-assert.match(koreaTrackFormSource, /korea-seoul-ga-specialized-high-school/);
+assert.doesNotMatch(koreaTrackFormSource, /대학별 특별전형 자격 확인/);
+assert.doesNotMatch(koreaTrackFormSource, /korea-seoul-ga-rural/);
+assert.doesNotMatch(koreaTrackFormSource, /korea-seoul-ga-specialized-high-school/);
 const koreaTrackRecommendSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
 assert.match(koreaTrackRecommendSource, /getKoreaSpecialTrackCandidates/);
 assert.match(koreaTrackRecommendSource, /majorFit\(profile\.desiredMajor, admission\) > 0/);
 const koreaTrackHomeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-assert.match(koreaTrackHomeSource, /특별전형 자격별 참고/);
+assert.doesNotMatch(koreaTrackHomeSource, /특별전형 자격별 참고/);
 assert.match(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
 
 
@@ -4879,7 +4879,7 @@ for (const id of [...khuSpecializedGaIds, ...khuSpecializedNaIds]) {
 assert.equal(khuSpecializedGaIds.length, 13);
 assert.equal(khuSpecializedNaIds.length, 10);
 assert.match(readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8"), /"khu-rural" \| "khu-beneficiary" \| "khu-specialized"/);
-assert.match(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /\["khu-specialized", "경희대 특성화고교졸업자전형"\]/);
+assert.doesNotMatch(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /khu-specialized|특성화고교졸업자전형/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.khuSpecialTrackPolicies2027/);
 const hanyangSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-hanyang-special.ts", import.meta.url), "utf8");
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 49/);
