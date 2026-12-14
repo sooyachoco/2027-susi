@@ -1008,7 +1008,8 @@ const repositoryFixtureRows = [
   { id:"scope-theology-name", universityId:"scope-theology", universityName:"서울 테스트대", region:"서울", department:"신학과", majorGroup:"인문·사회", group:"가", recruitmentCount:10 },
   { id:"scope-theology-group", universityId:"scope-theology-2", universityName:"서울 테스트대", region:"서울", department:"일반학과", majorGroup:"신학", group:"가", recruitmentCount:10 },
   { id:"scope-conditional", universityId:"scope-conditional", universityName:"서울 테스트대", region:"서울", department:"조건부학과", majorGroup:"인문·사회", group:"가", recruitmentCount:0 },
-  { id:"scope-special", universityId:"scope-special", universityName:"서울 테스트대", region:"서울", department:"지원자격전형학과", majorGroup:"인문·사회", group:"가", recruitmentCount:8, additionalEligibilityRequired:true },
+  { id:"scope-special", universityId:"scope-special", universityName:"서울 테스트대", region:"서울", department:"특성화고교졸업자전형학과", majorGroup:"인문·사회", group:"가", recruitmentCount:8, generalRegularAdmission:false, additionalEligibilityRequired:true },
+  { id:"scope-medical-check", universityId:"scope-medical-check", universityName:"경기 테스트대", region:"경기", department:"항공운항학과", majorGroup:"항공·운항", group:"나", recruitmentCount:10, additionalEligibilityRequired:true, additionalEligibilityNote:"항공신체검사 통과 필요" },
   { id:"scope-gyeonggi", universityId:"scope-gyeonggi", universityName:"경기 테스트대", region:"경기", department:"경영학과", majorGroup:"경영·경제", group:"나", recruitmentCount:20 },
   { id:"scope-incheon", universityId:"scope-incheon", universityName:"인천 테스트대", region:"인천", department:"간호학과", majorGroup:"의약·보건", group:"다", recruitmentCount:30 },
   { id:"scope-outside", universityId:"scope-outside", universityName:"부산 테스트대", region:"부산", department:"경영학과", majorGroup:"경영·경제", group:"가", recruitmentCount:40 },
@@ -1023,15 +1024,15 @@ const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryMo
 const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
   Array.from(scopedFixtureAdmissions, (item) => item.id),
-  ["scope-seoul", "scope-gyeonggi", "scope-incheon"],
-  "정시 Repository는 서울·경기·인천 일반전형만 노출하고 신학·0명·지원자격 특별전형·중복·타지역 행을 제외해야 함",
+  ["scope-seoul", "scope-gyeonggi", "scope-incheon", "scope-medical-check"],
+  "정시 Repository는 서울·경기·인천 일반전형만 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
-  sourceRows: 4,
-  excludedAdditionalEligibilityRows: 1,
+  sourceRows: 5,
+  excludedNonGeneralRegularRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
-  uniqueIds: 3,
+  uniqueIds: 4,
   duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
 });
 assert.deepEqual(
