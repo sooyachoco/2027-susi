@@ -408,6 +408,7 @@ export const seoultechAdmissions2027: RegularAdmission[] = rows.map(([key, depar
     inquirySubjects: 2,
     inquiryAggregation: "mean",
     calculationMode: "normalized-standard-sum",
+    subjectMaximumScores: { korean: 139, math: 139 },
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical
       ? type === "sportsPractical"
@@ -431,6 +432,6 @@ export const seoultechAdmissions2027: RegularAdmission[] = rows.map(([key, depar
     verifiedAt: "2026-12-07",
     note: practical
       ? "2027 정시 나군 수능+실기 모집인원. 실기 반영 및 1단계·2단계 산식 미구현으로 합격 점수 판정 보류."
-      : "2027 정시 일반전형 수능100% 모집인원. 국어·수학·탐구 표준점수 최고점 정규화, 영어 가상 표준점수, 한국사 감산 및 학교폭력 감점의 완전한 엔진 검증 전까지 판정 보류.",
+      : "2027 정시 일반전형 수능100% 모집인원. 국어·수학 2027 수능 최고 표준점수 139점 정규화, 탐구 표준점수 정규화, 영어 가상 표준점수, 한국사 감산 및 학교폭력 감점의 완전한 엔진 검증 전까지 판정 보류.",
   };
 });
