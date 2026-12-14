@@ -432,6 +432,8 @@ assert.deepEqual(khuSeoulRows.reduce((totals, row) => {
   totals.total += row.recruitmentCount;
   return totals;
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 845, 나: 212, 다: 0, total: 1057 });
+assert.equal(khuSeoulRows.filter((row) => row.field === "arts-practical").reduce((sum, row) => sum + row.recruitmentCount, 0), 167);
+assert.equal(khuSeoulRows.filter((row) => row.field !== "arts-practical").reduce((sum, row) => sum + row.recruitmentCount, 0), 890);
 assert.equal(khuSeoulRows.some((row) => row.key === "ga-hospitality-management" && row.recruitmentCount === 44), true);
 assert.equal(khuSeoulRows.some((row) => row.key === "ga-autonomous" && row.recruitmentCount === 66), true);
 assert.match(khuSeoulSource, /inquirySubjects: \(arts \? 1 : 2\) as 1 \| 2/);
