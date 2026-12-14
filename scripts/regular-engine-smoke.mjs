@@ -1064,7 +1064,7 @@ const repositoryFixtureRows = [
   { id:"scope-special", universityId:"scope-special", universityName:"서울 테스트대", region:"서울", department:"특성화고교졸업자전형학과", majorGroup:"인문·사회", group:"가", recruitmentCount:8, generalRegularAdmission:false, additionalEligibilityRequired:true },
   { id:"scope-gyeonggi", universityId:"scope-gyeonggi", universityName:"경기 테스트대", region:"경기", department:"경영학과", majorGroup:"경영·경제", group:"나", recruitmentCount:20 },
   { id:"scope-incheon", universityId:"scope-incheon", universityName:"인천 테스트대", region:"인천", department:"간호학과", majorGroup:"의약·보건", group:"다", recruitmentCount:30 },
-  { id:"scope-medical-check", universityId:"scope-medical-check", universityName:"경기 테스트대", region:"경기", department:"항공운항학과", majorGroup:"항공·운항", group:"나", recruitmentCount:10, additionalEligibilityRequired:true, additionalEligibilityNote:"항공신체검사 통과 필요" },
+  { id:"scope-medical-check", universityId:"scope-medical-check", universityName:"서울 테스트대", region:"서울", department:"항공운항학과", majorGroup:"항공·운항", group:"나", recruitmentCount:10, additionalEligibilityRequired:true, additionalEligibilityNote:"항공신체검사 통과 필요" },
   { id:"scope-outside", universityId:"scope-outside", universityName:"부산 테스트대", region:"부산", department:"경영학과", majorGroup:"경영·경제", group:"가", recruitmentCount:40 },
 ];
 repositoryModuleStubs["./data2027"].regularAdmissions2027 = repositoryFixtureRows;
