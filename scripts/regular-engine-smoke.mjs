@@ -13,7 +13,8 @@ const regularAuditPageSource = readFileSync(new URL("../app/regular-audit/page.t
 const regularRecommendationSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
 const regularProfileFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
 const regularMainPageSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?\n\}/)?.[0] ?? "";
+const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?
+\}/)?.[0] ?? "";
 assert.match(cutlineFunctionSource, /benchmarkCutline70 \?\? admission\.expectedCutline70 \?\? admission\.expectedCutline/);
 assert.doesNotMatch(cutlineFunctionSource, /benchmarkCutline95|expectedCutline95/);
 assert.match(regularRecommendationSource, /keywords: \["체육", "스포츠", "운동"\], groups: \["예체능·체육"\]/);
@@ -216,13 +217,15 @@ for (const id of [
   "duksung-seoul-na-global-humanities",
   "duksung-seoul-na-early-childhood",
 ]) {
-  const row = duksungSource.split("\n").find((line) => line.includes(`id:"${id}"`));
+  const row = duksungSource.split("
+").find((line) => line.includes(`id:"${id}"`));
   assert.ok(row, `덕성여대 정시 모집단위 누락: ${id}`);
   assert.match(row, /calculationVerified:true/, `덕성여대 수능100% 모집단위 환산식 검증 상태 누락: ${id}`);
   assert.match(row, /schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE/);
 }
 for (const id of ["duksung-seoul-na-art","duksung-seoul-na-sports"]) {
-  const row = duksungSource.split("\n").find((line) => line.includes(`id:"${id}"`));
+  const row = duksungSource.split("
+").find((line) => line.includes(`id:"${id}"`));
   assert.match(row ?? "", /calculationVerified:true/, `덕성여대 ${id} 수능 환산식 검증`);
 }
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
@@ -299,10 +302,12 @@ assert.match(incheonSource, /schoolViolenceDisqualificationLevels: \[6, 7, 8, 9\
 assert.match(incheonSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(incheonSource, /2~3호 전형별·모집단위별 만점의 5%, 4~5호 10% 감점, 6~9호 부적격/);
 const inhaSource = readFileSync(new URL("../lib/regular/data2027-inha.ts", import.meta.url), "utf8");
-const inhaGeneralBlock = inhaSource.match(/const GENERAL_ROWS: InhaRow\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
+const inhaGeneralBlock = inhaSource.match(/const GENERAL_ROWS: InhaRow\[\] = \[([\s\S]*?)
+\];/)?.[1] ?? "";
 const inhaGeneralRows = [...inhaGeneralBlock.matchAll(/\{ id:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)" \}/g)];
 assert.equal(inhaGeneralRows.length, 41, "인하대 2027 수능 일반 모집단위 41개");
-const inhaSpecialBlock = inhaSource.match(/const SPECIAL_ROWS: InhaRow\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
+const inhaSpecialBlock = inhaSource.match(/const SPECIAL_ROWS: InhaRow\[\] = \[([\s\S]*?)
+\];/)?.[1] ?? "";
 const inhaSpecialRows = [...inhaSpecialBlock.matchAll(/\{ id:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)" \}/g)];
 assert.equal(inhaSpecialRows.length, 24, "인하대 특성화고교졸업자 모집단위 24개");
 assert.deepEqual(inhaSpecialRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 13, 나: 19, 다: 20, total: 52 }, "인하대 특성화고교졸업자 군별 모집인원 검증");
@@ -310,7 +315,8 @@ assert.match(inhaSource, /additionalEligibilityRequired:true/);
 
 assert.equal(new Set(inhaGeneralRows.map((row) => row[1])).size, 41, "인하대 일반전형 ID 중복 금지");
 assert.deepEqual(inhaGeneralRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 415, 나: 537, 다: 211, total: 1163 }, "인하대 수능 일반 군별 모집인원 검증");
-const inhaPracticalBlock = inhaSource.match(/const PRACTICAL_ROWS: InhaPracticalRow\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
+const inhaPracticalBlock = inhaSource.match(/const PRACTICAL_ROWS: InhaPracticalRow\[\] = \[([\s\S]*?)
+\];/)?.[1] ?? "";
 const inhaPracticalRows = [...inhaPracticalBlock.matchAll(/\{ id:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), practical:true/g)];
 assert.equal(inhaPracticalRows.length, 8, "인하대 실기/실적 모집단위 8개");
 assert.deepEqual(inhaPracticalRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 0, 나: 12, 다: 93, total: 105 }, "인하대 실기/실적 군별 모집인원 검증");
@@ -853,10 +859,12 @@ assert.equal(kwangwoonRows.reduce((sum,row)=>sum+row.recruitmentCount,0),700,"�
 assert.equal(kwangwoonRows.find(row=>row.key==="da-sports").recruitmentCount,22,"광운대 스포츠융합과학과 다군 22명");
 assert.equal(kwangwoonRows.find(row=>row.key==="da-autonomous-natural").recruitmentCount+kwangwoonRows.find(row=>row.key==="da-autonomous-humanities").recruitmentCount,403,"광운대 자율전공학부 다군 403명");
 const kwangwoonAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 광운대학교 2027 정시 최종"), seoulExtraSource.indexOf("// 2027학년도 상명대학교"));
-assert.match(kwangwoonAuditSection, /2026-12-09/);
+assert.match(kwangwoonAuditSection, /2026-12-14/);
+assert.match(kwangwoonAuditSection, /KWANGWOON_INQUIRY_SOURCE = "https:\/\/iphak\\.kw\\.ac\\.kr\/help\/notice_list\\.php"/);
 assert.match(kwangwoonAuditSection, /31개 모집단위, 700명/);
 assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.php\?m_type=JEONGSI&m_year=2027/);
-assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-09"/);
+assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-14"/);
+assert.match(kwangwoonAuditSection, /inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE/);
 assert.match(kwangwoonAuditSection, /inquiryConversionPending: true/);
 assert.match(kwangwoonAuditSection, /calculationVerified: true/);
 assert.match(seoulExtraSource, /KWANGWOON_ENGLISH = \{ 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 \}/);
@@ -869,7 +877,8 @@ assert.doesNotMatch(seoulExtraSource, /calculationVerified:\s*false/);
 assert.equal(seoulExtraSource.includes('department:"자연·공학계열 대표"'), false);
 assert.equal(seoulExtraSource.includes('서울과학기술대학교", region:"서울", department:"자연·공학계열 대표"'), false);
 
-const ericaRowsMatch = gyeonggiSource.match(/const HANYANG_ERICA_ROWS = (\[[\s\S]*?\n\]) as const;/);
+const ericaRowsMatch = gyeonggiSource.match(/const HANYANG_ERICA_ROWS = (\[[\s\S]*?
+\]) as const;/);
 assert.ok(ericaRowsMatch, "Hanyang ERICA 2027 regular rows must be a literal audit-friendly table");
 const ericaRows = JSON.parse(ericaRowsMatch[1].replace(/,\s*\]$/, "]"));
 assert.equal(ericaRows.length, 34);
@@ -3409,6 +3418,9 @@ assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[7]] += Number(row
 assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[4]] += Number(row[5]); totals.total += Number(row[5]); return totals; }, { 나: 0, 다: 0, total: 0 }), { 나: 131, 다: 485, total: 616 });
 assert.ok(ajouRows.some((row) => row[2] === "의학과" && row[7] === "일반전형1" && Number(row[5]) === 10));
 assert.ok(!ajouRows.some((row) => row[2] === "국방디지털융합학과"));
+assert.match(ajouData, /ajouInquiry: "https:\/\/www\\.iajou\\.ac\\.kr\/notice\/\?m_type=JEONGSI"/);
+assert.match(ajouData, /inquiryConversionSourceUrl: SOURCES\\.ajouInquiry/);
+assert.match(ajouData, /2026-12-14 공식 정시 공지사항에는 2027 탐구 변환표가 없고 2026학년도 표만 확인됨/);
 assert.match(ajouData, /AJOU_ENGLISH = \{ 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 \}/);
 assert.match(ajouData, /AJOU_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 \}/);
 assert.match(ajouData, /AJOU_MEDICINE_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -4\.75, 6: -9\.5, 7: -19, 8: -28\.5, 9: -38 \}/);
@@ -3514,9 +3526,15 @@ assert.match(incheonData, /practicalEvaluationNote: row.practicalNote/);
 const gachonData = readFileSync(new URL("../lib/regular/data2027-gachon.ts", import.meta.url), "utf8");
 assert.match(gachonData, /benchmarkComparable: false/);
 assert.match(gachonData, /2026학년도는 국어·수학·영어 상위 3개 영역/);
-assert.match(gachonData, /id: "tourism"[^\n]*group: "가"[^\n]*recruitmentCount: 15/);
-assert.match(gachonData, /id: "accounting"[^\n]*group: "나"[^\n]*recruitmentCount: 15/);
-assert.match(gachonData, /id: "business"[^\n]*group: "다"[^\n]*recruitmentCount: 38/);
+assert.match(gachonData, /id: "tourism"[^
+]*group: "가"[^
+]*recruitmentCount: 15/);
+assert.match(gachonData, /id: "accounting"[^
+]*group: "나"[^
+]*recruitmentCount: 15/);
+assert.match(gachonData, /id: "business"[^
+]*group: "다"[^
+]*recruitmentCount: 38/);
 const gachonGeneral1Text = gachonData.slice(
   gachonData.indexOf("const rows: Row[] = ["),
   gachonData.indexOf("];", gachonData.indexOf("const rows: Row[] = [")) + 2,
@@ -3955,7 +3973,8 @@ assert.match(skkuData, /const scienceBonus = \[[^\]]*\]\.includes\(row\.id\);/);
 
 
 const seoulBatchSource = readFileSync(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url), "utf8");
-const knsuRowsBlock = seoulBatchSource.match(/const KNSU_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
+const knsuRowsBlock = seoulBatchSource.match(/const KNSU_ROWS = \[([\s\S]*?)
+\] as const;/)?.[1] ?? "";
 const knsuRows = [...knsuRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*count:\s*(\d+),\s*csat:/g)];
 assert.equal(knsuRows.length, 9, "한국체육대 정시 일반학생·수능성적우수자 모집단위 9개");
 assert.equal(new Set(knsuRows.map((row) => row[1])).size, 9, "한국체육대 모집단위 ID 중복 금지");
@@ -4005,7 +4024,8 @@ const knsuViolenceMultiple=calculateRegularAdmission(knsuViolenceFixture,{
 });
 assert.ok(knsuViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
 assert.equal(knsuViolenceMultiple.calculationVerified,false,"한국체육대 복수 조치 처리 기준 미기재 시 판정 보류");
-const gangseoRowsBlock = seoulBatchSource.match(/const GANGSEO_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
+const gangseoRowsBlock = seoulBatchSource.match(/const GANGSEO_ROWS = \[([\s\S]*?)
+\] as const;/)?.[1] ?? "";
 const gangseoRows = [...gangseoRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*group:\s*"([가나다])",\s*count:\s*(\d+),\s*field:/g)];
 assert.ok(seoulBatchSource.includes('const GANGSEO_SOURCE = "https://entrance.gangseo.ac.kr/template/2027jungsi.pdf";'), "강서대는 공식 2027 정시모집요강을 출처로 사용");
 assert.ok(seoulBatchSource.includes("공식 정시모집요강 p.29의 100점 만점 감점표"));
@@ -4330,7 +4350,8 @@ const ids = admissionDataFiles.filter((path) => !path.endsWith("data2027-gachon.
   // Dankook builds IDs from keys in its multiline ROWS table.
   if (path.endsWith("data2027-dankook.ts")) {
     const rowsText = source.slice(source.indexOf("const ROWS = ["), source.indexOf("] as const;"));
-    return [...rowsText.matchAll(/^[ \t]*\[[ \t]*\r?\n[ \t]*"([^"]+)",/gm)].map((match) => `dankook-jukjeon-${match[1]}`);
+    return [...rowsText.matchAll(/^[ \t]*\[[ \t]*\r?
+[ \t]*"([^"]+)",/gm)].map((match) => `dankook-jukjeon-${match[1]}`);
   }
   // SNU/Yonsei/Korea use local row keys inside mapping tables; audit their final
   // globally-prefixed admission IDs instead of those intentionally repeated keys.
@@ -4580,7 +4601,8 @@ for (const row of uosMappedAdmissions2027) {
 assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8").includes("...uosAdmissions2027"), "서울시립대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
 const duksungData=readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts",import.meta.url),"utf8");
-const duksungRows=[...duksungData.matchAll(/id:"duksung-seoul-[^"]+", universityId:"duksung-seoul"[^\n]*group:"([가나다])", recruitmentCount:(\d+)/g)];
+const duksungRows=[...duksungData.matchAll(/id:"duksung-seoul-[^"]+", universityId:"duksung-seoul"[^
+]*group:"([가나다])", recruitmentCount:(\d+)/g)];
 const duksungRepositorySource=readFileSync(new URL("../lib/regular/repository.ts",import.meta.url),"utf8");
 assert.ok(duksungRepositorySource.includes("...duksungAdmissions2027"), "덕성여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 assert.equal(duksungRows.length,10);
