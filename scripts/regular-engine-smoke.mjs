@@ -4850,6 +4850,18 @@ assert.match(koreaTrackHomeSource, /특별전형 자격별 참고/);
 assert.match(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
 
 
+const khuSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-khu-special.ts", import.meta.url), "utf8");
+assert.match(khuSpecialTrackSource, /export const khuSpecialTrackPolicies2027/);
+assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 76/);
+assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 38/);
+assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 67/);
+assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 28/);
+assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 29/);
+assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 24/);
+assert.match(khuSpecialTrackSource, /개별 학과 적합 판정에는 사용하지 않음/);
+assert.match(khuSpecialTrackSource, /totals\.가 !== 172/);
+assert.match(khuSpecialTrackSource, /totals\.나 !== 90/);
+assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.khuSpecialTrackPolicies2027/);
 const hanyangSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-hanyang-special.ts", import.meta.url), "utf8");
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 49/);
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 29/);
