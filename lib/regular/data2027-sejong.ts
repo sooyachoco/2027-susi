@@ -318,7 +318,7 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
     englishGradeTable: englishTable,
     inquiryConversionRequired: !sports && !creative,
     inquiryConversionTablesByType: !sports && !creative ? SEJONG_INQUIRY_CONVERSION_TABLES : undefined,
-    inquiryConversionSourceUrl: "https://ipsi.sejong.ac.kr/ipsi/assistant/notice.do?articleNo=2805&attachNo=2898&mode=download",
+    inquiryConversionSourceUrl: "https://ipsi.sejong.ac.kr/ipsi/regular/notice.do?articleNo=2805&attachNo=2898&mode=download",
     inquiryConversionPending: false,
     koreanHistoryRequired: !sports && !creative,
     koreanHistoryGradePoints: !sports && !creative ? SEJONG_HISTORY : undefined,
