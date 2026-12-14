@@ -5104,6 +5104,8 @@ assert.deepEqual([sejongMappedNaturalBundle2027.koreanWeight, sejongMappedNatura
 assert.equal(sejongMappedNaturalBundle2027.mathChoiceBonusRate["미적분"], 0.05);
 assert.equal(sejongMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.05);
 assert.equal(sejongMappedNaturalBundle2027.inquiryConversionPending, false);
+assert.equal(sejongMappedNaturalBundle2027.sourceUrl, "https://ipsi.sejong.ac.kr/ipsi/assistant/notice.do?articleNo=2805&attachNo=2898&mode=download", "세종대 2027 공식 변환표 첨부파일 출처");
+assert.equal(sejongMappedNaturalBundle2027.inquiryConversionSourceUrl, sejongMappedNaturalBundle2027.sourceUrl, "세종대 탐구 변환표 출처와 모집요강 출처 일치");
 assert.equal(sejongMappedNaturalBundle2027.inquiryConversionTablesByType["과탐"]["96"], 66.25);
 const sejongSocialConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["사탐"];
 const sejongScienceConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["과탐"];
