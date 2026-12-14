@@ -3,7 +3,7 @@ import type { RegularAdmission } from "./types";
 // 세종대학교 2027 정시모집요강 최종본(2026.10.02.) p.4, p.11, p.46-49 공식 원문 재대조 (2026-12-09).
 // 수능(일반학생) 38개 모집단위: 가군 294명, 나군 362명, 다군 214명, 합계 870명.
 // 창의소프트학부는 예체능계열로 국어·영어 각 50%(수능총점 500점), 한국사 가산점 및 수학·탐구 가산점 제외.
-// 2026.12.11. 입학처 공개 2027 탐구 변환표(사회·과학 공통 / 직업탐구 별도) 반영.
+// 2026.12.11. 입학처 공식 공지의 2027 탐구 변환표(백분위 0~100, 사회·과학 공통 / 직업탐구 별도) 반영.
 const SEJONG_SOURCE = "https://ipsi.sejong.ac.kr/ipsi/regular/notice.do?articleNo=2779&attachNo=2887&mode=download";
 const SEJONG_ENGLISH_HUMANITIES = { 1:200, 2:195, 3:190, 4:185, 5:170, 6:150, 7:120, 8:100, 9:0 } as const;
 const SEJONG_ENGLISH_NATURAL = { 1:200, 2:198, 3:196, 4:194, 5:170, 6:150, 7:120, 8:100, 9:0 } as const;
@@ -318,7 +318,7 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
     englishGradeTable: englishTable,
     inquiryConversionRequired: !sports && !creative,
     inquiryConversionTablesByType: !sports && !creative ? SEJONG_INQUIRY_CONVERSION_TABLES : undefined,
-    inquiryConversionSourceUrl: "https://ipsi.jiniworks.com/ipsi/regular/notice.do?articleNo=2805&attachNo=2898&mode=download",
+    inquiryConversionSourceUrl: "https://ipsi.sejong.ac.kr/ipsi/assistant/notice.do?articleNo=2805&attachNo=2898&mode=download",
     inquiryConversionPending: false,
     koreanHistoryRequired: !sports && !creative,
     koreanHistoryGradePoints: !sports && !creative ? SEJONG_HISTORY : undefined,
