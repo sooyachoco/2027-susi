@@ -87,3 +87,10 @@
 ## 6. 데이터 신뢰 원칙
 
 모집인원·환산식·변환표는 서로 다른 검증 항목이다. 모집인원이 공식 자료와 일치하더라도 환산식이 검증된 것은 아니며, 환산식이 검증되더라도 전년도 입결 비교가 가능한 것은 아니다. 감사 화면에서도 이 상태를 분리해 보여준다.
+
+## 7. 숙명여대 공식 출처 분리 (2026-12-14)
+
+- 대표 모집요강 출처: https://admission.sookmyung.ac.kr/upload/BBS0021/20260917112125PB7VLW.PDF
+- 탐구 변환표 공개 공지: https://admission.sookmyung.ac.kr/admission/html/regular/noticeView.asp?p_board_idx=54906
+- 두 문서는 목적이 다르므로 `sourceUrl`과 `inquiryConversionSourceUrl`에 각각 연결한다. 변환표 공지 주소를 모집요강 대표 출처로 재사용하지 않는다.
+- 모집요강 p.36-37의 계열별 반영비율, 탐구 과목별 3% 가산, 한국사 가산점, 정규화 환산식 및 공식 예시를 별도 대조 기준으로 사용한다.
