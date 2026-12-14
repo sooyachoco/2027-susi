@@ -5,7 +5,8 @@ const ERICA_HISTORY = { 1: 10, 2: 9.9, 3: 9.8, 4: 9.7, 5: 9.6, 6: 9.0, 7: 9.0, 8
 
 const SOURCES = {
   gachon: "https://admission.gachon.ac.kr/admission/html/regular/guide.asp",
-  ajou: "https://www.iajou.ac.kr/notice/view.php?bn=78759",\n  ajouInquiry: "https://www.iajou.ac.kr/notice/?m_type=JEONGSI",
+  ajou: "https://www.iajou.ac.kr/notice/view.php?bn=78759",
+  ajouInquiry: "https://www.iajou.ac.kr/notice/?m_type=JEONGSI",
   kyonggi: "https://enter.kyonggi.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=4376&BOARD_SEQ=1&CONTENTS_NO=3&MENU_ID=210&SITE_NO=2",
   dankook: "https://ipsi.dankook.ac.kr/jukjeon/",
   erica: "https://goerica.hanyang.ac.kr/admission/html/regular/guide.asp",
@@ -27,7 +28,8 @@ const AJOU_BASE = {
   finalScoreMultiplier: 1000,
   gradeAdjustmentsAfterFinalMultiplier: true,
   inquiryConversionRequired: true,
-    inquiryConversionPending: true,\n  inquiryConversionSourceUrl: SOURCES.ajouInquiry,
+    inquiryConversionPending: true,
+  inquiryConversionSourceUrl: SOURCES.ajouInquiry,
   koreanHistoryRequired: true,
   koreanHistoryGradePoints: AJOU_HISTORY,
   englishGradeTable: AJOU_ENGLISH,
