@@ -2591,6 +2591,41 @@ assert.ok(Math.abs((donggukMathBonus.totalScore - donggukBonusBase.totalScore) -
 assert.ok(Math.abs((donggukInquiryBonus.totalScore - donggukBonusBase.totalScore) - 4.9125) < 1e-9,
   "동국대 과탐 2과목 각각 3% 가산은 탐구 합산 후 반영비율 25%에 정확히 적용");
 
+// 동국대 2027 모집요강 p.51 공식 예시 점수 재현(변환표 숫자는 예시용).
+// 국어 128, 수학(미적분) 131, 탐구 변환점수 67.11·65.71,
+// 영어 2등급, 한국사 5등급 → 1,000점 만점 714.384점.
+const donggukOfficialExample2027 = calculateRegularAdmission({
+  ...normFixture,
+  koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25,
+  subjectMetrics:{korean:"표준점수",math:"표준점수",inquiry:"백분위"},
+  subjectMaximumScores:{korean:200,math:200,inquiry:200},
+  inquirySubjects:2, inquiryAggregation:"sum",
+  inquiryConversionRequired:true, inquiryConversionTable:{"100":67.11,"98":65.71},
+  mathChoiceBonusRequired:true,
+  mathChoiceBonusRate:{미적분:0.03,기하:0.03,확률과통계:0},
+  inquiryTypeBonusRequired:true,
+  inquiryTypeBonusRate:{사탐:0,과탐:0.03,직탐:0},
+  englishGradeTable:{1:200,2:199,3:197,4:190,5:180,6:140,7:90,8:20,9:0},
+  englishMaximumScore:200,
+  koreanHistoryRequired:true,
+  koreanHistoryGradePoints:{1:0,2:0,3:0,4:0,5:-2,6:-4,7:-6,8:-8,9:-10},
+  finalScoreMultiplier:1000,
+  gradeAdjustmentsAfterFinalMultiplier:true,
+  schoolViolencePenaltyRequired:false,
+  calculationVerified:true,
+}, {
+  ...sampleScore,
+  korean:128, math:131, mathType:"미적분",
+  inquiry1Percentile:100, inquiry2Percentile:98,
+  inquiry1Type:"과탐", inquiry2Type:"과탐",
+  englishGrade:2, koreanHistoryGrade:5,
+});
+assert.equal(donggukOfficialExample2027.totalScore,714.384,
+  "동국대 2027 정시모집요강 p.51 공식 산출 예시 714.384점 재현");
+assert.equal(donggukOfficialExample2027.calculationVerified,true,
+  "공식 예시 검산은 미확정 변환표와 분리된 합성 검증");
+
+
 const kookminNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 30, mathWeight: 40, englishWeight: 10, inquiryWeight: 20,
   mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.05, 기하: 0.05, 확률과통계: 0 },
