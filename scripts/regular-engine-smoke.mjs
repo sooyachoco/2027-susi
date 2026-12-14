@@ -2837,6 +2837,23 @@ const dankookBonusBaseAdmission = {
 };
 const dankookBonusFixture = {...sampleScore,mathType:"미적분",inquiry1Type:"과탐",inquiry2Type:"과탐",englishGrade:2,koreanHistoryGrade:5};
 const dankookBonusBase = calculateRegularAdmission(dankookBonusBaseAdmission,dankookBonusFixture);
+const dankookSports700 = calculateRegularAdmission({
+  ...dankookBonusBaseAdmission,
+  finalScoreMultiplier:700,
+  calculationVerified:true,
+  schoolViolencePenaltyRequired:false,
+  practicalEvaluationRequired:false,
+},dankookBonusFixture);
+const dankookSports1000 = calculateRegularAdmission({
+  ...dankookBonusBaseAdmission,
+  finalScoreMultiplier:1000,
+  calculationVerified:true,
+  schoolViolencePenaltyRequired:false,
+  practicalEvaluationRequired:false,
+},dankookBonusFixture);
+assert.ok(Math.abs(dankookSports700.baseScore - dankookSports1000.baseScore * 0.7) < 1e-9,
+  "단국대 체육교육과 수능 70% 배율은 엔진 기초 환산점수에 정확히 적용");
+
 const dankookMathBonus = calculateRegularAdmission({
   ...dankookBonusBaseAdmission,
   mathChoiceBonusRequired:true,
