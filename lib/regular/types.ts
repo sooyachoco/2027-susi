@@ -35,7 +35,7 @@ export type RegularStudentProfile = {
   schoolViolenceStatus: "미확인" | "해당 없음" | "조치 있음";
   schoolViolenceActionLevels: number[];
   additionalEligibilityStatus: "미확인" | "충족" | "미충족";
-  koreaSpecialTrackEligibility: Partial<Record<"korea-seoul-ga-rural" | "korea-seoul-ga-social" | "korea-seoul-ga-special-education" | "korea-seoul-ga-specialized-high-school" | "hanyang-seoul-rural" | "hanyang-seoul-balanced" | "hanyang-seoul-specialized" | "hanyang-seoul-special-education", "미확인" | "충족" | "미충족">>;
+  koreaSpecialTrackEligibility: Partial<Record<"korea-seoul-ga-rural" | "korea-seoul-ga-social" | "korea-seoul-ga-special-education" | "korea-seoul-ga-specialized-high-school" | "hanyang-seoul-rural" | "hanyang-seoul-balanced" | "hanyang-seoul-specialized" | "hanyang-seoul-special-education" | "khu-rural" | "khu-beneficiary" | "khu-specialized", "미확인" | "충족" | "미충족">>;
 };
 
 export type RegularSubjectMetrics = {
@@ -245,7 +245,7 @@ export const DEFAULT_REGULAR_PROFILE: RegularStudentProfile = {
   schoolViolenceStatus: "미확인",
   schoolViolenceActionLevels: [],
   additionalEligibilityStatus: "미확인",
-  koreaSpecialTrackEligibility: { "korea-seoul-ga-rural": "미확인", "korea-seoul-ga-social": "미확인", "korea-seoul-ga-special-education": "미확인", "korea-seoul-ga-specialized-high-school": "미확인", "hanyang-seoul-rural": "미확인", "hanyang-seoul-balanced": "미확인", "hanyang-seoul-specialized": "미확인", "hanyang-seoul-special-education": "미확인" },
+  koreaSpecialTrackEligibility: { "korea-seoul-ga-rural": "미확인", "korea-seoul-ga-social": "미확인", "korea-seoul-ga-special-education": "미확인", "korea-seoul-ga-specialized-high-school": "미확인", "hanyang-seoul-rural": "미확인", "hanyang-seoul-balanced": "미확인", "hanyang-seoul-specialized": "미확인", "hanyang-seoul-special-education": "미확인", "khu-rural": "미확인", "khu-beneficiary": "미확인", "khu-specialized": "미확인" },
 };
 
 
