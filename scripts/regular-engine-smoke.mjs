@@ -854,7 +854,7 @@ assert.equal(kwangwoonRows.find(row=>row.key==="da-sports").recruitmentCount,22,
 assert.equal(kwangwoonRows.find(row=>row.key==="da-autonomous-natural").recruitmentCount+kwangwoonRows.find(row=>row.key==="da-autonomous-humanities").recruitmentCount,403,"광운대 자율전공학부 다군 403명");
 const kwangwoonAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 광운대학교 2027 정시 최종"), seoulExtraSource.indexOf("// 2027학년도 상명대학교"));
 assert.match(kwangwoonAuditSection, /2026-12-14/);
-assert.match(kwangwoonAuditSection, /KWANGWOON_INQUIRY_SOURCE = "https:\/\/iphak\\.kw\\.ac\\.kr\/help\/notice_list\\.php"/);
+assert.match(kwangwoonAuditSection, /KWANGWOON_INQUIRY_SOURCE = "https:\/\/iphak\.kw\.ac\.kr\/help\/notice_list\.php"/);
 assert.match(kwangwoonAuditSection, /31개 모집단위, 700명/);
 assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.php\?m_type=JEONGSI&m_year=2027/);
 assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-14"/);
@@ -3411,8 +3411,8 @@ assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[7]] += Number(row
 assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[4]] += Number(row[5]); totals.total += Number(row[5]); return totals; }, { 나: 0, 다: 0, total: 0 }), { 나: 131, 다: 485, total: 616 });
 assert.ok(ajouRows.some((row) => row[2] === "의학과" && row[7] === "일반전형1" && Number(row[5]) === 10));
 assert.ok(!ajouRows.some((row) => row[2] === "국방디지털융합학과"));
-assert.match(ajouData, /ajouInquiry: "https:\/\/www\\.iajou\\.ac\\.kr\/notice\/\?m_type=JEONGSI"/);
-assert.match(ajouData, /inquiryConversionSourceUrl: SOURCES\\.ajouInquiry/);
+assert.match(ajouData, /ajouInquiry: "https:\/\/www\.iajou\.ac\.kr\/notice\/\?m_type=JEONGSI"/);
+assert.match(ajouData, /inquiryConversionSourceUrl: SOURCES\.ajouInquiry/);
 assert.match(ajouData, /2026-12-14 공식 정시 공지사항에는 2027 탐구 변환표가 없고 2026학년도 표만 확인됨/);
 assert.match(ajouData, /AJOU_ENGLISH = \{ 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 \}/);
 assert.match(ajouData, /AJOU_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 \}/);
