@@ -1339,6 +1339,8 @@ for (const mathType of ["확률과통계","미적분","기하"]) {
     ...koreanMathMaxFixture2027, koreanWeight:0, mathWeight:100,
   }, { korean:0, math:139, mathType, englishGrade:1, inquiry1:0, inquiry2:0 });
   assert.equal(result.totalScore, 1, mathType + " 수학 최고점은 영역 기준 139점");
+  assert.equal(result.calculationVerified, true, mathType + " 수학만 반영하면 미반영 국어 최고점 때문에 계산이 보류되지 않음");
+  assert.ok(!result.missingRules.some((rule) => rule.includes("국어 표준점수 최고점")), mathType + " 미반영 국어 최고점은 누락 규칙에서 제외");
 }
 const vocationalInquiryUnverified2027 = calculateRegularAdmission(subjectMaxFixture2027, {
   korean:0, math:0, englishGrade:1, inquiry1:65, inquiry2:65,
