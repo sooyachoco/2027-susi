@@ -3519,15 +3519,9 @@ assert.match(incheonData, /practicalEvaluationNote: row.practicalNote/);
 const gachonData = readFileSync(new URL("../lib/regular/data2027-gachon.ts", import.meta.url), "utf8");
 assert.match(gachonData, /benchmarkComparable: false/);
 assert.match(gachonData, /2026학년도는 국어·수학·영어 상위 3개 영역/);
-assert.match(gachonData, /id: "tourism"[^
-]*group: "가"[^
-]*recruitmentCount: 15/);
-assert.match(gachonData, /id: "accounting"[^
-]*group: "나"[^
-]*recruitmentCount: 15/);
-assert.match(gachonData, /id: "business"[^
-]*group: "다"[^
-]*recruitmentCount: 38/);
+assert.match(gachonData, /id: "tourism"[^\n]*group: "가"[^\n]*recruitmentCount: 15/);
+assert.match(gachonData, /id: "accounting"[^\n]*group: "나"[^\n]*recruitmentCount: 15/);
+assert.match(gachonData, /id: "business"[^\n]*group: "다"[^\n]*recruitmentCount: 38/);
 const gachonGeneral1Text = gachonData.slice(
   gachonData.indexOf("const rows: Row[] = ["),
   gachonData.indexOf("];", gachonData.indexOf("const rows: Row[] = [")) + 2,
