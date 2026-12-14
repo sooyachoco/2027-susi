@@ -3,6 +3,7 @@ import { snuAdmissions2027 } from "./data2027-snu";
 import { yonseiAdmissions2027 } from "./data2027-yonsei";
 import { koreaAdmissions2027, koreaCurriculumAdmissions2027, koreaSpecialTrackPolicies2027 } from "./data2027-korea";
 import { hanyangSpecialTrackPolicies2027 } from "./data2027-hanyang-special";
+import { khuSpecialTrackPolicies2027 } from "./data2027-khu-special";
 import { hanyangSeoulAdmissions2027 } from "./data2027-hanyang";
 import { uosAdmissions2027 } from "./data2027-uos";
 import { skkuAdmissions2027 } from "./data2027-skku";
@@ -135,5 +136,5 @@ export function getRegularAdmissionSourceAudit() {
 
 /** 학과별 고정 인원으로 오인하지 않도록 별도 정책으로 제공하는 대학 단위 정시 특별전형 규칙. */
 export function getRegularTrackPolicies2027() {
-  return [...koreaSpecialTrackPolicies2027, ...hanyangSpecialTrackPolicies2027].filter((policy) => TARGET_REGIONS.has(policy.region));
+  return [...koreaSpecialTrackPolicies2027, ...hanyangSpecialTrackPolicies2027, ...khuSpecialTrackPolicies2027].filter((policy) => TARGET_REGIONS.has(policy.region));
 }
