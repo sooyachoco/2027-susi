@@ -4920,7 +4920,8 @@ assert.ok(sejongMappedNaturalBundle2027 && sejongMappedSportsBundle2027 && sejon
 assert.deepEqual([sejongMappedNaturalBundle2027.koreanWeight, sejongMappedNaturalBundle2027.mathWeight, sejongMappedNaturalBundle2027.englishWeight, sejongMappedNaturalBundle2027.inquiryWeight], [20,35,20,25]);
 assert.equal(sejongMappedNaturalBundle2027.mathChoiceBonusRate["미적분"], 0.05);
 assert.equal(sejongMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.05);
-assert.equal(sejongMappedNaturalBundle2027.inquiryConversionPending, true);
+assert.equal(sejongMappedNaturalBundle2027.inquiryConversionPending, false);
+assert.equal(sejongMappedNaturalBundle2027.inquiryConversionTablesByType["과탐"]["96"], 66.25);
 assert.deepEqual([sejongMappedSportsBundle2027.finalScoreMultiplier, sejongMappedSportsBundle2027.practicalEvaluationRequired, sejongMappedSportsBundle2027.studentRecordWeight], [500,true,20]);
 assert.equal(sejongMappedSportsBundle2027.calculationVerified, true);
 assert.deepEqual([sejongMappedCreativeBundle2027.koreanWeight, sejongMappedCreativeBundle2027.englishWeight, sejongMappedCreativeBundle2027.finalScoreMultiplier], [50,50,500]);
@@ -4930,8 +4931,9 @@ assert.ok(sejongMappedBundleRows2027.every((row) => row.calculationVerified === 
 const sejongNaturalPending2027 = calculateRegularAdmission(sejongMappedNaturalBundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
-assert.equal(sejongNaturalPending2027.calculationVerified, false, "세종대 탐구 변환표 미공개로 최종 계산 보류");
-assert.ok(sejongNaturalPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.equal(sejongNaturalPending2027.calculationVerified, false, "세종대 지원자별 학교폭력 확인 전 최종 판정 보류");
+assert.ok(sejongNaturalPending2027.appliedComponents.includes("탐구 변환표준점수표"), "세종대 공식 과탐 변환표 적용");
+assert.ok(!sejongNaturalPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "세종대 탐구 변환표 등록 상태 반영");
 const sejongSportsPending2027 = calculateRegularAdmission(sejongMappedSportsBundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
