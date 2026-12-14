@@ -1320,6 +1320,33 @@ const sameRawDifferentSubject2027 = subjectMaxScore2027("생활과 윤리",65);
 const sameRawPolitics2027 = subjectMaxScore2027("정치와 법",65);
 assert.ok(sameRawPolitics2027.totalScore < sameRawDifferentSubject2027.totalScore, "동일 표준점수라도 과목별 최고점에 따라 정규화 결과가 달라야 함");
 
+// 2027 국어·수학 최고점은 선택과목별이 아닌 영역 최고점 139점으로 적용한다.
+const koreanMathMaxFixture2027 = {
+  id: "korean-math-maximum-regression", universityName: "국수 최고점 검증",
+  scoreMetric: "표준점수", subjectMetrics: { korean:"표준점수", math:"표준점수", inquiry:"백분위" },
+  koreanWeight:100, mathWeight:0, englishWeight:0, inquiryWeight:0,
+  inquirySubjects:2, calculationMode:"normalized-standard-sum",
+  calculationVerified:true, schoolViolencePenaltyRequired:false,
+};
+for (const koreanChoice of ["화법과 작문","언어와 매체"]) {
+  const result = calculateRegularAdmission(koreanMathMaxFixture2027, {
+    korean:139, koreanChoice, math:0, englishGrade:1, inquiry1:0, inquiry2:0,
+  });
+  assert.equal(result.totalScore, 1, koreanChoice + " 국어 최고점은 영역 기준 139점");
+}
+for (const mathType of ["확률과통계","미적분","기하"]) {
+  const result = calculateRegularAdmission({
+    ...koreanMathMaxFixture2027, koreanWeight:0, mathWeight:100,
+  }, { korean:0, math:139, mathType, englishGrade:1, inquiry1:0, inquiry2:0 });
+  assert.equal(result.totalScore, 1, mathType + " 수학 최고점은 영역 기준 139점");
+}
+const vocationalInquiryUnverified2027 = calculateRegularAdmission(subjectMaxFixture2027, {
+  korean:0, math:0, englishGrade:1, inquiry1:65, inquiry2:65,
+  inquiry1Subject:"성공적인 직업생활", inquiry2Subject:"농업 기초 기술",
+});
+assert.equal(vocationalInquiryUnverified2027.calculationVerified, false, "공식 최고점이 확인되지 않은 직업탐구 과목은 계산 확정 금지");
+assert.ok(vocationalInquiryUnverified2027.missingRules.some((rule) => rule.includes("탐구 과목 선택 필요")));
+
 const catholicSeonguiDataModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-catholic-seongui.ts", import.meta.url)));
 const catholicSeonguiRows2027 = catholicSeonguiDataModule2027.catholicSeonguiAdmissions2027;
 assert.equal(catholicSeonguiRows2027.length, 2, "가톨릭대 성의교정 정시 간호·의예 2개 모집단위");
