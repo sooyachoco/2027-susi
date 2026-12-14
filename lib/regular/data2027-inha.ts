@@ -175,7 +175,7 @@ function makeGeneral(row: InhaRow): RegularAdmission {
     calculationVerified:false,
     sourceUrl:INHA_SOURCE,
     verifiedAt:"2026-11-26",
-    note:"2027 정시 수능(일반) 모집단위. 국어·수학 표준점수 최고점 및 탐구 백분위 기반 자체변환표준점수표는 확정 입력 전까지 판정 보류. 융합학부는 A/B유형 중 유리한 점수 적용.",
+    note:"2027 정시 수능(일반) 모집단위. 국어·수학 2027 수능 최고 표준점수 139점 반영. 탐구 백분위 기반 자체변환표준점수표 미공개로 최종 판정 보류. 융합학부는 A/B유형 중 유리한 점수 적용.",
   };
 }
 
