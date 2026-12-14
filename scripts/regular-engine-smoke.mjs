@@ -5049,7 +5049,8 @@ const sookmyungMappedActiveBundleRows2027 = sookmyungMappedBundleRows2027.filter
 assert.equal(sookmyungMappedActiveBundleRows2027.length, 52);
 assert.equal(sookmyungMappedActiveBundleRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1056);
 assert.deepEqual(["가","나","다"].map((group) => sookmyungMappedActiveBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [648,408,0]);
-assert.ok(sookmyungMappedBundleRows2027.every((row) => row.calculationVerified === (row.inquiryConversionRequired !== true)), "숙명여대 탐구 미사용 실기 모집단위는 환산식 검증 완료, 탐구 사용 모집단위는 변환표 공개 전 보류");
+assert.ok(sookmyungMappedBundleRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === false), "숙명여대 공식 탐구 변환표 반영 후 전체 모집단위 환산식 검증 완료");
+assert.ok(sookmyungMappedBundleRows2027.filter((row) => row.inquiryConversionRequired).every((row) => Object.keys(row.inquiryConversionTable ?? {}).length === 101), "숙명여대 탐구 반영 모집단위 전체에 101개 변환점수 적용");
 const sookmyungMappedHumanitiesBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-ga-korean");
 const sookmyungMappedNaturalBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-ga-chemistry");
 const sookmyungMappedSportBundle2027 = sookmyungMappedBundleRows2027.find((row) => row.id === "sookmyung-seoul-na-physical-education");
