@@ -3,7 +3,7 @@ import type { RegularAdmission } from "./types";
 // 중앙대학교 2027 정시 수능(일반) 최종 모집요강 p.19~20, p.56~57 공식 원문 재대조 (서울캠퍼스, 2026-12-10).
 // 서울캠퍼스 44개 모집단위 1,444명: 수능 90%+출결 10%, 체육교육과는 수능 80%+서류 20%.
 // 다빈치캠퍼스 13개 모집단위는 경기권 작업 순서에 따라 기존 데이터·검증일을 유지한다.
-// 기회균형·계약정원·실기형 별도전형은 제외. 탐구 변환표준점수표는 별도 공지 전까지 계산 확정 보류.
+// 기회균형·계약정원·실기형 별도전형은 제외. 2026-12-14 공식 공지사항 최신 게시물(12/9)까지 탐구 변환표 공지가 없어 계산 확정 보류.
 const CAU_SOURCE = "https://admission.cau.ac.kr/file/pdfDown.pdf?ofn=cau2027.pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2.pdf";
 const CAU_ENGLISH = { 1:100, 2:98, 3:95, 4:92, 5:86, 6:75, 7:64, 8:58, 9:50 } as const;
 const CAU_HISTORY_HUMANITIES_NATURAL = { 1:10, 2:10, 3:10, 4:10, 5:9.6, 6:9.2, 7:8.8, 8:8.4, 9:8 } as const;
@@ -104,6 +104,7 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
     koreanHistoryGradePoints: arts || sportsDocument ? CAU_HISTORY_ARTS : CAU_HISTORY_HUMANITIES_NATURAL,
     inquiryConversionRequired: true,
     inquiryConversionPending: true,
+    inquiryConversionSourceUrl: "https://admission.cau.ac.kr/submenu.do?boardid=1&categoryid=0&content_type=&menuurl=%2BSEb%2B8ZxT2JhjxbjGeo8mw%3D%3D&pageNo=1&searchNo=&searchtext=",
     inquiryTypeBonusRequired: weightType === "humanities" || natural,
     inquiryTypeBonusRate: weightType === "humanities"
       ? { "사탐":0.05, "과탐":0, "직탐":0 }
