@@ -2539,7 +2539,7 @@ const donggukNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 25, mathWeight: 35, englishWeight: 15, inquiryWeight: 25,
   inquiryConversionRequired: true, inquiryConversionTable: { "96": 65, "99": 67 },
   mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.03, 기하: 0.03, 확률과통계: 0 },
-  inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
+  inquiryTypeBonusRequired: true, inquiryPercentileBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
   englishGradeTable: { 1: 100, 2: 99.5, 3: 98.5, 4: 95, 5: 90, 6: 70, 7: 45, 8: 10, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 },
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
@@ -2757,6 +2757,14 @@ const soongsilNatural = calculateRegularAdmission({
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(soongsilNatural.calculationVerified, true);
+const soongsilNaturalWithoutInquiryBonus = calculateRegularAdmission({
+  ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30,
+  mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.07, 기하: 0.07, 확률과통계: 0 },
+  englishGradeTable: { 1: 100, 2: 100, 3: 98.6667, 4: 96.6667, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
+  koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
+}, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
+assert.ok(Math.abs(soongsilNatural.totalScore - soongsilNaturalWithoutInquiryBonus.totalScore - ((96 + 99) * 0.03)) < 0.000001,
+  "숭실대 과탐 가산은 변환표준점수가 아닌 원 백분위의 과목별 3%를 총점에 더함");
 
 const kookminDataSource = readFileSync(new URL("../lib/regular/data2027-kookmin.ts", import.meta.url), "utf8");
 const kookminRowsBlock = kookminDataSource.slice(kookminDataSource.indexOf("const KOOKMIN_ROWS = ["), kookminDataSource.indexOf("] as const;", kookminDataSource.indexOf("const KOOKMIN_ROWS = [")));
@@ -2791,7 +2799,7 @@ assert.deepEqual(soongsilRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4
 assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(인문)" && row[4]==="165" && row[5]==="freeHumanities"));
 assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(자연)" && row[4]==="192" && row[5]==="freeNatural"));
 assert.ok(soongsilDataSource.includes('"미적분": natural1 ? 0.07 : 0.05'), "숭실대 자연1·자연2 수학 가산율 분리");
-assert.ok(soongsilDataSource.includes('inquiryTypeBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 }'), "숭실대 자연계 과탐 과목별 3% 가산");
+assert.ok(soongsilDataSource.includes('inquiryPercentileBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 }'), "숭실대 자연계 과탐 백분위 과목별 3% 가산");
 assert.ok(soongsilDataSource.includes("calculationVerified:false"), "숭실대 환산 최고점·탐구 변환표 확인 전 최종 판정 보류");
 
 
@@ -5190,9 +5198,9 @@ const soongsilMappedFreeHumanities2027 = soongsilMappedRows2027.find((row) => ro
 assert.ok(soongsilMappedHumanities2027 && soongsilMappedBusiness2027 && soongsilMappedNatural12027 && soongsilMappedNatural22027 && soongsilMappedFreeHumanities2027);
 assert.deepEqual([soongsilMappedHumanities2027.koreanWeight, soongsilMappedHumanities2027.mathWeight, soongsilMappedHumanities2027.englishWeight, soongsilMappedHumanities2027.inquiryWeight], [35,20,20,25]);
 assert.deepEqual([soongsilMappedBusiness2027.koreanWeight, soongsilMappedBusiness2027.mathWeight, soongsilMappedBusiness2027.englishWeight, soongsilMappedBusiness2027.inquiryWeight], [25,35,15,25]);
-assert.equal(soongsilMappedBusiness2027.inquiryTypeBonusRate["사탐"], 0.03);
-assert.deepEqual([soongsilMappedNatural12027.mathChoiceBonusRate["미적분"], soongsilMappedNatural12027.inquiryTypeBonusRate["과탐"]], [0.07,0.03]);
-assert.deepEqual([soongsilMappedNatural22027.mathChoiceBonusRate["미적분"], soongsilMappedNatural22027.inquiryTypeBonusRate["과탐"]], [0.05,0.03]);
+assert.equal(soongsilMappedBusiness2027.inquiryPercentileBonusRate["사탐"], 0.03);
+assert.deepEqual([soongsilMappedNatural12027.mathChoiceBonusRate["미적분"], soongsilMappedNatural12027.inquiryPercentileBonusRate["과탐"]], [0.07,0.03]);
+assert.deepEqual([soongsilMappedNatural22027.mathChoiceBonusRate["미적분"], soongsilMappedNatural22027.inquiryPercentileBonusRate["과탐"]], [0.05,0.03]);
 assert.deepEqual([soongsilMappedFreeHumanities2027.koreanWeight, soongsilMappedFreeHumanities2027.mathWeight, soongsilMappedFreeHumanities2027.englishWeight, soongsilMappedFreeHumanities2027.inquiryWeight], [30,30,15,25]);
 assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -4);
 
