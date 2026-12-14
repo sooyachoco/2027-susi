@@ -355,6 +355,7 @@ assert.equal(hufsRows.some((row) => row[2] === "다" && row[3] === "global-bio-b
 assert.match(hufsSource, /majorGroup: row\.majorGroup \?\? \(row\.field === "N"/);
 assert.match(hufsSource, /inquiryConversionRequired: true/);
 assert.match(hufsSource, /inquiryConversionPending: true/);
+assert.match(hufsSource, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "한국외대 국어·수학 2027 수능 최고 표준점수 반영");
 assert.match(hufsSource, /HUFS_ENGLISH_20 = \{ 1:200, 2:198, 3:194, 4:188, 5:180, 6:170, 7:150, 8:120, 9:0 \}/);
 assert.match(hufsSource, /HUFS_ENGLISH_15 = \{ 1:150, 2:148\.5, 3:145\.5, 4:141, 5:135, 6:127\.5, 7:112\.5, 8:90, 9:0 \}/);
 assert.match(hufsSource, /HUFS_HISTORY = \{ 1:0, 2:0, 3:0, 4:-0\.2, 5:-0\.4, 6:-0\.6, 7:-0\.8, 8:-1, 9:-2 \}/);
@@ -3849,13 +3850,13 @@ assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방�
 assert.match(hanyangData, /calculationVerified: true/);
 assert.match(hanyangData, /calculationMode: "normalized-standard-sum"/);
 assert.match(hanyangData, /verifiedAt: "2026-12-09"/);
-assert.match(hanyangData, /subjectMaximumScores: \{ korean: 147, math: 139, \...\(inquiryRequired \? \{ inquiry: 69\.44 \* inquirySubjects \} : \{\}\) \}/, "한양대 공식 산식의 국어 147·수학 139·탐구 과목당 69.44 기준점");
+assert.match(hanyangData, /subjectMaximumScores: \{ korean: 139, math: 139, \...\(inquiryRequired \? \{ inquiry: 69\.44 \* inquirySubjects \} : \{\}\) \}/, "한양대 2027 수능 국어·수학 최고점 139 및 탐구 과목당 69.44 기준점");
 const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
 assert.equal(hanyangMappedAdmissions2027.length, 60);
 assert.equal(hanyangMappedAdmissions2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1297);
 const hanyangMechanicalMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-가-mechanical").subjectMaximumScores;
-assert.equal(hanyangMechanicalMax2027.korean, 147);
+assert.equal(hanyangMechanicalMax2027.korean, 139);
 assert.equal(hanyangMechanicalMax2027.math, 139);
 assert.equal(hanyangMechanicalMax2027.inquiry, 138.88);
 const hanyangSportsScienceMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-나-sports-science").subjectMaximumScores;
