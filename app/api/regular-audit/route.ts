@@ -172,8 +172,22 @@ export async function GET() {
     if ((item.calculationMode ?? "weighted-average") !== "normalized-standard-sum") return false;
     const metrics = item.subjectMetrics;
     const maxima = item.subjectMaximumScores;
-    const koreanAreaUsed = item.koreanWeight > 0 || (item.languageMathBestSubjectOnly && item.mathWeight > 0) || (item.languageMathMode === "고득점 우선" && item.mathWeight > 0);
-    const mathAreaUsed = item.mathWeight > 0;
+    const koreanAreaUsed = item.koreanWeight > 0 ||
+      Boolean(item.topAreaWeights?.areas.includes("korean")) ||
+      Boolean(item.topAreaWeights?.fixedAreas?.some((area) => area.area === "korean")) ||
+      Boolean(item.rankedAreaWeights?.length) ||
+      Boolean(item.fixedAreaRankedWeights?.rankedAreas.includes("korean")) ||
+      Boolean(item.fixedAreaRankedWeights?.fixedAreas.some((area) => area.area === "korean")) ||
+      (item.languageMathBestSubjectOnly && item.mathWeight > 0) ||
+      (item.languageMathMode === "고득점 우선" && item.mathWeight > 0);
+    const mathAreaUsed = item.mathWeight > 0 ||
+      Boolean(item.topAreaWeights?.areas.includes("math")) ||
+      Boolean(item.topAreaWeights?.fixedAreas?.some((area) => area.area === "math")) ||
+      Boolean(item.rankedAreaWeights?.length) ||
+      Boolean(item.fixedAreaRankedWeights?.rankedAreas.includes("math")) ||
+      Boolean(item.fixedAreaRankedWeights?.fixedAreas.some((area) => area.area === "math")) ||
+      (item.languageMathBestSubjectOnly && item.koreanWeight > 0) ||
+      (item.languageMathMode === "고득점 우선" && item.koreanWeight > 0);
     const koreanNeedsMaximum = koreanAreaUsed && (metrics?.korean ?? item.scoreMetric) === "표준점수";
     const mathNeedsMaximum = mathAreaUsed && (metrics?.math ?? item.scoreMetric) === "표준점수";
     const inquiryRankedAreaUsed = Boolean(item.rankedAreaWeights?.length) ||

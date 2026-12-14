@@ -309,8 +309,24 @@ export function calculateRegularAdmission(
     const maxima = admission.subjectMaximumScores;
     const koreanMetricForMax = admission.subjectMetrics?.korean ?? admission.scoreMetric;
     const mathMetricForMax = admission.subjectMetrics?.math ?? admission.scoreMetric;
-    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : admission.koreanWeight === 0 && !admission.languageMathBestSubjectOnly && admission.languageMathMode !== "고득점 우선" ? 100 : undefined));
-    const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (maxima?.math ?? (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : admission.mathWeight === 0 ? 100 : undefined));
+    const koreanIsUsed = admission.koreanWeight > 0 ||
+      Boolean(admission.topAreaWeights?.areas.includes("korean")) ||
+      Boolean(admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "korean")) ||
+      Boolean(admission.rankedAreaWeights?.length) ||
+      Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("korean")) ||
+      Boolean(admission.fixedAreaRankedWeights?.fixedAreas.some((item) => item.area === "korean")) ||
+      (admission.languageMathBestSubjectOnly && admission.mathWeight > 0) ||
+      (admission.languageMathMode === "고득점 우선" && admission.mathWeight > 0);
+    const mathIsUsed = admission.mathWeight > 0 ||
+      Boolean(admission.topAreaWeights?.areas.includes("math")) ||
+      Boolean(admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "math")) ||
+      Boolean(admission.rankedAreaWeights?.length) ||
+      Boolean(admission.fixedAreaRankedWeights?.rankedAreas.includes("math")) ||
+      Boolean(admission.fixedAreaRankedWeights?.fixedAreas.some((item) => item.area === "math")) ||
+      (admission.languageMathBestSubjectOnly && admission.koreanWeight > 0) ||
+      (admission.languageMathMode === "고득점 우선" && admission.koreanWeight > 0);
+    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : !koreanIsUsed ? 100 : undefined));
+    const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (maxima?.math ?? (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : !mathIsUsed ? 100 : undefined));
     const inquiryMetricForMax = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
     const inquiryMax = admission.inquiryConversionRequired || admission.inquiryConversionTable
       ? maxima?.inquiry
@@ -319,8 +335,8 @@ export function calculateRegularAdmission(
       const normalizedValue = value / maximum;
       return admission.capSubjectScoresAtMaximum ? Math.min(normalizedValue, 1) : normalizedValue;
     };
-    if ((admission.koreanWeight > 0 || admission.languageMathBestSubjectOnly && admission.mathWeight > 0 || admission.languageMathMode === "고득점 우선" && admission.mathWeight > 0) && !(typeof koreanMax === "number" && koreanMax > 0)) missingRules.push("당해 연도 국어 표준점수 최고점 미확보");
-    if (admission.mathWeight > 0 && !(typeof mathMax === "number" && mathMax > 0)) missingRules.push("당해 연도 수학 표준점수 최고점 미확보");
+    if (koreanIsUsed && koreanMetricForMax === "표준점수" && !(typeof koreanMax === "number" && koreanMax > 0)) missingRules.push("당해 연도 국어 표준점수 최고점 미확보");
+    if (mathIsUsed && mathMetricForMax === "표준점수" && !(typeof mathMax === "number" && mathMax > 0)) missingRules.push("당해 연도 수학 표준점수 최고점 미확보");
     if (admission.inquiryWeight > 0 && !(typeof inquiryMax === "number" && inquiryMax > 0)) {
       missingRules.push("당해 연도 탐구 변환표준점수 최고점 미확보");
     }

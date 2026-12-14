@@ -1320,6 +1320,23 @@ const sameRawDifferentSubject2027 = subjectMaxScore2027("생활과 윤리",65);
 const sameRawPolitics2027 = subjectMaxScore2027("정치와 법",65);
 assert.ok(sameRawPolitics2027.totalScore < sameRawDifferentSubject2027.totalScore, "동일 표준점수라도 과목별 최고점에 따라 정규화 결과가 달라야 함");
 
+// 성적순 영역 선택은 개별 영역 가중치가 0이어도 국어·수학을 실제 사용하므로 최고점 확인이 필요하다.
+const rankedMaximumWithoutChoices = calculateRegularAdmission({
+  id: "ranked-area-maximum-without-choices",
+  universityName: "성적순 영역 최고점 검증",
+  scoreMetric: "표준점수",
+  subjectMetrics: { korean: "표준점수", math: "표준점수", inquiry: "백분위" },
+  koreanWeight: 0, mathWeight: 0, englishWeight: 0, inquiryWeight: 0,
+  inquirySubjects: 2, calculationMode: "normalized-standard-sum",
+  rankedAreaWeights: [40, 30, 20, 10],
+  calculationVerified: true, schoolViolencePenaltyRequired: false,
+}, {
+  korean: 120, math: 120, englishGrade: 1,
+  inquiry1: 90, inquiry1Percentile: 90, inquiry2: 90, inquiry2Percentile: 90,
+});
+assert.ok(rankedMaximumWithoutChoices.missingRules.includes("당해 연도 국어 표준점수 최고점 미확보"), "성적순 영역 계산은 국어 최고점 확인이 필요");
+assert.ok(rankedMaximumWithoutChoices.missingRules.includes("당해 연도 수학 표준점수 최고점 미확보"), "성적순 영역 계산은 수학 최고점 확인이 필요");
+
 // 2027 국어·수학 최고점은 선택과목별이 아닌 영역 최고점 139점으로 적용한다.
 const koreanMathMaxFixture2027 = {
   id: "korean-math-maximum-regression", universityName: "국수 최고점 검증",
