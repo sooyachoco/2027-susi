@@ -419,16 +419,16 @@ const soongsilAdmissions2027: RegularAdmission[] = SOONGSIL_ROWS.map((row) => {
     ...(natural ? {
       mathChoiceBonusRequired:true,
       mathChoiceBonusRate:{ "미적분": natural1 ? 0.07 : 0.05, "기하": natural1 ? 0.07 : 0.05, "확률과통계":0 },
-      inquiryTypeBonusRequired:true, inquiryTypeBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 },
+      inquiryTypeBonusRequired:true, inquiryPercentileBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 },
     } : {
-      inquiryTypeBonusRequired:true, inquiryTypeBonusRate:{ "사탐":0.03, "과탐":0, "직탐":0 },
+      inquiryTypeBonusRequired:true, inquiryPercentileBonusRate:{ "사탐":0.03, "과탐":0, "직탐":0 },
     }),
     englishGradeTable: humanities ? SOONGSIL_ENGLISH_HUMANITIES : SOONGSIL_ENGLISH_OTHERS,
     koreanHistoryRequired:true,
     koreanHistoryGradePoints:{ 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-2.5, 7:-3, 8:-3.5, 9:-4 },
     calculationVerified:false,
     sourceUrl:SOONGSIL_SOURCE, verifiedAt:"2026-12-14",
-    note:`2027 수능위주 일반전형 ${row.group}군 ${row.department} ${row.count}명. ${fieldLabel}: 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight} (탐구 각 과목 ${inquiryWeight/2}). ${natural ? (natural1 ? "미적분·기하 수학 표준점수 7%" : "미적분·기하 수학 표준점수 5%") + " 및 과탐 과목별 백분위 3% 가산." : "사탐 과목별 백분위 3% 가산."} 영어 등급 환산 및 한국사 5~9등급 감점 반영. 국어·수학 표준점수 최고점 환산 기준과 탐구 백분위변환표준점수는 수능 성적 공개 후 발표 예정이므로 최종 환산·합격 판정 보류. 공식 2027 정시모집요강 pp.8, 11, 18, 45 대조.`,
+    note:`2027 수능위주 일반전형 ${row.group}군 ${row.department} ${row.count}명. ${fieldLabel}: 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight} (탐구 각 과목 ${inquiryWeight/2}). ${natural ? (natural1 ? "미적분·기하 수학 표준점수 7%" : "미적분·기하 수학 표준점수 5%") + " 및 과탐 과목별 백분위 3% 가산." : "사탐 과목별 백분위 3% 가산."} 영어 등급 환산 및 한국사 5~9등급 감점 반영. 2026.12.11. 입학처 공개 사탐·과탐 공통 변환표를 반영하고, 탐구 가산은 변환점수가 아닌 원 백분위의 과목별 3%를 총점에 더하도록 분리 적용. 원본 첨부 재확인 전 계산 검증 상태는 미완료로 유지. 공식 2027 정시모집요강 pp.8, 11, 18, 45 대조.`,
   };
 });
 if (soongsilAdmissions2027.length !== 43 || soongsilAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 1168) {
