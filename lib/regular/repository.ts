@@ -96,8 +96,8 @@ function hasConfirmedRecruitmentCount(item: RegularAdmission) {
 }
 
 function isGeneralRegularAdmission(item: RegularAdmission) {
-  // 지원자격 확인이 필요한 정원 외·특별전형은 일반고 일반 정시 추천 대상에서 제외한다.
-  return item.additionalEligibilityRequired !== true;
+  // 일반전형 내 별도 통과 요건(예: 항공신체검사)은 유지하고, 전형 자체가 일반전형이 아닌 행만 제외한다.
+  return item.generalRegularAdmission !== false;
 }
 
 export function getRegularAdmissions(): RegularAdmission[] {
@@ -130,7 +130,7 @@ export function getRegularAdmissionSourceAudit() {
   }, {});
   return {
     sourceRows: sourceRows.length,
-    excludedAdditionalEligibilityRows: scopedRows.length - eligibleRows.length,
+    excludedNonGeneralRegularRows: scopedRows.length - eligibleRows.length,
     excludedNonPositiveRecruitmentRows: eligibleRows.length - sourceRows.length,
     uniqueIds: Object.keys(counts).length,
     duplicateIds: Object.entries(counts)
