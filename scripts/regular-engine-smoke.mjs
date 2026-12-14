@@ -923,10 +923,10 @@ for (const [row, rate, mathDelta, inquiryDelta, label] of [
 ]) {
   const baseAdmission = {
     ...sejongFormulaFixture(row),
-    // The official inquiry conversion table is pending. Use a synthetic
-    // identity mapping here so the regression isolates the 200-point
-    // converted-score scale used by the formula, not raw percentile scale.
+    // Remove the production type-specific table for this isolated formula
+    // probe; use a synthetic identity mapping to verify the 200-point scale.
     inquiryConversionRequired: true,
+    inquiryConversionTablesByType: undefined,
     inquiryConversionTable: { "96":96, "99":99 },
     mathChoiceBonusRequired: false,
     mathChoiceBonusRate: undefined,
