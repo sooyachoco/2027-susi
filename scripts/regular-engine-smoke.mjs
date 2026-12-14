@@ -635,7 +635,7 @@ assert.match(donggukSource, /https:\/\/ipsi\.dongguk\.edu\/upload\/file\/2026091
 assert.equal((donggukSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "동국대 공통 매핑 공식 원문 재대조일");
 assert.match(donggukSource, /const csatShare = practical \? 60 : row\.group === "다" \? 90 : 100/);
 assert.match(donggukSource, /studentRecordWeight: row\.group === "다" \? 10/);
-assert.match(donggukSource, /탐구 변환표준점수표 미공개 및 다군 학생부 정성평가\/실기 미입력/);
+assert.match(donggukSource, /2026-12-14 공식 정시 공지사항 게시판에 변환표 공지가 확인되지 않아/);
 assert.match(donggukSource, /inquiryConversionPending: true/);
 assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/admission\/html\/regular\/notice\.asp"/);
 assert.match(donggukSource, /2026-12-14 공식 정시 공지사항 게시판에 변환표 공지가 확인되지 않아/);
