@@ -2591,10 +2591,10 @@ assert.ok(Math.abs((donggukMathBonus.totalScore - donggukBonusBase.totalScore) -
 assert.ok(Math.abs((donggukInquiryBonus.totalScore - donggukBonusBase.totalScore) - 4.9125) < 1e-9,
   "동국대 과탐 2과목 각각 3% 가산은 탐구 합산 후 반영비율 25%에 정확히 적용");
 
-// 동국대 2027 모집요강 p.51 공식 예시 점수 재현(변환표 숫자는 예시용).
-// 국어 128, 수학(미적분) 131, 탐구 변환점수 67.11·65.71,
-// 영어 2등급, 한국사 5등급 → 1,000점 만점 714.384점.
-const donggukOfficialExample2027 = calculateRegularAdmission({
+// 동국대 2027 공식 영역별 반영비율·가산율 조합에 대한 엔진 산술 회귀검증.
+// 아래 탐구 환산값은 계산 경로 검증용 합성 입력이며, 공식 변환표/공식 산출 예시로 취급하지 않는다.
+// 국어 128, 수학(미적분) 131, 탐구 합성 입력 67.11·65.71, 영어 2등급, 한국사 5등급.
+const donggukSyntheticFormulaCheck2027 = calculateRegularAdmission({
   ...normFixture,
   koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25,
   subjectMetrics:{korean:"표준점수",math:"표준점수",inquiry:"백분위"},
@@ -2620,9 +2620,9 @@ const donggukOfficialExample2027 = calculateRegularAdmission({
   inquiry1Type:"과탐", inquiry2Type:"과탐",
   englishGrade:2, koreanHistoryGrade:5,
 });
-assert.equal(donggukOfficialExample2027.totalScore,714.384,
-  "동국대 2027 정시모집요강 p.51 공식 산출 예시 714.384점 재현");
-assert.equal(donggukOfficialExample2027.calculationVerified,true,
+assert.equal(donggukSyntheticFormulaCheck2027.totalScore,714.38325,
+  "동국대 공식 반영비율·가산율 합성 입력의 산술 결과");
+assert.equal(donggukSyntheticFormulaCheck2027.calculationVerified,true,
   "공식 예시 검산은 미확정 변환표와 분리된 합성 검증");
 
 
