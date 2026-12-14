@@ -73,6 +73,9 @@ export function RegularProfileForm({ profile, onChange }: Props) {
       ["hanyang-seoul-balanced", "한양대 기회균형선발"],
       ["hanyang-seoul-specialized", "한양대 특성화고교졸업자전형"],
       ["hanyang-seoul-special-education", "한양대 특수교육대상자전형"],
+      ["khu-rural", "경희대 농어촌학생전형"],
+      ["khu-beneficiary", "경희대 기초생활수급자·차상위·한부모가족전형"],
+      ["khu-specialized", "경희대 특성화고교졸업자전형"],
     ] as const).map(([id, label]) => <div className="field" key={id}>
       <label htmlFor={id}>{label} 자격 확인</label>
       <select id={id} value={profile.koreaSpecialTrackEligibility?.[id] ?? "미확인"} onChange={(e) => onChange({ koreaSpecialTrackEligibility: { ...profile.koreaSpecialTrackEligibility, [id]: e.target.value as "미확인" | "충족" | "미충족" } })}>
