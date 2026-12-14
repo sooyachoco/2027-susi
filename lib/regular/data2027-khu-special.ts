@@ -141,10 +141,14 @@ export const khuSpecialTrackPolicies2027: RegularTrackPolicy[] = [
   }
 ];
 
-const totals: Record<"가" | "나", number> = khuSpecialTrackPolicies2027.reduce<Record<"가" | "나", number>>((result, policy) => {
-  result[policy.group] += policy.totalRecruitmentCap;
-  return result;
-}, { 가: 0, 나: 0 });
+const totals: Record<"가" | "나", number> = { 가: 0, 나: 0 };
+for (const policy of khuSpecialTrackPolicies2027) {
+  if (policy.group === "가" || policy.group === "나") {
+    totals[policy.group] += policy.totalRecruitmentCap;
+  } else {
+    throw new Error(`경희대 특별전형에 지원군 외 값이 포함됨: ${policy.group}`);
+  }
+}
 
 if (khuSpecialTrackPolicies2027.length !== 6 || totals.가 !== 172 || totals.나 !== 90 ||
     khuSpecialTrackPolicies2027.reduce((sum, policy) => sum + policy.totalRecruitmentCap, 0) !== 262) {
