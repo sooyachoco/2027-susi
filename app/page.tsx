@@ -33,8 +33,8 @@ export default function Page() {
         <div className="heroCopy">
           <div className="heroBadge"><span className="heroBadgeDot" /> 2027 ADMISSION PLANNER</div>
           <h1>나의 가능성을 찾아<br /><span>정시 지원전략</span>을 그리다.</h1>
-          <p>수능 성적을 입력하면 서울·경기·인천 대학의 반영 방식과 모집군을 비교해 나에게 맞는 지원 후보를 살펴볼 수 있어요.</p>
-          <div className="heroPills"><span>✦ 가·나·다군 한눈에</span><span>⌁ 대학별 환산식 반영</span><span>♡ 수도권 집중 분석</span></div>
+          <p>수능 성적을 입력하면 서울·경기 대학의 반영 방식과 모집군을 비교해 나에게 맞는 지원 후보를 살펴볼 수 있어요.</p>
+          <div className="heroPills"><span>✦ 가·나·다군 한눈에</span><span>⌁ 대학별 환산식 반영</span><span>♡ 서울·경기 집중 분석</span></div>
           <div className="heroDataLine"><strong>{universityCount}개 대학</strong><i /> <strong>{admissions.length}개 모집단위</strong><span>2027 정시 데이터</span></div>
           <div className="notice">대학별 공식 환산식 확인 여부와 최종 점수 산출 가능 여부를 구분해 표시합니다. 수능 환산식이 확인된 전형도 실기·면접·지원자격 등 별도 입력이 필요한 경우 최종 점수 산출을 보류합니다.</div>
         </div>
