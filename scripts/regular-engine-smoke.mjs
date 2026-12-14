@@ -5181,7 +5181,7 @@ const soongsilMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.unive
 assert.equal(soongsilMappedRows2027.length, 43);
 assert.equal(soongsilMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1168);
 assert.deepEqual(["가","나","다"].map((group) => soongsilMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [433,323,412]);
-assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true && row.inquirySubjects === 2));
+assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false && row.inquirySubjects === 2 && Object.keys(row.inquiryConversionTable ?? {}).length === 101 && row.subjectMaximumScores?.inquiry === 138.48));
 const soongsilMappedHumanities2027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-korean-language-ga");
 const soongsilMappedBusiness2027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-business-ga");
 const soongsilMappedNatural12027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-math-da");
