@@ -5022,6 +5022,33 @@ assert.equal(sejongMappedNaturalBundle2027.mathChoiceBonusRate["미적분"], 0.0
 assert.equal(sejongMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.05);
 assert.equal(sejongMappedNaturalBundle2027.inquiryConversionPending, false);
 assert.equal(sejongMappedNaturalBundle2027.inquiryConversionTablesByType["과탐"]["96"], 66.25);
+const sejongSocialConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["사탐"];
+const sejongScienceConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["과탐"];
+const sejongVocationalConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["직탐"];
+for (const [label, table, expectedSum, expectedWeightedSum] of [
+  ["사회탐구", sejongSocialConversion2027, 505122, 28218382],
+  ["과학탐구", sejongScienceConversion2027, 505122, 28218382],
+  ["직업탐구", sejongVocationalConversion2027, 505193, 28209253],
+]) {
+  assert.equal(Object.keys(table).length, 101, `세종대 ${label} 변환표 백분위 0~100 전체 수록`);
+  const percentiles = Array.from({ length: 101 }, (_, index) => String(100 - index));
+  assert.deepEqual(Object.keys(table).sort((a,b) => Number(b)-Number(a)), percentiles, `세종대 ${label} 변환표 백분위 누락·중복 없음`);
+  const values = percentiles.map((percentile) => table[percentile]);
+  assert.ok(values.every((value, index) => Number.isFinite(value) && value > 0 && (index === 0 || value <= values[index-1])), `세종대 ${label} 변환점수 유효성·단조성`);
+  assert.equal(values.reduce((sum,value) => sum + Math.round(value*100),0), expectedSum, `세종대 ${label} 공식표 전체 값 체크섬`);
+  assert.equal(values.reduce((sum,value,index) => sum + (100-index)*Math.round(value*100),0), expectedWeightedSum, `세종대 ${label} 공식표 백분위 가중 체크섬`);
+}
+assert.deepEqual(
+  [sejongSocialConversion2027["100"], sejongSocialConversion2027["90"], sejongSocialConversion2027["50"], sejongSocialConversion2027["0"]],
+  [69.24,63.53,49.57,30.53],
+);
+assert.deepEqual(
+  [sejongVocationalConversion2027["100"], sejongVocationalConversion2027["90"], sejongVocationalConversion2027["50"], sejongVocationalConversion2027["0"]],
+  [69.17,64.14,49.15,30.17],
+);
+assert.equal(sejongSocialConversion2027["98"], 67.43);
+assert.equal(sejongVocationalConversion2027["98"], 67.75, "직업탐구 변환표는 사탐·과탐 공통표와 별도 적용");
+
 assert.deepEqual([sejongMappedSportsBundle2027.finalScoreMultiplier, sejongMappedSportsBundle2027.practicalEvaluationRequired, sejongMappedSportsBundle2027.studentRecordWeight], [500,true,20]);
 assert.equal(sejongMappedSportsBundle2027.calculationVerified, true);
 assert.deepEqual([sejongMappedCreativeBundle2027.koreanWeight, sejongMappedCreativeBundle2027.englishWeight, sejongMappedCreativeBundle2027.finalScoreMultiplier], [50,50,500]);
