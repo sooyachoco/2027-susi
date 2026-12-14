@@ -363,7 +363,7 @@ const SOONGSIL_INQUIRY_CONVERSION: Record<string, number> = Object.fromEntries([
   [1, 32.47],
   [0, 30.53]
 ]);
-const SOONGSIL_INQUIRY_SOURCE = "https://iphak.ssu.ac.kr/search/result.asp?page_no=11__";
+const SOONGSIL_INQUIRY_SOURCE = "https://admission.ssu.ac.kr/board/notice_view.asp?flag=&keyword=&number=2356&page=1&page_no=2_1_&srchoption=";
 const SOONGSIL_ENGLISH_HUMANITIES = { 1:100, 2:100, 3:98.5, 4:96.5, 5:80, 6:72, 7:60, 8:36, 9:0 } as const;
 const SOONGSIL_ENGLISH_OTHERS = { 1:100, 2:100, 3:98.6667, 4:96.6667, 5:80, 6:72, 7:60, 8:36, 9:0 } as const;
 const soongsilAdmissions2027: RegularAdmission[] = SOONGSIL_ROWS.map((row) => {
