@@ -227,45 +227,69 @@ export function calculateRegularAdmission(
   if (admission.inquiryTypeBonusRequired) {
     const type1 = inquiryType1;
     const type2 = inquiryType2;
-    let rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
-    let rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
-      ? admission.inquiryTypeBonusRate?.[type2]
-      : undefined;
-    if (admission.scienceInquiryBonusRatesByCount) {
-      if (!type1 || !type2) {
-        rate1 = undefined;
-        rate2 = undefined;
-      } else {
-        const scienceCount = Number(type1 === "과탐") + Number(type2 === "과탐");
-        const scienceRate = scienceCount === 2
-          ? admission.scienceInquiryBonusRatesByCount.twoScience
-          : admission.scienceInquiryBonusRatesByCount.oneScience;
-        rate1 = type1 === "과탐" ? scienceRate : 0;
-        rate2 = type2 === "과탐" ? scienceRate : 0;
-      }
-    }
-    const flat1 = type1 ? admission.inquiryTypeBonusPerSubject?.[type1] ?? 0 : undefined;
-    const flat2 = type2 ? admission.inquiryTypeBonusPerSubject?.[type2] ?? 0 : undefined;
     const sameTypeRequired = admission.inquiryBonusRequiresSameType;
     const sameTypeKnown = !sameTypeRequired || Boolean(type1 && type2);
     const sameTypeMatched = !sameTypeRequired || (sameTypeKnown && type1 === sameTypeRequired && type2 === sameTypeRequired);
     if (sameTypeRequired && sameTypeKnown && !sameTypeMatched) {
       missingRules.push(`탐구 영역은 ${sameTypeRequired} 2과목 응시 필수`);
     }
-    const effectiveRate1 = !sameTypeKnown ? undefined : sameTypeMatched ? rate1 : 0;
-    const effectiveRate2 = !sameTypeKnown ? undefined : sameTypeMatched ? rate2 : 0;
-    const valid1 = typeof effectiveRate1 === "number";
-    const secondSubjectUsed = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best";
-    const valid2 = !secondSubjectUsed || typeof effectiveRate2 === "number";
 
-    if (!valid1 || !valid2) {
-      missingRules.push("탐구 과목별 선택유형 또는 가산율 규칙 미입력");
-      inquiry1 = undefined;
-      if (secondSubjectUsed) inquiry2 = undefined;
+    if (admission.inquiryPercentileBonusRate) {
+      const rate1 = type1 ? admission.inquiryPercentileBonusRate[type1] : undefined;
+      const rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
+        ? admission.inquiryPercentileBonusRate[type2]
+        : undefined;
+      const effectiveRate1 = !sameTypeKnown ? undefined : sameTypeMatched ? rate1 : 0;
+      const effectiveRate2 = !sameTypeKnown ? undefined : sameTypeMatched ? rate2 : 0;
+      const secondSubjectUsed = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best";
+      const validRates = typeof effectiveRate1 === "number" &&
+        (!secondSubjectUsed || typeof effectiveRate2 === "number");
+      const validPercentiles = score.inquiry1Percentile != null &&
+        (!secondSubjectUsed || score.inquiry2Percentile != null);
+      if (!validRates || !validPercentiles) {
+        missingRules.push("탐구 백분위 기준 가산점 산출에 필요한 백분위·선택유형 확인 필요");
+        inquiry1 = undefined;
+        if (secondSubjectUsed) inquiry2 = undefined;
+      } else {
+        postMultiplierBonus += (score.inquiry1Percentile ?? 0) * effectiveRate1! +
+          (secondSubjectUsed ? (score.inquiry2Percentile ?? 0) * (effectiveRate2 ?? 0) : 0);
+        appliedComponents.push("탐구 백분위 기준 과목별 가산점");
+      }
     } else {
-      if (inquiry1 != null) inquiry1 = inquiry1 * (1 + effectiveRate1!) + (flat1 ?? 0);
-      if (inquiry2 != null && effectiveRate2 != null) inquiry2 = inquiry2 * (1 + effectiveRate2) + (flat2 ?? 0);
-      appliedComponents.push("탐구 과목별 선택유형 가산율·과목별 고정 가산점");
+      let rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
+      let rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
+        ? admission.inquiryTypeBonusRate?.[type2]
+        : undefined;
+      if (admission.scienceInquiryBonusRatesByCount) {
+        if (!type1 || !type2) {
+          rate1 = undefined;
+          rate2 = undefined;
+        } else {
+          const scienceCount = Number(type1 === "과탐") + Number(type2 === "과탐");
+          const scienceRate = scienceCount === 2
+            ? admission.scienceInquiryBonusRatesByCount.twoScience
+            : admission.scienceInquiryBonusRatesByCount.oneScience;
+          rate1 = type1 === "과탐" ? scienceRate : 0;
+          rate2 = type2 === "과탐" ? scienceRate : 0;
+        }
+      }
+      const flat1 = type1 ? admission.inquiryTypeBonusPerSubject?.[type1] ?? 0 : undefined;
+      const flat2 = type2 ? admission.inquiryTypeBonusPerSubject?.[type2] ?? 0 : undefined;
+      const effectiveRate1 = !sameTypeKnown ? undefined : sameTypeMatched ? rate1 : 0;
+      const effectiveRate2 = !sameTypeKnown ? undefined : sameTypeMatched ? rate2 : 0;
+      const valid1 = typeof effectiveRate1 === "number";
+      const secondSubjectUsed = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best";
+      const valid2 = !secondSubjectUsed || typeof effectiveRate2 === "number";
+
+      if (!valid1 || !valid2) {
+        missingRules.push("탐구 과목별 선택유형 또는 가산율 규칙 미입력");
+        inquiry1 = undefined;
+        if (secondSubjectUsed) inquiry2 = undefined;
+      } else {
+        if (inquiry1 != null) inquiry1 = inquiry1 * (1 + effectiveRate1!) + (flat1 ?? 0);
+        if (inquiry2 != null && effectiveRate2 != null) inquiry2 = inquiry2 * (1 + effectiveRate2) + (flat2 ?? 0);
+        appliedComponents.push("탐구 과목별 선택유형 가산율·과목별 고정 가산점");
+      }
     }
   }
 
