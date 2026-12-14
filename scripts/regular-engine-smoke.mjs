@@ -299,12 +299,10 @@ assert.match(incheonSource, /schoolViolenceDisqualificationLevels: \[6, 7, 8, 9\
 assert.match(incheonSource, /schoolViolenceUseMostSevereOnly: true/);
 assert.match(incheonSource, /2~3호 전형별·모집단위별 만점의 5%, 4~5호 10% 감점, 6~9호 부적격/);
 const inhaSource = readFileSync(new URL("../lib/regular/data2027-inha.ts", import.meta.url), "utf8");
-const inhaGeneralBlock = inhaSource.match(/const GENERAL_ROWS: InhaRow\[\] = \[([\s\S]*?)
-\];/)?.[1] ?? "";
+const inhaGeneralBlock = inhaSource.match(/const GENERAL_ROWS: InhaRow\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
 const inhaGeneralRows = [...inhaGeneralBlock.matchAll(/\{ id:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)" \}/g)];
 assert.equal(inhaGeneralRows.length, 41, "인하대 2027 수능 일반 모집단위 41개");
-const inhaSpecialBlock = inhaSource.match(/const SPECIAL_ROWS: InhaRow\[\] = \[([\s\S]*?)
-\];/)?.[1] ?? "";
+const inhaSpecialBlock = inhaSource.match(/const SPECIAL_ROWS: InhaRow\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
 const inhaSpecialRows = [...inhaSpecialBlock.matchAll(/\{ id:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), field:"([^"]+)" \}/g)];
 assert.equal(inhaSpecialRows.length, 24, "인하대 특성화고교졸업자 모집단위 24개");
 assert.deepEqual(inhaSpecialRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 13, 나: 19, 다: 20, total: 52 }, "인하대 특성화고교졸업자 군별 모집인원 검증");
@@ -874,8 +872,7 @@ assert.doesNotMatch(seoulExtraSource, /calculationVerified:\s*false/);
 assert.equal(seoulExtraSource.includes('department:"자연·공학계열 대표"'), false);
 assert.equal(seoulExtraSource.includes('서울과학기술대학교", region:"서울", department:"자연·공학계열 대표"'), false);
 
-const ericaRowsMatch = gyeonggiSource.match(/const HANYANG_ERICA_ROWS = (\[[\s\S]*?
-\]) as const;/);
+const ericaRowsMatch = gyeonggiSource.match(/const HANYANG_ERICA_ROWS = (\[[\s\S]*?\n\]) as const;/);
 assert.ok(ericaRowsMatch, "Hanyang ERICA 2027 regular rows must be a literal audit-friendly table");
 const ericaRows = JSON.parse(ericaRowsMatch[1].replace(/,\s*\]$/, "]"));
 assert.equal(ericaRows.length, 34);
