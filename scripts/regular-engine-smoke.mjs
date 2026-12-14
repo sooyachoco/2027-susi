@@ -638,13 +638,14 @@ assert.ok(donggukRowsMatch);
 const donggukRows = JSON.parse(donggukRowsMatch[1]);
 assert.equal(donggukRows.length, 55);
 assert.match(donggukSource, /https:\/\/ipsi\.dongguk\.edu\/upload\/file\/20260916161730JHGHCW\.PDF/, "동국대 2027 정시 최종 모집요강 공식 원문");
-assert.equal((donggukSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "동국대 공통 매핑 공식 원문 재대조일");
+assert.equal((donggukSource.match(/verifiedAt: "2026-12-14"/g) ?? []).length, 1, "동국대 탐구 변환표 공지 확인일");
 assert.match(donggukSource, /const csatShare = practical \? 60 : row\.group === "다" \? 90 : 100/);
 assert.match(donggukSource, /studentRecordWeight: row\.group === "다" \? 10/);
-assert.match(donggukSource, /2026-12-14 공식 정시 공지사항 게시판에 변환표 공지가 확인되지 않아/);
+assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
 assert.match(donggukSource, /inquiryConversionPending: true/);
-assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/admission\/html\/regular\/notice\.asp"/);
-assert.match(donggukSource, /2026-12-14 공식 정시 공지사항 게시판에 변환표 공지가 확인되지 않아/);
+assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/admission\/html\/regular\/noticeView\.asp\?BOARD_IDX=38582"/);
+assert.match(donggukSource, /2026-12-14/);
+assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
 assert.deepEqual(donggukRows.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
@@ -695,7 +696,7 @@ assert.deepEqual(
   "동국대 다군 수능 90% 및 학생부평가 10%"
 );
 assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true),
-  "동국대 탐구 변환표 미공개 상태에서 모든 모집단위 최종 환산 보류");
+  "동국대 공식 변환표 게시 후에도 XLSX 수치 전수 입력·검증 전까지 최종 환산 보류");
 assert.equal(donggukMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum, row) => sum + row.recruitmentCount, 0), 26,
   "동국대 체육교육과·조소전공 실기 모집인원 26명");
 assert.ok(donggukMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true),
