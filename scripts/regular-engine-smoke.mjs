@@ -48,8 +48,7 @@ assert.match(regularAuditPageSource, /확인된 총 모집인원/);
 assert.match(regularAuditPageSource, /universityQuery/);
 assert.match(regularAuditPageSource, /universityRegion/);
 assert.match(regularAuditPageSource, /recruitmentTotalsByRegion/);
-assert.match(regularAuditPageSource, /고려대 특별전형 지원자격/);
-assert.match(regularAuditPageSource, /eligibleDepartmentNames/);
+assert.doesNotMatch(regularAuditPageSource, /특별전형 지원자격|eligibleDepartmentNames/, "일반고 일반 정시 감사 화면에 별도 지원자격 전형을 노출하지 않음");
 assert.match(regularAuditPageSource, /sourceCoverage/);
 assert.match(regularAuditPageSource, /formulaCoverage/);
 assert.match(regularAuditPageSource, /학교폭력 규칙 미검토/);
@@ -4822,7 +4821,7 @@ const koreaRepositoryPolicySource = readFileSync(new URL("../lib/regular/reposit
 assert.match(koreaRepositoryPolicySource, /getRegularTrackPolicies2027/);
 assert.match(koreaRepositoryPolicySource, /\.\.\.koreaAdmissions2027/);
 const koreaAuditRouteSource = readFileSync(new URL("../app/api/regular-audit/route.ts", import.meta.url), "utf8");
-assert.match(koreaAuditRouteSource, /specialTrackPolicies/);
+assert.doesNotMatch(koreaAuditRouteSource, /specialTrackPolicies|invalidSpecialTrackEligibilityIds/, "일반 정시 감사 API는 별도 지원자격 전형을 노출하지 않음");
 assert.match(koreaAuditRouteSource, /item\.rankedAreaWeights\.length > 4/, "성적순 영역 가중치는 최대 4개 영역까지만 허용");
 
 // 고려대 2027 특별전형 지원가능(◉) 모집단위는 공식 모집요강의 병합 셀 범위를 반영한 트랙별 ID 목록으로 관리한다.
