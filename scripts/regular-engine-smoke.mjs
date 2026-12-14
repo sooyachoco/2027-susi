@@ -3359,6 +3359,7 @@ assert.match(dankookData, /"da-mobile-systems",\s*"모바일시스템공학과",
 assert.match(dankookData, /"na-business",\s*"경영학부",\s*"나",\s*61,\s*"business"/);
 assert.match(dankookData, /"da-physical-education",\s*"체육교육과",\s*"다",\s*30,\s*"sports"/);
 assert.match(dankookData, /practicalEvaluationRequired: sports/);
+assert.match(dankookData, /finalScoreMultiplier: sports \? 700 : 1000/, "단국대 체육교육과 수능 반영 70%는 700점 배율");
 assert.match(dankookData, /수능 70% \+ 실기 30%/);
 
 // 2027 경기대 일반학생Ⅰ 비실기: 모집단위별 군·인원·계열 반영비율 데이터 검사
