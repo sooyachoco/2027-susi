@@ -258,7 +258,7 @@ const SOONGSIL_ROWS = [
   { key:"film-arts-na", department:"예술창작학부(영화예술전공)", group:"나", count:0, field:"humanities" },
 ] as const;
 
-// 2027.12.11 숭실대 입학처 공개 일반전형 사탐·과탐 통합 변환표. 전 백분위 101개 값 전사 대조.
+// 2026.12.11 숭실대 입학처 공개 2027학년도 일반전형 사탐·과탐 통합 변환표. 전 백분위 101개 값 전사 대조.
 // 최고 환산점수는 과목당 69.24점이며, 두 과목 합산 최고점 138.48점을 탐구 정규화 분모로 사용.
 const SOONGSIL_INQUIRY_CONVERSION: Record<string, number> = Object.fromEntries([
   [100, 69.24],
