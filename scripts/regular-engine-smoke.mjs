@@ -488,6 +488,12 @@ for (const [label, pairs, maximum, minimum] of [
 ]) {
   assert.deepEqual(pairs[0], [100, maximum], `세종대 ${label} 백분위 100 공식 최고 환산점`);
   assert.deepEqual(pairs.at(-1), [0, minimum], `세종대 ${label} 백분위 0 공식 최저 환산점`);
+  assert.ok(pairs.every(([percentile, value]) => Number.isInteger(percentile) && Number.isFinite(value) && value > 0),
+    `세종대 ${label} 변환표 값은 모두 유효한 수치`);
+  assert.deepEqual(pairs.find(([percentile]) => percentile === 90), [90, label === "사회·과학" ? 63.53 : 64.14],
+    `세종대 ${label} 백분위 90 공식 환산점`);
+  assert.deepEqual(pairs.find(([percentile]) => percentile === 50), [50, label === "사회·과학" ? 49.57 : 49.15],
+    `세종대 ${label} 백분위 50 공식 환산점`);
   assert.deepEqual(pairs.map(([percentile]) => percentile), Array.from({length:101}, (_, index) => 100-index),
     `세종대 ${label} 변환표 백분위 100~0 연속성`);
   for (let index = 1; index < pairs.length; index += 1) {
