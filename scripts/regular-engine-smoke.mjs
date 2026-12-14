@@ -4861,6 +4861,25 @@ assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 24/);
 assert.match(khuSpecialTrackSource, /개별 학과 적합 판정에는 사용하지 않음/);
 assert.match(khuSpecialTrackSource, /totals\.가 !== 172/);
 assert.match(khuSpecialTrackSource, /totals\.나 !== 90/);
+const khuSpecializedGaIds = [
+  "khu-seoul-ga-political-science", "khu-seoul-ga-public-administration", "khu-seoul-ga-sociology",
+  "khu-seoul-ga-economics", "khu-seoul-ga-trade", "khu-seoul-ga-media", "khu-seoul-ga-business-accounting",
+  "khu-seoul-ga-hospitality-management", "khu-seoul-ga-culinary-food-design", "khu-seoul-ga-tourism-entertainment",
+  "khu-international-ga-electronic-engineering", "khu-international-ga-computer-engineering", "khu-international-ga-software-convergence",
+];
+const khuSpecializedNaIds = [
+  "khu-international-na-mechanical-engineering", "khu-international-na-industrial-management-engineering",
+  "khu-international-na-chemical-engineering", "khu-international-na-advanced-materials", "khu-international-na-architecture-5yr",
+  "khu-international-na-industrial-design", "khu-international-na-visual-design-csat", "khu-international-na-landscape-design",
+  "khu-international-na-clothing-design-csat", "khu-international-na-digital-content",
+];
+for (const id of [...khuSpecializedGaIds, ...khuSpecializedNaIds]) {
+  assert.ok(khuSpecialTrackSource.includes(`"${id}"`), "경희대 특성화고 지원 가능 모집단위 ID 누락: " + id);
+}
+assert.equal(khuSpecializedGaIds.length, 13);
+assert.equal(khuSpecializedNaIds.length, 10);
+assert.match(readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8"), /"khu-rural" \| "khu-beneficiary" \| "khu-specialized"/);
+assert.match(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /\["khu-specialized", "경희대 특성화고교졸업자전형"\]/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.khuSpecialTrackPolicies2027/);
 const hanyangSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-hanyang-special.ts", import.meta.url), "utf8");
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 49/);
