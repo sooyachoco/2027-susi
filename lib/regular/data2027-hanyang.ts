@@ -128,7 +128,7 @@ export const hanyangSeoulAdmissions2027: RegularAdmission[] = HANYANG_ROWS.map((
     inquirySubjects,
     inquiryAggregation: inquirySubjects === 1 ? "best" : "sum",
     calculationMode: "normalized-standard-sum",
-    subjectMaximumScores: { korean: 147, math: 139, ...(inquiryRequired ? { inquiry: 69.44 * inquirySubjects } : {}) },
+    subjectMaximumScores: { korean: 139, math: 139, ...(inquiryRequired ? { inquiry: 69.44 * inquirySubjects } : {}) },
     finalScoreMultiplier: finalMultiplier,
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: inquiryRequired,
