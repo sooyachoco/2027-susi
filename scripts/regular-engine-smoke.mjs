@@ -450,14 +450,15 @@ assert.deepEqual(sejongRows.reduce((totals, row) => {
 assert.match(sejongSource, /SEJONG_ENGLISH_HUMANITIES = \{ 1:200, 2:195, 3:190, 4:185, 5:170, 6:150, 7:120, 8:100, 9:0 \}/);
 assert.match(sejongSource, /SEJONG_ENGLISH_NATURAL = \{ 1:200, 2:198, 3:196, 4:194, 5:170, 6:150, 7:120, 8:100, 9:0 \}/);
 assert.match(sejongSource, /SEJONG_HISTORY = \{ 1:10, 2:10, 3:10, 4:9\.8, 5:9\.6, 6:9\.4, 7:9\.2, 8:9, 9:8\.8 \}/);
-assert.match(sejongSource, /inquiryConversionPending: !sports && !creative/);
+assert.match(sejongSource, /inquiryConversionTablesByType: !sports && !creative \? SEJONG_INQUIRY_CONVERSION_TABLES : undefined/);
+assert.match(sejongSource, /inquiryConversionPending: false/);
 assert.match(sejongSource, /const weights = sports \|\| creative/);
 assert.match(sejongSource, /finalScoreMultiplier: sports \|\| creative \? 500 : 1000/);
 assert.match(sejongSource, /koreanHistoryRequired: !sports && !creative/);
 assert.match(sejongSource, /additionalEligibilityRequired: creative/);
 assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);
-assert.match(sejongSource, /verifiedAt: "2026-12-09"/);
-assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/regular\/notice\.do\?articleNo=2779&attachNo=2887&mode=download/);
+assert.match(sejongSource, /verifiedAt: "2026-12-14"/);
+assert.match(sejongSource, /https:\/\/ipsi\.jiniworks\.com\/ipsi\/regular\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
 
 assert.match(sejongSource, /mathChoiceBonusRate: bonusRate \? \{ "미적분":bonusRate, "기하":bonusRate, "확률과통계":0 \}/);
 assert.match(sejongSource, /inquiryTypeBonusRate: bonusRate \? \{ "사탐":0, "과탐":bonusRate, "직탐":0 \}/);
