@@ -216,15 +216,13 @@ for (const id of [
   "duksung-seoul-na-global-humanities",
   "duksung-seoul-na-early-childhood",
 ]) {
-  const row = duksungSource.split("
-").find((line) => line.includes(`id:"${id}"`));
+  const row = duksungSource.split("\n").find((line) => line.includes(`id:"${id}"`));
   assert.ok(row, `덕성여대 정시 모집단위 누락: ${id}`);
   assert.match(row, /calculationVerified:true/, `덕성여대 수능100% 모집단위 환산식 검증 상태 누락: ${id}`);
   assert.match(row, /schoolViolencePenaltyByLevel:DUKSUNG_VIOLENCE/);
 }
 for (const id of ["duksung-seoul-na-art","duksung-seoul-na-sports"]) {
-  const row = duksungSource.split("
-").find((line) => line.includes(`id:"${id}"`));
+  const row = duksungSource.split("\n").find((line) => line.includes(`id:"${id}"`));
   assert.match(row ?? "", /calculationVerified:true/, `덕성여대 ${id} 수능 환산식 검증`);
 }
 assert.match(duksungSource, /inquiryWeightedAreaBonusRate:0\.2/);
