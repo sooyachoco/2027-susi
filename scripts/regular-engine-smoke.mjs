@@ -1009,6 +1009,7 @@ const repositoryFixtureRows = [
   { id:"scope-theology-name", universityId:"scope-theology", universityName:"서울 테스트대", region:"서울", department:"신학과", majorGroup:"인문·사회", group:"가", recruitmentCount:10 },
   { id:"scope-theology-group", universityId:"scope-theology-2", universityName:"서울 테스트대", region:"서울", department:"일반학과", majorGroup:"신학", group:"가", recruitmentCount:10 },
   { id:"scope-conditional", universityId:"scope-conditional", universityName:"서울 테스트대", region:"서울", department:"조건부학과", majorGroup:"인문·사회", group:"가", recruitmentCount:0 },
+  { id:"scope-special", universityId:"scope-special", universityName:"서울 테스트대", region:"서울", department:"지원자격전형학과", majorGroup:"인문·사회", group:"가", recruitmentCount:8, additionalEligibilityRequired:true },
   { id:"scope-gyeonggi", universityId:"scope-gyeonggi", universityName:"경기 테스트대", region:"경기", department:"경영학과", majorGroup:"경영·경제", group:"나", recruitmentCount:20 },
   { id:"scope-incheon", universityId:"scope-incheon", universityName:"인천 테스트대", region:"인천", department:"간호학과", majorGroup:"의약·보건", group:"다", recruitmentCount:30 },
   { id:"scope-outside", universityId:"scope-outside", universityName:"부산 테스트대", region:"부산", department:"경영학과", majorGroup:"경영·경제", group:"가", recruitmentCount:40 },
@@ -1024,11 +1025,12 @@ const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
   Array.from(scopedFixtureAdmissions, (item) => item.id),
   ["scope-seoul", "scope-gyeonggi", "scope-incheon"],
-  "정시 Repository는 서울·경기·인천만 노출하고 신학·0명·중복·타지역 행을 제외해야 함",
+  "정시 Repository는 서울·경기·인천 일반전형만 노출하고 신학·0명·지원자격 특별전형·중복·타지역 행을 제외해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
   sourceRows: 4,
+  excludedAdditionalEligibilityRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
   uniqueIds: 3,
   duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
