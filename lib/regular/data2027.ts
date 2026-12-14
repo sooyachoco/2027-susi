@@ -205,7 +205,7 @@ const sogangAdmissions2027: RegularAdmission[] = SOGANG_ROWS.map((row) => ({
   calculationVerified: false,
   sourceUrl: SOGANG_SOURCE,
   verifiedAt: "2026-12-07",
-  note: "2027 정시 수능(일반). A형(K 1.1·M 1.3·탐구합 0.6)과 B형(K 1.3·M 1.1·탐구합 0.6) 중 높은 점수 자동 반영. 국어·수학 표준점수, 탐구 2과목 백분위 기반 자체 변환표준점수, 영어·한국사 등급별 가산점 적용. 학교폭력 1호 100점 감점 및 2~9호 부적격 규칙 반영. 탐구 변환표 미발표로 최종 환산·합격 판정 보류."
+  note: "2027 서강대 정시 수능(일반). 전 계열 국어 표준점수×1.1 + 수학 표준점수×1.3 + 탐구 2과목 변환표준점수 합×0.6 + 영어·한국사 등급별 가산점 적용. 탐구 변환표 미등록으로 최종 환산·판정 보류."
 }));
 if (sogangAdmissions2027.length !== 23 || sogangAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 623) {
   throw new Error("서강대 2027 일반전형 모집단위·인원 검증 실패");
