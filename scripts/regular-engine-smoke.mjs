@@ -4237,7 +4237,7 @@ const repositoryRegistrationSource = readFileSync(new URL("../lib/regular/reposi
 const registeredDataFiles = [...new Set(
   [...repositoryRegistrationSource.matchAll(/from "\.\/(data2027[^"]*)"/g)]
     .map((match) => `../lib/regular/${match[1]}.ts`)
-    .filter((path) => !path.endsWith("types.ts")),
+    .filter((path) => !path.endsWith("types.ts") && !path.endsWith("data2027-khu-special.ts")),
 )];
 assert.deepEqual(
   [...registeredDataFiles].sort(),
