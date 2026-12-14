@@ -310,7 +310,7 @@ assert.match(inhaSource, /additionalEligibilityRequired:true/);
 
 assert.equal(new Set(inhaGeneralRows.map((row) => row[1])).size, 41, "인하대 일반전형 ID 중복 금지");
 assert.deepEqual(inhaGeneralRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 415, 나: 537, 다: 211, total: 1163 }, "인하대 수능 일반 군별 모집인원 검증");
-const inhaPracticalBlock = inhaSource.match(/const PRACTICAL_ROWS: InhaPracticalRow\[\] = \[([\s\S]*?)\n\\];/)?.[1] ?? "";
+const inhaPracticalBlock = inhaSource.match(/const PRACTICAL_ROWS: InhaPracticalRow\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? "";
 const inhaPracticalRows = [...inhaPracticalBlock.matchAll(/\{ id:"([^"]+)", department:"([^"]+)", group:"([가나다])", count:(\d+), practical:true/g)];
 assert.equal(inhaPracticalRows.length, 8, "인하대 실기/실적 모집단위 8개");
 assert.deepEqual(inhaPracticalRows.reduce((totals, row) => { totals[row[3]] += Number(row[4]); totals.total += Number(row[4]); return totals; }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 0, 나: 12, 다: 93, total: 105 }, "인하대 실기/실적 군별 모집인원 검증");
@@ -3966,7 +3966,7 @@ assert.match(skkuData, /const scienceBonus = \[[^\]]*\]\.includes\(row\.id\);/);
 
 
 const seoulBatchSource = readFileSync(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url), "utf8");
-const knsuRowsBlock = seoulBatchSource.match(/const KNSU_ROWS = \[([\s\S]*?)\n\\] as const;/)?.[1] ?? "";
+const knsuRowsBlock = seoulBatchSource.match(/const KNSU_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
 const knsuRows = [...knsuRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*count:\s*(\d+),\s*csat:/g)];
 assert.equal(knsuRows.length, 9, "한국체육대 정시 일반학생·수능성적우수자 모집단위 9개");
 assert.equal(new Set(knsuRows.map((row) => row[1])).size, 9, "한국체육대 모집단위 ID 중복 금지");
@@ -4016,7 +4016,7 @@ const knsuViolenceMultiple=calculateRegularAdmission(knsuViolenceFixture,{
 });
 assert.ok(knsuViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
 assert.equal(knsuViolenceMultiple.calculationVerified,false,"한국체육대 복수 조치 처리 기준 미기재 시 판정 보류");
-const gangseoRowsBlock = seoulBatchSource.match(/const GANGSEO_ROWS = \[([\s\S]*?)\n\\] as const;/)?.[1] ?? "";
+const gangseoRowsBlock = seoulBatchSource.match(/const GANGSEO_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
 const gangseoRows = [...gangseoRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*group:\s*"([가나다])",\s*count:\s*(\d+),\s*field:/g)];
 assert.ok(seoulBatchSource.includes('const GANGSEO_SOURCE = "https://entrance.gangseo.ac.kr/template/2027jungsi.pdf";'), "강서대는 공식 2027 정시모집요강을 출처로 사용");
 assert.ok(seoulBatchSource.includes("공식 정시모집요강 p.29의 100점 만점 감점표"));
