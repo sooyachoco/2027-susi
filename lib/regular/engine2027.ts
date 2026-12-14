@@ -224,6 +224,8 @@ export function calculateRegularAdmission(
     }
   }
 
+  let inquiryPercentileBonus = 0;
+
   if (admission.inquiryTypeBonusRequired) {
     const type1 = inquiryType1;
     const type2 = inquiryType2;
@@ -251,7 +253,7 @@ export function calculateRegularAdmission(
         inquiry1 = undefined;
         if (secondSubjectUsed) inquiry2 = undefined;
       } else {
-        postMultiplierBonus += (score.inquiry1Percentile ?? 0) * effectiveRate1! +
+        inquiryPercentileBonus += (score.inquiry1Percentile ?? 0) * effectiveRate1! +
           (secondSubjectUsed ? (score.inquiry2Percentile ?? 0) * (effectiveRate2 ?? 0) : 0);
         appliedComponents.push("탐구 백분위 기준 과목별 가산점");
       }
@@ -332,6 +334,7 @@ export function calculateRegularAdmission(
   let baseScore = 0;
   let bonusScore = 0;
   let postMultiplierBonus = 0;
+  postMultiplierBonus += inquiryPercentileBonus;
   let schoolViolencePenaltyRate = 0;
 
   if (calculationMode === "normalized-standard-sum") {
