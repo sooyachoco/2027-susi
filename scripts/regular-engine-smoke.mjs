@@ -319,6 +319,7 @@ assert.match(inhaSource, /INHA_ENGLISH_NATURAL = \{ 1:100, 2:98, 3:96, 4:90, 5:8
 assert.match(inhaSource, /const INHA_SOURCE = "https:\/\/admission\.inha\.ac\.kr\/cms\/FR_CON\/index\.do\?MENU_ID=120"/);
 assert.match(inhaSource, /INHA_ENGLISH_HUMANITIES = \{ 1:150, 2:148, 3:145, 4:135, 5:120, 6:100, 7:80, 8:40, 9:0 \}/);
 assert.match(inhaSource, /INHA_HISTORY = \{ 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-2, 7:-3, 8:-4, 9:-5 \}/);
+assert.match(inhaSource, /subjectMaximumScores:\{ korean:139, math:139 \}/, "인하대 2027 수능 국어·수학 최고점 139 반영");
 assert.match(inhaSource, /inquiryConversionRequired:true/);
 assert.match(inhaSource, /inquiryConversionPending:true/);
 assert.match(inhaSource, /alternateWeighting:row.id === "design-technology"/);
@@ -707,6 +708,7 @@ assert.match(seoultechSource, /서울과학기술대학교/);
 assert.match(seoultechSource, /const SEOULTECH_SOURCE = "https:\/\/admission\.seoultech\.ac\.kr\/cms\/FR_BBS_CON\/BoardView\.do\?MENU_ID=380&CONTENTS_NO=5&SITE_NO=2&BOARD_SEQ=3&BBS_SEQ=534"/);
 assert.match(seoultechSource, /SEOULTECH_ENGLISH = \{ 1:135, 2:132, 3:128, 4:120, 5:100, 6:80, 7:60, 8:30, 9:0 \}/);
 assert.match(seoultechSource, /SEOULTECH_HISTORY = \{ 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 \}/);
+assert.match(seoultechSource, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "서울과기대 2027 수능 국어·수학 최고점 139 반영");
 assert.match(seoultechSource, /englishMaximumScore: 135/);
 assert.match(seoultechSource, /schoolViolencePenaltyByLevel: \{ 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 \}/);
 assert.match(seoultechSource, /schoolViolenceMultipleActionHandlingRequired: true/);
