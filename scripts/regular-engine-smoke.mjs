@@ -2539,7 +2539,7 @@ const donggukNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 25, mathWeight: 35, englishWeight: 15, inquiryWeight: 25,
   inquiryConversionRequired: true, inquiryConversionTable: { "96": 65, "99": 67 },
   mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.03, 기하: 0.03, 확률과통계: 0 },
-  inquiryTypeBonusRequired: true, inquiryPercentileBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
+  inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
   englishGradeTable: { 1: 100, 2: 99.5, 3: 98.5, 4: 95, 5: 90, 6: 70, 7: 45, 8: 10, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 },
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
@@ -2752,7 +2752,7 @@ assert.equal(kwangwoonNatural.calculationVerified, true);
 const soongsilNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30,
   mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.07, 기하: 0.07, 확률과통계: 0 },
-  inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
+  inquiryTypeBonusRequired: true, inquiryPercentileBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
   englishGradeTable: { 1: 100, 2: 100, 3: 98.6667, 4: 96.6667, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
