@@ -121,10 +121,10 @@ if (duksungAdmissions2027.length !== 10
   throw new Error("덕성여대 2027 정시 모집인원 또는 미완성 전형요소 검증 실패");
 }
 
-// 광운대학교 2027 정시 최종 모집요강 및 2027 신입학 주요사항 공식 원문 재대조 (2026-12-09).
+// 광운대학교 2027 정시 최종 모집요강 및 공식 공지사항 재대조 (2026-12-14).\n// 공지사항 목록에는 2027 탐구 변환표가 없고 2026학년도 표(2025-12-20)만 확인되어 현년도 표는 미확정 유지.
 // 일반학생전형 31개 모집단위, 700명: 가군 164명, 나군 111명, 다군 425명(자율전공 403명+스포츠융합과학과 22명).
 // 다군 스포츠융합과학과는 수능 40%(400점)·학생부 30%(300점)·실기 30%(300점) 일괄합산. 공식 환산식은 검증 완료, 탐구 변환표 및 학생부·실기 입력 전 최종 계산 보류.
-const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";
+const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";\nconst KWANGWOON_INQUIRY_SOURCE = "https://iphak.kw.ac.kr/help/notice_list.php";
 const KWANGWOON_ENGLISH = { 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 } as const;
 const KWANGWOON_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
 const KWANGWOON_ROWS = [
@@ -374,7 +374,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionPending: true,\n    inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE,
     koreanHistoryRequired: true,
     englishGradeTable: KWANGWOON_ENGLISH,
     englishMaximumScore: 200,
@@ -396,10 +396,10 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     studentRecordEvaluationNote: sports ? "학생부 30% 반영 점수 미입력(대학별 산출자료 필요)" : undefined,
     calculationVerified: true,
     sourceUrl: KWANGWOON_SOURCE,
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-14",
     note: sports
       ? "스포츠융합과학과 일반학생전형: 수능 400점(전형 40%)·학생부 300점·실기 300점. 국어40·영어30·탐구30(수학 미반영). 탐구 변환표 및 학생부·실기 입력 전 최종 판정 보류. 학교폭력 감점·결격 기준은 별도 적용."
-      : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부·스포츠융합과학과 제외). 탐구 변환표 미공개로 최종 계산 보류."
+      : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부·스포츠융합과학과 제외). 2026-12-14 공식 공지사항 목록에 2027 탐구 변환표가 없어 미확정으로 최종 계산 보류."
   };
 });
 const kwangwoonTotals = kwangwoonAdmissions2027.reduce<Record<"가"|"나"|"다",number>>(
