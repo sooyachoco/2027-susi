@@ -184,9 +184,14 @@ export function calculateRegularAdmission(
     if (typeof rate === "number") { math *= 1 + rate; appliedComponents.push("수학 선택과목 가산율"); }
   }
 
-  let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade, score.inquiry1Type);
+  const fallbackInquiryType = score.inquiryType && score.inquiryType !== "혼합"
+    ? score.inquiryType
+    : undefined;
+  const inquiryType1 = score.inquiry1Type ?? fallbackInquiryType;
+  const inquiryType2 = score.inquiry2Type ?? fallbackInquiryType;
+  let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade, inquiryType1);
   let inquiry2 = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best"
-    ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade, score.inquiry2Type)
+    ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade, inquiryType2)
     : undefined;
 
   const inquiryIsUsed = admission.inquiryWeight > 0 || Boolean(admission.topAreaWeights?.areas.includes("inquiry")) || Boolean(admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "inquiry")) ||
@@ -220,11 +225,8 @@ export function calculateRegularAdmission(
   }
 
   if (admission.inquiryTypeBonusRequired) {
-    const fallbackType = score.inquiryType && score.inquiryType !== "혼합"
-      ? score.inquiryType
-      : undefined;
-    const type1 = score.inquiry1Type ?? fallbackType;
-    const type2 = score.inquiry2Type ?? fallbackType;
+    const type1 = inquiryType1;
+    const type2 = inquiryType2;
     let rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
     let rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
       ? admission.inquiryTypeBonusRate?.[type2]
