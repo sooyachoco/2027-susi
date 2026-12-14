@@ -13,8 +13,7 @@ const regularAuditPageSource = readFileSync(new URL("../app/regular-audit/page.t
 const regularRecommendationSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
 const regularProfileFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
 const regularMainPageSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?
-\}/)?.[0] ?? "";
+const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?\n\}/)?.[0] ?? "";
 assert.match(cutlineFunctionSource, /benchmarkCutline70 \?\? admission\.expectedCutline70 \?\? admission\.expectedCutline/);
 assert.doesNotMatch(cutlineFunctionSource, /benchmarkCutline95|expectedCutline95/);
 assert.match(regularRecommendationSource, /keywords: \["체육", "스포츠", "운동"\], groups: \["예체능·체육"\]/);
