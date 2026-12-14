@@ -147,6 +147,7 @@ assert.ok(soongsilPairs.every(([percentile, value], index) =>
 ), "숭실대 탐구 변환표 백분위·환산값 유효성 및 단조성");
 assert.match(soongsilSource, /subjectMaximumScores:\{ inquiry:138\.48 \}/, "숭실대 탐구 2과목 변환 최고점 69.24×2");
 assert.match(soongsilSource, /inquiryConversionTable:SOONGSIL_INQUIRY_CONVERSION, inquiryConversionSourceUrl:SOONGSIL_INQUIRY_SOURCE, inquiryConversionPending:false/);
+assert.match(soongsilSource, /const SOONGSIL_INQUIRY_SOURCE = "https:\/\/admission\.ssu\.ac\.kr\/board\/notice_view\.asp\?flag=&keyword=&number=2356&page=1&page_no=2_1_&srchoption="/, "숭실대 탐구 변환표 출처는 2027 공식 입학처 공지로 연결");
 assert.match(soongsilSource, /원본 첨부 재확인 전 계산 검증 상태는 미완료로 유지/);
 const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
 assert.match(snueSource, /subjectMaximumScores: \{ korean: 160, math: 160, inquiry: 160 \}/, "서울교대 영역별 표준점수 160점 상한");
