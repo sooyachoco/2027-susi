@@ -11,9 +11,11 @@ export type RegularStudentScore = {
   englishGrade: number;
   inquiry1: number;
   inquiry1Subject?: InquirySubject;
+  inquiry1Type?: "사탐" | "과탐" | "직탐";
   inquiry1Percentile?: number;
   inquiry2: number;
   inquiry2Subject?: InquirySubject;
+  inquiry2Type?: "사탐" | "과탐" | "직탐";
   inquiry2Percentile?: number;
   inquiry1Grade?: number;
   inquiry2Grade?: number;
@@ -99,18 +101,21 @@ function inquiryValue(
   standard: number,
   percentile: number | undefined,
   grade?: number,
+  inquiryType?: "사탐" | "과탐" | "직탐",
 ): number | undefined {
-  if (admission.inquiryConversionRequired && !admission.inquiryConversionTable) {
+  if (admission.inquiryConversionRequired && !admission.inquiryConversionTable && !admission.inquiryConversionTablesByType) {
     return undefined;
   }
 
-  if (admission.inquiryConversionTable) {
+  const conversionTable = admission.inquiryConversionTablesByType
+    ? (inquiryType ? admission.inquiryConversionTablesByType[inquiryType] : undefined)
+    : admission.inquiryConversionTable;
+  if (admission.inquiryConversionTablesByType && !conversionTable) return undefined;
+  if (conversionTable) {
     if (percentile == null) return undefined;
     const key = String(percentile);
-    if (!Object.prototype.hasOwnProperty.call(admission.inquiryConversionTable, key)) {
-      return undefined;
-    }
-    const converted = admission.inquiryConversionTable[key];
+    if (!Object.prototype.hasOwnProperty.call(conversionTable, key)) return undefined;
+    const converted = conversionTable[key];
     return typeof converted === "number" && Number.isFinite(converted)
       ? converted
       : undefined;
@@ -181,9 +186,9 @@ export function calculateRegularAdmission(
     if (typeof rate === "number") { math *= 1 + rate; appliedComponents.push("수학 선택과목 가산율"); }
   }
 
-  let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade);
+  let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade, score.inquiry1Type);
   let inquiry2 = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best"
-    ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade)
+    ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade, score.inquiry2Type)
     : undefined;
 
   const inquiryIsUsed = admission.inquiryWeight > 0 || Boolean(admission.topAreaWeights?.areas.includes("inquiry")) || Boolean(admission.topAreaWeights?.fixedAreas?.some((item) => item.area === "inquiry")) ||
@@ -195,7 +200,7 @@ export function calculateRegularAdmission(
       standard: number,
       percentile: number | undefined,
       grade: number | undefined,
-    ) => admission.inquiryConversionRequired || admission.inquiryConversionTable
+    ) => admission.inquiryConversionRequired || admission.inquiryConversionTable || admission.inquiryConversionTablesByType
       ? typeof percentile === "number" && Number.isFinite(percentile)
       : inquiryMetric === "백분위"
         ? typeof percentile === "number" && Number.isFinite(percentile)
@@ -278,7 +283,7 @@ export function calculateRegularAdmission(
     } else {
       inquiry = (inquiry1! + inquiry2!) / 2;
     }
-    appliedComponents.push(admission.inquiryConversionTable ? "탐구 변환표준점수표" : "탐구 점수");
+    appliedComponents.push((admission.inquiryConversionTable || admission.inquiryConversionTablesByType) ? "탐구 변환표준점수표" : "탐구 점수");
   } else if (admission.inquiryWeight > 0 && !missingRules.some((rule) => rule.includes("탐구 선택유형"))) {
     missingRules.push(
       admission.inquiryConversionRequired

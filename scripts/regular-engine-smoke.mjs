@@ -1337,6 +1337,22 @@ const rankedMaximumWithoutChoices = calculateRegularAdmission({
 assert.ok(rankedMaximumWithoutChoices.missingRules.includes("당해 연도 국어 표준점수 최고점 미확보"), "성적순 영역 계산은 국어 최고점 확인이 필요");
 assert.ok(rankedMaximumWithoutChoices.missingRules.includes("당해 연도 수학 표준점수 최고점 미확보"), "성적순 영역 계산은 수학 최고점 확인이 필요");
 
+// 세종대 2027 공식 탐구 변환표: 사탐·과탐 공통 및 직탐 별도 점수 적용.
+const sejongConversionProbe = calculateRegularAdmission({
+  id:"sejong-inquiry-table-type-probe", universityName:"세종대학교", scoreMetric:"표준점수",
+  subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
+  koreanWeight:0,mathWeight:0,englishWeight:0,inquiryWeight:100,inquirySubjects:2,
+  inquiryConversionRequired:true,
+  inquiryConversionTablesByType:{
+    "사탐":{"100":69.24,"90":63.53},"과탐":{"100":69.24,"90":63.53},"직탐":{"100":69.17,"90":64.14},
+  },
+  calculationMode:"weighted-average",calculationVerified:true,schoolViolencePenaltyRequired:false,
+},{
+  korean:0,math:0,englishGrade:1,inquiry1:0,inquiry1Percentile:100,inquiry1Type:"사탐",
+  inquiry2:0,inquiry2Percentile:100,inquiry2Type:"직탐",
+});
+assert.ok(sejongConversionProbe.appliedComponents.includes("탐구 변환표준점수표"),"세종대 공식 탐구 변환표 적용");
+
 // 2027 국어·수학 최고점은 선택과목별이 아닌 영역 최고점 139점으로 적용한다.
 const koreanMathMaxFixture2027 = {
   id: "korean-math-maximum-regression", universityName: "국수 최고점 검증",

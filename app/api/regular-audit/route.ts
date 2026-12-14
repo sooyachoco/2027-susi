@@ -109,7 +109,7 @@ export async function GET() {
     ),
   );
   const invalidConversionTables = admissions.filter((item) => {
-    const tables = [item.inquiryConversionTable, item.englishGradeTable, item.koreanHistoryGradePoints];
+    const tables = [item.inquiryConversionTable, ...(item.inquiryConversionTablesByType ? Object.values(item.inquiryConversionTablesByType) : []), item.englishGradeTable, item.koreanHistoryGradePoints];
     return tables.some((table) => table != null &&
       Object.values(table).some((value) => !Number.isFinite(value)));
   });
@@ -163,10 +163,10 @@ export async function GET() {
     (item) => item.koreanHistoryRequired && !item.koreanHistoryGradePoints,
   );
   const missingInquiryConversion = admissions.filter(
-    (item) => item.inquiryConversionRequired && !item.inquiryConversionTable && item.inquiryConversionPending !== true,
+    (item) => item.inquiryConversionRequired && !item.inquiryConversionTable && !item.inquiryConversionTablesByType && item.inquiryConversionPending !== true,
   );
   const pendingInquiryConversion = admissions.filter(
-    (item) => item.inquiryConversionRequired && !item.inquiryConversionTable && item.inquiryConversionPending === true,
+    (item) => item.inquiryConversionRequired && !item.inquiryConversionTable && !item.inquiryConversionTablesByType && item.inquiryConversionPending === true,
   );
   const maximumScoresNeeded = admissions.filter((item) => {
     if ((item.calculationMode ?? "weighted-average") !== "normalized-standard-sum") return false;

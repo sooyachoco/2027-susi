@@ -83,6 +83,10 @@ export type RegularAdmission = {
   scienceCombinationBonusPoints?: Partial<Record<"I+I" | "I+II" | "II+II", number>>;
   /** Exact official conversion table: percentile (0-100) -> converted inquiry score. */
   inquiryConversionTable?: Record<string, number>;
+  /** Official percentile conversion tables split by inquiry response type. */
+  inquiryConversionTablesByType?: Partial<Record<"사탐" | "과탐" | "직탐", Record<string, number>>>;
+  /** Official source for the separately published inquiry conversion table. */
+  inquiryConversionSourceUrl?: string;
   inquiryConversionRequired?: boolean;
   /** Official table is scheduled for release after CSAT results; not an input-data defect yet. */
   inquiryConversionPending?: boolean;
