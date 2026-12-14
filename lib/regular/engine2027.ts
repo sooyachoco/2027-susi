@@ -48,12 +48,13 @@ export type RegularCalculation = {
 const MAX_GRADE = 9;
 
 // 2027학년도 수능 실제 표준점수 최고점. 탐구는 과목별 최고점 차이를 개별 반영한다.
-const KOREAN_2027_MAXIMUM = { "화법과 작문": 134, "언어와 매체": 139 } as const;
-const MATH_2027_MAXIMUM = { "확률과 통계": 136, "미적분": 139, "기하": 138 } as const;
-const INQUIRY_2027_MAXIMUM: Record<InquirySubject, number> = {
+const KOREAN_2027_MAXIMUM = { "화법과 작문": 139, "언어와 매체": 139 } as const;
+const MATH_2027_MAXIMUM = { "확률과 통계": 139, "미적분": 139, "기하": 139 } as const;
+// KICE 2027 채점결과의 과목별 최고점이 확인된 사탐 9·과탐 8과목만 등록.
+// 직업탐구 6과목은 확인 가능한 공식 최고점 자료가 없어 값 추정 금지.
+const INQUIRY_2027_MAXIMUM: Partial<Record<InquirySubject, number>> = {
   "생활과 윤리":65, "윤리와 사상":67, "한국지리":67, "세계지리":67, "동아시아사":69, "세계사":72, "경제":68, "정치와 법":77, "사회·문화":67,
   "물리학Ⅰ":69, "화학Ⅰ":70, "생명과학Ⅰ":70, "지구과학Ⅰ":69, "물리학Ⅱ":70, "화학Ⅱ":75, "생명과학Ⅱ":68, "지구과학Ⅱ":67,
-  "성공적인 직업생활":80, "농업 기초 기술":71, "공업 일반":64, "상업 경제":69, "수산·해운 산업 기초":65, "인간 발달":66,
 };
 
 function validGrade(value: number | undefined): value is number {
