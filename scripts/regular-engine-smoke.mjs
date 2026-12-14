@@ -474,7 +474,26 @@ assert.match(sejongSource, /koreanHistoryRequired: !sports && !creative/);
 assert.match(sejongSource, /additionalEligibilityRequired: creative/);
 assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);
 assert.match(sejongSource, /verifiedAt: "2026-12-14"/);
-assert.match(sejongSource, /https:\/\/ipsi\.jiniworks\.com\/ipsi\/regular\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
+assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/assistant\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
+const sejongSocialPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_SOCIAL_SCIENCE: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
+const sejongVocationalPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_VOCATIONAL: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
+assert.ok(sejongSocialPairsMatch && sejongVocationalPairsMatch, "세종대 2027 공식 탐구 변환표 원자료를 추출할 수 있어야 함");
+const sejongSocialPairs = JSON.parse(sejongSocialPairsMatch[1]);
+const sejongVocationalPairs = JSON.parse(sejongVocationalPairsMatch[1]);
+assert.equal(sejongSocialPairs.length, 101, "세종대 사회·과학 변환표는 백분위 0~100 전체 101개 값");
+assert.equal(sejongVocationalPairs.length, 101, "세종대 직업탐구 변환표는 백분위 0~100 전체 101개 값");
+for (const [label, pairs, maximum, minimum] of [
+  ["사회·과학", sejongSocialPairs, 69.24, 30.53],
+  ["직업탐구", sejongVocationalPairs, 69.17, 30.17],
+]) {
+  assert.deepEqual(pairs[0], [100, maximum], `세종대 ${label} 백분위 100 공식 최고 환산점`);
+  assert.deepEqual(pairs.at(-1), [0, minimum], `세종대 ${label} 백분위 0 공식 최저 환산점`);
+  assert.deepEqual(pairs.map(([percentile]) => percentile), Array.from({length:101}, (_, index) => 100-index),
+    `세종대 ${label} 변환표 백분위 100~0 연속성`);
+  for (let index = 1; index < pairs.length; index += 1) {
+    assert.ok(pairs[index][1] <= pairs[index-1][1], `세종대 ${label} 변환점수는 백분위가 낮아질수록 증가하지 않음`);
+  }
+}
 
 assert.match(sejongSource, /mathChoiceBonusRate: bonusRate \? \{ "미적분":bonusRate, "기하":bonusRate, "확률과통계":0 \}/);
 assert.match(sejongSource, /inquiryTypeBonusRate: bonusRate \? \{ "사탐":0, "과탐":bonusRate, "직탐":0 \}/);
