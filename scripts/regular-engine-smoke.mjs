@@ -97,8 +97,8 @@ assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url),
 
 const sookmyungSource = readFileSync(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url), "utf8");
 assert.match(sookmyungSource, /recruitmentCount/);
-assert.match(sookmyungSource, /https:\/\/admission\.sookmyung\.ac\.kr\/upload\/BBS0021\/20260917112125PB7VLW\.PDF/, "숙명여대 2027 공식 정시모집요강 링크");
-assert.equal((sookmyungSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "숙명여대 공통 매핑 공식 원문 재대조일");
+assert.match(sookmyungSource, /https:\/\/admission\.sookmyung\.ac\.kr\/admission\/html\/regular\/noticeView\.asp\?p_board_idx=54906/, "숙명여대 2027 탐구 변환표 공식 공개 공지 링크");
+assert.equal((sookmyungSource.match(/verifiedAt: "2026-12-14"/g) ?? []).length, 1, "숙명여대 공식 변환표 공개 공지 확인일");
 assert.ok(sookmyungSource.includes("activeRows.length !== 52 || totals.가 !== 648 || totals.나 !== 408 || totals.다 !== 0"));
 assert.match(sookmyungSource, /학교폭력 정량감점/);
 assert.match(sookmyungSource, /schoolViolencePenaltyByLevel: \{ 1:1, 2:10, 3:10, 4:30, 5:40, 6:50, 7:50, 8:100, 9:100 \}/);
@@ -110,7 +110,7 @@ assert.match(sookmyungSource, /const inquiryUsed = !\["painting","music","orches
 assert.match(sookmyungSource, /inquiryAggregation: \["sports","design"\]\.includes\(field\) \? "best"/, "숙명여대 체육교육과·미술대학은 탐구 상위 1과목 반영");
 assert.match(sookmyungSource, /전형별 최대 100점 범위 내 중복 감점/);
 assert.match(sookmyungSource, /inquiryConversionPending: inquiryUsed/);
-assert.match(sookmyungSource, /수능 성적 발표 후 공개 예정/);
+assert.match(sookmyungSource, /첨부표 원문 수치 대조 전까지 계산은 보류한다/);\nassert.match(sookmyungSource, /2026\.12\.11\. 입학처 공개 공지 확인/);
 assert.match(sookmyungSource, /practicalEvaluationNote: practical/);
 assert.ok(sookmyungSource.includes('const csatShare = field === "sports" ? 60 : field === "design" ? 60 : field === "painting" ? 30 : field === "music" ? 20 : field === "orchestra" ? 30 : field === "composition" ? 40 : field === "dance" ? 30 : 100;'), "숙명여대 실기계열별 수능 반영비율이 유지되어야 함");
 assert.match(sookmyungSource, /sookmyungAdmissions2027/);
