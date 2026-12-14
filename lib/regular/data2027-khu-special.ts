@@ -108,6 +108,21 @@ export const khuSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     byMajorGroupCaps: {},
     eligibilityMark: "◎",
     eligibilityMustBeConfirmedPerDepartment: true,
+    eligibleDepartmentIds: [
+      "khu-seoul-ga-political-science",
+      "khu-seoul-ga-public-administration",
+      "khu-seoul-ga-sociology",
+      "khu-seoul-ga-economics",
+      "khu-seoul-ga-trade",
+      "khu-seoul-ga-media",
+      "khu-seoul-ga-business-accounting",
+      "khu-seoul-ga-hospitality-management",
+      "khu-seoul-ga-culinary-food-design",
+      "khu-seoul-ga-tourism-entertainment",
+      "khu-international-ga-electronic-engineering",
+      "khu-international-ga-computer-engineering",
+      "khu-international-ga-software-convergence"
+    ],
     eligibilityCriteria: [
       "특성화고교 졸업(예정)자 중 모집요강의 동일계열 기준학과 요건을 충족하는 자.",
       "기준학과 외 지원 가능 여부는 관련 전문교과 이수 단위와 대학 입학처 확인이 필요함."
@@ -130,6 +145,18 @@ export const khuSpecialTrackPolicies2027: RegularTrackPolicy[] = [
     byMajorGroupCaps: {},
     eligibilityMark: "◎",
     eligibilityMustBeConfirmedPerDepartment: true,
+    eligibleDepartmentIds: [
+      "khu-international-na-mechanical-engineering",
+      "khu-international-na-industrial-management-engineering",
+      "khu-international-na-chemical-engineering",
+      "khu-international-na-advanced-materials",
+      "khu-international-na-architecture-5yr",
+      "khu-international-na-industrial-design",
+      "khu-international-na-visual-design-csat",
+      "khu-international-na-landscape-design",
+      "khu-international-na-clothing-design-csat",
+      "khu-international-na-digital-content"
+    ],
     eligibilityCriteria: [
       "특성화고교 졸업(예정)자 중 모집요강의 동일계열 기준학과 요건을 충족하는 자.",
       "기준학과 외 지원 가능 여부는 관련 전문교과 이수 단위와 대학 입학처 확인이 필요함."
