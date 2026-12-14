@@ -491,7 +491,7 @@ assert.match(sejongSource, /koreanHistoryRequired: !sports && !creative/);
 assert.match(sejongSource, /additionalEligibilityRequired: creative/);
 assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);
 assert.match(sejongSource, /verifiedAt: "2026-12-14"/);
-assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/assistant\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
+assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/regular\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
 const sejongSocialPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_SOCIAL_SCIENCE: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
 const sejongVocationalPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_VOCATIONAL: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
 assert.ok(sejongSocialPairsMatch && sejongVocationalPairsMatch, "세종대 2027 공식 탐구 변환표 원자료를 추출할 수 있어야 함");
