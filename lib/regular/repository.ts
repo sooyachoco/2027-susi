@@ -13,7 +13,6 @@ import { myongjiYonginAdmissions2027 } from "./data2027-myongji-yongin";
 import { hansungAdmissions2027 } from "./data2027-extra-seoul";
 import { duksungAdmissions2027 } from "./data2027-extra-seoul";
 import { seoulwomenAdmissions2027 } from "./data2027-seoulwomen";
-import { sejongAdmissions2027 } from "./data2027-sejong";
 import { hongikSeoulAdmissions2027 } from "./data2027-hongik";
 import { cauAdmissions2027 } from "./data2027-cau";
 import { suwonAdmissions2027 } from "./data2027-suwon";
@@ -40,7 +39,7 @@ import { dankookJukjeonAdmissions2027 } from "./data2027-dankook";
 import { knsuAdmissions2027, gangseoAdmissions2027 } from "./data2027-seoul-batch";
 import type { RegularAdmission } from "./types";
 
-const TARGET_REGIONS = new Set(["서울", "경기", "인천"]);
+const TARGET_REGIONS = new Set(["서울", "경기"]);
 
 const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...regularAdmissions2027,
@@ -57,7 +56,6 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...hansungAdmissions2027,
   ...duksungAdmissions2027,
   ...seoulwomenAdmissions2027,
-  ...sejongAdmissions2027,
   ...hongikSeoulAdmissions2027,
   ...cauAdmissions2027,
   ...suwonAdmissions2027,
