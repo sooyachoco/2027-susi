@@ -196,7 +196,7 @@ export async function GET() {
       Boolean(item.topAreaWeights?.areas.includes("inquiry")) ||
       Boolean(item.topAreaWeights?.fixedAreas?.some((area) => area.area === "inquiry"));
     const inquiryNeedsMaximum = (item.inquiryWeight > 0 || inquiryRankedAreaUsed) &&
-      (item.inquiryConversionRequired || item.inquiryConversionTable);
+      (item.inquiryConversionRequired || item.inquiryConversionTable || item.inquiryConversionTablesByType);
     return (koreanNeedsMaximum && !(maxima?.korean && maxima.korean > 0)) ||
       (mathNeedsMaximum && !(maxima?.math && maxima.math > 0)) ||
       (inquiryNeedsMaximum && !(maxima?.inquiry && maxima.inquiry > 0));
@@ -323,8 +323,8 @@ export async function GET() {
           missingEnglishTable: rows.filter((item) => item.englishWeight > 0 && !item.englishGradeTable && item.englishConversionPending !== true).length,
           pendingEnglishTable: rows.filter((item) => item.englishWeight > 0 && !item.englishGradeTable && item.englishConversionPending === true).length,
           missingHistoryTable: rows.filter((item) => item.koreanHistoryRequired && !item.koreanHistoryGradePoints).length,
-          missingInquiryConversion: rows.filter((item) => item.inquiryConversionRequired && !item.inquiryConversionTable && item.inquiryConversionPending !== true).length,
-          pendingInquiryConversion: rows.filter((item) => item.inquiryConversionRequired && !item.inquiryConversionTable && item.inquiryConversionPending === true).length,
+          missingInquiryConversion: rows.filter((item) => item.inquiryConversionRequired && !item.inquiryConversionTable && !item.inquiryConversionTablesByType && item.inquiryConversionPending !== true).length,
+          pendingInquiryConversion: rows.filter((item) => item.inquiryConversionRequired && !item.inquiryConversionTable && !item.inquiryConversionTablesByType && item.inquiryConversionPending === true).length,
           pendingMaximumScores: rows.filter((item) => pendingMaximumScores.includes(item)).length,
           untrackedSchoolViolence: rows.filter((item) => item.schoolViolencePenaltyRequired == null).length,
           missingBenchmark: rows.filter((item) => !hasComparableBenchmark70(item)).length,
