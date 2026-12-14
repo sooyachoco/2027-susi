@@ -3862,7 +3862,7 @@ assert.equal(hanyangMechanicalMax2027.korean, 139);
 assert.equal(hanyangMechanicalMax2027.math, 139);
 assert.equal(hanyangMechanicalMax2027.inquiry, 138.88);
 const hanyangSportsScienceMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-나-sports-science").subjectMaximumScores;
-assert.equal(hanyangSportsScienceMax2027.korean, 147);
+assert.equal(hanyangSportsScienceMax2027.korean, 139);
 assert.equal(hanyangSportsScienceMax2027.math, 139);
 assert.equal(hanyangSportsScienceMax2027.inquiry, 69.44);
 const hanyangMappedById2027 = (id) => hanyangMappedAdmissions2027.find((row) => row.id === id);
