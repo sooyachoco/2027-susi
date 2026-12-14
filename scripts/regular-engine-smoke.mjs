@@ -109,11 +109,25 @@ assert.match(sookmyungSource, /const inquirySubjects = \["sports","design"\]\.in
 assert.match(sookmyungSource, /const inquiryUsed = !\["painting","music","orchestra","composition","dance"\]\.includes\(field\);/, "숙명여대 예체능2 탐구 미반영");
 assert.match(sookmyungSource, /inquiryAggregation: \["sports","design"\]\.includes\(field\) \? "best"/, "숙명여대 체육교육과·미술대학은 탐구 상위 1과목 반영");
 assert.match(sookmyungSource, /전형별 최대 100점 범위 내 중복 감점/);
-assert.match(sookmyungSource, /inquiryConversionPending: inquiryUsed/);
-assert.match(sookmyungSource, /첨부표 원문 수치 대조 전까지 계산은 보류한다/);\nassert.match(sookmyungSource, /2026\.12\.11\. 입학처 공개 공지 확인/);
+assert.match(sookmyungSource, /inquiryConversionTable: inquiryUsed \? INQUIRY_CONVERSION : undefined/);
+assert.match(sookmyungSource, /inquiryConversionPending: false/);
+assert.match(sookmyungSource, /const INQUIRY_CONVERSION: Record<string, number>/);
+assert.match(sookmyungSource, /100: 69\.23/);
+assert.match(sookmyungSource, /0: 30\.52/);
+assert.match(sookmyungSource, /2026\.12\.11\. 입학처 공개 원본 PDF/);
 assert.match(sookmyungSource, /practicalEvaluationNote: practical/);
 assert.ok(sookmyungSource.includes('const csatShare = field === "sports" ? 60 : field === "design" ? 60 : field === "painting" ? 30 : field === "music" ? 20 : field === "orchestra" ? 30 : field === "composition" ? 40 : field === "dance" ? 30 : 100;'), "숙명여대 실기계열별 수능 반영비율이 유지되어야 함");
 assert.match(sookmyungSource, /sookmyungAdmissions2027/);
+const sookmyungMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url)));
+const sookmyungMappedRows2027 = sookmyungMappedModule2027.sookmyungAdmissions2027;
+assert.equal(sookmyungMappedRows2027.length, 52);
+assert.ok(sookmyungMappedRows2027.filter((row) => row.inquiryConversionRequired).every((row) => row.calculationVerified === true && row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "숙명여대 공식 탐구 변환표 0~100 백분위 전수 등록 및 계산 검증");
+const sookmyungHumanities2027 = sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-ga-korean");
+const sookmyungNatural2027 = sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-ga-chemistry");
+assert.equal(sookmyungHumanities2027.inquiryConversionTable["100"], 69.23);
+assert.equal(sookmyungHumanities2027.inquiryConversionTable["0"], 30.52);
+assert.equal(sookmyungNatural2027.inquiryConversionTable["50"], 49.57);
+assert.equal(sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-ga-piano").inquiryConversionRequired, false);
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
