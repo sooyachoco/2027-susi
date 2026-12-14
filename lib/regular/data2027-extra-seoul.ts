@@ -121,10 +121,12 @@ if (duksungAdmissions2027.length !== 10
   throw new Error("덕성여대 2027 정시 모집인원 또는 미완성 전형요소 검증 실패");
 }
 
-// 광운대학교 2027 정시 최종 모집요강 및 공식 공지사항 재대조 (2026-12-14).\n// 공지사항 목록에는 2027 탐구 변환표가 없고 2026학년도 표(2025-12-20)만 확인되어 현년도 표는 미확정 유지.
+// 광운대학교 2027 정시 최종 모집요강 및 공식 공지사항 재대조 (2026-12-14).
+// 공지사항 목록에는 2027 탐구 변환표가 없고 2026학년도 표(2025-12-20)만 확인되어 현년도 표는 미확정 유지.
 // 일반학생전형 31개 모집단위, 700명: 가군 164명, 나군 111명, 다군 425명(자율전공 403명+스포츠융합과학과 22명).
 // 다군 스포츠융합과학과는 수능 40%(400점)·학생부 30%(300점)·실기 30%(300점) 일괄합산. 공식 환산식은 검증 완료, 탐구 변환표 및 학생부·실기 입력 전 최종 계산 보류.
-const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";\nconst KWANGWOON_INQUIRY_SOURCE = "https://iphak.kw.ac.kr/help/notice_list.php";
+const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";
+const KWANGWOON_INQUIRY_SOURCE = "https://iphak.kw.ac.kr/help/notice_list.php";
 const KWANGWOON_ENGLISH = { 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 } as const;
 const KWANGWOON_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
 const KWANGWOON_ROWS = [
@@ -374,7 +376,8 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,\n    inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE,
+    inquiryConversionPending: true,
+    inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE,
     koreanHistoryRequired: true,
     englishGradeTable: KWANGWOON_ENGLISH,
     englishMaximumScore: 200,
