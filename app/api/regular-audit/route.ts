@@ -322,7 +322,7 @@ export async function GET() {
 
   return Response.json({
     generatedAt: new Date().toISOString(),
-    scope: "2027 일반고 정시 / 서울·경기",
+    scope: "2027 일반고 정시 / 서울 1단계",
     totals: {
       admissions: admissions.length,
       sourceRows: sourceAudit.sourceRows,
