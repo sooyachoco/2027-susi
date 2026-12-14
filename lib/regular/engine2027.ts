@@ -309,7 +309,7 @@ export function calculateRegularAdmission(
     const maxima = admission.subjectMaximumScores;
     const koreanMetricForMax = admission.subjectMetrics?.korean ?? admission.scoreMetric;
     const mathMetricForMax = admission.subjectMetrics?.math ?? admission.scoreMetric;
-    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : undefined));
+    const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : admission.koreanWeight === 0 ? 100 : undefined));
     const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (maxima?.math ?? (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : undefined));
     const inquiryMetricForMax = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
     const inquiryMax = admission.inquiryConversionRequired || admission.inquiryConversionTable
