@@ -120,7 +120,8 @@ assert.ok(sookmyungSource.includes('const csatShare = field === "sports" ? 60 : 
 assert.match(sookmyungSource, /sookmyungAdmissions2027/);
 const sookmyungMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url)));
 const sookmyungMappedRows2027 = sookmyungMappedModule2027.sookmyungAdmissions2027;
-assert.equal(sookmyungMappedRows2027.length, 52);
+assert.equal(sookmyungMappedRows2027.length, 53, "숙명여대 조건부 무용과 포함 전체 등록 행 53개");
+assert.equal(sookmyungMappedRows2027.filter((row) => row.recruitmentCount > 0).length, 52, "숙명여대 확정 모집단위 52개");
 assert.ok(sookmyungMappedRows2027.filter((row) => row.inquiryConversionRequired).every((row) => row.calculationVerified === true && row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "숙명여대 공식 탐구 변환표 0~100 백분위 전수 등록 및 계산 검증");
 const sookmyungHumanities2027 = sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-ga-korean");
 const sookmyungNatural2027 = sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-ga-chemistry");
