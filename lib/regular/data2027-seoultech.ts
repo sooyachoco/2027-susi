@@ -2,7 +2,7 @@ import type { RegularAdmission } from "./types";
 
 // 2027학년도 서울과학기술대학교 정시모집요강: 전형 p.9, 모집단위 p.20-22, 수능 반영 p.42-44 대조.
 // 모집인원은 수능100%와 수능+실기 전형을 별도 행으로 유지한다.
-// 2027 수능 표준점수 최고점은 12/11 성적 발표 전이므로 해당 기준값은 아직 미확정.
+// 2026-12-11 평가원 성적통지 및 공식 표준점수 도수분포 공개 후 국어·수학 최고점 139점 확인. 원문: https://www.korea.kr/common/download.do?fileId=198607518&tblKey=GMN
 // 학교폭력 감점의 지원자별 입력을 엔진에서 완전히 검증하기 전까지 판정은 보류한다.
 const SEOULTECH_SOURCE = "https://admission.seoultech.ac.kr/cms/FR_BBS_CON/BoardView.do?MENU_ID=380&CONTENTS_NO=5&SITE_NO=2&BOARD_SEQ=3&BBS_SEQ=534";
 // 2027 정시 모집요강 p.40: 영어 가상 표준점수, 한국사 등급별 감산 점수.
