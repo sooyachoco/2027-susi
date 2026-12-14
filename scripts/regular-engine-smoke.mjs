@@ -636,6 +636,9 @@ assert.equal((donggukSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1,
 assert.match(donggukSource, /const csatShare = practical \? 60 : row\.group === "다" \? 90 : 100/);
 assert.match(donggukSource, /studentRecordWeight: row\.group === "다" \? 10/);
 assert.match(donggukSource, /탐구 변환표준점수표 미공개 및 다군 학생부 정성평가\/실기 미입력/);
+assert.match(donggukSource, /inquiryConversionPending: true/);
+assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/admission\/html\/regular\/notice\.asp"/);
+assert.match(donggukSource, /2026-12-14 공식 정시 공지사항 게시판에 변환표 공지가 확인되지 않아/);
 assert.deepEqual(donggukRows.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
@@ -4136,6 +4139,8 @@ assert.match(cauSource, /inquiryTypeBonusRequired: weightType === "humanities" \
 assert.match(cauSource, /"사탐":0\.05, "과탐":0/);
 assert.match(cauSource, /"사탐":0, "과탐":0\.05/);
 assert.match(cauSource, /inquiryConversionPending: true/);
+assert.match(cauSource, /inquiryConversionSourceUrl: "https:\/\/admission\.cau\.ac\.kr\/submenu\.do\?boardid=1/);
+assert.match(cauSource, /2026-12-14 공식 공지사항 최신 게시물\(12\/9\)까지 탐구 변환표 공지가 없어/);
 assert.match(cauSource, /cauTotals\.서울 !== 1444/);
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
 assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57개");
