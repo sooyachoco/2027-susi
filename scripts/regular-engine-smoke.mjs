@@ -582,7 +582,9 @@ assert.match(ewhaSource, /간호학부/);
 assert.match(ewhaSource, /계열별 통합선발\(인문계열\)/);
 assert.match(ewhaSource, /계열별 통합선발\(자연계열\)/);
 assert.match(ewhaSource, /EWHA_SOURCE = "https:\/\/admission\.ewha\.ac\.kr\/upload\/BBS0012\/20260901163445DCYX54\.PDF"/);
-assert.equal((ewhaSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "이화여대 2027 정시 공식 원문 재대조일");
+assert.match(ewhaSource, /inquiryConversionSourceUrl: "https:\/\/admission\.ewha\.ac\.kr\/admission\/html\/regular\/notice\.asp"/);
+assert.match(ewhaSource, /공식 탐구 변환표 공지\(2026-12-14\) 확인/);
+assert.equal((ewhaSource.match(/verifiedAt: "2026-12-14"/g) ?? []).length, 1, "이화여대 2027 정시 공식 공지 확인일");
 const ewhaMappedModuleForFormula2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-ewha.ts", import.meta.url)));
 const ewhaMappedFormulaRows2027 = ewhaMappedModuleForFormula2027.ewhaAdmissions2027;
 assert.equal(ewhaMappedFormulaRows2027.filter((row) => row.calculationVerified).length, 20, "이화여대 일반 인문·자연 20개 모집단위 공식 산식 검증");
@@ -5230,6 +5232,7 @@ assert.deepEqual(["가","나","다"].map((group) => ewhaMappedBundleRows2027.fil
 assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === true).length, 20);
 assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === false).length, 2);
 assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionPending === true));
+assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionSourceUrl === "https://admission.ewha.ac.kr/admission/html/regular/notice.asp"), "이화여대 공식 변환표 공지 확인 및 원본 수치 입력 전 보류 상태");
 const ewhaMappedPharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-pharmacy");
 const ewhaMappedFuturePharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-future-pharmacy");
 const ewhaMappedNursingBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-nursing-dual");
