@@ -1,4 +1,4 @@
-import { getRegularAdmissions, getRegularAdmissionSourceAudit, getRegularTrackPolicies2027 } from "@/lib/regular/repository";
+import { getRegularAdmissions, getRegularAdmissionSourceAudit } from "@/lib/regular/repository";
 
 const TARGET_REGIONS = ["서울", "경기", "인천"] as const;
 const GROUPS = ["가", "나", "다"] as const;
@@ -6,24 +6,6 @@ const GROUPS = ["가", "나", "다"] as const;
 export async function GET() {
   const admissions = getRegularAdmissions();
   const sourceAudit = getRegularAdmissionSourceAudit();
-  const specialTrackPolicies = getRegularTrackPolicies2027();
-  const admissionIds = new Set(admissions.map((item) => item.id));
-  const specialTrackPolicyAudit = specialTrackPolicies.map((policy) => {
-    const eligibleDepartmentIds = policy.eligibleDepartmentIds ?? [];
-    const invalidEligibleDepartmentIds = eligibleDepartmentIds.filter((id) => !admissionIds.has(id));
-    return {
-      id: policy.id,
-      universityName: policy.universityName,
-      region: policy.region,
-      trackName: policy.trackName,
-      eligibleDepartmentCount: eligibleDepartmentIds.length,
-      count: invalidEligibleDepartmentIds.length,
-      invalidEligibleDepartmentIds,
-    };
-  });
-  const invalidSpecialTrackEligibilityIds = specialTrackPolicyAudit.filter((policy) =>
-    policy.invalidEligibleDepartmentIds.length > 0,
-  );
   const byRegion = Object.fromEntries(
     TARGET_REGIONS.map((region) => [region, admissions.filter((item) => item.region === region).length]),
   );
@@ -354,13 +336,6 @@ export async function GET() {
       recruitmentByEvaluation,
     },
     universityCoverage,
-    specialTrackPolicies: specialTrackPolicies.map((policy) => ({
-      ...policy,
-      eligibleDepartmentNames: (policy.eligibleDepartmentIds ?? []).map((id) =>
-        admissions.find((item) => item.id === id)?.department ?? id,
-      ),
-    })),
-    specialTrackPolicyAudit,
     genericSourceUniversitySummary,
     quality: {
       calculationVerified: admissions.length - unverifiedCalculation.length,
@@ -403,7 +378,6 @@ export async function GET() {
       placeholderDepartments: placeholderDepartments.length,
       duplicateIds: duplicateIds.length,
       integrityErrors: integrityErrors.length,
-      invalidSpecialTrackEligibilityIds: invalidSpecialTrackEligibilityIds.length,
       requiresStudentRecordEvaluation: admissions.filter((item) => item.studentRecordEvaluationRequired === true).length,
     },
     issues: {
@@ -435,7 +409,6 @@ export async function GET() {
       placeholderDepartments: summarize(placeholderDepartments),
       duplicateIds,
       integrityErrors: summarize(integrityErrors),
-      invalidSpecialTrackEligibilityIds,
       requiresStudentRecordEvaluation: summarize(admissions.filter((item) => item.studentRecordEvaluationRequired === true)),
     },
   });
