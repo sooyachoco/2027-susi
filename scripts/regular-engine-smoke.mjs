@@ -527,8 +527,7 @@ assert.match(sejongSource, /schoolViolencePenaltyRequired: true/);
 assert.match(sejongSource, /practicalEvaluationRequired: sports/);
 assert.match(sejongSource, /calculationVerified: true/);
 const sejongRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
-assert.match(sejongRepositorySource, /import \{ sejongAdmissions2027 \} from "\.\/data2027-sejong"/);
-assert.match(sejongRepositorySource, /\.\.\.sejongAdmissions2027/);
+assert.doesNotMatch(sejongRepositorySource, /data2027-sejong|sejongAdmissions2027/, "서울·경기 정시 저장소에서 세종대 제외");
 
 const sejongDataModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sejong.ts", import.meta.url)));
 const sejongMappedRows2027 = sejongDataModule2027.sejongAdmissions2027;
