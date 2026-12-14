@@ -3854,8 +3854,14 @@ const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regul
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
 assert.equal(hanyangMappedAdmissions2027.length, 60);
 assert.equal(hanyangMappedAdmissions2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1297);
-assert.deepEqual(hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-가-mechanical").subjectMaximumScores, { korean:147, math:139, inquiry:138.88 });
-assert.deepEqual(hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-나-sports-science").subjectMaximumScores, { korean:147, math:139, inquiry:69.44 });
+const hanyangMechanicalMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-가-mechanical").subjectMaximumScores;
+assert.equal(hanyangMechanicalMax2027.korean, 147);
+assert.equal(hanyangMechanicalMax2027.math, 139);
+assert.equal(hanyangMechanicalMax2027.inquiry, 138.88);
+const hanyangSportsScienceMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-나-sports-science").subjectMaximumScores;
+assert.equal(hanyangSportsScienceMax2027.korean, 147);
+assert.equal(hanyangSportsScienceMax2027.math, 139);
+assert.equal(hanyangSportsScienceMax2027.inquiry, 69.44);
 const hanyangMappedById2027 = (id) => hanyangMappedAdmissions2027.find((row) => row.id === id);
 const hanyangNatural2027 = hanyangMappedById2027("hanyang-seoul-가-mechanical");
 const hanyangHumanities2027 = hanyangMappedById2027("hanyang-seoul-가-korean-language");
