@@ -3849,11 +3849,13 @@ assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방�
 assert.match(hanyangData, /calculationVerified: true/);
 assert.match(hanyangData, /calculationMode: "normalized-standard-sum"/);
 assert.match(hanyangData, /verifiedAt: "2026-12-09"/);
-assert.ok(!hanyangData.includes("subjectMaximumScores:"), "한양대 2027 표준점수 최고점 미공개 상태에서 임의 상한을 넣지 않음");
+assert.match(hanyangData, /subjectMaximumScores: \{ korean: 147, math: 139, \...\(inquiryRequired \? \{ inquiry: 69\.44 \* inquirySubjects \} : \{\}\) \}/, "한양대 공식 산식의 국어 147·수학 139·탐구 과목당 69.44 기준점");
 const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
 assert.equal(hanyangMappedAdmissions2027.length, 60);
 assert.equal(hanyangMappedAdmissions2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1297);
+assert.deepEqual(hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-가-mechanical").subjectMaximumScores, { korean:147, math:139, inquiry:138.88 });
+assert.deepEqual(hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-나-sports-science").subjectMaximumScores, { korean:147, math:139, inquiry:69.44 });
 const hanyangMappedById2027 = (id) => hanyangMappedAdmissions2027.find((row) => row.id === id);
 const hanyangNatural2027 = hanyangMappedById2027("hanyang-seoul-가-mechanical");
 const hanyangHumanities2027 = hanyangMappedById2027("hanyang-seoul-가-korean-language");
