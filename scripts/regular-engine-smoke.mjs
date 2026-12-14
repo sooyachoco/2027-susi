@@ -4896,7 +4896,7 @@ assert.match(hanyangSpecialTrackSource, /"applicantEligibilityKey": "hanyang-seo
 assert.match(hanyangSpecialTrackSource, /"applicantEligibilityKey": "hanyang-seoul-specialized"/);
 assert.match(hanyangSpecialTrackSource, /"applicantEligibilityKey": "hanyang-seoul-special-education"/);
 assert.match(readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8"), /hanyang-seoul-special-education/);
-assert.match(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /한양대 특수교육대상자전형/);
+assert.doesNotMatch(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /한양대 특수교육대상자전형/);
 assert.match(readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8"), /policy\.applicantEligibilityKey \?\? policy\.id/);
 assert.match(hanyangSpecialTrackSource, /모집단위별 최대가능인원/);
 assert.match(hanyangSpecialTrackSource, /전문교과 30단위 이상/);
