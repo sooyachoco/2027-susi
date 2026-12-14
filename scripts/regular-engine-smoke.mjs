@@ -1082,10 +1082,10 @@ assert.deepEqual(
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
-  sourceRows: 5,
+  sourceRows: 4,
   excludedNonGeneralRegularRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
-  uniqueIds: 4,
+  uniqueIds: 3,
   duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
 });
 assert.deepEqual(
