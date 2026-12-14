@@ -4586,8 +4586,7 @@ for (const row of uosMappedAdmissions2027) {
 assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8").includes("...uosAdmissions2027"), "서울시립대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
 const duksungData=readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts",import.meta.url),"utf8");
-const duksungRows=[...duksungData.matchAll(/id:"duksung-seoul-[^"]+", universityId:"duksung-seoul"[^
-]*group:"([가나다])", recruitmentCount:(\d+)/g)];
+const duksungRows=[...duksungData.matchAll(/id:"duksung-seoul-[^"]+", universityId:"duksung-seoul"[^\n]*group:"([가나다])", recruitmentCount:(\d+)/g)];
 const duksungRepositorySource=readFileSync(new URL("../lib/regular/repository.ts",import.meta.url),"utf8");
 assert.ok(duksungRepositorySource.includes("...duksungAdmissions2027"), "덕성여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 assert.equal(duksungRows.length,10);
