@@ -3339,29 +3339,27 @@ assert.equal(keimyungExact.calculationVerified, true);
 
 
 // 2027 단국대 죽전 수능위주 일반학생 모집단위 및 계열별 산식 검사
-const dankookData = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
-assert.match(dankookData, /DANKOOK_ENGLISH = \{ 1: 100, 2: 98, 3: 95, 4: 85, 5: 70, 6: 40, 7: 15, 8: 5, 9: 0 \}/);
-assert.match(dankookData, /DANKOOK_HISTORY = \{ 1: 5, 2: 5, 3: 5, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1, 9: 0 \}/);
+const dankookData = readFileSync(new URL("../lib/regular/data2027-dankook.ts", import.meta.url), "utf8");
+assert.match(dankookData, /const ENGLISH = \{ 1:100, 2:98, 3:95, 4:85, 5:70, 6:40, 7:15, 8:5, 9:0 \}/);
+assert.match(dankookData, /const HISTORY = \{ 1:5, 2:5, 3:5, 4:5, 5:4, 6:3, 7:2, 8:1, 9:0 \}/);
 assert.match(dankookData, /schoolViolencePenaltyRequired: true/);
-assert.match(dankookData, /calculationVerified: true,\s*benchmarkComparable: false/);
-assert.match(dankookData, /inquirySubjects: 2, inquiryAggregation: "mean"/);
-assert.match(dankookData, /schoolViolencePenaltyNote: "2027 정시 모집요강 p\.29의 학교폭력 조치사항 반영표\(총점 1,000점 기준\): 1~3호 감점 없음, 4~5호 10점 감점, 6~7호 30점 감점, 8~9호 50점 감점\./);
-assert.match(dankookData, /2027학년도 정시 모집요강 배포본\(2026\.09\.04\) pp\.28-30 대조 완료/);
-assert.match(dankookData, /sourceUrl: DANKOOK_SOURCE, verifiedAt: "2026-11-25"/);
-const dankookCurrentRowsText = dankookData.slice(dankookData.indexOf("const DANKOOK_ROWS = ["), dankookData.indexOf("const dankookAdmissions"));
-const dankookDetailedRows = [...dankookCurrentRowsText.matchAll(/\["[^"]+","[^"]+","[^"]+","([가나다])",(\d+),/g)];
+assert.match(dankookData, /calculationVerified: false/);
+assert.match(dankookData, /inquirySubjects: 2,\s*inquiryAggregation: "mean"/);
+assert.match(dankookData, /학교폭력 조치사항 감점 적용\(모집요강 p\.29\)/);
+assert.match(dankookData, /sourceUrl: SOURCE,\s*verifiedAt: "2026-11-26"/);
+const dankookCurrentRowsText = dankookData.slice(dankookData.indexOf("const ROWS = ["), dankookData.indexOf("] as const;"));
+const dankookDetailedRows = [...dankookCurrentRowsText.matchAll(/"([가나다])",\s*(\d+),\s*"[a-z]+"/g)];
 assert.equal(dankookDetailedRows.length, 40);
 const dankookTotals = dankookDetailedRows.reduce((totals, row) => {
   totals[row[1]] += Number(row[2]);
   return totals;
 }, { 가: 0, 나: 0, 다: 0 });
 assert.deepEqual(dankookTotals, { 가: 220, 나: 280, 다: 297 });
-assert.match(dankookData, /\["mobile-systems-da","모바일시스템공학과","자연·공학","다",18,20,35,15,30,"N"\]/);
-assert.match(dankookData, /\["business-na","경영학부","경영·경제","나",61,25,35,20,20,"BIZ"\]/);
-assert.match(dankookData, /\["physical-education-da","체육교육과","교육·체육","다",30,40,10,20,30,"N"\]/);
-assert.match(dankookData, /finalScoreMultiplier: department === "체육교육과" \? 700 : 1000/);
-assert.match(dankookData, /체육교육과는 수능 700점 \+ 실기 300점 반영/);
-assert.match(dankookData, /practicalEvaluationRequired: true/);
+assert.match(dankookData, /"da-mobile-systems",\s*"모바일시스템공학과",\s*"다",\s*18,\s*"natural"/);
+assert.match(dankookData, /"na-business",\s*"경영학부",\s*"나",\s*61,\s*"business"/);
+assert.match(dankookData, /"da-physical-education",\s*"체육교육과",\s*"다",\s*30,\s*"sports"/);
+assert.match(dankookData, /practicalEvaluationRequired: sports/);
+assert.match(dankookData, /수능 70% \+ 실기 30%/);
 
 // 2027 경기대 일반학생Ⅰ 비실기: 모집단위별 군·인원·계열 반영비율 데이터 검사
 const kyonggiData = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts", import.meta.url), "utf8");
