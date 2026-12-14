@@ -1077,8 +1077,8 @@ const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryMo
 const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
   Array.from(scopedFixtureAdmissions, (item) => item.id),
-  ["scope-seoul", "scope-gyeonggi", "scope-incheon", "scope-medical-check"],
-  "정시 Repository는 서울·경기·인천 일반전형만 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
+  ["scope-seoul", "scope-gyeonggi", "scope-medical-check"],
+  "정시 Repository는 서울·경기 일반전형만 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
@@ -1091,7 +1091,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdm
 assert.deepEqual(
   Array.from(regularRepositoryModule.getRegularTrackPolicies2027(), (policy) => policy.id),
   ["scope-policy-seoul"],
-  "특별전형 정책도 서울·경기·인천 범위만 노출해야 함",
+  "특별전형 정책도 서울·경기 범위만 노출해야 함",
 );
 const strategyModule = loadTsModule(strategyPath, { "./engine2027": sandbox.exports });
 const recommendationModule = loadTsModule(recommendationPath, {
