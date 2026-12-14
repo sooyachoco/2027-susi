@@ -22,8 +22,6 @@ export type RegularStudentScore = {
   koreanHistoryGrade?: number;
   mathType?: "미적분" | "기하" | "확률과통계";
   inquiryType?: "사탐" | "과탐" | "혼합";
-  inquiry1Type?: "사탐" | "과탐" | "직탐";
-  inquiry2Type?: "사탐" | "과탐" | "직탐";
   inquiry1ScienceLevel?: "I" | "II";
   inquiry2ScienceLevel?: "I" | "II";
   unexcusedAbsenceDays?: number;
