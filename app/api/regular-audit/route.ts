@@ -172,8 +172,10 @@ export async function GET() {
     if ((item.calculationMode ?? "weighted-average") !== "normalized-standard-sum") return false;
     const metrics = item.subjectMetrics;
     const maxima = item.subjectMaximumScores;
-    const koreanNeedsMaximum = (metrics?.korean ?? item.scoreMetric) === "표준점수";
-    const mathNeedsMaximum = (metrics?.math ?? item.scoreMetric) === "표준점수";
+    const koreanAreaUsed = item.koreanWeight > 0 || (item.languageMathBestSubjectOnly && item.mathWeight > 0) || (item.languageMathMode === "고득점 우선" && item.mathWeight > 0);
+    const mathAreaUsed = item.mathWeight > 0;
+    const koreanNeedsMaximum = koreanAreaUsed && (metrics?.korean ?? item.scoreMetric) === "표준점수";
+    const mathNeedsMaximum = mathAreaUsed && (metrics?.math ?? item.scoreMetric) === "표준점수";
     const inquiryRankedAreaUsed = Boolean(item.rankedAreaWeights?.length) ||
       Boolean(item.fixedAreaRankedWeights?.rankedAreas.includes("inquiry")) ||
       Boolean(item.fixedAreaRankedWeights?.fixedAreas.some((area) => area.area === "inquiry")) ||

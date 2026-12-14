@@ -1333,6 +1333,8 @@ for (const koreanChoice of ["화법과 작문","언어와 매체"]) {
     korean:139, koreanChoice, math:0, englishGrade:1, inquiry1:0, inquiry2:0,
   });
   assert.equal(result.totalScore, 1, koreanChoice + " 국어 최고점은 영역 기준 139점");
+  assert.equal(result.calculationVerified, true, koreanChoice + " 국어만 반영하면 미반영 수학 최고점 없이 계산 가능");
+  assert.ok(!result.missingRules.some((rule) => rule.includes("수학 표준점수 최고점")), koreanChoice + " 미반영 수학 최고점은 누락 규칙에서 제외");
 }
 for (const mathType of ["확률과통계","미적분","기하"]) {
   const result = calculateRegularAdmission({
