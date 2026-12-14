@@ -131,6 +131,23 @@ assert.equal(sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-g
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
+const soongsilSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
+const soongsilTableMatch = soongsilSource.match(/const SOONGSIL_INQUIRY_CONVERSION: Record<string, number> = Object\\.fromEntries\\((\\[[\\s\\S]*?\\])\\);/);
+assert.ok(soongsilTableMatch, "숭실대 2027 일반전형 탐구 변환표 배열 파싱 가능");
+const soongsilPairs = JSON.parse(soongsilTableMatch[1]);
+assert.equal(soongsilPairs.length, 101, "숭실대 일반전형 탐구 변환표 백분위 0~100 전체 101개");
+assert.deepEqual(soongsilPairs[0], [100, 69.24]);
+assert.deepEqual(soongsilPairs.find(([percentile]) => percentile === 90), [90, 63.53]);
+assert.deepEqual(soongsilPairs.find(([percentile]) => percentile === 50), [50, 49.57]);
+assert.deepEqual(soongsilPairs.at(-1), [0, 30.53]);
+assert.deepEqual(soongsilPairs.map(([percentile]) => percentile), Array.from({length:101}, (_, index) => 100-index));
+assert.ok(soongsilPairs.every(([percentile, value], index) =>
+  Number.isInteger(percentile) && Number.isFinite(value) && value > 0 &&
+  (index === 0 || value <= soongsilPairs[index-1][1])
+), "숭실대 탐구 변환표 백분위·환산값 유효성 및 단조성");
+assert.match(soongsilSource, /subjectMaximumScores:\\{ inquiry:138\\.48 \\}/, "숭실대 탐구 2과목 변환 최고점 69.24×2");
+assert.match(soongsilSource, /inquiryConversionTable:SOONGSIL_INQUIRY_CONVERSION, inquiryConversionSourceUrl:SOONGSIL_INQUIRY_SOURCE, inquiryConversionPending:false/);
+assert.match(soongsilSource, /원본 첨부 재확인 전 계산 검증 상태는 미완료로 유지/);
 const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
 assert.match(snueSource, /subjectMaximumScores: \{ korean: 160, math: 160, inquiry: 160 \}/, "서울교대 영역별 표준점수 160점 상한");
 assert.match(snueSource, /capSubjectScoresAtMaximum: true/);
