@@ -221,6 +221,7 @@ function makeSpecial(row: InhaRow): RegularAdmission {
   return {
     ...admission,
     id:`inha-2027-${row.group}-special-${row.id}`,
+    generalRegularAdmission:false,
     additionalEligibilityRequired:true,
     additionalEligibilityNote:"수능(특성화고교졸업자) 전형. 특성화고교 졸업(예정) 등 모집요강의 세부 지원자격 및 동일계열 인정 여부 확인 전 최종 추천·합격 판정 보류.",
     note:"2027 정시 수능(특성화고교졸업자) 정원 외 모집인원. 지원자격 확인이 필수이며 일반전형 모집인원과 별도 집계.",
