@@ -161,6 +161,8 @@ export type RegularAdmission = {
   interviewEvaluationNote?: string;
   /** Accurate missing-score message for practical components with university-specific weights. */
   practicalEvaluationNote?: string;
+  /** Explicitly false for non-general/special-track rows that must never enter the general-high-school regular pool. */
+  generalRegularAdmission?: boolean;
   /** Requires a separate pass/fail eligibility check that is not a CSAT score component. */
   additionalEligibilityRequired?: boolean;
   /** Exact university-specific eligibility requirement shown when the check is not recorded. */
