@@ -2,8 +2,8 @@ import type { RegularAdmission } from "./types";
 
 // 숙명여자대학교 2027 정시모집요강 p.5-6, p.16-20, p.36-37, p.40 공식 원문 재대조 (2026-12-09).
 // 일반학생전형 52개 유효 모집단위: 가군 648명, 나군 408명.
-// 탐구 변환표준점수표는 수능 성적 발표 후 별도 공개되므로 계산 확정은 보류한다.
-const SOURCE = "https://admission.sookmyung.ac.kr/upload/BBS0021/20260917112125PB7VLW.PDF";
+// 2026.12.11. 입학처의 2027 탐구 변환표 공개 공지를 확인. 첨부표 원문 수치 대조 전까지 계산은 보류한다.
+const SOURCE = "https://admission.sookmyung.ac.kr/admission/html/regular/noticeView.asp?p_board_idx=54906";
 const ENGLISH = { 1:100, 2:98, 3:94, 4:88, 5:80, 6:70, 7:60, 8:40, 9:20 } as const;
 const HISTORY = { 1:3, 2:3, 3:3, 4:3, 5:2, 6:2, 7:1, 8:1, 9:1 } as const;
 const VIOLENCE = "학교폭력 정량감점(전형총점 1,000점 기준): 1호 1점, 2~3호 각 10점, 4호 30점, 5호 40점, 6~7호 각 50점, 8~9호 각 100점 감점. 복수 조치는 전형별 최대 100점 범위 내 중복 감점.";
@@ -120,12 +120,12 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     schoolViolencePenaltyNote: VIOLENCE,
     calculationVerified: !inquiryUsed,
     sourceUrl: SOURCE,
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-14",
     note: field === "dance"
       ? "정시 가군 무용과는 수시 미충원 인원 발생 시 선발. 모집인원 0은 미확정 조건부 표기이며 현재 추천 인원에 포함하지 않음."
       : practical
         ? `2027 정시 ${group}군 일반학생전형. 수능 ${csatShare}% + 실기 ${100-csatShare}%. 대학 실기 점수 미입력 및 학교폭력 감점 미적용으로 최종 판정 보류.`
-        : `2027 정시 ${group}군 일반학생전형. ${humanities ? "인문" : natural ? "자연" : "자유전공"}계열 수능 반영비율 적용. 탐구 변환표준점수는 수능 성적 발표 후 공개 예정이며 학교폭력 감점 미적용으로 최종 판정 보류.`
+        : `2027 정시 ${group}군 일반학생전형. ${humanities ? "인문" : natural ? "자연" : "자유전공"}계열 수능 반영비율 적용. 탐구 변환표준점수표는 2026.12.11. 입학처 공개 공지 확인. 첨부표 수치 입력 전까지 환산 보류, 학교폭력 감점 미적용으로 최종 판정 보류.`
   };
 });
 
