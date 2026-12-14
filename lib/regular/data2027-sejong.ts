@@ -4,7 +4,7 @@ import type { RegularAdmission } from "./types";
 // 수능(일반학생) 38개 모집단위: 가군 294명, 나군 362명, 다군 214명, 합계 870명.
 // 창의소프트학부는 예체능계열로 국어·영어 각 50%(수능총점 500점), 한국사 가산점 및 수학·탐구 가산점 제외.
 // 2026.12.11. 입학처 공식 공지의 2027 탐구 변환표(백분위 0~100, 사회·과학 공통 / 직업탐구 별도) 반영.
-const SEJONG_SOURCE = "https://ipsi.sejong.ac.kr/ipsi/assistant/notice.do?articleNo=2805&attachNo=2898&mode=download";
+const SEJONG_SOURCE = "https://ipsi.sejong.ac.kr/ipsi/regular/notice.do?articleNo=2779&attachNo=2887&mode=download";
 const SEJONG_ENGLISH_HUMANITIES = { 1:200, 2:195, 3:190, 4:185, 5:170, 6:150, 7:120, 8:100, 9:0 } as const;
 const SEJONG_ENGLISH_NATURAL = { 1:200, 2:198, 3:196, 4:194, 5:170, 6:150, 7:120, 8:100, 9:0 } as const;
 const SEJONG_HISTORY = { 1:10, 2:10, 3:10, 4:9.8, 5:9.6, 6:9.4, 7:9.2, 8:9, 9:8.8 } as const;
