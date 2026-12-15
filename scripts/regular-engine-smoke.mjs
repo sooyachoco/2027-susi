@@ -15,6 +15,10 @@ const regularProfileFormSource = readFileSync(new URL("../components/RegularProf
 const regularMainPageSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?\n\}/)?.[0] ?? "";
 assert.match(cutlineFunctionSource, /benchmarkCutline70 \?\? admission\.expectedCutline70 \?\? admission\.expectedCutline/);
+assert.match(cutlineFunctionSource, /Math\.abs\(total - currentScale\) > 1e-9/);
+assert.match(cutlineFunctionSource, /return raw;/);
+assert.match(regularRecommendationSource, /function getBenchmarkComparisonScale/);
+assert.match(regularRecommendationSource, /weighted-sum-with-additive-bonuses/);
 assert.doesNotMatch(cutlineFunctionSource, /benchmarkCutline95|expectedCutline95/);
 assert.match(regularRecommendationSource, /keywords: \["체육", "스포츠", "운동"\], groups: \["예체능·체육"\]/);
 assert.match(regularRecommendationSource, /keywords: \["공연", "연극", "영화", "연기", "뮤지컬"\], groups: \["예체능·공연"\]/);
@@ -67,6 +71,8 @@ assert.match(regularAuditSource, /schoolViolencePenaltyCap < 0/);
 assert.match(regularAuditSource, /rate < 0 \|\| rate > 1/);
 assert.match(regularAuditSource, /schoolViolencePenaltyBaseScore <= 0/);
 assert.match(regularAuditSource, /const hasComparableBenchmark70/);
+assert.match(regularAuditSource, /const benchmarkComparisonScale/);
+assert.match(regularAuditSource, /Math\.abs\(total - currentScale\) <= 1e-9/);
 assert.match(regularAuditSource, /benchmarkCutline70 \?\? item\.expectedCutline70 \?\? item\.expectedCutline/);
 assert.match(regularAuditSource, /benchmarkComparable: admissions\.filter\(hasComparableBenchmark70\)\.length/);
 assert.match(regularAuditSource, /requiresInterviewEvaluation/);
@@ -1336,6 +1342,23 @@ const incompleteBenchmarkRecommendation = recommendationModule.recommendRegular(
 assert.equal(incompleteBenchmarkRecommendation[0].calculationVerified, true);
 assert.equal(incompleteBenchmarkRecommendation[0].hasComparableBenchmark, false);
 assert.equal(incompleteBenchmarkRecommendation[0].tier, "판정 보류");
+
+const mismatchedBenchmarkScaleAdmission = {
+  ...repeatedUniversityPortfolioAdmissions[0],
+  id: "benchmark-mismatched-scale",
+  universityId: "benchmark-mismatched-scale-university",
+  universityName: "만점 불일치 기준점 테스트대학",
+  finalScoreMultiplier: 900,
+  benchmarkTotalScore: 1000,
+};
+const mismatchedBenchmarkScaleRecommendation = recommendationModule.recommendRegular(
+  syntheticProfile,
+  [mismatchedBenchmarkScaleAdmission],
+);
+assert.equal(mismatchedBenchmarkScaleRecommendation[0].calculationVerified, true);
+assert.equal(mismatchedBenchmarkScaleRecommendation[0].hasComparableBenchmark, false, "전년도 1,000점 만점과 2027 900점 만점은 자동 비교 금지");
+assert.equal(mismatchedBenchmarkScaleRecommendation[0].tier, "판정 보류");
+assert.match(mismatchedBenchmarkScaleRecommendation[0].reason, /환산 총점 만점 불일치/);
 
 const cauNatural = {
   id: "cau-engine-smoke",
