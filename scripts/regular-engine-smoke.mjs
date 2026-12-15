@@ -5281,6 +5281,24 @@ const sejongSportsPending2027 = calculateRegularAdmission(sejongMappedSportsBund
 });
 assert.equal(sejongSportsPending2027.calculationVerified, false, "세종대 체육학과 실기·학생부 입력 전 최종 계산 보류");
 
+const sejongViolenceBase2027 = calculateRegularAdmission(
+  { ...sejongMappedNaturalBundle2027, schoolViolencePenaltyRequired:false },
+  { ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[] },
+);
+const sejongViolenceMultiple2027 = calculateRegularAdmission(
+  sejongMappedNaturalBundle2027,
+  { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2,4] },
+);
+assert.ok(
+  Math.abs((sejongViolenceBase2027.totalScore - sejongViolenceMultiple2027.totalScore) - 30) < 1e-9,
+  "세종대 일반학생 인문·자연 복수 학교폭력 2호·4호는 10점+20점 누적 감점",
+);
+const sejongCreativeDisqualified2027 = calculateRegularAdmission(
+  sejongMappedCreativeBundle2027,
+  { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[6] },
+);
+assert.equal(sejongCreativeDisqualified2027.disqualified, true, "세종대 창의소프트학부는 학교폭력 6~9호 부적격");
+
 const hongikMappedBundleModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hongik.ts", import.meta.url)));
 const hongikMappedBundleRows2027 = hongikMappedBundleModule2027.hongikSeoulAdmissions2027;
 assert.equal(hongikMappedBundleRows2027.length, 34, "홍익대 서울 실제 매핑 모집단위 34개");
