@@ -4019,6 +4019,21 @@ assert.match(uosData, /verifiedAt: "2026-12-14"/);
 assert.match(uosData, /UOS_SOURCE = "https:\/\/file\.uos\.ac\.kr\/upload\/admission\/2027/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
 assert.match(uosData, /calculationVerified: true/);
+const uosBenchmarksBlock = uosData.match(/const UOS_BENCHMARKS_2026:[\\s\\S]*?= \\{([\\s\\S]*?)\\n\\};/)?.[1] ?? "";
+for (const [id, cutoff, ruCd] of [
+  ["economics", "908.33", "0018541"],
+  ["business", "906.32", "0014775"],
+  ["taxation", "907.93", "0224815"],
+]) {
+  const entry = uosBenchmarksBlock.match(new RegExp(id + ":\\\\s*\\\\{([\\\\s\\\\S]*?)\\\\n  \\\\},"))?.[1] ?? "";
+  assert.ok(entry, `서울시립대 2026 ${id} 기준점 등록`);
+  assert.match(entry, new RegExp("benchmarkCutline70: " + cutoff));
+  assert.match(entry, /benchmarkTotalScore: 1000/);
+  assert.match(entry, /benchmarkComparable: true/);
+  assert.ok(entry.includes("ruCd=" + ruCd), `서울시립대 ${id} 공식 입결 출처`);
+}
+assert.equal((uosBenchmarksBlock.match(/benchmarkComparable: true/g) ?? []).length, 3, "서울시립대 비교 가능 기준점은 확인된 3개 모집단위만 등록");
+
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 219, 나: 566 });
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { humanities1: 217, natural: 356, humanities2: 95, sports: 30, design: 29, sculpture: 36, music: 22 });
 assert.match(uosData, /inquiryBonusRequiresSameType: typeI \? "사탐" : natural \? "과탐"/);
