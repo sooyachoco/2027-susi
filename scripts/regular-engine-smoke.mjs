@@ -5248,7 +5248,7 @@ assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesB
 assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["86"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["0"]], [68.78,61.90,30.33]);
 assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["92"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["0"]], [69.75,64.72,30.75]);
 assert.deepEqual(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType, { "사탐":68.78, "과탐":69.75 });
-assert.deepEqual([ewhaMappedHumanitiesBundle2027.koreanHistoryGradePoints[1], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[4], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[9]], [1,1,0.85], "한국사 점수는 엔진 ×10 스케일에 맞춰 공식 10점·8.5점을 저장");
+assert.deepEqual([ewhaMappedHumanitiesBundle2027.koreanHistoryGradePoints[1], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[4], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[9]], [10,10,8.5], "이화여대 한국사 등급별 공식 가산점은 총점에 그대로 더함");
 
 const ewhaOfficialExampleScore2027 = {
   korean:119, koreanChoice:"언어와 매체", math:129, mathType:"미적분", englishGrade:2,
