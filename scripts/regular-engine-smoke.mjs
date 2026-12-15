@@ -4025,7 +4025,9 @@ for (const [id, cutoff, ruCd] of [
   ["business", "906.32", "0014775"],
   ["taxation", "907.93", "0224815"],
 ]) {
-  const entry = uosBenchmarksBlock.match(new RegExp(id + ":\s*\{([\s\S]*?)\n  \},"))?.[1] ?? "";
+  const entryStart = uosBenchmarksBlock.indexOf(`${id}: {`);
+  const entryEnd = entryStart >= 0 ? uosBenchmarksBlock.indexOf("\n  },", entryStart) : -1;
+  const entry = entryStart >= 0 && entryEnd >= 0 ? uosBenchmarksBlock.slice(entryStart, entryEnd) : "";
   assert.ok(entry, `서울시립대 2026 ${id} 기준점 등록`);
   assert.match(entry, new RegExp("benchmarkCutline70: " + cutoff));
   assert.match(entry, /benchmarkTotalScore: 1000/);
