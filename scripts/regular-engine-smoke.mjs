@@ -647,14 +647,14 @@ assert.ok(donggukRowsMatch);
 const donggukRows = JSON.parse(donggukRowsMatch[1]);
 assert.equal(donggukRows.length, 55);
 assert.match(donggukSource, /https:\/\/ipsi\.dongguk\.edu\/upload\/file\/20260916161730JHGHCW\.PDF/, "동국대 2027 정시 최종 모집요강 공식 원문");
-assert.equal((donggukSource.match(/verifiedAt: "2026-12-14"/g) ?? []).length, 1, "동국대 탐구 변환표 공지 확인일");
+assert.equal((donggukSource.match(/verifiedAt: "2026-12-15"/g) ?? []).length, 1, "동국대 데이터 검증일");
 assert.match(donggukSource, /const csatShare = practical \? 60 : row\.group === "다" \? 90 : 100/);
 assert.match(donggukSource, /studentRecordWeight: row\.group === "다" \? 10/);
 assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
 assert.doesNotMatch(donggukSource, /탐구 변환표 미공개/, "공식 게시된 동국대 탐구 변환표를 미공개로 표시하지 않음");
 assert.match(donggukSource, /탐구 변환표는 2026-12-14 공식 게시되었으나 원본 수치 전수 입력·검증 전/);
 assert.match(donggukSource, /inquiryConversionPending: true/);
-assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/admission\/html\/regular\/noticeView\.asp\?BOARD_IDX=38582"/);
+assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/common\/downLoad\.asp\?strFileName=/);
 assert.match(donggukSource, /2026-12-14/);
 assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
 assert.deepEqual(donggukRows.reduce((totals, row) => {
