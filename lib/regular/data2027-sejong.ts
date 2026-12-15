@@ -342,7 +342,7 @@ export const sejongAdmissions2027: RegularAdmission[] = SEJONG_ROWS.map((row) =>
     curriculumEvaluationRequired: sports,
     calculationVerified: true,
     sourceUrl: SEJONG_SOURCE,
-    verifiedAt: "2026-12-14",
+    verifiedAt: "2026-12-15",
     note: sports
       ? "2027 세종대 정시 수능(일반학생) 나군 체육학과 23명. 국어·영어 각 50%의 수능 반영총점 500점 외 실기 30%·학생부 교과 20% 반영. 실기·학생부·학교폭력 조치사항 미입력으로 최종 판정 보류."
       : creative
