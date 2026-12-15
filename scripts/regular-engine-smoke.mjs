@@ -5351,7 +5351,7 @@ assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("실기평가 점수 미입력")));
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("학생부 성적 미입력")));
 
-const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",28,489,[0,489,0]);
+const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",29,489,[0,489,0]);
 assert.ok(sangmyungMappedRows2027.every((row) => row.calculationVerified === true));
 const sangmyungMappedHumanities2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-free-humanities");
 const sangmyungMappedNatural2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-free-science");
@@ -5366,7 +5366,7 @@ assert.equal(sangmyungMappedAnimation2027.finalScoreMultiplier, 400, "상명대 
 assert.deepEqual([sangmyungMappedAnimation2027.topAreaWeights.areas, sangmyungMappedAnimation2027.topAreaWeights.count, sangmyungMappedAnimation2027.topAreaWeights.weight], [["korean","math","english"],2,40]);
 assert.equal(sangmyungMappedRows2027.filter((row) => !row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 480, "상명대 행별 확정 수능전형 480명");
 assert.equal(sangmyungMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 9, "상명대 애니메이션 실기전형 9명");
-const sangmyungConditional2027 = sangmyungExtraSourceModule2027.sangmyungAdmissions2027.find((row) => row.department.includes("국가안보학과"));
+const sangmyungConditional2027 = seoulExtraMappedRows2027.find((row) => row.department.includes("국가안보학과"));
 assert.equal(sangmyungConditional2027.recruitmentCount, 0, "상명대 국가안보학과 이월 인원은 미확정으로 보류");
 const sangmyungNaturalExample2027 = calculateRegularAdmission(sangmyungMappedNatural2027, {
   korean:0, koreanPercentile:88, math:0, mathPercentile:90, englishGrade:1,
