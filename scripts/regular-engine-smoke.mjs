@@ -5648,6 +5648,7 @@ assert.equal(dongdukMappedPharmacy2027.inquiryBonusRequiresSameType, "과탐");
 assert.equal(dongdukMappedStandard2027.languageMathMode, "고득점 우선");
 assert.equal(dongdukMappedStandard2027.inquiryAggregation, "best");
 assert.equal(dongdukMappedStandard2027.schoolViolenceMultipleActionHandlingRequired, true);
+assert.ok(dongdukMappedRows2027.every((row) => row.verifiedAt === "2026-12-15"), "동덕여대 2027 일반 정시 공식 공지 재확인일");
 
 const myongjiMappedRows2027 = assertSeoulExtraTotals2027("myongji-seoul",6,428,[150,196,82]);
 const myongjiMappedHumanities2027 = myongjiMappedRows2027.find((row) => row.id === "myongji-seoul-ga-autonomous-humanities");
