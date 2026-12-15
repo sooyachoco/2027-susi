@@ -5361,6 +5361,37 @@ assert.deepEqual([sangmyungMappedHumanities2027.koreanWeight, sangmyungMappedHum
 assert.deepEqual([sangmyungMappedNatural2027.mathChoiceBonusRate["미적분"], sangmyungMappedNatural2027.inquiryTypeBonusRate["과탐"]], [0.10,0.05]);
 assert.equal(sangmyungMappedAnimation2027.mathChoiceBonusRequired, false);
 assert.equal(sangmyungMappedHumanities2027.schoolViolencePenaltyCap, 10);
+assert.equal(sangmyungMappedAnimation2027.practicalEvaluationRequired, true, "상명대 애니메이션전공은 실기전형");
+assert.equal(sangmyungMappedAnimation2027.finalScoreMultiplier, 400, "상명대 애니메이션 수능 40% 환산");
+assert.deepEqual([sangmyungMappedAnimation2027.topAreaWeights.areas, sangmyungMappedAnimation2027.topAreaWeights.count, sangmyungMappedAnimation2027.topAreaWeights.weight], [["korean","math","english"],2,40]);
+assert.equal(sangmyungMappedRows2027.filter((row) => !row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 480, "상명대 행별 확정 수능전형 480명");
+assert.equal(sangmyungMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 9, "상명대 애니메이션 실기전형 9명");
+const sangmyungConditional2027 = sangmyungExtraSourceModule2027.sangmyungAdmissions2027.find((row) => row.department.includes("국가안보학과"));
+assert.equal(sangmyungConditional2027.recruitmentCount, 0, "상명대 국가안보학과 이월 인원은 미확정으로 보류");
+const sangmyungNaturalExample2027 = calculateRegularAdmission(sangmyungMappedNatural2027, {
+  korean:0, koreanPercentile:88, math:0, mathPercentile:90, englishGrade:1,
+  inquiry1:0, inquiry1Percentile:86, inquiry2:0, inquiry2Percentile:86,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", mathType:"미적분", koreanHistoryGrade:1,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(Math.abs(sangmyungNaturalExample2027.totalScore - 957.1) < 1e-9, "상명대 공식 자연계열 예시 957.100점과 일치");
+assert.equal(sangmyungNaturalExample2027.calculationVerified, true);
+const sangmyungViolenceExample2027 = calculateRegularAdmission(sangmyungMappedNatural2027, {
+  korean:0, koreanPercentile:88, math:0, mathPercentile:90, englishGrade:1,
+  inquiry1:0, inquiry1Percentile:86, inquiry2:0, inquiry2Percentile:86,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", mathType:"미적분", koreanHistoryGrade:1,
+  schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[5,8],
+});
+assert.ok(Math.abs(sangmyungViolenceExample2027.totalScore - 947.1) < 1e-9, "상명대 학교폭력 누적 감점은 최대 10점 상한 적용");
+const sangmyungAnimationPending2027 = calculateRegularAdmission(sangmyungMappedAnimation2027, {
+  korean:0, koreanPercentile:88, math:0, mathPercentile:90, englishGrade:1,
+  inquiry1:0, inquiry1Percentile:86, inquiry2:0, inquiry2Percentile:90,
+  koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(sangmyungAnimationPending2027.formulaVerified, true, "상명대 애니메이션 수능 산식 검증 상태");
+assert.equal(sangmyungAnimationPending2027.calculationVerified, false, "상명대 애니메이션 실기점수 입력 전 최종 계산 보류");
+assert.ok(sangmyungAnimationPending2027.missingRules.some((rule) => rule.includes("실기")));
+
 
 const dongdukMappedRows2027 = assertSeoulExtraTotals2027("dongduk-seoul",7,328,[160,168,0]);
 assert.ok(dongdukMappedRows2027.every((row) => row.calculationVerified === true));
