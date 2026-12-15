@@ -414,7 +414,7 @@ if (kwangwoonAdmissions2027.length !== 31 || kwangwoonTotals.가 !== 164 || kwan
 }
 
 // 2027학년도 상명대학교 서울캠퍼스 정시 수능전형: 모집요강 p.6 모집단위·인원, p.31~33 수능 반영방법
-const SANGMYUNG_SOURCE = "https://admission.smu.ac.kr/_seoul/board/bbs.html?bbsid=seoul_notice&bltn_seq=62349&ctg_cd=jungsi&mode=view&page=1";
+const SANGMYUNG_SOURCE = "https://admission.smu.ac.kr/bbs/fileview.php?bbsid=seoul_mojib&file_seq=8635";
 const SANGMYUNG_ENGLISH = { 1:100, 2:98, 3:96, 4:94, 5:90, 6:80, 7:60, 8:40, 9:0 } as const;
 const SANGMYUNG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
 const SANGMYUNG_ROWS = [
@@ -507,6 +507,13 @@ const SANGMYUNG_ROWS = [
     "department": "글로벌경영학과",
     "group": "나",
     "recruitmentCount": 19,
+    "field": "humanities"
+  },
+  {
+    "key": "national-security-conditional",
+    "department": "국가안보학과(수시 미충원 이월 시)",
+    "group": "나",
+    "recruitmentCount": 0,
     "field": "humanities"
   },
   {
@@ -612,12 +619,14 @@ const SANGMYUNG_ROWS = [
     "department": "애니메이션전공",
     "group": "나",
     "recruitmentCount": 9,
-    "field": "natural"
+    "field": "animation"
   }
 ] as const;
 const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => {
   const natural = row.field === "natural";
-  const bonusEligible = natural && row.key !== "animation";
+  const animation = row.field === "animation";
+  const conditional = row.key === "national-security-conditional";
+  const bonusEligible = natural;
   return {
     id: `sangmyung-seoul-${row.key}`,
     universityId: "sangmyung-seoul",
@@ -637,7 +646,7 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     inquiryAggregation: "best",
     calculationMode: "normalized-standard-sum",
     subjectMaximumScores: { korean:100, math:100, inquiry:100 },
-    finalScoreMultiplier: 1000,
+    finalScoreMultiplier: animation ? 400 : 1000,
     gradeAdjustmentsAfterFinalMultiplier: true,
     englishGradeTable: SANGMYUNG_ENGLISH,
     koreanHistoryRequired: true,
@@ -646,6 +655,11 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     mathChoiceBonusRate: bonusEligible ? { "미적분":0.10, "기하":0.10, "확률과통계":0 } : undefined,
     inquiryTypeBonusRequired: bonusEligible,
     inquiryTypeBonusRate: bonusEligible ? { "사탐":0, "과탐":0.05, "직탐":0 } : undefined,
+    topAreaWeights: animation ? { areas:["korean","math","english"], count:2, weight:40 } : undefined,
+    practicalEvaluationRequired: animation,
+    practicalEvaluationNote: animation
+      ? "수능 40%(400점) + 실기 60%(600점). 수능은 국어·수학·영어 중 상위 2개 각 40%, 탐구 상위 1과목 20%. 실기점수 입력 전 최종 환산·합격판정 보류."
+      : undefined,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:0, 5:5, 6:5, 7:5, 8:10, 9:10 },
     schoolViolencePenaltyCap: 10,
@@ -653,14 +667,20 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     schoolViolencePenaltyNote: "2027학년도 서울캠퍼스 정시모집요강 p.33 기준: 1~4호 감점 없음, 5~7호 각 5점, 8~9호 각 10점. 학교폭력 조치 건수에 따라 누적 감점하되 총 감점은 최대 10점.",
     calculationVerified: true,
     sourceUrl: SANGMYUNG_SOURCE,
-    verifiedAt: "2026-12-07",
-    note: row.key === "animation"
-      ? "2027학년도 상명대 서울캠퍼스 수능전형 애니메이션전공. 국어25·수학35·영어20·탐구20, 자연계열과 반영비율은 같지만 미적분·기하 및 과학탐구 가산점은 미적용. 학교폭력 감점은 누적 적용(총 10점 상한)."
-      : "2027학년도 상명대 서울캠퍼스 수능전형. 국어·수학·탐구 백분위와 영어 등급 환산점수 반영, 탐구 상위 1과목, 한국사 가산점. 자연계열은 미적분·기하 수학 10%, 과학탐구 5% 가산. 학교폭력 감점은 누적 적용(총 10점 상한)."
+    verifiedAt: "2026-12-15",
+    note: conditional
+      ? "국가안보학과는 공식 모집요강의 △(수시 미충원 이월 인원) 표시로 확정 모집인원 미공개. 이월 공지 확인 전 추천 후보에서 제외."
+      : animation
+        ? "2027학년도 상명대 서울캠퍼스 나군 실기전형 애니메이션전공. 수능 40%(국어·수학·영어 중 상위 2개 각 40%, 탐구 상위 1과목 20%) + 실기 60%. 실기점수 입력 전 최종 계산 보류."
+        : "2027학년도 상명대 서울캠퍼스 나군 수능전형. 인문·자유전공 국어35·수학25·영어20·탐구 상위1과목20, 자연계열 국어25·수학35·영어20·탐구 상위1과목20. 자연계열은 미적분·기하 수학 10%, 과탐 5% 가산. 학교폭력 감점은 누적 적용(총 10점 상한)."
   };
 });
-if (sangmyungAdmissions2027.length !== 28 || sangmyungAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 489) {
-  throw new Error("상명대 2027 서울캠퍼스 수능전형 모집단위·인원 검증 실패");
+if (sangmyungAdmissions2027.length !== 29 ||
+    sangmyungAdmissions2027.filter((row) => (row.recruitmentCount ?? 0) > 0).length !== 28 ||
+    sangmyungAdmissions2027.filter((row) => !row.practicalEvaluationRequired && (row.recruitmentCount ?? 0) > 0).reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 480 ||
+    sangmyungAdmissions2027.filter((row) => row.practicalEvaluationRequired).reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 9 ||
+    sangmyungAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 489) {
+  throw new Error("상명대 2027 서울캠퍼스 행별 모집단위·확정 인원 검증 실패");
 }
 
 // 성신여자대학교 2027 정시 일반학생전형 최종 모집요강 p.6, p.18~19, p.42~43, p.48 공식 원문 재대조 (2026-12-07).
