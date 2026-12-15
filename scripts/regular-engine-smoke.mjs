@@ -4687,6 +4687,21 @@ const swuSchoolViolence4 = calculateRegularAdmission(swuStandardRow, {
   ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4],
 });
 assert.ok(Math.abs(swuSchoolViolence4.totalScore - (expectedSwuStandard - 20)) < 0.000001, "서울여대 학교폭력 4~6호 20점 감점");
+for (const [level, expectedPenalty] of [[1,0],[2,10],[3,10],[4,20],[5,20],[6,20]]) {
+  const levelResult = calculateRegularAdmission(swuStandardRow, {
+    ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[level],
+  });
+  assert.ok(
+    Math.abs(levelResult.totalScore - (expectedSwuStandard - expectedPenalty)) < 0.000001,
+    `서울여대 학교폭력 ${level}호 단일 조치 감점 ${expectedPenalty}점`,
+  );
+}
+for (const level of [7,8,9]) {
+  const levelResult = calculateRegularAdmission(swuStandardRow, {
+    ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[level],
+  });
+  assert.equal(levelResult.disqualified, true, `서울여대 학교폭력 ${level}호 부적격`);
+}
 const swuSchoolViolenceDisqualified = calculateRegularAdmission(swuStandardRow, {
   ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[7],
 });
