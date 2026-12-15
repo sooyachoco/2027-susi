@@ -4710,7 +4710,7 @@ for (const row of uosMappedAdmissions2027) {
     assert.equal(row.benchmarkYear, 2026, `서울시립대 전년도 기준연도: ${row.id}`);
     assert.equal(row.benchmarkTotalScore, 1000, `서울시립대 전년도 환산 총점: ${row.id}`);
     assert.equal(typeof row.benchmarkCutline70, "number", `서울시립대 전년도 70%컷: ${row.id}`);
-    assert.match(row.benchmarkSourceUrl ?? "", /^https:\/\/www\\.adiga\\.kr\\//,
+    assert.ok((row.benchmarkSourceUrl ?? "").startsWith("https://www.adiga.kr/"),
       `서울시립대 전년도 공식 입결 출처: ${row.id}`);
   }
 }
