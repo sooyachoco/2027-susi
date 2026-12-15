@@ -4764,14 +4764,14 @@ assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당�
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 수학 표준점수 최고점 미확보")));
 assert.ok(uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.deepEqual(JSON.parse(JSON.stringify(uosHumanitiesI.englishGradeTable)), {1:100,2:97.33333333333333,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
-assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, true);
+assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, false);
 const uosComparableBenchmarkIds = new Set([
   "uos-seoul-나-economics",
   "uos-seoul-나-business",
   "uos-seoul-나-taxation",
 ]);
 for (const row of uosMappedAdmissions2027) {
-  assert.equal(row.schoolViolenceMultipleActionHandlingRequired, true, `서울시립대 복수 학교폭력 조치 수동 확인: ${row.id}`);
+  assert.equal(row.schoolViolenceMultipleActionHandlingRequired, false, `서울시립대 복수 학교폭력 조치 누적 감점 상한 적용: ${row.id}`);
   assert.equal(row.schoolViolenceCommitteeReviewRequired, true, `서울시립대 위원회 심의 확인: ${row.id}`);
   assert.equal(row.calculationVerified, true, `서울시립대 공식 환산식 검증: ${row.id}`);
   assert.equal(row.benchmarkComparable, uosComparableBenchmarkIds.has(row.id),
