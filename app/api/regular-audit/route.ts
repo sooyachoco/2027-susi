@@ -187,27 +187,38 @@ export async function GET() {
   const scoreResultsReleased = Date.now() >= Date.parse("2026-12-11T00:00:00+09:00");
   const pendingMaximumScores = scoreResultsReleased ? [] : maximumScoresNeeded;
   const missingMaximumScores = scoreResultsReleased ? maximumScoresNeeded : [];
+  const benchmarkComparisonScale = (item: typeof admissions[number]) => {
+    if (item.calculationMode === "weighted-sum-with-additive-bonuses") return undefined;
+    const scale = item.finalScoreCap ?? item.finalScoreMultiplier;
+    return typeof scale === "number" && Number.isFinite(scale) && scale > 1 ? scale : undefined;
+  };
   const invalidBenchmarkMetadata = admissions.filter((item) => {
     if (item.benchmarkComparable !== true) return false;
     const cutlines = [item.benchmarkCutline70, item.benchmarkCutline95, item.expectedCutline, item.expectedCutline70, item.expectedCutline95]
       .filter((value): value is number => typeof value === "number");
+    const total = item.benchmarkTotalScore;
+    const currentScale = benchmarkComparisonScale(item);
     return !Number.isInteger(item.benchmarkYear) || !item.benchmarkSourceUrl?.trim() ||
       !/^https?:\/\//i.test(item.benchmarkSourceUrl) ||
-      !(typeof item.benchmarkTotalScore === "number" && Number.isFinite(item.benchmarkTotalScore) && item.benchmarkTotalScore > 0) ||
+      !(typeof total === "number" && Number.isFinite(total) && total > 0) ||
+      currentScale == null || (typeof total === "number" && Math.abs(total - currentScale) > 1e-9) ||
       cutlines.length === 0 ||
-      cutlines.some((value) => !Number.isFinite(value) || value < 0 || value > (item.benchmarkTotalScore ?? 0));
+      cutlines.some((value) => !Number.isFinite(value) || value < 0 || value > (total ?? 0));
   });
   // A 70% cutoff is required for the current tier thresholds. 95% cutoffs remain visible as source data,
   // but are never treated as equivalent and cannot increase comparable-benchmark coverage.
+  // The prior-year maximum must exactly match the current normalized scoring scale.
   const hasComparableBenchmark70 = (item: typeof admissions[number]) => {
     const cutline = item.benchmarkCutline70 ?? item.expectedCutline70 ?? item.expectedCutline;
     const total = item.benchmarkTotalScore;
+    const currentScale = benchmarkComparisonScale(item);
     return item.benchmarkComparable === true &&
       item.calculationVerified === true &&
       Number.isInteger(item.benchmarkYear) &&
       Boolean(item.benchmarkSourceUrl?.trim()) &&
       /^https?:\/\//i.test(item.benchmarkSourceUrl ?? "") &&
       typeof total === "number" && Number.isFinite(total) && total > 0 &&
+      currentScale != null && Math.abs(total - currentScale) <= 1e-9 &&
       typeof cutline === "number" && Number.isFinite(cutline) && cutline >= 0 && cutline <= total;
   };
   const missingBenchmark = admissions.filter((item) => !hasComparableBenchmark70(item));
