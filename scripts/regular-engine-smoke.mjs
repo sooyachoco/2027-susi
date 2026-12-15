@@ -2068,17 +2068,18 @@ const sogangSchoolViolenceDisqualified = calculateRegularAdmission({
   schoolViolenceDisqualificationLevels:[2,3,4,5,6,7,8,9], schoolViolenceUseMostSevereOnly:true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2] });
 assert.equal(sogangSchoolViolenceDisqualified.disqualified, true, "서강대 학교폭력 2~9호 부적격");
-const uosMultipleViolencePending = calculateRegularAdmission({
+const uosCappedViolence = calculateRegularAdmission({
   ...sogang,
-  id: "uos-multiple-violence-pending-smoke",
+  id: "uos-capped-violence-smoke",
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyByLevel: {1:1,2:1,3:1,4:10,5:10,6:20,7:20,8:30,9:30},
-  schoolViolenceMultipleActionHandlingRequired: true,
+  schoolViolencePenaltyCap: 30,
+  schoolViolenceMultipleActionHandlingRequired: false,
   schoolViolenceCommitteeReviewRequired: true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,8] });
-assert.ok(Math.abs(uosMultipleViolencePending.totalScore - sogangResult.totalScore) < 0.000001, "서울시립대 복수 조치는 공식 처리 방식 미확인으로 감점 보류");
-assert.ok(uosMultipleViolencePending.missingRules.some((rule) => rule.includes("복수 학교폭력 조치의 대학별 반영 기준 확인")), "서울시립대 복수 조치 처리 방식 확인 필요");
-assert.ok(uosMultipleViolencePending.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대 위원회 심의 별도 확인 필요");
+assert.ok(Math.abs(uosCappedViolence.totalScore - (sogangResult.totalScore - 30)) < 0.000001, "서울시립대 복수 조치 40점은 공식 상한 30점으로 제한");
+assert.ok(uosCappedViolence.appliedComponents.includes("학교폭력 조치 호수별 개별 감점"), "서울시립대 복수 조치 중복 감점 적용");
+assert.ok(uosCappedViolence.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대 위원회 심의는 정량 감점과 별도 확인");
 
 const sookmyungCappedViolence = calculateRegularAdmission({
   ...sogang, schoolViolencePenaltyRequired:true,  schoolViolencePenaltyByLevel:{1:1,2:10,3:10,4:30,5:40,6:50,7:50,8:100,9:100},
@@ -4108,9 +4109,10 @@ assert.match(uosData, /inquiryBonusRequiresSameType: typeI \? "사탐" : natural
 assert.match(uosData, /practicalEvaluationRequired: practical/);assert.match(uosData, /additionalEligibilityRequired: interview/);
 assert.match(uosData, /studentRecordWeight/);
 assert.match(uosData, /schoolViolencePenaltyByLevel: \{ 1:1, 2:1, 3:1, 4:10, 5:10, 6:20, 7:20, 8:30, 9:30 \}/);
-assert.match(uosData, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(uosData, /schoolViolencePenaltyCap: 30/);
+assert.match(uosData, /schoolViolenceMultipleActionHandlingRequired: false/);
 assert.match(uosData, /schoolViolenceCommitteeReviewRequired: true/);
-assert.match(uosData, /복수 조치의 합산 방식은 모집요강에 명시되지 않아 수동 확인 필요/);
+assert.match(uosData, /복수 조치사항은 중복 감점하되 최대 30점까지 적용/);
 assert.match(uosData, /입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어/);
 assert.match(uosData, /calculationVerified: true/);
 
