@@ -851,7 +851,9 @@ assert.match(seoulExtraSource, /과목 조합 자동검증 미지원으로 판�
 assert.match(seoulExtraSource, /자연·AI·공학계열은 과탐 최상위 1과목 백분위의 10%를 환산 후 가산/);
 assert.ok(sangmyungRowsMatch);
 const sangmyungRows = JSON.parse(sangmyungRowsMatch[1]);
-assert.equal(sangmyungRows.length, 28);
+assert.equal(sangmyungRows.length, 29, "상명대 조건부 국가안보학과 행 포함 전체 29개");
+assert.equal(sangmyungRows.filter((row) => row.recruitmentCount > 0).length, 28, "상명대 확정 모집단위 28개");
+assert.equal(sangmyungRows.find((row) => row.key === "national-security-conditional").recruitmentCount, 0, "상명대 국가안보학과는 이월인원 미확정");
 assert.equal(sangmyungRows.reduce((sum, row) => sum + row.recruitmentCount, 0), 489);
 assert.equal(sangmyungRows.every((row) => row.group === "나"), true);
 assert.equal(sangmyungRows.some((row) => /대표/.test(row.department)), false);
