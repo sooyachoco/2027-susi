@@ -244,7 +244,7 @@ const duksungAuditSection = duksungSource.slice(duksungSource.indexOf("// 덕성
 assert.match(duksungAuditSection, /2026-12-09/);
 assert.match(duksungAuditSection, /10개 모집단위, 484명 \(가159·나225·다100\)/);
 assert.match(duksungAuditSection, /https:\/\/enter\.duksung\.ac\.kr\/notice\/view\.php\?bn=7910/);
-assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-15"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
+assert.equal((duksungAuditSection.match(/verifiedAt:"2026-12-09"/g) || []).length, 10, "덕성여대 10개 모집단위 공식 재대조일");
 assert.match(duksungAuditSection, /DUKSUNG_PENDING_ROWS\.length !== 0/);
 assert.match(duksungAuditSection, /2026-10-06 체육실기 배점표/);
 assert.match(duksungAuditSection, /notice\/view\.php\?bn=7720/);
