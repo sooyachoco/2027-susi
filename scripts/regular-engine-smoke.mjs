@@ -4932,7 +4932,7 @@ assert.equal(sangmyungViolenceBase.totalScore-sangmyungViolenceCapped.totalScore
 assert.match(sangmyungFormulaBlock, /calculationVerified: !animation/, "상명대 애니메이션은 산식 충돌로 최종 계산 검증 보류");
 assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-15"/, "상명대 공식 모집요강 재확인 날짜");
 assert.match(sangmyungFormulaBlock, /practicalEvaluationNote: animation[\s\S]*?전형요소 비율·산식 확인 전 최종 환산·합격판정 보류/, "상명대 애니메이션 실기·산식 불일치 안내 유지");
-assert.match(sangmyungFormulaBlock, /자연계열은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
+assert.match(sangmyungFormulaBlock, /자연계열은 미적분·기하 수학 10%, 과탐 5% 가산/, "상명대 자연계열 가산점 안내 문구");
 
 assert.match(seoulExtraSource, /mathChoiceBonusRate: natural && !info \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/, "광운대 확통 선택 시 수학 가산율 0을 명시");
 const regularRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
