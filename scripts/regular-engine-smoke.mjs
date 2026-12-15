@@ -591,7 +591,7 @@ assert.match(ewhaSource, /EWHA_INQUIRY_SOURCE = "https:\/\/admission\.ewha\.ac\.
 assert.match(ewhaSource, /inquiryConversionSourceUrl: EWHA_INQUIRY_SOURCE/);
 assert.match(ewhaSource, /2027학년도 정시모집 수능 성적 산출 방법 및 탐구영역 변환표준점수표 안내/);
 assert.match(ewhaSource, /공식 PDF의 사탐·과탐 변환표 101개 값과 계열별 최고점을 전수 입력/);
-assert.equal((ewhaSource.match(/verifiedAt: "2026-12-15"/g) ?? []).length, 22, "이화여대 2027 정시 변환표 반영 확인일");
+assert.equal((ewhaSource.match(/verifiedAt: "2026-12-15"/g) ?? []).length, 1, "이화여대 전체 모집단위에 공통 검증일 적용");
 const ewhaMappedModuleForFormula2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-ewha.ts", import.meta.url)));
 const ewhaMappedFormulaRows2027 = ewhaMappedModuleForFormula2027.ewhaAdmissions2027;
 assert.equal(ewhaMappedFormulaRows2027.filter((row) => row.calculationVerified).length, 20, "이화여대 일반 인문·자연 20개 모집단위 공식 산식 검증");
