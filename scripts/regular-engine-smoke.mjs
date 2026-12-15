@@ -4716,9 +4716,11 @@ assert.match(uosDataSource, /UOS_ENGLISH_NATURAL = \{ 1: 100, 2: 97, 3: 90, 4: 8
 assert.match(uosDataSource, /UOS_ENGLISH_DESIGN = \{ 1: 100, 2: 97\.5, 3: 90, 4: 80, 5: 63\.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
 assert.match(uosDataSource, /UOS_ENGLISH_SPORTS = \{ 1: 100, 2: 96\.8, 3: 89\.6, 4: 80, 5: 63\.2, 6: 49\.6, 7: 29\.6, 8: 9\.6, 9: 0 \}/);
 assert.match(uosDataSource, /UOS_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 \}/);
-assert.match(uosDataSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(uosDataSource, /schoolViolencePenaltyCap: 30/);
+assert.match(uosDataSource, /schoolViolenceMultipleActionHandlingRequired: false/);
 assert.match(uosDataSource, /schoolViolenceCommitteeReviewRequired: true/);
-assert.match(uosDataSource, /복수 조치의 합산 방식은 모집요강에 명시되지 않아 수동 확인 필요/);
+assert.match(uosDataSource, /복수 조치사항은 중복 감점하되 최대 30점까지 적용/);
+assert.doesNotMatch(uosDataSource, /복수 조치 합산 방식은 요강에 명시되지 않아 수동 확인 처리/);
 const uosModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-uos.ts", import.meta.url)));
 const uosMappedAdmissions2027 = uosModule.uosAdmissions2027;
 assert.equal(uosMappedAdmissions2027.length, 45);
