@@ -683,6 +683,17 @@ assert.equal(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]["1
 assert.equal(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]["0"], 30.17);
 assert.equal(Object.keys(donggukMappedRows2027[0].inquiryConversionTablesByType["사탐"]).length, 101);
 assert.equal(Object.keys(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]).length, 101);
+const hashDonggukInquiryTable = (table) => {
+  const serialized = Object.entries(table).map(([percentile, score]) => `${percentile}:${Number(score).toFixed(2)}`).join("|");
+  let hash = 2166136261;
+  for (const character of serialized) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash;
+};
+assert.equal(hashDonggukInquiryTable(donggukMappedRows2027[0].inquiryConversionTablesByType["사탐"]), 1837478211, "동국대 공식 사탐·과탐 변환표 101개 원본값 해시");
+assert.equal(hashDonggukInquiryTable(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]), 4248689163, "동국대 공식 직업탐구 변환표 101개 원본값 해시");
 assert.equal(donggukMappedRows2027.every((row) => row.calculationVerified === false), true, "탐구표 반영과 별도 환산식 검증을 분리");
 assert.equal(donggukMappedRows2027.length, 55, "동국대 실제 매핑 모집단위 55개");
 assert.equal(donggukMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1166, "동국대 실제 매핑 모집인원 1,166명");
