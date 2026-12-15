@@ -2860,7 +2860,7 @@ assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(인문)" && row[4]
 assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(자연)" && row[4]==="192" && row[5]==="freeNatural"));
 assert.ok(soongsilDataSource.includes('"미적분": natural1 ? 0.07 : 0.05'), "숭실대 자연1·자연2 수학 가산율 분리");
 assert.ok(soongsilDataSource.includes('inquiryPercentileBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 }'), "숭실대 자연계 과탐 백분위 과목별 3% 가산");
-assert.ok(soongsilDataSource.includes("calculationVerified:false"), "숭실대 환산 최고점·탐구 변환표 확인 전 최종 판정 보류");
+assert.ok(soongsilDataSource.includes("calculationVerified:true") && soongsilDataSource.includes("inquiryConversionPending:false") && soongsilDataSource.includes('verifiedAt:"2026-12-15"'), "숭실대 공식 탐구 변환표·최고점 반영 및 환산식 검증 완료");
 
 
 const dankookNatural = calculateRegularAdmission({
@@ -5337,7 +5337,7 @@ assert.equal(soongsilMappedRows2027.length, 43);
 assert.equal(soongsilMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1168);
 assert.deepEqual(["가","나","다"].map((group) => soongsilMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [433,323,412]);
 assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === false && row.inquirySubjects === 2 && Object.keys(row.inquiryConversionTable ?? {}).length === 101 && row.subjectMaximumScores?.inquiry === 138.48 && row.schoolViolencePenaltyRequired === true && row.schoolViolenceMultipleActionHandlingRequired === true));
-assert.match(sogangSource, /2026\.12\.11 숭실대 입학처 공개 2027학년도 일반전형 사탐·과탐 통합 변환표/);
+assert.match(soongsilSource, /2026\.12\.11 숭실대 입학처 공개 2027학년도 일반전형 사탐·과탐 통합 변환표/);
 assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["100"], 69.24, "숭실대 2027 변환표 백분위 100 공식 최고점");
 assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["90"], 63.53, "숭실대 2027 변환표 백분위 90");
 assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["0"], 30.53, "숭실대 2027 변환표 백분위 0");
