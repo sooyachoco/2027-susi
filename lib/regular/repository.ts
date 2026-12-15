@@ -38,7 +38,6 @@ import { catholicSeonguiAdmissions2027 } from "./data2027-catholic-seongui";
 import { chugyeAdmissions2027 } from "./data2027-chugye";
 import { dankookJukjeonAdmissions2027 } from "./data2027-dankook";
 import { knsuAdmissions2027, gangseoAdmissions2027 } from "./data2027-seoul-batch";
-import { sangmyungAdmissions2027 } from "./data2027-sangmyung";
 import type { RegularAdmission } from "./types";
 
 const TARGET_REGIONS = new Set(["서울"]);
@@ -84,7 +83,6 @@ const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...dankookJukjeonAdmissions2027,
   ...knsuAdmissions2027,
   ...gangseoAdmissions2027,
-  ...sangmyungAdmissions2027,
 ];
 
 function isExcludedAdmission(item: RegularAdmission) {
