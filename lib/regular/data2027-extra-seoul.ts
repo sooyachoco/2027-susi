@@ -646,7 +646,7 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     inquiryAggregation: "best",
     calculationMode: "normalized-standard-sum",
     subjectMaximumScores: { korean:100, math:100, inquiry:100 },
-    finalScoreMultiplier: animation ? 400 : 1000,
+    finalScoreMultiplier: 1000,
     gradeAdjustmentsAfterFinalMultiplier: true,
     englishGradeTable: SANGMYUNG_ENGLISH,
     koreanHistoryRequired: true,
@@ -658,7 +658,7 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     topAreaWeights: animation ? { areas:["korean","math","english"], count:2, weight:40 } : undefined,
     practicalEvaluationRequired: animation,
     practicalEvaluationNote: animation
-      ? "수능 40%(400점) + 실기 60%(600점). 수능은 국어·수학·영어 중 상위 2개 각 40%, 탐구 상위 1과목 20%. 실기점수 입력 전 최종 환산·합격판정 보류."
+      ? "공식 모집요강 p.4는 애니메이션전공 9명을 실기전형으로 표기하지만 p.16 실기전형 세부 모집단위에는 누락되어 있고, p.29 영역 반영표와 p.30 산출 예시도 서로 달라 전형요소 비율·산식 확인 전 최종 환산·합격판정 보류."
       : undefined,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:0, 5:5, 6:5, 7:5, 8:10, 9:10 },
@@ -671,8 +671,8 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     note: conditional
       ? "국가안보학과는 공식 모집요강의 △(수시 미충원 이월 인원) 표시로 확정 모집인원 미공개. 이월 공지 확인 전 추천 후보에서 제외."
       : animation
-        ? "2027학년도 상명대 서울캠퍼스 나군 실기전형 애니메이션전공. p.29 표는 국어·수학·영어 중 상위 2개 각 40%와 탐구 20%를 제시하지만 p.30 산출 예시는 25·35·20·20 고정비율로 기재되어 상충한다. 실기점수와 산식 원문 재확인 전 환산·추천 보류."
-        : "2027학년도 상명대 서울캠퍼스 나군 수능전형. 인문·자유전공 국어35·수학25·영어20·탐구 상위1과목20, 자연계열 국어25·수학35·영어20·탐구 상위1과목20. 자연계열은 미적분·기하 수학 10%, 과탐 5% 가산. 학교폭력 감점은 누적 적용(총 10점 상한)."
+        ? "2027학년도 상명대 서울캠퍼스 애니메이션전공 9명. p.4 모집인원표는 실기전형으로 표시하나 p.16 실기전형 세부표에는 누락. p.29 영역 반영표와 p.30 산출 예시도 상충하여 전형요소 비율·환산식 검증 전 계산·추천 보류."
+        : "2027학년도 상명대 서울캠퍼스 나군 수능전형. 인문·자유전공 국어35·수학25·영어20·탐구 상위1과목20, 자연계열 국어25·수학35·영어20·탐구 상위1과목20. 자연계열은 미적분·기하 수학 10%, 과탐 5% 가산. 공식 요약표 수능 489명과 행별 확정 합계 480명 간 9명 차이는 국가안보학과 △ 이월 인원으로 보류. 학교폭력 감점은 누적 적용(총 10점 상한)."
   };
 });
 if (sangmyungAdmissions2027.length !== 29 ||
