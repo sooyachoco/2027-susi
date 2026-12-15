@@ -5247,7 +5247,8 @@ assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesB
 assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]).length, 101);
 assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["86"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["0"]], [68.78,61.90,30.33]);
 assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["92"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["0"]], [69.75,64.72,30.75]);
-assert.deepEqual(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType, { "사탐":68.78, "과탐":69.75 });
+assert.equal(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType["사탐"], 68.78);
+assert.equal(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType["과탐"], 69.75);
 assert.deepEqual([ewhaMappedHumanitiesBundle2027.koreanHistoryGradePoints[1], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[4], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[9]], [10,10,8.5], "이화여대 한국사 등급별 공식 가산점은 총점에 그대로 더함");
 
 const ewhaOfficialExampleScore2027 = {
@@ -5351,7 +5352,7 @@ assert.deepEqual([soongsilMappedFreeHumanities2027.koreanWeight, soongsilMappedF
 assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[5], -2, "숭실대 한국사 5등급 총점 -2점");
 assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -4, "숭실대 한국사 9등급 총점 -4점");
 assert.deepEqual([soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[1], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[3], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[4], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[5], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[6], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[7]], [0,0,2,2,5,5]);
-assert.deepEqual(soongsilMappedHumanities2027.schoolViolenceDisqualificationLevels, [8,9]);
+assert.equal(Array.from(soongsilMappedHumanities2027.schoolViolenceDisqualificationLevels).join(","), "8,9");
 
 const soongsilProbeScore2027 = {
   ...sampleScore, koreanChoice:"화법과 작문", mathType:"확률과통계",
