@@ -711,6 +711,7 @@ assert.ok(donggukMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOn
   "동국대 복수 학교폭력 조치는 최상위 조치 적용");
 
 assert.match(donggukSource, /inquiryConversionRequired: true/);
+assert.match(donggukSource, /20261214160352NZJM2M\.XLSX/, "동국대 공식 변환표 XLSX 원본 링크 연결");
 assert.match(donggukSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:0, 3:0, 4:100, 5:200, 6:300, 7:400 \}/);
 assert.match(donggukSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(donggukSource, /schoolViolenceUseMostSevereOnly: true/);
