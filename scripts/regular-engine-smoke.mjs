@@ -150,7 +150,8 @@ assert.ok(soongsilPairs.every(([percentile, value], index) =>
 assert.match(soongsilSource, /subjectMaximumScores:\{ inquiry:138\.48 \}/, "숭실대 탐구 2과목 변환 최고점 69.24×2");
 assert.match(soongsilSource, /inquiryConversionTable:SOONGSIL_INQUIRY_CONVERSION, inquiryConversionSourceUrl:SOONGSIL_INQUIRY_SOURCE, inquiryConversionPending:false/);
 assert.match(soongsilSource, /const SOONGSIL_INQUIRY_SOURCE = "https:\/\/admission\.ssu\.ac\.kr\/board\/notice_view\.asp\?flag=&keyword=&number=2356&page=1&page_no=2_1_&srchoption="/, "숭실대 탐구 변환표 출처는 2027 공식 입학처 공지로 연결");
-assert.match(soongsilSource, /원본 첨부 재확인 전 계산 검증 상태는 미완료로 유지/);
+assert.match(soongsilSource, /schoolViolenceMultipleActionHandlingRequired:true/);
+assert.match(soongsilSource, /verifiedAt:"2026-12-15"/);
 const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
 assert.match(snueSource, /subjectMaximumScores: \{ korean: 160, math: 160, inquiry: 160 \}/, "서울교대 영역별 표준점수 160점 상한");
 assert.match(snueSource, /capSubjectScoresAtMaximum: true/);
@@ -5302,7 +5303,7 @@ const soongsilMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.unive
 assert.equal(soongsilMappedRows2027.length, 43);
 assert.equal(soongsilMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1168);
 assert.deepEqual(["가","나","다"].map((group) => soongsilMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [433,323,412]);
-assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false && row.inquirySubjects === 2 && Object.keys(row.inquiryConversionTable ?? {}).length === 101 && row.subjectMaximumScores?.inquiry === 138.48));
+assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === false && row.inquirySubjects === 2 && Object.keys(row.inquiryConversionTable ?? {}).length === 101 && row.subjectMaximumScores?.inquiry === 138.48 && row.schoolViolencePenaltyRequired === true && row.schoolViolenceMultipleActionHandlingRequired === true));
 assert.match(sogangSource, /2026\.12\.11 숭실대 입학처 공개 2027학년도 일반전형 사탐·과탐 통합 변환표/);
 assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["100"], 69.24, "숭실대 2027 변환표 백분위 100 공식 최고점");
 assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["90"], 63.53, "숭실대 2027 변환표 백분위 90");
@@ -5319,7 +5320,30 @@ assert.equal(soongsilMappedBusiness2027.inquiryPercentileBonusRate["사탐"], 0.
 assert.deepEqual([soongsilMappedNatural12027.mathChoiceBonusRate["미적분"], soongsilMappedNatural12027.inquiryPercentileBonusRate["과탐"]], [0.07,0.03]);
 assert.deepEqual([soongsilMappedNatural22027.mathChoiceBonusRate["미적분"], soongsilMappedNatural22027.inquiryPercentileBonusRate["과탐"]], [0.05,0.03]);
 assert.deepEqual([soongsilMappedFreeHumanities2027.koreanWeight, soongsilMappedFreeHumanities2027.mathWeight, soongsilMappedFreeHumanities2027.englishWeight, soongsilMappedFreeHumanities2027.inquiryWeight], [30,30,15,25]);
-assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -4);
+assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[5], -0.2, "숭실대 한국사 5등급 -2점은 엔진의 ×10 환산 기준으로 -0.2 저장");
+assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -0.4, "숭실대 한국사 9등급 -4점은 엔진의 ×10 환산 기준으로 -0.4 저장");
+assert.deepEqual([soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[1], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[3], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[4], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[5], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[6], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[7]], [0,0,2,2,5,5]);
+assert.deepEqual(soongsilMappedHumanities2027.schoolViolenceDisqualificationLevels, [8,9]);
+
+const soongsilProbeScore2027 = {
+  ...sampleScore, koreanChoice:"화법과 작문", mathType:"확률과통계",
+  inquiryType:"사탐", inquiry1Type:"사탐", inquiry2Type:"사탐",
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+};
+const soongsilVerifiedProbe2027 = calculateRegularAdmission(soongsilMappedHumanities2027, soongsilProbeScore2027);
+assert.equal(soongsilVerifiedProbe2027.calculationVerified, true, "숭실대 공개 탐구 변환표 포함 공식 수능 산식 검증");
+const soongsilHistoryFour2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, koreanHistoryGrade:4 });
+const soongsilHistoryFive2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, koreanHistoryGrade:5 });
+assert.ok(Math.abs((soongsilHistoryFour2027.totalScore - soongsilHistoryFive2027.totalScore) - 2) < 1e-9, "숭실대 한국사 5등급 총점 -2점 적용");
+const soongsilViolenceFour2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4] });
+const soongsilViolenceSix2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[6] });
+assert.ok(Math.abs((soongsilVerifiedProbe2027.totalScore - soongsilViolenceFour2027.totalScore) - 2) < 1e-9, "숭실대 학교폭력 4호 2점 감점");
+assert.ok(Math.abs((soongsilVerifiedProbe2027.totalScore - soongsilViolenceSix2027.totalScore) - 5) < 1e-9, "숭실대 학교폭력 6호 5점 감점");
+const soongsilViolenceMultiple2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,6] });
+assert.equal(soongsilViolenceMultiple2027.calculationVerified, false, "숭실대 복수 학교폭력 조치 누적 기준 미공개 시 최종 계산 보류");
+assert.ok(soongsilViolenceMultiple2027.missingRules.some((rule) => rule.includes("복수 학교폭력")));
+const soongsilViolenceDisqualified2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8] });
+assert.equal(soongsilViolenceDisqualified2027.disqualified, true, "숭실대 학교폭력 8~9호 부적격");
 
 const seoulExtraMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url)));
 const seoulExtraMappedRows2027 = seoulExtraMappedModule2027.regularAdmissions2027SeoulExtra;
