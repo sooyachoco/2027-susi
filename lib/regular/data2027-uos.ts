@@ -7,7 +7,7 @@ const UOS_ENGLISH_NATURAL = { 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 
 const UOS_ENGLISH_DESIGN = { 1: 100, 2: 97.5, 3: 90, 4: 80, 5: 63.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_SPORTS = { 1: 100, 2: 96.8, 3: 89.6, 4: 80, 5: 63.2, 6: 49.6, 7: 29.6, 8: 9.6, 9: 0 } as const;
 const UOS_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 } as const;
-const UOS_SCHOOL_VIOLENCE = "2027 정시 모든 전형: 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치의 합산 방식은 모집요강에 명시되지 않아 수동 확인 필요. 사안의 중대성에 따라 입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어 위원회 심의 확인 필요.";
+const UOS_SCHOOL_VIOLENCE = "2027 정시 모든 전형: 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치사항은 중복 감점하되 최대 30점까지 적용. 사안의 중대성에 따라 입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어 위원회 심의 확인 필요.";
 
 // 서울시립대학교 2027 정시 최종 모집요강 p.14~18, p.43 공식 원문 재대조 (2026-12-09).
 // 수록 45개 모집단위 785명: 가군 219명, 나군 566명. 2027 수능 국어·수학 표준점수 최고점 139점을 반영하고, 인문·자연 탐구 변환표준점수는 공식표 발표 전까지 최종 계산 보류.
@@ -162,7 +162,8 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     curriculumEvaluationRequired: studentRecordWeight > 0,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: { 1:1, 2:1, 3:1, 4:10, 5:10, 6:20, 7:20, 8:30, 9:30 },
-    schoolViolenceMultipleActionHandlingRequired: true,
+    schoolViolencePenaltyCap: 30,
+    schoolViolenceMultipleActionHandlingRequired: false,
     schoolViolenceCommitteeReviewRequired: true,
     schoolViolencePenaltyNote: UOS_SCHOOL_VIOLENCE,
     practicalEvaluationRequired: practical,
