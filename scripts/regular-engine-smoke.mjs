@@ -4005,6 +4005,16 @@ assert.ok(hanyangMappedAdmissions2027.every((row) => row.schoolViolenceMultipleA
   "한양대 학교폭력 복수 조치사항 미명시 시 판정 보류");
 assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === true && row.calculationMode === "normalized-standard-sum" && row.benchmarkComparable === false),
   "한양대 공식 수능 환산식은 검증하되 당해 연도 최고점·탐구 변환표·학생부·실기 입력 전 최종 계산은 보류");
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.inquiryConversionPending === row.inquiryConversionRequired),
+  "한양대 2027 탐구 변환표 미공개 모집단위는 pending으로 집계");
+assert.match(hanyangData, /verifiedAt: "2026-12-15"/);
+const hanyangFinalScorePending = calculateRegularAdmission(hanyangNatural2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(hanyangFinalScorePending.calculationVerified, false,
+  "한양대 2027 탐구 변환표 공지 전에는 최종 환산을 보류");
+assert.ok(hanyangFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
+  "한양대 2027 공식 탐구 변환표 미등록 사유를 명시");
 
 
 // 2027 서울시립대 정시 일반전형: 모집단위별 가·나군 인원 및 예체능 별도요소 검증
