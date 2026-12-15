@@ -734,8 +734,10 @@ assert.deepEqual(
   [900, 10, true],
   "동국대 다군 수능 90% 및 학생부평가 10%"
 );
-assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true),
-  "동국대 공식 변환표 게시 후에도 XLSX 수치 전수 입력·검증 전까지 최종 환산 보류");
+assert.ok(donggukMappedRows2027.every((row) => row.inquiryConversionPending === false),
+  "동국대 공식 XLSX 탐구 변환표 101개 백분위 전수 반영 완료");
+assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === false),
+  "탐구 변환표 반영 완료와 별도 환산식·학생부·실기 검증 상태를 분리");
 assert.equal(donggukMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum, row) => sum + row.recruitmentCount, 0), 26,
   "동국대 체육교육과·조소전공 실기 모집인원 26명");
 assert.ok(donggukMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true),
