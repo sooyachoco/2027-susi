@@ -4914,7 +4914,7 @@ const sangmyungFormulaEnd = seoulExtraSource.indexOf("// 2027학년도 성신여
 const sangmyungFormulaBlock = seoulExtraSource.slice(sangmyungFormulaStart, sangmyungFormulaEnd);
 assert.match(sangmyungFormulaBlock, /inquirySubjects: 2/);
 assert.match(sangmyungFormulaBlock, /inquiryAggregation: "best"/);
-assert.match(sangmyungFormulaBlock, /const bonusEligible = natural && row\.key !== "animation"/);
+assert.match(sangmyungFormulaBlock, /const bonusEligible = natural;/, "상명대 가산점은 자연계열에만 적용하고 애니메이션은 자연계열이 아니므로 제외");
 assert.match(sangmyungFormulaBlock, /mathChoiceBonusRequired: bonusEligible/);
 assert.match(sangmyungFormulaBlock, /inquiryTypeBonusRequired: bonusEligible/);
 assert.ok(sangmyungFormulaBlock.includes("schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:0, 5:5, 6:5, 7:5, 8:10, 9:10 }"));
