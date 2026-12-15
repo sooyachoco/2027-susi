@@ -4019,13 +4019,13 @@ assert.match(uosData, /verifiedAt: "2026-12-14"/);
 assert.match(uosData, /UOS_SOURCE = "https:\/\/file\.uos\.ac\.kr\/upload\/admission\/2027/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
 assert.match(uosData, /calculationVerified: true/);
-const uosBenchmarksBlock = uosData.match(/const UOS_BENCHMARKS_2026:[\\s\\S]*?= \\{([\\s\\S]*?)\\n\\};/)?.[1] ?? "";
+const uosBenchmarksBlock = uosData.match(/const UOS_BENCHMARKS_2026:[\s\S]*?= \{([\s\S]*?)\n\};/)?.[1] ?? "";
 for (const [id, cutoff, ruCd] of [
   ["economics", "908.33", "0018541"],
   ["business", "906.32", "0014775"],
   ["taxation", "907.93", "0224815"],
 ]) {
-  const entry = uosBenchmarksBlock.match(new RegExp(id + ":\\\\s*\\\\{([\\\\s\\\\S]*?)\\\\n  \\\\},"))?.[1] ?? "";
+  const entry = uosBenchmarksBlock.match(new RegExp(id + ":\s*\{([\s\S]*?)\n  \},"))?.[1] ?? "";
   assert.ok(entry, `서울시립대 2026 ${id} 기준점 등록`);
   assert.match(entry, new RegExp("benchmarkCutline70: " + cutoff));
   assert.match(entry, /benchmarkTotalScore: 1000/);
