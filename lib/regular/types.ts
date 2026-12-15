@@ -85,6 +85,8 @@ export type RegularAdmission = {
   inquiryConversionTable?: Record<string, number>;
   /** Official percentile conversion tables split by inquiry response type. */
   inquiryConversionTablesByType?: Partial<Record<"사탐" | "과탐" | "직탐", Record<string, number>>>;
+  /** Per-inquiry-type maxima for formulas that normalize each converted subject against its own official table maximum. */
+  inquiryConversionMaximaByType?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
   /** Official source for the separately published inquiry conversion table. */
   inquiryConversionSourceUrl?: string;
   inquiryConversionRequired?: boolean;
