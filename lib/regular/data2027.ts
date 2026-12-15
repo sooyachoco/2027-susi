@@ -396,7 +396,7 @@ const soongsilAdmissions2027: RegularAdmission[] = SOONGSIL_ROWS.map((row) => {
     }),
     englishGradeTable: humanities ? SOONGSIL_ENGLISH_HUMANITIES : SOONGSIL_ENGLISH_OTHERS,
     koreanHistoryRequired:true,
-    koreanHistoryGradePoints:{ 1:0, 2:0, 3:0, 4:0, 5:-0.2, 6:-0.25, 7:-0.3, 8:-0.35, 9:-0.4 },
+    koreanHistoryGradePoints:{ 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-2.5, 7:-3, 8:-3.5, 9:-4 },
     schoolViolencePenaltyRequired:true,
     schoolViolencePenaltyByLevel:{ 1:0, 2:0, 3:0, 4:2, 5:2, 6:5, 7:5 },
     schoolViolenceDisqualificationLevels:[8,9],
