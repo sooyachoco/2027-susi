@@ -5547,6 +5547,19 @@ assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("실기평가 점수 미입력")));
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("학생부 성적 미입력")));
 
+const kwangwoonViolenceBase2027 = calculateRegularAdmission(
+  { ...kwangwoonMappedHumanities2027, schoolViolencePenaltyRequired:false },
+  { ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[] },
+);
+const kwangwoonViolenceMultiple2027 = calculateRegularAdmission(
+  kwangwoonMappedHumanities2027,
+  { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,6] },
+);
+assert.ok(
+  Math.abs((kwangwoonViolenceBase2027.totalScore - kwangwoonViolenceMultiple2027.totalScore) - 80) < 1e-9,
+  "광운대 일반학생전형 복수 학교폭력 4호·6호는 30점+50점 누적 감점",
+);
+
 const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",29,489,[0,489,0]);
 assert.ok(sangmyungMappedRows2027.filter((row) => row.id !== "sangmyung-seoul-animation").every((row) => row.calculationVerified === true));
 assert.equal(sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-animation").calculationVerified, false, "상명대 애니메이션 산식 상충으로 계산 검증 보류");
