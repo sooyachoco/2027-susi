@@ -5445,7 +5445,10 @@ const sangmyungModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/d
 const sangmyungRows2027 = sangmyungModule2027.sangmyungAdmissions2027;
 assert.equal(sangmyungRows2027.length, 29, "상명대 서울 정시 모집단위 및 조건부 행 29개");
 assert.equal(sangmyungRows2027.filter((row) => row.recruitmentCount > 0).length, 28, "상명대 확정 모집단위 28개");
-assert.equal(sangmyungRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 489, "상명대 나군 일반 정시 수능 480명 + 애니메이션 실기 9명");
+assert.equal(sangmyungRows2027.filter((row) => !row.practicalEvaluationRequired && row.recruitmentCount > 0).reduce((sum, row) => sum + row.recruitmentCount, 0), 480, "상명대 행별 확정 수능전형 모집인원 480명");
+assert.equal(sangmyungRows2027.filter((row) => row.practicalEvaluationRequired && row.recruitmentCount > 0).reduce((sum, row) => sum + row.recruitmentCount, 0), 9, "상명대 애니메이션 실기전형 9명");
+assert.equal(sangmyungRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 489, "상명대 행별 확정 모집인원 합계 489명");
+assert.match(sangmyungModule2027.sangmyungAdmissions2027.find((row) => row.department.includes("국가안보학과")).note, /요약표의 수능전형 총계 489명과 9명 차이/);
 assert.deepEqual(["가","나","다"].map((group) => sangmyungRows2027.filter((row) => row.group === group && row.recruitmentCount > 0).reduce((sum, row) => sum + row.recruitmentCount, 0)), [0,489,0]);
 const sangmyungNatural2027 = sangmyungRows2027.find((row) => row.id === "sangmyung-seoul-na-food-nutrition");
 const sangmyungHumanities2027 = sangmyungRows2027.find((row) => row.id === "sangmyung-seoul-na-economics-finance");
