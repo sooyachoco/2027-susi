@@ -4695,12 +4695,27 @@ assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당�
 assert.ok(uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.deepEqual(JSON.parse(JSON.stringify(uosHumanitiesI.englishGradeTable)), {1:100,2:97.33333333333333,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
 assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, true);
+const uosComparableBenchmarkIds = new Set([
+  "uos-seoul-나-economics",
+  "uos-seoul-나-business",
+  "uos-seoul-나-taxation",
+]);
 for (const row of uosMappedAdmissions2027) {
   assert.equal(row.schoolViolenceMultipleActionHandlingRequired, true, `서울시립대 복수 학교폭력 조치 수동 확인: ${row.id}`);
   assert.equal(row.schoolViolenceCommitteeReviewRequired, true, `서울시립대 위원회 심의 확인: ${row.id}`);
   assert.equal(row.calculationVerified, true, `서울시립대 공식 환산식 검증: ${row.id}`);
-  assert.equal(row.benchmarkComparable, false, `전년도 비교 기준 미확보: ${row.id}`);
+  assert.equal(row.benchmarkComparable, uosComparableBenchmarkIds.has(row.id),
+    `서울시립대 전년도 비교 가능 범위 확인: ${row.id}`);
+  if (uosComparableBenchmarkIds.has(row.id)) {
+    assert.equal(row.benchmarkYear, 2026, `서울시립대 전년도 기준연도: ${row.id}`);
+    assert.equal(row.benchmarkTotalScore, 1000, `서울시립대 전년도 환산 총점: ${row.id}`);
+    assert.equal(typeof row.benchmarkCutline70, "number", `서울시립대 전년도 70%컷: ${row.id}`);
+    assert.match(row.benchmarkSourceUrl ?? "", /^https:\/\/www\\.adiga\\.kr\\//,
+      `서울시립대 전년도 공식 입결 출처: ${row.id}`);
+  }
 }
+assert.equal(uosMappedAdmissions2027.filter((row) => row.benchmarkComparable).length, 3,
+  "서울시립대 비교 가능 기준점은 공식적으로 확인된 3개 모집단위만 적용");
 assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8").includes("...uosAdmissions2027"), "서울시립대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
 const duksungData=readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts",import.meta.url),"utf8");
