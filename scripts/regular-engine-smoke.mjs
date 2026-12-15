@@ -605,6 +605,42 @@ const ewhaMappedModuleForFormula2027 = loadTsModule(fileURLToPath(new URL("../li
 const ewhaMappedFormulaRows2027 = ewhaMappedModuleForFormula2027.ewhaAdmissions2027;
 assert.equal(ewhaMappedFormulaRows2027.filter((row) => row.calculationVerified).length, 20, "이화여대 일반 인문·자연 20개 모집단위 공식 산식 검증");
 assert.equal(ewhaMappedFormulaRows2027.filter((row) => !row.calculationVerified).length, 2, "이화여대 복수 산식·한국사 분기 미지원 2개 모집단위 판정 보류");
+const ewhaSocialValuesMatch2027 = ewhaSource.match(/const EWHA_SOCIAL_CONVERSION_VALUES = \[([\s\S]*?)\] as const;/);
+const ewhaScienceValuesMatch2027 = ewhaSource.match(/const EWHA_SCIENCE_CONVERSION_VALUES = \[([\s\S]*?)\] as const;/);
+assert.ok(ewhaSocialValuesMatch2027 && ewhaScienceValuesMatch2027);
+const ewhaSocialValues2027 = [...ewhaSocialValuesMatch2027[1].matchAll(/\d+\.\d+/g)].map((match) => Number(match[0]));
+const ewhaScienceValues2027 = [...ewhaScienceValuesMatch2027[1].matchAll(/\d+\.\d+/g)].map((match) => Number(match[0]));
+for (const [label, values, expectedSum, expectedWeightedSum, first, last] of [
+  ["사탐", ewhaSocialValues2027, 5052.17, 282228.38, 68.78, 30.33],
+  ["과탐", ewhaScienceValues2027, 5050.99, 282182.00, 69.75, 30.75],
+]) {
+  assert.equal(values.length, 101, "이화여대 " + label + " 변환표 백분위 100~0 전 구간");
+  assert.equal(values[0], first);
+  assert.equal(values[100], last);
+  assert.ok(values.every((value, index) => index === 0 || value <= values[index - 1]), "이화여대 " + label + " 변환표 단조 감소");
+  assert.ok(Math.abs(values.reduce((sum, value) => sum + value, 0) - expectedSum) < 1e-8, "이화여대 " + label + " 변환표 합계 체크섬");
+  assert.ok(Math.abs(values.reduce((sum, value, index) => sum + value * (100 - index), 0) - expectedWeightedSum) < 1e-7, "이화여대 " + label + " 변환표 가중합 체크섬");
+}
+const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
+  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities"),
+  {
+    korean:119, math:129, inquiry1:0, inquiry2:0,
+    inquiry1Percentile:86, inquiry2Percentile:92,
+    inquiry1Type:"사탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  },
+);
+assert.ok(Math.abs(ewhaMappedHumanitiesOfficialExample2027.totalScore - 924.03742) < 1e-5, "이화여대 인문계열 공식 산출 예시 924.03742점 재현");
+const ewhaMappedNaturalOfficialExample2027 = calculateRegularAdmission(
+  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-natural"),
+  {
+    korean:119, math:129, inquiry1:0, inquiry2:0,
+    inquiry1Percentile:86, inquiry2Percentile:92,
+    inquiry1Type:"과탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  },
+);
+assert.ok(Math.abs(ewhaMappedNaturalOfficialExample2027.totalScore - 939.92848) < 1e-5, "이화여대 자연계열 공식 산출 예시 939.92848점 재현");
 const ewhaMappedHumanitiesFormula2027 = ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities");
 assert.ok(ewhaMappedHumanitiesFormula2027?.calculationVerified && !ewhaMappedHumanitiesFormula2027.inquiryConversionPending);
 const ewhaRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
