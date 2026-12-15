@@ -5348,8 +5348,8 @@ assert.equal(soongsilMappedBusiness2027.inquiryPercentileBonusRate["사탐"], 0.
 assert.deepEqual([soongsilMappedNatural12027.mathChoiceBonusRate["미적분"], soongsilMappedNatural12027.inquiryPercentileBonusRate["과탐"]], [0.07,0.03]);
 assert.deepEqual([soongsilMappedNatural22027.mathChoiceBonusRate["미적분"], soongsilMappedNatural22027.inquiryPercentileBonusRate["과탐"]], [0.05,0.03]);
 assert.deepEqual([soongsilMappedFreeHumanities2027.koreanWeight, soongsilMappedFreeHumanities2027.mathWeight, soongsilMappedFreeHumanities2027.englishWeight, soongsilMappedFreeHumanities2027.inquiryWeight], [30,30,15,25]);
-assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[5], -0.2, "숭실대 한국사 5등급 -2점은 엔진의 ×10 환산 기준으로 -0.2 저장");
-assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -0.4, "숭실대 한국사 9등급 -4점은 엔진의 ×10 환산 기준으로 -0.4 저장");
+assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[5], -2, "숭실대 한국사 5등급 총점 -2점");
+assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -4, "숭실대 한국사 9등급 총점 -4점");
 assert.deepEqual([soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[1], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[3], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[4], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[5], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[6], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[7]], [0,0,2,2,5,5]);
 assert.deepEqual(soongsilMappedHumanities2027.schoolViolenceDisqualificationLevels, [8,9]);
 
