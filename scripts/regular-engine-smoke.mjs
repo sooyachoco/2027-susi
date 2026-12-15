@@ -561,7 +561,10 @@ assert.deepEqual(ewhaRows.reduce((totals, row) => {
 assert.match(ewhaSource, /EWHA_ENGLISH = \{ 1:100, 2:98, 3:94, 4:88, 5:84, 6:80, 7:76, 8:72, 9:68 \}/);
 assert.match(ewhaSource, /EWHA_HISTORY_HUMANITIES = \{ 1:10, 2:10, 3:10, 4:9\.8, 5:9\.6, 6:9\.4, 7:9\.2, 8:9, 9:8\.5 \}/);
 assert.match(ewhaSource, /inquiryConversionRequired: true/);
-assert.match(ewhaSource, /inquiryConversionPending: true/);
+assert.match(ewhaSource, /inquiryConversionPending: false/);
+assert.match(ewhaSource, /inquiryConversionTablesByType: EWHA_INQUIRY_CONVERSION_TABLES/);
+assert.match(ewhaSource, /inquiryConversionMaximaByType: \{ "사탐":68\.78, "과탐":69\.75 \}/);
+assert.match(ewhaSource, /20261214161257P769KT\.PDF/);
 assert.match(ewhaSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.06, "직탐":0 \}/);
 assert.match(ewhaSource, /koreanHistoryGradePoints: dual \? undefined/);
 assert.match(ewhaSource, /schoolViolencePenaltyRequired: true/);
