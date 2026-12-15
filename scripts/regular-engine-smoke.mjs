@@ -621,26 +621,7 @@ for (const [label, values, expectedSum, expectedWeightedSum, first, last] of [
   assert.ok(Math.abs(values.reduce((sum, value) => sum + value, 0) - expectedSum) < 1e-8, "이화여대 " + label + " 변환표 합계 체크섬");
   assert.ok(Math.abs(values.reduce((sum, value, index) => sum + value * (100 - index), 0) - expectedWeightedSum) < 1e-7, "이화여대 " + label + " 변환표 가중합 체크섬");
 }
-const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
-  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities"),
-  {
-    korean:119, math:129, inquiry1:0, inquiry2:0,
-    inquiry1Percentile:86, inquiry2Percentile:92,
-    inquiry1Type:"사탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
-    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
-  },
-);
-assert.ok(Math.abs(ewhaMappedHumanitiesOfficialExample2027.totalScore - 924.03742) < 1e-5, "이화여대 인문계열 공식 산출 예시 924.03742점 재현");
-const ewhaMappedNaturalOfficialExample2027 = calculateRegularAdmission(
-  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-natural"),
-  {
-    korean:119, math:129, inquiry1:0, inquiry2:0,
-    inquiry1Percentile:86, inquiry2Percentile:92,
-    inquiry1Type:"과탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
-    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
-  },
-);
-assert.ok(Math.abs(ewhaMappedNaturalOfficialExample2027.totalScore - 939.92848) < 1e-5, "이화여대 자연계열 공식 산출 예시 939.92848점 재현");
+
 const ewhaMappedHumanitiesFormula2027 = ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities");
 assert.ok(ewhaMappedHumanitiesFormula2027?.calculationVerified && !ewhaMappedHumanitiesFormula2027.inquiryConversionPending);
 const ewhaRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
@@ -1008,6 +989,27 @@ const compiled = ts.transpileModule(source, {
 const sandbox = { exports: {}, require };
 vm.runInNewContext(compiled, sandbox, { filename: "engine2027.cjs" });
 const { calculateRegularAdmission } = sandbox.exports;
+
+const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
+  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities"),
+  {
+    korean:119, math:129, inquiry1:0, inquiry2:0,
+    inquiry1Percentile:86, inquiry2Percentile:92,
+    inquiry1Type:"사탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  },
+);
+assert.ok(Math.abs(ewhaMappedHumanitiesOfficialExample2027.totalScore - 924.03742) < 1e-5, "이화여대 인문계열 공식 산출 예시 924.03742점 재현");
+const ewhaMappedNaturalOfficialExample2027 = calculateRegularAdmission(
+  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-natural"),
+  {
+    korean:119, math:129, inquiry1:0, inquiry2:0,
+    inquiry1Percentile:86, inquiry2Percentile:92,
+    inquiry1Type:"과탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  },
+);
+assert.ok(Math.abs(ewhaMappedNaturalOfficialExample2027.totalScore - 939.92848) < 1e-5, "이화여대 자연계열 공식 산출 예시 939.92848점 재현");
 
 const euljiGeneral1Natural = {
   id: "eulji-g1-science-bonus-regression",
