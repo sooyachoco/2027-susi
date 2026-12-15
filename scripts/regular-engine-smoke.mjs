@@ -5230,17 +5230,45 @@ assert.equal(ewhaMappedBundleRows2027.reduce((sum, row) => sum + row.recruitment
 assert.deepEqual(["가","나","다"].map((group) => ewhaMappedBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [126,587,102]);
 assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === true).length, 20);
 assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === false).length, 2);
-assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionPending === true));
-assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionSourceUrl === "https://admission.ewha.ac.kr/admission/html/regular/notice.asp"), "이화여대 공식 변환표 공지 확인 및 원본 수치 입력 전 보류 상태");
+assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionPending === false));
+assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionSourceUrl === "https://admission.ewha.ac.kr/upload/BBS0004/20261214161257P769KT.PDF"), "이화여대 공식 2027 탐구 변환표 원본 PDF 연결");
 const ewhaMappedPharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-pharmacy");
 const ewhaMappedFuturePharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-future-pharmacy");
 const ewhaMappedNursingBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-nursing-dual");
-assert.ok(ewhaMappedPharmacyBundle2027 && ewhaMappedFuturePharmacyBundle2027 && ewhaMappedNursingBundle2027);
+const ewhaMappedHumanitiesBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities");
+const ewhaMappedNaturalBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-integrated-natural");
+assert.ok(ewhaMappedPharmacyBundle2027 && ewhaMappedFuturePharmacyBundle2027 && ewhaMappedNursingBundle2027 && ewhaMappedHumanitiesBundle2027 && ewhaMappedNaturalBundle2027);
 assert.deepEqual([ewhaMappedPharmacyBundle2027.koreanWeight, ewhaMappedPharmacyBundle2027.mathWeight, ewhaMappedPharmacyBundle2027.englishWeight, ewhaMappedPharmacyBundle2027.inquiryWeight], [25,30,20,25]);
 assert.equal(ewhaMappedPharmacyBundle2027.inquiryTypeBonusRate["과탐"], 0.06);
 assert.deepEqual([ewhaMappedFuturePharmacyBundle2027.koreanWeight, ewhaMappedFuturePharmacyBundle2027.alternateWeighting.koreanWeight, ewhaMappedFuturePharmacyBundle2027.inquiryTypeBonusRequired], [25,30,false]);
 assert.deepEqual([ewhaMappedNursingBundle2027.koreanWeight, ewhaMappedNursingBundle2027.alternateWeighting.koreanWeight, ewhaMappedNursingBundle2027.inquiryTypeBonusRequired], [25,30,true]);
 assert.equal(Array.from(ewhaMappedNursingBundle2027.schoolViolenceDisqualificationLevels).join(","), "8,9");
+assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]).length, 101);
+assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]).length, 101);
+assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["86"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["0"]], [68.78,61.90,30.33]);
+assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["92"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["0"]], [69.75,64.72,30.75]);
+assert.deepEqual(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType, { "사탐":68.78, "과탐":69.75 });
+assert.deepEqual([ewhaMappedHumanitiesBundle2027.koreanHistoryGradePoints[1], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[4], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[9]], [1,1,0.85], "한국사 점수는 엔진 ×10 스케일에 맞춰 공식 10점·8.5점을 저장");
+
+const ewhaOfficialExampleScore2027 = {
+  korean:119, koreanChoice:"언어와 매체", math:129, mathType:"미적분", englishGrade:2,
+  inquiry1:0, inquiry1Percentile:86, inquiry1Type:"사탐",
+  inquiry2:0, inquiry2Percentile:92, inquiry2Type:"과탐",
+  koreanHistoryGrade:2, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+};
+const ewhaHumanitiesOfficialExample2027 = calculateRegularAdmission(ewhaMappedHumanitiesBundle2027, ewhaOfficialExampleScore2027);
+assert.ok(Math.abs(ewhaHumanitiesOfficialExample2027.totalScore - 924.03742) < 0.00001, "이화여대 인문계 공식 예시 924.03742 재현");
+assert.equal(ewhaHumanitiesOfficialExample2027.calculationVerified, true);
+const ewhaNaturalOfficialExample2027 = calculateRegularAdmission(ewhaMappedNaturalBundle2027, {
+  ...ewhaOfficialExampleScore2027, inquiry1Type:"과탐", inquiry2Type:"과탐",
+});
+assert.ok(Math.abs(ewhaNaturalOfficialExample2027.totalScore - 939.92848) < 0.00001, "이화여대 자연계 과탐 6% 가산 공식 예시 939.92848 재현");
+assert.equal(ewhaNaturalOfficialExample2027.calculationVerified, true);
+const ewhaMultipleViolencePending2027 = calculateRegularAdmission(ewhaMappedHumanitiesBundle2027, {
+  ...ewhaOfficialExampleScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2],
+});
+assert.equal(ewhaMultipleViolencePending2027.calculationVerified, false, "이화여대 복수 학교폭력 조치 적용기준 미공개 시 판정 보류");
+assert.ok(ewhaMultipleViolencePending2027.missingRules.some((rule) => rule.includes("복수 학교폭력")));
 
 const sookmyungMappedBundleModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url)));
 const sookmyungMappedBundleRows2027 = sookmyungMappedBundleModule2027.sookmyungAdmissions2027;
