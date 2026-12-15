@@ -684,7 +684,7 @@ assert.equal(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]["0
 assert.equal(Object.keys(donggukMappedRows2027[0].inquiryConversionTablesByType["사탐"]).length, 101);
 assert.equal(Object.keys(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]).length, 101);
 const hashDonggukInquiryTable = (table) => {
-  const serialized = Object.entries(table).map(([percentile, score]) => `${percentile}:${Number(score).toFixed(2)}`).join("|");
+  const serialized = Object.entries(table).sort((a, b) => Number(b[0]) - Number(a[0])).map(([percentile, score]) => `${percentile}:${Number(score).toFixed(2)}`).join("|");
   let hash = 2166136261;
   for (const character of serialized) {
     hash ^= character.charCodeAt(0);
