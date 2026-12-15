@@ -1,7 +1,7 @@
 import type { RegularAdmission } from "./types";
 import { kookminAdmissions2027 } from "./data2027-kookmin";
 
-const SOONGSIL_SOURCE = "https://iphak.ssu.ac.kr/upload/SSU%281%29_261012134914.pdf";
+const SOONGSIL_SOURCE = "https://admission.ssu.ac.kr/upload/SSU%282%29_26101911225.pdf";
 
 
 
@@ -396,10 +396,14 @@ const soongsilAdmissions2027: RegularAdmission[] = SOONGSIL_ROWS.map((row) => {
     }),
     englishGradeTable: humanities ? SOONGSIL_ENGLISH_HUMANITIES : SOONGSIL_ENGLISH_OTHERS,
     koreanHistoryRequired:true,
-    koreanHistoryGradePoints:{ 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-2.5, 7:-3, 8:-3.5, 9:-4 },
-    calculationVerified:false,
-    sourceUrl:SOONGSIL_SOURCE, verifiedAt:"2026-12-14",
-    note:`2027 수능위주 일반전형 ${row.group}군 ${row.department} ${row.count}명. ${fieldLabel}: 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight} (탐구 각 과목 ${inquiryWeight/2}). ${natural ? (natural1 ? "미적분·기하 수학 표준점수 7%" : "미적분·기하 수학 표준점수 5%") + " 및 과탐 과목별 백분위 3% 가산." : "사탐 과목별 백분위 3% 가산."} 영어 등급 환산 및 한국사 5~9등급 감점 반영. 2026.12.11. 입학처 공개 사탐·과탐 공통 변환표를 반영하고, 탐구 가산은 변환점수가 아닌 원 백분위의 과목별 3%를 총점에 더하도록 분리 적용. 원본 첨부 재확인 전 계산 검증 상태는 미완료로 유지. 공식 2027 정시모집요강 pp.8, 11, 18, 45 대조.`,
+    koreanHistoryGradePoints:{ 1:0, 2:0, 3:0, 4:0, 5:-0.2, 6:-0.25, 7:-0.3, 8:-0.35, 9:-0.4 },
+    schoolViolencePenaltyRequired:true,
+    schoolViolencePenaltyByLevel:{ 1:0, 2:0, 3:0, 4:2, 5:2, 6:5, 7:5 },
+    schoolViolenceDisqualificationLevels:[8,9],
+    schoolViolenceMultipleActionHandlingRequired:true,
+    calculationVerified:true,
+    sourceUrl:SOONGSIL_SOURCE, verifiedAt:"2026-12-15",
+    note:`2027 수능위주 일반전형 ${row.group}군 ${row.department} ${row.count}명. ${fieldLabel}: 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight} (탐구 각 과목 ${inquiryWeight/2}). ${natural ? (natural1 ? "미적분·기하 수학 표준점수 7%" : "미적분·기하 수학 표준점수 5%") + " 및 과탐 과목별 백분위 3% 가산." : "사탐 과목별 백분위 3% 가산."} 영어 등급 환산, 한국사 5~9등급 총점 감점, 학교폭력 1~3호 0점·4~5호 2점·6~7호 5점 감점 및 8~9호 부적격을 공식 요강과 대조. 2026.12.11. 입학처 공개 사탐·과탐 공통 변환표 101개 백분위 값을 반영. 복수 조치의 누적 기준은 별도 명시가 없어 복수 조치 입력 시 최종 판정을 보류.`,
   };
 });
 if (soongsilAdmissions2027.length !== 43 || soongsilAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 1168) {
