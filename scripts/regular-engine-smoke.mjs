@@ -2551,14 +2551,14 @@ const hufsViolenceLevel8 = calculateRegularAdmission({
   schoolViolencePenaltyBaseScore: 1000, schoolViolenceDisqualificationLevels: [8,9]
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [8] });
 assert.equal(hufsViolenceLevel8.disqualified, true);
-const hufsViolenceMultiple = calculateRegularAdmission({
+const hufsViolenceMultipleNormFixture = calculateRegularAdmission({
   ...normFixture, schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.01, 3:0.01, 4:0.10, 5:0.10, 6:0.20, 7:0.20, 8:1, 9:1 },
   schoolViolencePenaltyBaseScore: 1000, schoolViolenceDisqualificationLevels: [8,9],
   schoolViolenceMultipleActionHandlingRequired: true
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1,4] });
-assert.equal(hufsViolenceMultiple.calculationVerified, false);
-assert.ok(hufsViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+assert.equal(hufsViolenceMultipleNormFixture.calculationVerified, false);
+assert.ok(hufsViolenceMultipleNormFixture.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
 
 const yonseiViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 const yonseiViolenceMostSevere = calculateRegularAdmission({
