@@ -665,13 +665,13 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     schoolViolencePenaltyCap: 10,
     schoolViolenceMultipleActionHandlingRequired: false,
     schoolViolencePenaltyNote: "2027학년도 서울캠퍼스 정시모집요강 p.33 기준: 1~4호 감점 없음, 5~7호 각 5점, 8~9호 각 10점. 학교폭력 조치 건수에 따라 누적 감점하되 총 감점은 최대 10점.",
-    calculationVerified: true,
+    calculationVerified: !animation,
     sourceUrl: SANGMYUNG_SOURCE,
     verifiedAt: "2026-12-15",
     note: conditional
       ? "국가안보학과는 공식 모집요강의 △(수시 미충원 이월 인원) 표시로 확정 모집인원 미공개. 이월 공지 확인 전 추천 후보에서 제외."
       : animation
-        ? "2027학년도 상명대 서울캠퍼스 나군 실기전형 애니메이션전공. 수능 40%(국어·수학·영어 중 상위 2개 각 40%, 탐구 상위 1과목 20%) + 실기 60%. 실기점수 입력 전 최종 계산 보류."
+        ? "2027학년도 상명대 서울캠퍼스 나군 실기전형 애니메이션전공. p.29 표는 국어·수학·영어 중 상위 2개 각 40%와 탐구 20%를 제시하지만 p.30 산출 예시는 25·35·20·20 고정비율로 기재되어 상충한다. 실기점수와 산식 원문 재확인 전 환산·추천 보류."
         : "2027학년도 상명대 서울캠퍼스 나군 수능전형. 인문·자유전공 국어35·수학25·영어20·탐구 상위1과목20, 자연계열 국어25·수학35·영어20·탐구 상위1과목20. 자연계열은 미적분·기하 수학 10%, 과탐 5% 가산. 학교폭력 감점은 누적 적용(총 10점 상한)."
   };
 });
