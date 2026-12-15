@@ -360,16 +360,19 @@ export function calculateRegularAdmission(
     const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : !koreanIsUsed ? 100 : undefined));
     const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (maxima?.math ?? (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : !mathIsUsed ? 100 : undefined));
     const inquiryMetricForMax = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
-    const inquiryMax = admission.inquiryConversionRequired || admission.inquiryConversionTable
-      ? maxima?.inquiry
-      : inquiryMetricForMax === "백분위" || inquiryMetricForMax === "등급" ? 100 : maxima?.inquiry;
+    const inquiryHasTypeSpecificMaxima = Boolean(admission.inquiryConversionTablesByType && admission.inquiryConversionMaximaByType);
+    const inquiryMax = inquiryHasTypeSpecificMaxima
+      ? undefined
+      : admission.inquiryConversionRequired || admission.inquiryConversionTable || admission.inquiryConversionTablesByType
+        ? maxima?.inquiry
+        : inquiryMetricForMax === "백분위" || inquiryMetricForMax === "등급" ? 100 : maxima?.inquiry;
     const normalizeSubjectScore = (value: number, maximum: number) => {
       const normalizedValue = value / maximum;
       return admission.capSubjectScoresAtMaximum ? Math.min(normalizedValue, 1) : normalizedValue;
     };
     if (koreanIsUsed && koreanMetricForMax === "표준점수" && !(typeof koreanMax === "number" && koreanMax > 0)) missingRules.push("당해 연도 국어 표준점수 최고점 미확보");
     if (mathIsUsed && mathMetricForMax === "표준점수" && !(typeof mathMax === "number" && mathMax > 0)) missingRules.push("당해 연도 수학 표준점수 최고점 미확보");
-    if (admission.inquiryWeight > 0 && !(typeof inquiryMax === "number" && inquiryMax > 0)) {
+    if (admission.inquiryWeight > 0 && !inquiryHasTypeSpecificMaxima && !(typeof inquiryMax === "number" && inquiryMax > 0)) {
       missingRules.push("당해 연도 탐구 변환표준점수 최고점 미확보");
     }
     let normalized = 0;
@@ -398,8 +401,21 @@ export function calculateRegularAdmission(
     }
     let inquiryNormalized: number | undefined;
     const inquiryUsesRawStandard = !admission.inquiryConversionRequired && !admission.inquiryConversionTable &&
-      inquiryMetricForMax === "표준점수";
-    if (inquiryUsesRawStandard) {
+      !admission.inquiryConversionTablesByType && inquiryMetricForMax === "표준점수";
+    if (inquiryHasTypeSpecificMaxima) {
+      const maximum1 = inquiryType1 ? admission.inquiryConversionMaximaByType?.[inquiryType1] : undefined;
+      const maximum2 = inquiryType2 ? admission.inquiryConversionMaximaByType?.[inquiryType2] : undefined;
+      if (admission.inquirySubjects !== 2 || inquiry1 == null || inquiry2 == null ||
+          typeof maximum1 !== "number" || maximum1 <= 0 ||
+          typeof maximum2 !== "number" || maximum2 <= 0) {
+        missingRules.push("탐구 과목별 변환표준점수 최고점 또는 선택유형 확인 필요");
+      } else {
+        // Each subject is normalized against the maximum from its own official table,
+        // then the two equally weighted subject ratios are averaged.
+        inquiryNormalized = (normalizeSubjectScore(inquiry1, maximum1) + normalizeSubjectScore(inquiry2, maximum2)) / 2;
+        appliedComponents.push("탐구 과목별 변환표준점수 최고점 정규화");
+      }
+    } else if (inquiryUsesRawStandard) {
       const normalizeInquirySubject = (value: number | undefined, subject: InquirySubject | undefined, fallbackMaximum: number | undefined) => {
         if (value == null) return undefined;
         const maximum = fallbackMaximum ?? (subject ? INQUIRY_2027_MAXIMUM[subject] : undefined);
