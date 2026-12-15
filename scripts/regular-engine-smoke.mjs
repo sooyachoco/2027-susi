@@ -507,7 +507,7 @@ assert.match(sejongSource, /const weights = sports \|\| creative/);
 assert.match(sejongSource, /finalScoreMultiplier: sports \|\| creative \? 500 : 1000/);
 assert.match(sejongSource, /koreanHistoryRequired: !sports && !creative/);
 assert.match(sejongSource, /additionalEligibilityRequired: creative/);
-assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);assert.match(sejongSource, /verifiedAt: "2026-12-14"/);
+assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);assert.match(sejongSource, /verifiedAt: "2026-12-15"/);
 assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/regular\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
 const sejongSocialPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_SOCIAL_SCIENCE: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
 const sejongVocationalPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_VOCATIONAL: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
