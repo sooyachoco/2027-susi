@@ -877,11 +877,11 @@ assert.equal(kwangwoonRows.reduce((sum,row)=>sum+row.recruitmentCount,0),700,"�
 assert.equal(kwangwoonRows.find(row=>row.key==="da-sports").recruitmentCount,22,"광운대 스포츠융합과학과 다군 22명");
 assert.equal(kwangwoonRows.find(row=>row.key==="da-autonomous-natural").recruitmentCount+kwangwoonRows.find(row=>row.key==="da-autonomous-humanities").recruitmentCount,403,"광운대 자율전공학부 다군 403명");
 const kwangwoonAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 광운대학교 2027 정시 최종"), seoulExtraSource.indexOf("// 2027학년도 상명대학교"));
-assert.match(kwangwoonAuditSection, /2026-12-14/);
+assert.match(kwangwoonAuditSection, /2026-12-15/);
 assert.match(kwangwoonAuditSection, /KWANGWOON_INQUIRY_SOURCE = "https:\/\/iphak\.kw\.ac\.kr\/help\/notice_list\.php"/);
 assert.match(kwangwoonAuditSection, /31개 모집단위, 700명/);
 assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.php\?m_type=JEONGSI&m_year=2027/);
-assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-14"/);
+assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-15"/);
 assert.match(kwangwoonAuditSection, /inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE/);
 assert.match(kwangwoonAuditSection, /inquiryConversionPending: true/);
 assert.match(kwangwoonAuditSection, /calculationVerified: true/);
