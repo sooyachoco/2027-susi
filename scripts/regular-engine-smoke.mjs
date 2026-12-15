@@ -105,7 +105,7 @@ assert.match(sookmyungSource, /recruitmentCount/);
 assert.match(sookmyungSource, /const SOURCE = "https:\/\/admission\.sookmyung\.ac\.kr\/upload\/BBS0021\/20260917112125PB7VLW\.PDF"/, "숙명여대 2027 정시 모집요강 원문을 대표 출처로 사용");
 assert.match(sookmyungSource, /const INQUIRY_CONVERSION_SOURCE = "https:\/\/admission\.sookmyung\.ac\.kr\/admission\/html\/regular\/noticeView\.asp\?p_board_idx=54906"/, "숙명여대 2027 탐구 변환표 공지는 별도 출처로 관리");
 assert.match(sookmyungSource, /inquiryConversionSourceUrl: INQUIRY_CONVERSION_SOURCE/);
-assert.equal((sookmyungSource.match(/verifiedAt: "2026-12-14"/g) ?? []).length, 1, "숙명여대 공식 변환표 공개 공지 확인일");
+assert.equal((sookmyungSource.match(/verifiedAt: "2026-12-15"/g) ?? []).length, 1, "숙명여대 공식 변환표 공개 공지 확인일");
 assert.ok(sookmyungSource.includes("activeRows.length !== 52 || totals.가 !== 648 || totals.나 !== 408 || totals.다 !== 0"));
 assert.match(sookmyungSource, /학교폭력 정량감점/);
 assert.match(sookmyungSource, /schoolViolencePenaltyByLevel: \{ 1:1, 2:10, 3:10, 4:30, 5:40, 6:50, 7:50, 8:100, 9:100 \}/);
