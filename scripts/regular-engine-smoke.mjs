@@ -5363,7 +5363,7 @@ assert.deepEqual([sangmyungMappedNatural2027.mathChoiceBonusRate["미적분"], s
 assert.equal(sangmyungMappedAnimation2027.mathChoiceBonusRequired, false);
 assert.equal(sangmyungMappedHumanities2027.schoolViolencePenaltyCap, 10);
 assert.equal(sangmyungMappedAnimation2027.practicalEvaluationRequired, true, "상명대 애니메이션전공은 실기전형");
-assert.equal(sangmyungMappedAnimation2027.finalScoreMultiplier, 400, "상명대 애니메이션 수능 40% 환산");
+assert.equal(sangmyungMappedAnimation2027.finalScoreMultiplier, 1000, "상명대 애니메이션은 전형요소 비율 상충으로 임시 점수 기준만 보존");
 assert.deepEqual([sangmyungMappedAnimation2027.topAreaWeights.areas, sangmyungMappedAnimation2027.topAreaWeights.count, sangmyungMappedAnimation2027.topAreaWeights.weight], [["korean","math","english"],2,40]);
 assert.equal(sangmyungMappedRows2027.filter((row) => !row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 480, "상명대 행별 확정 수능전형 480명");
 assert.equal(sangmyungMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 9, "상명대 애니메이션 실기전형 9명");
