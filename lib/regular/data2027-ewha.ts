@@ -7,8 +7,8 @@ import type { RegularAdmission } from "./types";
 const EWHA_SOURCE = "https://admission.ewha.ac.kr/upload/BBS0012/20260901163445DCYX54.PDF";
 const EWHA_INQUIRY_SOURCE = "https://admission.ewha.ac.kr/upload/BBS0004/20261214161257P769KT.PDF";
 const EWHA_ENGLISH = { 1:100, 2:98, 3:94, 4:88, 5:84, 6:80, 7:76, 8:72, 9:68 } as const;
-const EWHA_HISTORY_HUMANITIES = { 1:1, 2:1, 3:1, 4:0.98, 5:0.96, 6:0.94, 7:0.92, 8:0.9, 9:0.85 } as const;
-const EWHA_HISTORY_NATURAL = { 1:1, 2:1, 3:1, 4:1, 5:0.98, 6:0.96, 7:0.94, 8:0.92, 9:0.85 } as const;
+const EWHA_HISTORY_HUMANITIES = { 1:10, 2:10, 3:10, 4:9.8, 5:9.6, 6:9.4, 7:9.2, 8:9, 9:8.5 } as const;
+const EWHA_HISTORY_NATURAL = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:8.5 } as const;
 
 // 2026.12.14 이화여대 공식 변환표 PDF의 백분위 100→0 전수 전사.
 const EWHA_SOCIAL_CONVERSION_VALUES = [
