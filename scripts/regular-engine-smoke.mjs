@@ -1585,6 +1585,34 @@ const hufsHistoryGradeFour = calculateRegularAdmission(hufsHistoryFixture, {
 });
 assert.ok(Math.abs(hufsHistoryGradeOne.totalScore - hufsHistoryGradeFour.totalScore - 0.2) < 0.000001, "한국외대 한국사 4등급은 총점에서 0.2점 감점");
 assert.equal(hufsHistoryGradeFour.calculationVerified, true, "한국외대 한국사 감점 산식 적용");
+const hufsViolenceFixture = {
+  ...hufsHistoryRow,
+  subjectMaximumScores: { korean:200, math:200, inquiry:400 },
+  inquiryConversionRequired: false,
+  inquiryConversionPending: false,
+  calculationVerified: true,
+};
+const hufsViolenceBase = calculateRegularAdmission(hufsViolenceFixture, {
+  ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+for (const [level, expectedPenalty] of [[1,10],[4,100],[6,200]]) {
+  const result = calculateRegularAdmission(hufsViolenceFixture, {
+    ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[level],
+  });
+  assert.equal(hufsViolenceBase.totalScore - result.totalScore, expectedPenalty,
+    `한국외대 학교폭력 ${level}호 단일 조치 ${expectedPenalty}점 감점`);
+  assert.equal(result.calculationVerified, true, `한국외대 학교폭력 ${level}호 단일 조치 계산`);
+}
+const hufsViolenceMultiple = calculateRegularAdmission(hufsViolenceFixture, {
+  ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,4],
+});
+assert.equal(hufsViolenceMultiple.calculationVerified, false, "한국외대 복수 학교폭력 조치 처리 기준 미확인 시 최종 계산 보류");
+assert.ok(hufsViolenceMultiple.missingRules.some((rule) => rule.includes("복수 학교폭력 조치")), "한국외대 복수 학교폭력 조치 기준 대기 사유 노출");
+const hufsViolenceDisqualified = calculateRegularAdmission(hufsViolenceFixture, {
+  ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8],
+});
+assert.equal(hufsViolenceDisqualified.disqualified, true, "한국외대 학교폭력 8호는 사정 제외");
+
 
 const sungshinDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url)));
 const sungshinFormulaRow = sungshinDataModule.regularAdmissions2027SeoulExtra.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
