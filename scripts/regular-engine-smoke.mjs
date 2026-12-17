@@ -3944,10 +3944,11 @@ assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.16
 assert.match(koreaData, /KOREA_HISTORY_70 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.14/);
 assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practical \? KOREA_ENGLISH_70 : KOREA_ENGLISH/);
 assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
-assert.match(koreaData, /verifiedAt: "2026-12-17"/);
+assert.match(koreaData, /2026-12-18 입학처 정시 공지목록 재확인 시 2027 탐구 변환점수표 미게시/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
 assert.match(koreaData, /verifiedAt: "2026-12-17"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
+assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.verifiedAt === "2026-12-18"), "고려대 서울 2027 정시 공식 공지 재확인일");
 const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
 const koreaSmartMobilityRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-smart-mobility");
 assert.ok(koreaDesignRow && koreaSmartMobilityRow);
@@ -5970,7 +5971,7 @@ const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
 assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
 assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true), "경희대 2027 탐구 변환표 미게시 상태에서 최종 환산 보류");
-assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-17"), "경희대 2027 공식 입학처 공지 목록 재확인일");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-18"), "경희대 2027 공식 입학처 공지 목록 재확인일");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.note.includes("탐구")), "경희대 탐구 변환표 미게시 사유 기록");
 
 const seoulBatchMappedModuleForWeightAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url)));
