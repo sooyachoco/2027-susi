@@ -219,6 +219,8 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     recruitmentCount: row.recruitmentCount,
     scoreMetric: "표준점수",
     subjectMetrics: { korean:"표준점수", math:"표준점수", inquiry:"표준점수" },
+    // 공식 산출 예시의 국어·수학 최고 표준점수 139점을 모집단위 설정에 고정한다.
+    subjectMaximumScores: { korean:139, math:139 },
     ...weights,
     ...(dual ? { alternateWeighting: humanitiesWeights } : {}),
     inquirySubjects: 2,
