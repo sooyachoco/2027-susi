@@ -1103,6 +1103,9 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     koreanHistoryGradePoints: SUNGSHIN_HISTORY,
     inquiryTopSubjectBonusRate: scienceBonus ? 0.10 : undefined,
     inquiryTopSubjectBonusType: scienceBonus ? "과탐" : undefined,
+    requiredInquiryTypeCombinations: row.key === "ga-nursing-human"
+      ? [["사탐","사탐"],["사탐","과탐"]]
+      : row.key === "ga-nursing-natural" ? [["과탐","과탐"]] : undefined,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical ? `실기평가 점수 미입력(수능 ${csatShare}%, 실기 ${100-csatShare}%)` : undefined,
     schoolViolencePenaltyRequired: true,
@@ -1110,13 +1113,13 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     schoolViolenceDisqualificationLevels: [7,8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 복수 조치 시 7~9호 결격이 없으면 공식 처리 기준 미명시로 판정 보류.",
-    calculationVerified: !nursing,
+    calculationVerified: true,
     sourceUrl: SUNGSHIN_SOURCE,
     verifiedAt: "2026-12-08",
     note: practical
       ? `2027 정시 일반학생전형 실기 모집단위. 수능 ${csatShare}%와 실기 ${100-csatShare}% 반영, 수능은 국어·수학·영어·탐구 중 상위 3개 영역 각 1/3. 실기 점수 미입력으로 판정 보류.`
       : nursing
-        ? "2027 정시 일반학생전형 간호학과. 인문은 사회탐구 2과목 또는 사회·과학 각 1과목, 자연은 과학탐구 2과목 응시 필수. 과목 조합 자동검증 미지원으로 판정 보류."
+        ? "2027 정시 일반학생전형 간호학과. 인문은 사탐 2과목 또는 사탐·과탐 각 1과목, 자연은 과탐 2과목 필수. 허용 조합을 엔진에서 검증하며 미입력·비허용 조합은 판정 보류 또는 지원 불가 처리."
         : "2027 정시 일반학생전형 수능100%. 국어·수학·탐구 백분위, 영어 등급별 백분위 환산, 탐구 2과목 평균, 한국사 가산점. 자연·AI·공학계열은 과탐 최상위 1과목 백분위의 10%를 환산 후 가산. 학교폭력 1~6호 감점 반영, 7~9호는 결격 판정 미지원으로 판정 보류."
   };
 });
