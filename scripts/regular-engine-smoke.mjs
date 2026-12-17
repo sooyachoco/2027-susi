@@ -5875,7 +5875,7 @@ const sungshinNursingHumanInvalid2027 = calculateRegularAdmission(sungshinMapped
 });
 assert.equal(sungshinNursingHumanInvalid2027.disqualified, true, "성신여대 간호학과 인문 과탐·과탐 조합 지원 불가");
 assert.deepEqual(sungshinMappedNursing2027.requiredInquiryTypeCombinations, [["과탐","과탐"]]);
-const sungshinNursingNaturalValid2027 = calculateRegularAdmission(sungshinNursingNatural2027, {
+const sungshinNursingNaturalValid2027 = calculateRegularAdmission(sungshinMappedNursing2027, {
   ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐",
 });
 assert.equal(sungshinNursingNaturalValid2027.calculationVerified, true, "성신여대 간호학과 자연 과탐 2과목 자동검증");
