@@ -369,8 +369,10 @@ assert.deepEqual(hufsTotals, {
 assert.equal(hufsRows.some((row) => row[2] === "다" && row[3] === "global-bio-business-songdo" && Number(row[4]) === 20 && row[5] === "B"), true);
 assert.match(hufsSource, /majorGroup: row\.majorGroup \?\? \(row\.field === "N"/);
 assert.match(hufsSource, /inquiryConversionRequired: true/);
-assert.match(hufsSource, /inquiryConversionPending: true/);
-assert.match(hufsSource, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "한국외대 국어·수학 2027 수능 최고 표준점수 반영");
+assert.match(hufsSource, /inquiryConversionPending: false/);
+assert.match(hufsSource, /HUFS_INQUIRY_CONVERSION_VALUES\.length !== 101/);
+assert.match(hufsSource, /inquiryConversionSourceUrl: HUFS_INQUIRY_CONVERSION_SOURCE/);
+assert.match(hufsSource, /subjectMaximumScores: \{ korean: 139, math: 139, inquiry: 69\.24 \}/, "한국외대 국어·수학 최고점 및 탐구 변환표 최고점 반영");
 assert.match(hufsSource, /HUFS_ENGLISH_20 = \{ 1:200, 2:198, 3:194, 4:188, 5:180, 6:170, 7:150, 8:120, 9:0 \}/);
 assert.match(hufsSource, /HUFS_ENGLISH_15 = \{ 1:150, 2:148\.5, 3:145\.5, 4:141, 5:135, 6:127\.5, 7:112\.5, 8:90, 9:0 \}/);
 assert.match(hufsSource, /HUFS_HISTORY = \{ 1:0, 2:0, 3:0, 4:-0\.2, 5:-0\.4, 6:-0\.6, 7:-0\.8, 8:-1, 9:-2 \}/);
@@ -383,7 +385,7 @@ assert.match(hufsSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hufsSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hufsSource, /calculationVerified: row\.campus === "seoul"/);
 assert.match(hufsSource, /2026-12-15 대학 발표 인용 기사로 서울 모집인원·군별 합계 및 계열별 반영비율 재확인/);
-assert.match(hufsSource, /inquiryConversionPending: true/);
+assert.match(hufsSource, /inquiryConversionPending: false/);
 assert.match(hufsSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 
 assert.match(regularAuditSource, /englishConversionPending !== true/);
@@ -1643,6 +1645,23 @@ assert.ok(samyukMultipleActions2027.missingRules.some((rule) => rule.includes("�
 const hufsDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hufs.ts", import.meta.url)));
 const hufsHistoryRow = hufsDataModule.hufsAdmissions2027.find((row) => row.id === "hufs-seoul-가-malay-indonesia");
 assert.ok(hufsHistoryRow);
+assert.equal(hufsHistoryRow.inquiryConversionPending, false, "한국외대 2027 공식 탐구 변환표 반영 완료");
+assert.equal(Object.keys(hufsHistoryRow.inquiryConversionTable ?? {}).length, 101, "한국외대 탐구 변환표 백분위 0~100 전 구간");
+assert.deepEqual(
+  [hufsHistoryRow.inquiryConversionTable?.["100"], hufsHistoryRow.inquiryConversionTable?.["93"], hufsHistoryRow.inquiryConversionTable?.["92"], hufsHistoryRow.inquiryConversionTable?.["50"], hufsHistoryRow.inquiryConversionTable?.["0"]],
+  [69.24, 67.14, 65.85, 50.05, 30.39],
+  "한국외대 공식 변환표 대표 백분위 값",
+);
+const hufsInquiryProbe2027 = calculateRegularAdmission({
+  ...hufsHistoryRow,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+}, {
+  ...sampleScore,
+  inquiry1Type:"사탐", inquiry2Type:"과탐",
+});
+assert.equal(hufsInquiryProbe2027.calculationVerified, true, "한국외대 공식 탐구 변환표로 서울 모집단위 환산 계산");
+assert.ok(hufsInquiryProbe2027.appliedComponents.includes("탐구 변환표준점수표"), "한국외대 공식 탐구 변환표 적용 표시");
 const hufsHistoryFixture = {
   ...hufsHistoryRow,
   subjectMaximumScores: { korean:200, math:200, inquiry:400 },
