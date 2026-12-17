@@ -3318,13 +3318,14 @@ assert.equal(hongikRaw.missingRules.length, 0);
 // 2027 SeoulTech standard-score, Seoul Women's/Duksung ranked-area, Sungshin inquiry bonus.
 const seoultechNatural = calculateRegularAdmission({
   ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
-  koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
+  koreanWeight: 20, mathWeight: 35, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.07, 직탐: 0 },
   englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
 }, { ...sampleScore, inquiry1Subject: "물리학Ⅰ", inquiry2Subject: "화학Ⅰ", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(seoultechNatural.calculationVerified, true, `서울과기대 계산 검증 실패: ${JSON.stringify({ missingRules: seoultechNatural.missingRules, formulaVerified: seoultechNatural.formulaVerified, totalScore: seoultechNatural.totalScore })}`);
-assert.ok(Math.abs(seoultechNatural.totalScore - 980.8831822740565) < 0.000001, "서울과기대 1,000점 환산·과탐 7% 가산·한국사 감산 합산");
+assert.ok(Math.abs(seoultechNatural.totalScore - 930.1836267185009) < 0.000001, "서울과기대 1,000점 환산·탐구 과목별 최고점·평균·과탐 7% 가산·영어 135점 만점·한국사 감산 합산");
 const seoultechNaturalNoBonus = calculateRegularAdmission({
   ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
   inquiryTypeBonusRequired: false,
