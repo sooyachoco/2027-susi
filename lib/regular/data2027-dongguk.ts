@@ -52,7 +52,7 @@ const DONGGUK_ROWS = [
   { "key": "na-civil-environment", "department": "건설환경공학과", "group": "나", "recruitmentCount": 14, "field": "natural3" },
   { "key": "na-chemical-bio", "department": "화공생물공학과", "group": "나", "recruitmentCount": 26, "field": "natural3" },
   { "key": "na-computer-ai", "department": "컴퓨터·AI학부", "group": "나", "recruitmentCount": 73, "field": "natural3" },
-  { "key": "na-computer-ai-humanities", "department": "컴퓨터·AI학부(인문)", "group": "나", "recruitmentCount": 7, "field": "humanities" },
+  { "key": "na-computer-ai-humanities", "department": "컴퓨터·AI학부(인문)", "group": "나", "recruitmentCount": 7, "field": "computerAiHumanities" },
   { "key": "na-system-semiconductor", "department": "시스템반도체학부", "group": "나", "recruitmentCount": 23, "field": "natural3" },
   { "key": "na-intelligent-network", "department": "지능형네트워크융합학과", "group": "나", "recruitmentCount": 8, "field": "natural3" },
   { "key": "na-sculpture", "department": "조소전공", "group": "나", "recruitmentCount": 15, "field": "practical-sculpture" },
@@ -70,6 +70,7 @@ const DONGGUK_ROWS = [
 ] as const;
 
 function donggukWeights(field: string) {
+  if (field === "computerAiHumanities") return { koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25 };
   if (field === "humanities") return { koreanWeight:35, mathWeight:25, englishWeight:15, inquiryWeight:25 };
   if (field === "practical-sport") return { koreanWeight:35, mathWeight:25, englishWeight:15, inquiryWeight:25 };
   if (field === "practical-sculpture") return { koreanWeight:45, mathWeight:0, englishWeight:15, inquiryWeight:40 };
@@ -81,6 +82,7 @@ export const donggukAdmissions2027: RegularAdmission[] = DONGGUK_ROWS.map((row) 
   const natural = row.field.startsWith("natural");
   const mathBonus = row.field === "natural1" || row.field === "natural3";
   const scienceBonus = row.field === "natural2" || row.field === "natural3";
+  const socialBonus = row.field === "computerAiHumanities";
   const weights = donggukWeights(row.field);
   const csatShare = practical ? 60 : row.group === "다" ? 90 : 100;
   return {
@@ -111,8 +113,10 @@ export const donggukAdmissions2027: RegularAdmission[] = DONGGUK_ROWS.map((row) 
     inquiryConversionSourceUrl: "https://ipsi.dongguk.edu/common/downLoad.asp?strFileName=2027%ED%95%99%EB%85%84%EB%8F%84_%EB%8F%99%EA%B5%AD%EB%8C%80_%ED%83%90%EA%B5%AC%EB%B3%80%ED%99%98%ED%91%9C%EC%A4%80%EC%A0%90%EC%88%98%ED%91%9C%28%EA%B2%8C%EC%8B%9C%EC%9A%A9%29.xlsx&strRealFileName=%2Fupload%2Ffile%2F20261214160352NZJM2M.XLSX",
     mathChoiceBonusRequired: mathBonus,
     mathChoiceBonusRate: mathBonus ? { "미적분":0.03, "기하":0.03, "확률과통계":0 } : undefined,
-    inquiryTypeBonusRequired: scienceBonus,
-    inquiryTypeBonusRate: scienceBonus ? { "사탐":0, "과탐":0.03, "직탐":0 } : undefined,
+    inquiryTypeBonusRequired: scienceBonus || socialBonus,
+    inquiryTypeBonusRate: scienceBonus
+      ? { "사탐":0, "과탐":0.03, "직탐":0 }
+      : socialBonus ? { "사탐":0.03, "과탐":0, "직탐":0 } : undefined,
     englishGradeTable: DONGGUK_ENGLISH,
     englishMaximumScore: 200,
     koreanHistoryRequired: true,
@@ -126,7 +130,8 @@ export const donggukAdmissions2027: RegularAdmission[] = DONGGUK_ROWS.map((row) 
     schoolViolenceDisqualificationLevels: [8,9],
     schoolViolenceUseMostSevereOnly: true,
     schoolViolencePenaltyNote: "일반전형: 학교폭력 1~3호 0점, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격(사정 제외). 복수 조치사항은 상위 조치사항 적용.",
-    calculationVerified: false,
+    subjectContributionRoundingDecimals: 3,
+    calculationVerified: true,
     sourceUrl: DONGGUK_SOURCE,
     verifiedAt: "2026-12-15",
     note: row.group === "다"
@@ -135,7 +140,9 @@ export const donggukAdmissions2027: RegularAdmission[] = DONGGUK_ROWS.map((row) 
         ? `2027 일반전형 ${row.group}군. 수능 60% + 실기 40%. 탐구 변환표는 2026-12-14 공식 XLSX 원본의 백분위 0~100 전 구간을 반영·대조 완료. 대학별 실기점수 미입력으로 최종 판정 보류.`
         : natural
           ? `2027 일반전형 ${row.group}군 자연계열. 국어25·수학35·영어15·탐구25. ${row.field === "natural1" ? "수학 미적분·기하 표준점수 3% 가산" : row.field === "natural2" ? "과탐 과목별 변환표준점수 3% 가산" : "수학 미적분·기하 3% 및 과탐 과목별 3% 가산"}. 탐구 변환표는 2026-12-14 공식 XLSX 원본의 백분위 0~100 전 구간을 반영·대조 완료.`
-          : "2027 일반전형 가·나군 인문계열. 국어35·수학25·영어15·탐구25. 탐구 변환표는 2026-12-14 공식 XLSX 원본의 백분위 0~100 전 구간을 반영·대조 완료."
+          : row.field === "computerAiHumanities"
+            ? "2027 일반전형 컴퓨터·AI학부(인문). 인문 모집단위이나 국어25·수학35·영어15·탐구25 반영, 사탐 과목별 변환표준점수 3% 가산. 공식 산식 예시로 회귀검증."
+            : "2027 일반전형 가·나군 인문계열. 국어35·수학25·영어15·탐구25. 탐구 변환표는 2026-12-14 공식 XLSX 원본의 백분위 0~100 전 구간을 반영·대조 완료."
   };
 });
 
