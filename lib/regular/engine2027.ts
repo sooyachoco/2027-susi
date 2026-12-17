@@ -189,6 +189,20 @@ export function calculateRegularAdmission(
     : undefined;
   const inquiryType1 = score.inquiry1Type ?? fallbackInquiryType;
   const inquiryType2 = score.inquiry2Type ?? fallbackInquiryType;
+  if (admission.requiredInquiryTypeCombinations?.length) {
+    if (!inquiryType1 || !inquiryType2) {
+      missingRules.push("대학 지정 탐구 과목 조합 확인을 위해 두 과목의 사탐·과탐 유형 입력 필요");
+    } else {
+      const allowed = admission.requiredInquiryTypeCombinations.some(([first, second]) =>
+        (inquiryType1 === first && inquiryType2 === second) ||
+        (inquiryType1 === second && inquiryType2 === first)
+      );
+      if (!allowed) {
+        disqualified = true;
+        missingRules.push("지원 불가: 대학이 지정한 탐구 과목 조합을 충족하지 않음");
+      }
+    }
+  }
   let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade, inquiryType1);
   let inquiry2 = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best"
     ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade, inquiryType2)
