@@ -4244,11 +4244,11 @@ assert.deepEqual(
 );
 assert.ok(hanyangMappedAdmissions2027.every((row) => row.schoolViolenceMultipleActionHandlingRequired === true),
   "한양대 학교폭력 복수 조치사항 미명시 시 판정 보류");
-assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === true && row.calculationMode === "normalized-standard-sum" && row.benchmarkComparable === false),
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === false && row.calculationMode === "normalized-standard-sum" && row.benchmarkComparable === false),
   "한양대 공식 수능 환산식은 검증하되 당해 연도 최고점·탐구 변환표·학생부·실기 입력 전 최종 계산은 보류");
 assert.ok(hanyangMappedAdmissions2027.every((row) => row.inquiryConversionPending === row.inquiryConversionRequired),
   "한양대 2027 탐구 변환표 미공개 모집단위는 pending으로 집계");
-assert.match(hanyangData, /verifiedAt: "2026-12-15"/);
+assert.match(hanyangData, /verifiedAt: "2026-12-17"/);
 const hanyangFinalScorePending = calculateRegularAdmission(hanyangNatural2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
