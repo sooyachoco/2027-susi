@@ -8,7 +8,7 @@ const HANYANG_HISTORY_HUMANITIES = { 1: 0, 2: 0, 3: 0, 4: -0.1, 5: -0.2, 6: -0.3
 const HANYANG_HISTORY_ARTS = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: -0.1 } as const;
 const HANYANG_SCHOOL_VIOLENCE = "2027 정시 전체전형: 학교폭력 1호 30점, 2~3호 각 100점, 4~5호 각 200점, 6~7호 각 300점 감점, 8~9호 부적격. 복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.";
 
-// 한양대학교 2027 정시 최종 모집요강 p.2-4, p.18-27, p.37-43 공식 원문 재대조 (2026-12-09). 서울캠퍼스 일반전형 60개 단위 1,297명. 특별전형은 별도 범위.
+// 한양대학교 2027 정시 최종 모집요강 p.2-4, p.18-27, p.37-43 공식 원문 재대조 (2026-12-09). 서울캠퍼스 일반전형 60개 단위 1,297명. 2026-12-18 공식 정시 공지 목록 재확인: 최신 정시 공지는 2026-09-21 수어통역본 안내이며 2027 탐구 변환표·과목별 가산점 공지는 확인되지 않음. 특별전형은 별도 범위.
 const HANYANG_ROWS = [
   { id: "architecture-five", department: "건축학부(5년제)", majorGroup: "자연·공학", recruitmentCount: 18, kind: "natural", group: "가" },
   { id: "architecture-engineering", department: "건축공학부", majorGroup: "자연·공학", recruitmentCount: 17, kind: "natural", group: "가" },
@@ -152,7 +152,7 @@ export const hanyangSeoulAdmissions2027: RegularAdmission[] = HANYANG_ROWS.map((
     benchmarkComparable: false,
     note: `2027 한양대 서울캠퍼스 정시 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${natural ? "자연계 국25·수40·영10·탐25." : business ? "상경·의류·실내건축디자인·인터칼리지 국35·수35·영10·탐20." : sportsManagement || sportsScience ? "스포츠산업과학부 국40·수30·영10·탐20, 탐구 1과목." : music ? "음악대학 국어80·영어20, 실기 중심 단계별 선발." : drama ? "연극영화학과 연출·연기 국50·영30·탐20, 탐구 1과목." : "인문계 국35·수30·영10·탐25."} 일반 수능전형은 수능 90%+학생부종합평가 10%, 예체능 해당 모집단위는 모집요강의 실기 반영비율 적용. 영어·한국사 등급 반영, 수능 산출식은 수능 성적 발표 후 별도 공지 예정이며 탐구 변환표준점수 및 과목별 가산점 미공개. 학생부·실기·학교폭력 자료 미입력으로 최종 환산 보류.`,
     sourceUrl: HANYANG_SOURCE,
-    verifiedAt: "2026-12-17",
+    verifiedAt: "2026-12-18",
   };
 });
 
