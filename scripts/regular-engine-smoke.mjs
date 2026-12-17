@@ -910,9 +910,9 @@ const sungshinTotals = sungshinRows.reduce((totals, row) => {
 }, { 가: 0, 나: 0, 다: 0, total: 0, practical: 0 });
 assert.deepEqual(sungshinTotals, { 가: 411, 나: 274, 다: 36, total: 721, practical: 182 });
 assert.equal(sungshinRows.some((row) => /대표/.test(row.department)), false);
-const sungshinAuditBlock = seoulExtraSource.slice(seoulExtraSource.indexOf("// 성신여자대학교 2027"), seoulExtraSource.indexOf("// 2027학년도 동덕여자대학교"));
+const sungshinAuditBlock = seoulExtraSource.slice(seoulExtraSource.indexOf("// 성신여자대학교 2027"), seoulExtraSource.indexOf("// 동덕여자대학교 2027 정시"));
 assert.match(sungshinAuditBlock, /최종 모집요강 p\.6, p\.18~19, p\.42~43, p\.48 공식 원문 재대조 \(2026-12-07\)/);
-assert.match(sungshinAuditBlock, /verifiedAt: "2026-12-07"/);
+assert.match(sungshinAuditBlock, /verifiedAt: "2026-12-08"/);
 assert.match(sungshinAuditBlock, /SUNGSHIN_SOURCE = "https:\/\/ipsi\.sungshin\.ac\.kr\/bbs\/fileview\.php\?bbsid=guideline&file_seq=2989"/);
 assert.match(seoulExtraSource, /SUNGSHIN_ENGLISH = \{ 1:100, 2:97, 3:94, 4:85, 5:60, 6:40, 7:25, 8:10, 9:0 \}/);
 assert.match(seoulExtraSource, /실기평가 점수 미입력\(수능/);
