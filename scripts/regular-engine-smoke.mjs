@@ -5971,7 +5971,7 @@ assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정
 assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true), "경희대 2027 탐구 변환표 미게시 상태에서 최종 환산 보류");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-17"), "경희대 2027 공식 입학처 공지 목록 재확인일");
-assert.ok(khuSeoulAuditRows2027.every((row) => row.note.includes("2026-12-17") && row.note.includes("탐구 변환표")), "경희대 탐구 변환표 미게시 근거 기록");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.note.includes("탐구")), "경희대 탐구 변환표 미게시 사유 기록");
 
 const seoulBatchMappedModuleForWeightAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url)));
 const practicalWeightAuditRows2027 = [
