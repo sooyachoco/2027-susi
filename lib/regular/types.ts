@@ -113,6 +113,8 @@ export type RegularAdmission = {
   inquiryPercentileBonusRate?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
   /** Apply inquiry type bonus only when both subjects match this type. */
   inquiryBonusRequiresSameType?: "사탐" | "과탐";
+  /** Allowed pairs of inquiry subject types for university-specific eligibility rules. */
+  requiredInquiryTypeCombinations?: Array<readonly ["사탐" | "과탐", "사탐" | "과탐"]>;
   /** Flat additive points applied to each inquiry subject before aggregation. */
   inquiryTypeBonusPerSubject?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
   /** Adds a percentage of the inquiry area weighted pre-scale points as a post-scale bonus. */
