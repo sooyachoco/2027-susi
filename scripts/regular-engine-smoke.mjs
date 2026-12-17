@@ -769,24 +769,6 @@ assert.ok(donggukMappedRows2027.every((row) => row.inquiryConversionPending === 
   "동국대 공식 XLSX 탐구 변환표 101개 백분위 전수 반영 완료");
 assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === true && row.subjectContributionRoundingDecimals === 3),
   "동국대 과목별 소수점 4자리 반올림 산식 검증 완료; 학생부·실기 입력 대기는 별도 처리");
-const donggukMappedProbeResults2027 = donggukMappedRows2027.map((row) => {
-  const inquiryType = row.id === "dongguk-seoul-na-computer-ai-humanities" ? "사탐" : "과탐";
-  return calculateRegularAdmission(row, {
-    ...sampleScore,
-    mathType:"미적분",
-    inquiryType, inquiry1Type:inquiryType, inquiry2Type:inquiryType,
-    englishGrade:2, koreanHistoryGrade:5,
-    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
-  });
-});
-assert.ok(donggukMappedProbeResults2027.every((result) => result.formulaVerified),
-  "동국대 55개 모집단위 전체 공식 환산식 검증 플래그 유지");
-assert.ok(donggukMappedRows2027.every((row, index) => {
-  const result = donggukMappedProbeResults2027[index];
-  return row.group === "다" || row.practicalEvaluationRequired
-    ? !result.calculationVerified && result.missingRules.length > 0
-    : result.calculationVerified && result.missingRules.length === 0;
-}), "동국대 다군 학생부 및 실기 모집단위만 별도 평가 입력 전 최종 점수 판정 보류");
 assert.equal(donggukMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum, row) => sum + row.recruitmentCount, 0), 26,
   "동국대 체육교육과·조소전공 실기 모집인원 26명");
 assert.ok(donggukMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true),
@@ -1020,6 +1002,26 @@ const compiled = ts.transpileModule(source, {
 const sandbox = { exports: {}, require };
 vm.runInNewContext(compiled, sandbox, { filename: "engine2027.cjs" });
 const { calculateRegularAdmission } = sandbox.exports;
+
+const donggukMappedProbeResults2027 = donggukMappedRows2027.map((row) => {
+  const inquiryType = row.id === "dongguk-seoul-na-computer-ai-humanities" ? "사탐" : "과탐";
+  return calculateRegularAdmission(row, {
+    ...sampleScore,
+    mathType:"미적분",
+    inquiryType, inquiry1Type:inquiryType, inquiry2Type:inquiryType,
+    englishGrade:2, koreanHistoryGrade:5,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  });
+});
+assert.ok(donggukMappedProbeResults2027.every((result) => result.formulaVerified),
+  "동국대 55개 모집단위 전체 공식 환산식 검증 플래그 유지");
+assert.ok(donggukMappedRows2027.every((row, index) => {
+  const result = donggukMappedProbeResults2027[index];
+  return row.group === "다" || row.practicalEvaluationRequired
+    ? !result.calculationVerified && result.missingRules.length > 0
+    : result.calculationVerified && result.missingRules.length === 0;
+}), "동국대 다군 학생부 및 실기 모집단위만 별도 평가 입력 전 최종 점수 판정 보류");
+
 
 const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
   ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities"),
