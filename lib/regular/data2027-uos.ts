@@ -152,6 +152,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     finalScoreMultiplier: multiplier,
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: inquiryRequired && !design && !sculpture,
+    inquiryConversionPending: inquiryRequired && !design && !sculpture,
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
     inquiryBonusRequiresSameType: typeI ? "사탐" : natural ? "과탐" : undefined,
