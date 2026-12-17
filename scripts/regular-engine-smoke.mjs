@@ -850,7 +850,7 @@ const sogangAdmissionsRows2027 = JSON.parse(sogangAdmissionsRows2027Match[1]);
 assert.equal(sogangAdmissionsRows2027.length, 23);
 const sogangAuditBlock = sogangSource.slice(sogangSource.indexOf("// 서강대학교 2027 정시"), sogangSource.indexOf("// 2027학년도 숭실대"));
 assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-17\)/);
-assert.match(sogangAuditBlock, /verifiedAt: "2026-12-07"/);
+assert.match(sogangAuditBlock, /verifiedAt: "2026-12-17"/);
 assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
@@ -3944,9 +3944,9 @@ assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.16
 assert.match(koreaData, /KOREA_HISTORY_70 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.14/);
 assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practical \? KOREA_ENGLISH_70 : KOREA_ENGLISH/);
 assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
-assert.match(koreaData, /verifiedAt: "2026-12-09"/);
+assert.match(koreaData, /verifiedAt: "2026-12-17"/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
-assert.match(koreaData, /verifiedAt: "2026-12-09"/);
+assert.match(koreaData, /verifiedAt: "2026-12-17"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
 const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
 const koreaSmartMobilityRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-smart-mobility");
