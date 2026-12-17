@@ -585,6 +585,7 @@ assert.match(ewhaSource, /복수 조치사항의 적용 방식은 모집요강�
 assert.match(ewhaSource, /calculationVerified: !dual/);
 assert.match(ewhaSource, /const humanitiesWeights = \{ koreanWeight:30, mathWeight:30, englishWeight:20, inquiryWeight:20 \}/);
 assert.match(ewhaSource, /const naturalWeights = \{ koreanWeight:25, mathWeight:30, englishWeight:20, inquiryWeight:25 \}/);
+assert.match(ewhaSource, /subjectMaximumScores: \{ korean:139, math:139 \}/, "이화여대 국어·수학 공식 최고 표준점수 139점 명시");
 assert.match(ewhaSource, /\.\.\.\(dual \? \{ alternateWeighting: humanitiesWeights \} : \{\}\)/);
 assert.match(ewhaSource, /inquirySubjects: 2/);
 assert.match(ewhaSource, /inquiryAggregation: "sum"/);
