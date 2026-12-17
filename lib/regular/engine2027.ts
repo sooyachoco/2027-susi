@@ -585,6 +585,32 @@ export function calculateRegularAdmission(
         missingRules.push("성적순 영역 가중치 계산에 필요한 4개 영역 점수 미입력");
       }
     }
+    if (admission.subjectContributionRoundingDecimals != null) {
+      const decimals = admission.subjectContributionRoundingDecimals;
+      const factor = 10 ** decimals;
+      const simpleWeightedFormula =
+        Number.isInteger(decimals) && decimals >= 0 && decimals <= 6 &&
+        admission.koreanWeight + admission.mathWeight + admission.englishWeight + admission.inquiryWeight === 100 &&
+        !admission.languageMathMode && !admission.mathInquiryMode && !admission.englishInquiryMode &&
+        !admission.topAreaWeights && !admission.rankedAreaWeights && !admission.fixedAreaRankedWeights &&
+        !admission.alternateWeighting && admission.inquiryWeightedAreaBonusRate == null &&
+        admission.inquiryTopSubjectBonusRate == null;
+      if (!simpleWeightedFormula || typeof koreanMax !== "number" || typeof mathMax !== "number" ||
+          (admission.inquiryWeight > 0 && inquiryNormalized == null) ||
+          (admission.englishWeight > 0 && englishNormalized == null)) {
+        missingRules.push("과목별 반영점수 반올림 규칙을 적용할 수 있는 단순 가중합 산식인지 확인 필요");
+      } else {
+        const roundContribution = (value: number) => Math.round((value * finalMultiplier + Number.EPSILON) * factor) / factor;
+        const roundedContributions = [
+          admission.koreanWeight > 0 ? roundContribution(normalizeSubjectScore(korean, koreanMax) * admission.koreanWeight / 100) : 0,
+          admission.mathWeight > 0 ? roundContribution(normalizeSubjectScore(math, mathMax) * admission.mathWeight / 100) : 0,
+          admission.inquiryWeight > 0 ? roundContribution((inquiryNormalized ?? 0) * admission.inquiryWeight / 100) : 0,
+          admission.englishWeight > 0 ? roundContribution((englishNormalized ?? 0) * admission.englishWeight / 100) : 0,
+        ];
+        normalized = roundedContributions.reduce((sum, value) => sum + value, 0) / finalMultiplier;
+        appliedComponents.push(`영역별 반영점수 소수점 ${decimals + 1}자리 반올림 후 합산`);
+      }
+    }
     if (admission.inquiryWeightedAreaBonusRate != null) {
       const fallbackType = score.inquiryType && score.inquiryType !== "혼합" ? score.inquiryType : undefined;
       const type1 = score.inquiry1Type ?? fallbackType;
