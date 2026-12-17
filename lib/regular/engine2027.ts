@@ -592,6 +592,8 @@ export function calculateRegularAdmission(
         Number.isInteger(decimals) && decimals >= 0 && decimals <= 6 &&
         admission.koreanWeight + admission.mathWeight + admission.englishWeight + admission.inquiryWeight === 100 &&
         !admission.languageMathMode && !admission.mathInquiryMode && !admission.englishInquiryMode &&
+        !admission.languageMathBestSubjectOnly && !admission.mathScoreBonusRate && !admission.englishBonusRequired &&
+        !admission.scienceCombinationAdjustmentRequired &&
         !admission.topAreaWeights && !admission.rankedAreaWeights && !admission.fixedAreaRankedWeights &&
         !admission.alternateWeighting && admission.inquiryWeightedAreaBonusRate == null &&
         admission.inquiryTopSubjectBonusRate == null;
@@ -608,7 +610,7 @@ export function calculateRegularAdmission(
           admission.englishWeight > 0 ? roundContribution((englishNormalized ?? 0) * admission.englishWeight / 100) : 0,
         ];
         normalized = roundedContributions.reduce((sum, value) => sum + value, 0) / finalMultiplier;
-        appliedComponents.push(`영역별 반영점수 소수점 ${decimals + 1}자리 반올림 후 합산`);
+        appliedComponents.push(`영역별 반영점수 소수점 ${decimals + 1}자리에서 반올림 후 합산`);
       }
     }
     if (admission.inquiryWeightedAreaBonusRate != null) {
