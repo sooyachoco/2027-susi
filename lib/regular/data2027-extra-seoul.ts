@@ -121,12 +121,23 @@ if (duksungAdmissions2027.length !== 10
   throw new Error("덕성여대 2027 정시 모집인원 또는 미완성 전형요소 검증 실패");
 }
 
-// 광운대학교 2027 정시 최종 모집요강 및 공식 공지사항 재대조 (2026-12-15).
-// 공지사항 목록에는 2027 탐구 변환표가 없고 2026학년도 표(2025-12-20)만 확인되어 현년도 표는 미확정 유지.
+// 광운대학교 2027 정시 최종 모집요강 및 공식 탐구 변환표(2026-12-17) 반영.
+// 입학처 공식 공지 첨부 PDF의 일반학생전형용 사탐·과탐 통합표 백분위 100~0, 101개 값을 전수 입력.
+// PDF 우측 특성화고졸업자전형용 사탐·과탐·직탐 표는 일반고 일반 정시 범위에서 제외.
 // 일반학생전형 31개 모집단위, 700명: 가군 164명, 나군 111명, 다군 425명(자율전공 403명+스포츠융합과학과 22명).
 // 다군 스포츠융합과학과는 수능 40%(400점)·학생부 30%(300점)·실기 30%(300점) 일괄합산. 공식 환산식은 검증 완료, 탐구 변환표 및 학생부·실기 입력 전 최종 계산 보류.
 const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";
-const KWANGWOON_INQUIRY_SOURCE = "https://iphak.kw.ac.kr/help/notice_list.php";
+const KWANGWOON_INQUIRY_SOURCE = "https://iphak.kw.ac.kr/help/notice_view.php?bn=45044";
+const KWANGWOON_INQUIRY_VALUES = [
+  69.24,68.44,67.43,66.78,66.25,65.72,65.27,64.82,64.35,63.90,63.53,63.13,62.76,62.44,62.13,61.82,61.50,61.18,60.85,60.57,60.27,59.97,59.68,59.39,59.12,58.82,58.52,58.18,57.81,57.45,57.10,56.75,56.43,56.08,55.73,55.37,55.01,54.66,54.28,53.90,53.53,53.13,52.75,52.30,51.90,51.48,51.07,50.69,50.31,49.93,49.57,49.16,48.80,48.44,48.09,47.76,47.40,47.04,46.68,46.31,45.94,45.57,45.25,44.94,44.62,44.30,43.98,43.65,43.34,43.05,42.76,42.47,42.19,41.89,41.56,41.25,40.94,40.65,40.37,40.11,39.83,39.56,39.31,39.05,38.80,38.55,38.27,37.98,37.70,37.41,37.09,36.79,36.45,36.10,35.72,35.29,34.84,34.20,33.50,32.41,30.71
+] as const;
+const KWANGWOON_INQUIRY_CONVERSION: Record<string, number> = Object.fromEntries(
+  KWANGWOON_INQUIRY_VALUES.map((value,index) => [String(100-index),value]),
+);
+if (KWANGWOON_INQUIRY_VALUES.length !== 101 || KWANGWOON_INQUIRY_VALUES.some((value,index,all) =>
+  !Number.isFinite(value) || (index > 0 && value > all[index-1]))) {
+  throw new Error("광운대 2027 일반학생전형 탐구 변환표 101개 값 검증 실패");
+}
 const KWANGWOON_ENGLISH = { 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 } as const;
 const KWANGWOON_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
 const KWANGWOON_ROWS = [
@@ -376,8 +387,10 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionTable: KWANGWOON_INQUIRY_CONVERSION,
+    inquiryConversionPending: false,
     inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE,
+    subjectMaximumScores: { korean: 139, math: 139, inquiry: 69.24 },
     koreanHistoryRequired: true,
     englishGradeTable: KWANGWOON_ENGLISH,
     englishMaximumScore: 200,
@@ -403,7 +416,7 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     verifiedAt: "2026-12-15",
     note: sports
       ? "스포츠융합과학과 일반학생전형: 수능 400점(전형 40%)·학생부 300점·실기 300점. 국어40·영어30·탐구30(수학 미반영). 탐구 변환표 및 학생부·실기 입력 전 최종 판정 보류. 학교폭력 감점·결격 기준은 별도 적용."
-      : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부·스포츠융합과학과 제외). 2026-12-15 광운대 입학처 공식 공지사항 목록을 재확인했으나 2027 탐구 변환표 미게시 상태이므로 최종 계산 보류."
+      : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 2026-12-17 공개된 일반학생전형용 사탐·과탐 통합표 101개 값을 반영. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부·스포츠융합과학과 제외). 스포츠융합과학과는 학생부·실기 입력 전 최종 계산 보류."
   };
 });
 const kwangwoonTotals = kwangwoonAdmissions2027.reduce<Record<"가"|"나"|"다",number>>(
