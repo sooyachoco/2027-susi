@@ -4519,7 +4519,7 @@ assert.match(cauSource, /"사탐":0\.05, "과탐":0/);
 assert.match(cauSource, /"사탐":0, "과탐":0\.05/);
 assert.match(cauSource, /inquiryConversionPending: true/);
 assert.match(cauSource, /inquiryConversionSourceUrl: "https:\/\/admission\.cau\.ac\.kr\/submenu\.do\?menuurl=veJEDRas9jPuZlc1XLA3Yg%3D%3D"/);
-assert.match(cauSource, /2026-12-17 공식 정시 공지 목록 재확인: 12\/15 입학상담 안내, 12\/09 학생부 제출 안내가 최신이며 2027 탐구 변환표 공지는 없어/);
+assert.match(cauSource, /2026-12-18 공식 정시 공지 목록 재확인: 12\/15 입학상담 안내, 12\/09 학생부 제출 안내가 최신이며 2027 탐구 변환표 공지는 없어/);
 assert.match(cauSource, /cauTotals\.서울 !== 1444/);
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
 assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57개");
