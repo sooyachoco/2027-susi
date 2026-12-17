@@ -175,11 +175,13 @@ assert.match(seoultechDataSource, /SEOULTECH_ENGLISH = \{ 1:135, 2:132, 3:128, 4
 assert.match(seoultechDataSource, /SEOULTECH_HISTORY = \{ 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 \}/);
 assert.match(seoultechDataSource, /inquiryTypeBonusRate: type === "natural" \? \{ 사탐: 0, 과탐: 0\.07, 직탐: 0 \}/);
 assert.match(seoultechDataSource, /schoolViolencePenaltyByLevel: \{ 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 \}/);
-assert.match(seoultechDataSource, /calculationVerified: false/);
+assert.match(seoultechDataSource, /finalScoreMultiplier: 1000/);
+assert.match(seoultechDataSource, /gradeAdjustmentsAfterFinalMultiplier: true/);
+assert.match(seoultechDataSource, /calculationVerified: !practical/);
 assert.match(seoultechDataSource, /국어·수학 최고점 139점 확인/);
 assert.match(seoultechDataSource, /fileId=198607518/);
 assert.match(seoultechDataSource, /subjectMaximumScores: \{ korean: 139, math: 139 \}/);
-assert.match(seoultechDataSource, /복수 입력 시 판정 보류/);
+assert.match(seoultechDataSource, /사건별 묶음 입력이 없어 해당 지원자만 판정 보류/);
 assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8").includes("...seoultechAdmissions2027"), "서울과기대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
 const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
