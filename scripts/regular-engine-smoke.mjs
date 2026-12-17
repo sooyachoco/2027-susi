@@ -5419,7 +5419,7 @@ assert.equal(konkukMappedNaturalBundle2027.inquiryConversionPending, true);
 assert.equal(konkukMappedFreeBundle2027.languageMathMode, "고득점 우선");
 assert.ok(konkukMappedFreeBundle2027.alternateWeighting);
 assert.deepEqual([konkukMappedPracticalBundle2027.koreanWeight, konkukMappedPracticalBundle2027.englishWeight, konkukMappedPracticalBundle2027.finalScoreMultiplier, konkukMappedPracticalBundle2027.practicalEvaluationRequired], [45,25,600,true]);
-assert.deepEqual(konkukMappedPracticalBundle2027.topAreaWeights, { areas:["math","inquiry"], count:1, weight:30 });
+assert.equal(JSON.stringify(konkukMappedPracticalBundle2027.topAreaWeights), JSON.stringify({ areas:["math","inquiry"], count:1, weight:30 }));
 assert.equal(konkukMappedPracticalBundle2027.koreanWeight + konkukMappedPracticalBundle2027.englishWeight + konkukMappedPracticalBundle2027.topAreaWeights.count * konkukMappedPracticalBundle2027.topAreaWeights.weight, 100, "건국대 예체능 수능 영역 실질 반영비율 100%");
 const konkukPracticalRowsForAudit2027 = konkukMappedBundleRows2027.filter((row) => row.practicalEvaluationRequired === true);
 assert.ok(konkukPracticalRowsForAudit2027.length > 0);
