@@ -5960,6 +5960,48 @@ assert.equal(duksungFreeMajorPending2027.calculationVerified, false, "덕성여�
 assert.ok(duksungFreeMajorPending2027.missingRules.some((rule) => rule.includes("학생부 반영 점수 미입력")));
 assert.equal(duksungMappedPharmacy2027.schoolViolencePenaltyByLevel[7], 400);
 
+const seoulBatchMappedModuleForWeightAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url)));
+const practicalWeightAuditRows2027 = [
+  ...konkukMappedBundleRows2027.filter((row) => row.practicalEvaluationRequired === true),
+  ...duksungMappedRows2027.filter((row) => row.practicalEvaluationRequired === true),
+  ...seoulBatchMappedModuleForWeightAudit2027.gangseoAdmissions2027.filter((row) => row.practicalEvaluationRequired === true),
+];
+assert.equal(practicalWeightAuditRows2027.length, 15, "건국대 12개·덕성여대 2개·강서대 1개 실기 모집단위 배점 감사 대상 15개");
+
+const hasInvalidPercentageWeightTotal2027 = (item) => {
+  if ((item.calculationMode ?? "weighted-average") === "weighted-sum-with-additive-bonuses") return false;
+  if (item.practicalEvaluationRequired === true &&
+      [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight].every((weight) => weight === 0)) return false;
+  if (item.rankedAreaWeights != null) {
+    return item.rankedAreaWeights.length === 0 ||
+      Math.abs(item.rankedAreaWeights.reduce((sum, weight) => sum + weight, 0) - 100) > 0.1;
+  }
+  if (item.topAreaWeights) {
+    const config = item.topAreaWeights;
+    const fixedAreas = config.fixedAreas ?? [];
+    const selected = new Set(config.areas);
+    const fixedNames = new Set(fixedAreas.map((fixed) => fixed.area));
+    const ordinaryWeights = {
+      korean: item.koreanWeight, math: item.mathWeight,
+      english: item.englishWeight, inquiry: item.inquiryWeight,
+    };
+    const remaining = Object.entries(ordinaryWeights)
+      .filter(([area]) => !selected.has(area) && !fixedNames.has(area))
+      .reduce((sum, [, weight]) => sum + weight, 0);
+    const effective = fixedAreas.reduce((sum, fixed) => sum + fixed.weight, 0)
+      + config.count * config.weight + remaining;
+    return Number.isFinite(effective) && Math.abs(effective - 100) > 0.1;
+  }
+  const weights = [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight];
+  return weights.every(Number.isFinite) && Math.abs(weights.reduce((sum, weight) => sum + weight, 0) - 100) > 0.1;
+};
+assert.deepEqual(
+  practicalWeightAuditRows2027.filter(hasInvalidPercentageWeightTotal2027).map((row) => row.id),
+  [],
+  "건국·덕성·강서 실기 15개 모집단위의 수능 영역 배점은 각 대학별 실제 반영 방식 기준으로 100% 또는 실기전형 별도 배점이어야 함",
+);
+
+
 const seoulExtraRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 for (const token of ["...regularAdmissions2027SeoulExtra","...hansungAdmissions2027","...duksungAdmissions2027"]) {
   assert.ok(seoulExtraRepositoryCoverageSource2027.includes(token), "서울권 정시 저장소 연결 누락: " + token);
