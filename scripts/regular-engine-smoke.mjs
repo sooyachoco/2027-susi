@@ -5708,7 +5708,7 @@ const sogangMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.univers
 assert.equal(sogangMappedRows2027.length, 23);
 assert.equal(sogangMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 623);
 assert.deepEqual(["가","나","다"].map((group) => sogangMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [0,513,110]);
-assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true));
+assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === true));
 const sogangMappedBusiness2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-business");
 const sogangMappedNatural2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-computer");
 assert.ok(sogangMappedBusiness2027 && sogangMappedNatural2027);
