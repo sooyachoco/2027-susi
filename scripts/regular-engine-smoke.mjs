@@ -5862,7 +5862,27 @@ assert.ok(sungshinMappedMath2027 && sungshinMappedNursing2027 && sungshinMappedA
 assert.equal(sungshinMappedMath2027.calculationVerified, true);
 assert.deepEqual([sungshinMappedMath2027.koreanWeight, sungshinMappedMath2027.mathWeight, sungshinMappedMath2027.englishWeight, sungshinMappedMath2027.inquiryWeight], [20,30,20,30]);
 assert.equal(sungshinMappedMath2027.inquiryTopSubjectBonusRate, 0.10);
-assert.equal(sungshinMappedNursing2027.calculationVerified, false);
+assert.equal(sungshinMappedNursing2027.calculationVerified, true);
+assert.deepEqual(sungshinMappedNursing2027.requiredInquiryTypeCombinations, [["사탐","사탐"],["사탐","과탐"]]);
+const sungshinNursingHumanValid2027 = calculateRegularAdmission(sungshinMappedNursing2027, {
+  ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐",
+});
+assert.equal(sungshinNursingHumanValid2027.disqualified, false, "성신여대 간호학과 인문 사탐·과탐 조합 허용");
+assert.equal(sungshinNursingHumanValid2027.calculationVerified, true, "성신여대 간호학과 인문 허용 탐구 조합 자동검증");
+const sungshinNursingHumanInvalid2027 = calculateRegularAdmission(sungshinMappedNursing2027, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐",
+});
+assert.equal(sungshinNursingHumanInvalid2027.disqualified, true, "성신여대 간호학과 인문 과탐·과탐 조합 지원 불가");
+const sungshinNursingNatural2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-ga-nursing-natural");
+assert.deepEqual(sungshinNursingNatural2027.requiredInquiryTypeCombinations, [["과탐","과탐"]]);
+const sungshinNursingNaturalValid2027 = calculateRegularAdmission(sungshinNursingNatural2027, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐",
+});
+assert.equal(sungshinNursingNaturalValid2027.calculationVerified, true, "성신여대 간호학과 자연 과탐 2과목 자동검증");
+const sungshinNursingNaturalInvalid2027 = calculateRegularAdmission(sungshinNursingNatural2027, {
+  ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐",
+});
+assert.equal(sungshinNursingNaturalInvalid2027.disqualified, true, "성신여대 간호학과 자연 사탐 혼합 조합 지원 불가");
 assert.deepEqual([sungshinMappedArt2027.finalScoreMultiplier, sungshinMappedArt2027.practicalEvaluationRequired], [275,true]);
 const sungshinPracticalRows2027 = sungshinMappedRows2027.filter((row) => row.practicalEvaluationRequired === true);
 assert.ok(sungshinPracticalRows2027.length > 0);
