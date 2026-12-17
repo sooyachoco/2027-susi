@@ -5865,7 +5865,7 @@ assert.equal(sungshinMappedMath2027.calculationVerified, true);
 assert.deepEqual([sungshinMappedMath2027.koreanWeight, sungshinMappedMath2027.mathWeight, sungshinMappedMath2027.englishWeight, sungshinMappedMath2027.inquiryWeight], [20,30,20,30]);
 assert.equal(sungshinMappedMath2027.inquiryTopSubjectBonusRate, 0.10);
 assert.equal(sungshinMappedNursingHuman2027.calculationVerified, true);
-assert.deepEqual(sungshinMappedNursingHuman2027.requiredInquiryTypeCombinations, [["사탐","사탐"],["사탐","과탐"]]);
+assert.equal(JSON.stringify(sungshinMappedNursingHuman2027.requiredInquiryTypeCombinations), JSON.stringify([["사탐","사탐"],["사탐","과탐"]]));
 const sungshinNursingHumanValid2027 = calculateRegularAdmission(sungshinMappedNursingHuman2027, {
   ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐",
 });
@@ -5875,7 +5875,7 @@ const sungshinNursingHumanInvalid2027 = calculateRegularAdmission(sungshinMapped
   ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐",
 });
 assert.equal(sungshinNursingHumanInvalid2027.disqualified, true, "성신여대 간호학과 인문 과탐·과탐 조합 지원 불가");
-assert.deepEqual(sungshinMappedNursing2027.requiredInquiryTypeCombinations, [["과탐","과탐"]]);
+assert.equal(JSON.stringify(sungshinMappedNursing2027.requiredInquiryTypeCombinations), JSON.stringify([["과탐","과탐"]]));
 const sungshinNursingNaturalValid2027 = calculateRegularAdmission(sungshinMappedNursing2027, {
   ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐",
 });
