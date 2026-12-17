@@ -77,6 +77,8 @@ export type RegularAdmission = {
   fixedBaseScore?: number;
   /** Some universities subtract English/history deductions after scaling the raw CSAT subtotal. */
   gradeAdjustmentsAfterFinalMultiplier?: boolean;
+  /** Round each weighted subject contribution separately before summing, when the official formula requires it. */
+  subjectContributionRoundingDecimals?: number;
   cohortNormalizationRequired?: boolean;
   curriculumEvaluationRequired?: boolean;
   scienceCombinationAdjustmentRequired?: boolean;
