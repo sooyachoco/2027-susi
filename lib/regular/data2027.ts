@@ -5,7 +5,7 @@ const SOONGSIL_SOURCE = "https://admission.ssu.ac.kr/upload/SSU%282%29_261019112
 
 
 
-// 서강대학교 2027 정시 수능(일반) 최종 모집요강 p.5, p.8, p.11, p.34 공식 원문 재대조 (2026-12-07).
+// 서강대학교 2027 정시 수능(일반) 최종 모집요강 및 탐구 변환표 게시 여부 재확인 (2026-12-17).
 const SOGANG_SOURCE = "https://admission.sogang.ac.kr/upload/GUIDES/202509011514258V5BHK.pdf";
 const SOGANG_ENGLISH = { 1:100, 2:99.5, 3:98.5, 4:97, 5:95, 6:92.5, 7:89.5, 8:86, 9:82 } as const;
 const SOGANG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.5, 6:9, 7:8.5, 8:8, 9:7.5 } as const;
@@ -204,8 +204,8 @@ const sogangAdmissions2027: RegularAdmission[] = SOGANG_ROWS.map((row) => ({
   schoolViolencePenaltyNote: "2027 전형계획 및 정시요강: 전 전형 학교폭력 1호 100점 감점, 2~9호 과락(선발 제외). 복수 조치 시 중한 조치 기준 적용.",
   calculationVerified: true,
   sourceUrl: SOGANG_SOURCE,
-  verifiedAt: "2026-12-07",
-  note: "2027 서강대 정시 수능(일반). 전 계열 국어 표준점수×1.1 + 수학 표준점수×1.3 + 탐구 2과목 변환표준점수 합×0.6 + 영어·한국사 등급별 가산점 적용. 탐구 변환표 미등록으로 최종 환산·판정 보류."
+  verifiedAt: "2026-12-17",
+  note: "2027 서강대 정시 수능(일반). 전 계열 국어 표준점수×1.1 + 수학 표준점수×1.3 + 탐구 2과목 변환표준점수 합×0.6 + 영어·한국사 등급별 가산점 적용. 2026-12-17 기준 2027학년도 탐구 변환표 미게시 상태를 재확인하여 최종 환산·판정 보류."
 }));
 if (sogangAdmissions2027.length !== 23 || sogangAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 623) {
   throw new Error("서강대 2027 일반전형 모집단위·인원 검증 실패");
