@@ -42,7 +42,7 @@ assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\?\.rankedAreas\.i
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\?\.fixedAreas\.some/);
 assert.match(regularAuditSource, /item\.topAreaWeights\?\.areas\.includes\("inquiry"\)/);
 assert.match(regularAuditSource, /item\.topAreaWeights\?\.fixedAreas\?\.some/);
-assert.match(regularAuditSource, /const selected = new Set\(config\.areas\)/);
+assert.match(regularAuditSource, /const selected(?:: Set<string>)? = new Set\(config\.areas\)/);
 assert.match(regularAuditSource, /filter\(\(\[area\]\) => !selected\.has\(area\) && !fixedNames\.has\(area\)\)/);
 assert.match(regularAuditSource, /\+ remainingAreaTotal/);
 assert.match(engineSource, /config\.areas\.includes\("inquiry"\) \|\| fixedAreaNames\.includes\("inquiry"\) \? 0 : \(inquiryNormalized \?\? 0\) \* admission\.inquiryWeight/);
