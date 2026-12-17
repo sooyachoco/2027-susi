@@ -73,8 +73,8 @@ export async function GET() {
       const config = item.topAreaWeights;
       const fixedAreas = config.fixedAreas ?? [];
       // Object.entries() exposes keys as strings; use string sets for lookup.
-      const selected = new Set<string>(config.areas);
-      const fixedNames = new Set<string>(fixedAreas.map((fixed) => fixed.area));
+      const selected: Set<string> = new Set(config.areas);
+      const fixedNames: Set<string> = new Set(fixedAreas.map((fixed) => fixed.area));
       const ordinaryWeights = {
         korean: item.koreanWeight,
         math: item.mathWeight,
