@@ -60,6 +60,10 @@ export async function GET() {
     // Only percentage-based modes must total 100 across subject areas.
     const mode = item.calculationMode ?? "weighted-average";
     if (mode === "weighted-sum-with-additive-bonuses") return false;
+    // Practical-only admissions may intentionally have no CSAT subject weights.
+    // Their practical/school-record components are audited separately; zero CSAT share is not a 100% weight error.
+    if (item.practicalEvaluationRequired === true &&
+        [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight].every((weight) => weight === 0)) return false;
     // Ranked-area formulas replace the ordinary four-area weights entirely.
     // Validate the active ranked weights, not the unused fallback weight fields.
     if (item.rankedAreaWeights != null) {
