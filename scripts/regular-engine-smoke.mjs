@@ -4079,7 +4079,8 @@ const yonseiMixedInquiryWithBonus2027 = calculateRegularAdmission(yonseiMixedInq
 const yonseiMixedInquiryWithoutBonus2027 = calculateRegularAdmission({
   ...yonseiMixedInquiryRow2027, inquiryTypeBonusRequired: false,
 }, yonseiMixedInquiryScore2027);
-assert.ok(Math.abs((yonseiMixedInquiryWithBonus2027.totalScore - yonseiMixedInquiryWithoutBonus2027.totalScore) - 2.85) < 0.000001, "연세대 유형 I 혼합 탐구에서 사탐 과목에만 3% 가산");
+const yonseiExpectedSocialBonus2027 = (yonseiBusinessMapped2027.inquiryConversionTable?.["80"] ?? 0) * 0.03 * yonseiBusinessMapped2027.finalScoreMultiplier;
+assert.ok(Math.abs((yonseiMixedInquiryWithBonus2027.totalScore - yonseiMixedInquiryWithoutBonus2027.totalScore) - yonseiExpectedSocialBonus2027) < 0.000001, "연세대 유형 I 혼합 탐구에서 변환점수로 환산한 사탐 과목에만 3% 가산");
 assert.ok(yonseiMixedInquiryWithBonus2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
 assert.ok(!yonseiMixedInquiryWithBonus2027.missingRules.some((rule) => rule.includes("사탐 2과목 응시 필수")));
 const yonseiFinalScorePending2027 = calculateRegularAdmission(yonseiBusinessMapped2027, {
