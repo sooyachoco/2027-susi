@@ -4368,15 +4368,15 @@ assert.match(cauSource, /inquiryTypeBonusRequired: weightType === "humanities" \
 assert.match(cauSource, /"사탐":0\.05, "과탐":0/);
 assert.match(cauSource, /"사탐":0, "과탐":0\.05/);
 assert.match(cauSource, /inquiryConversionPending: true/);
-assert.match(cauSource, /inquiryConversionSourceUrl: "https:\/\/admission\.cau\.ac\.kr\/submenu\.do\?boardid=1/);
-assert.match(cauSource, /2026-12-15 공식 정시 공지 목록을 재확인했으며, 당일 게시물은 입학상담 안내이고 탐구 변환표 공지는 확인되지 않아/);
+assert.match(cauSource, /inquiryConversionSourceUrl: "https:\/\/admission\.cau\.ac\.kr\/submenu\.do\?menuurl=veJEDRas9jPuZlc1XLA3Yg%3D%3D"/);
+assert.match(cauSource, /2026-12-17 공식 정시 공지 목록 재확인: 12\/15 입학상담 안내, 12\/09 학생부 제출 안내가 최신이며 2027 탐구 변환표 공지는 없어/);
 assert.match(cauSource, /cauTotals\.서울 !== 1444/);
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
 assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57개");
 assert.equal(cauRows.filter(row=>row[2] === "서울").length, 44, "중앙대 서울캠퍼스 44개 모집단위");
 assert.equal(cauRows.filter(row=>row[2] === "다빈치").length, 13, "중앙대 다빈치캠퍼스 기존 데이터 13개");
 assert.match(cauSource,/CAU_SOURCE = "https:\/\/admission\.cau\.ac\.kr\/file\/pdfDown\.pdf\?ofn=cau2027\.pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2\.pdf"/);
-assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-10" : "2026-12-01"/);
+assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-17" : "2026-12-01"/);
 const cauTotals = cauRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);totals[row[2]]+=Number(row[4]);totals.total+=Number(row[4]);return totals;},{가:0,나:0,다:0,서울:0,다빈치:0,total:0});
 assert.deepEqual(cauTotals,{가:601,나:670,다:447,서울:1444,다빈치:274,total:1718});
 assert.match(cauSource,/CAU_ENGLISH = \{ 1:100, 2:98, 3:95, 4:92, 5:86, 6:75, 7:64, 8:58, 9:50 \}/);
@@ -4424,6 +4424,23 @@ const cauFormulaFixture2027 = calculateRegularAdmission({
 });
 assert.equal(cauFormulaFixture2027.calculationVerified, true, "중앙대 공식 예시 점수로 수능·출결 환산식 확인");
 assert.equal(Number(cauFormulaFixture2027.totalScore.toFixed(3)), 801.023, "중앙대 공식 예시 수능 701.523점 + 출결 99.5점");
+
+const cauViolenceFixture2027 = (levels) => calculateRegularAdmission({
+  ...cauMappedBusiness2027,
+  inquiryConversionTable: { "80":65.34, "85":67.24 },
+}, {
+  ...sampleScore,
+  korean:134, math:136, inquiry1Percentile:80, inquiry2Percentile:85,
+  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:5,
+  schoolViolenceStatus: levels.length ? "조치 있음" : "해당 없음",
+  schoolViolenceActionLevels: levels,
+});
+const cauViolenceBase2027 = cauViolenceFixture2027([]);
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([1]).totalScore).toFixed(3)),10,"중앙대 학교폭력 1~3호 10점 감점");
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([5]).totalScore).toFixed(3)),50,"중앙대 학교폭력 4~5호 50점 감점");
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([7]).totalScore).toFixed(3)),100,"중앙대 학교폭력 6~7호 100점 감점");
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([3,6]).totalScore).toFixed(3)),100,"중앙대 복수 조치는 누적하지 않고 가장 높은 호수만 적용");
+assert.equal(cauViolenceFixture2027([8]).disqualified,true,"중앙대 학교폭력 8~9호 부적격");
 
 const cauMappedSports2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-physical-education");
 assert.ok(cauMappedSports2027);
