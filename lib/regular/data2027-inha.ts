@@ -4,7 +4,7 @@ import type { RegularAdmission } from "./types";
 // 일반전형 41개 모집단위(가 415·나 537·다 211 = 1,163명)와
 // 실기/실적 8개 모집단위(나 12·다 93 = 105명)를 분리 등록한다.
 // 탐구 자체변환표준점수표는 수능 성적 발표 후 공개되므로 pending으로 둔다.
-// 국어·수학 표준점수 최고점 역시 2027 수능 결과에 따라 달라지므로 임의 입력하지 않는다.
+// 국어·수학 2027 수능 최고 표준점수 139점 반영. 탐구 백분위 기반 자체변환표준점수표 미공개로 최종 판정 보류.
 const INHA_SOURCE = "https://admission.inha.ac.kr/cms/FR_CON/index.do?MENU_ID=120";
 const INHA_ENGLISH_NATURAL = { 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 } as const;
 const INHA_ENGLISH_HUMANITIES = { 1:150, 2:148, 3:145, 4:135, 5:120, 6:100, 7:80, 8:40, 9:0 } as const;
@@ -155,6 +155,7 @@ function makeGeneral(row: InhaRow): RegularAdmission {
     inquirySubjects:2,
     inquiryAggregation:"mean",
     calculationMode:"normalized-standard-sum",
+     subjectMaximumScores:{ korean:139, math:139 },
     alternateWeighting:alternateWeights(row.field),
     englishGradeTable:isHumanities ? INHA_ENGLISH_HUMANITIES : INHA_ENGLISH_NATURAL,
     englishMaximumScore:isHumanities ? 150 : 100,
@@ -175,7 +176,7 @@ function makeGeneral(row: InhaRow): RegularAdmission {
     calculationVerified:false,
     sourceUrl:INHA_SOURCE,
     verifiedAt:"2026-11-26",
-    note:"2027 정시 수능(일반) 모집단위. 국어·수학 표준점수 최고점 및 탐구 백분위 기반 자체변환표준점수표는 확정 입력 전까지 판정 보류. 융합학부는 A/B유형 중 유리한 점수 적용.",
+    note:"2027 정시 수능(일반) 모집단위. 국어·수학 2027 수능 최고 표준점수 139점 반영. 탐구 백분위 기반 자체변환표준점수표 미공개로 최종 판정 보류. 융합학부는 A/B유형 중 유리한 점수 적용.",
   };
 }
 
@@ -198,6 +199,7 @@ function makePractical(row: InhaPracticalRow): RegularAdmission {
     inquirySubjects:2,
     inquiryAggregation:"mean",
     calculationMode:"normalized-standard-sum",
+     subjectMaximumScores:{ korean:139, math:139 },
     englishGradeTable:row.englishScale === "natural" ? INHA_ENGLISH_NATURAL : INHA_ENGLISH_HUMANITIES,
     englishMaximumScore:row.englishScale === "natural" ? 100 : 150,
     inquiryConversionRequired:row.inquiryWeight > 0 || row.id === "design-technology",
@@ -221,6 +223,7 @@ function makeSpecial(row: InhaRow): RegularAdmission {
   return {
     ...admission,
     id:`inha-2027-${row.group}-special-${row.id}`,
+    generalRegularAdmission:false,
     additionalEligibilityRequired:true,
     additionalEligibilityNote:"수능(특성화고교졸업자) 전형. 특성화고교 졸업(예정) 등 모집요강의 세부 지원자격 및 동일계열 인정 여부 확인 전 최종 추천·합격 판정 보류.",
     note:"2027 정시 수능(특성화고교졸업자) 정원 외 모집인원. 지원자격 확인이 필수이며 일반전형 모집인원과 별도 집계.",

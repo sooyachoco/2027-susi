@@ -3,7 +3,8 @@ import type { RegularAdmission } from "./types";
 // 숙명여자대학교 2027 정시모집요강 p.5-6, p.16-20, p.36-37, p.40 공식 원문 재대조 (2026-12-09).
 // 일반학생전형 52개 유효 모집단위: 가군 648명, 나군 408명.
 // 2026.12.11. 입학처 공개 원본 PDF(4쪽)에서 백분위 0~100 통합변환점수 101개를 전수 대조해 반영 (2026-12-14).
-const SOURCE = "https://admission.sookmyung.ac.kr/admission/html/regular/noticeView.asp?p_board_idx=54906";
+const SOURCE = "https://admission.sookmyung.ac.kr/upload/BBS0021/20260917112125PB7VLW.PDF";
+const INQUIRY_CONVERSION_SOURCE = "https://admission.sookmyung.ac.kr/admission/html/regular/noticeView.asp?p_board_idx=54906";
 const INQUIRY_CONVERSION: Record<string, number> = {
   100: 69.23,
   99: 68.44,
@@ -213,7 +214,7 @@ export const sookmyungAdmissions2027: RegularAdmission[] = ROWS.map(([key, depar
     koreanHistoryGradePoints: HISTORY,
     inquiryConversionRequired: inquiryUsed,
     inquiryConversionTable: inquiryUsed ? INQUIRY_CONVERSION : undefined,
-    inquiryConversionSourceUrl: SOURCE,
+    inquiryConversionSourceUrl: INQUIRY_CONVERSION_SOURCE,
     inquiryConversionPending: false,
     inquiryTypeBonusRequired: Boolean(inquiryTypeBonusRate),
     inquiryTypeBonusRate,

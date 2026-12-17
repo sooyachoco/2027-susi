@@ -4,7 +4,20 @@ const YONSEI_SOURCE = "https://admission.yonsei.ac.kr/seoul/upload/guide/2026090
 const YONSEI_ENGLISH = { 1: 100, 2: 95, 3: 87.5, 4: 75, 5: 60, 6: 40, 7: 25, 8: 12.5, 9: 5 } as const;
 const YONSEI_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -1 } as const;
 
-// 연세대학교 서울캠퍼스 2027 정시 최종 모집요강 p.3, p.6~7, p.17~30 재대조 (2026-12-09). 신학과는 제외하고 예능계열 음악대학은 나군으로 포함한다.
+const YONSEI_INQUIRY_SOURCE = "https://www2.yonsei.ac.kr/entrance/2027/jungsi/docu/2027ksat.pdf";
+// 2026-12-16 연세대 입학처 공식 통합변환점수표(사탐·과탐 공통, 백분위 100→0).
+const YONSEI_INQUIRY_CONVERSION_VALUES = [
+  69.24, 68.19, 67.26, 66.73, 66.25, 65.72, 65.27, 64.82, 64.35, 63.9, 63.53, 63.13, 62.76, 62.44, 62.13, 61.82, 61.5, 61.18, 60.85, 60.57, 60.27, 59.97, 59.68, 59.39, 59.12, 58.82, 58.52, 58.18, 57.81, 57.45, 57.1, 56.75, 56.43, 56.08, 55.73, 55.37, 55.01, 54.66, 54.28, 53.9, 53.53, 53.13, 52.74, 52.3, 51.89, 51.48, 51.07, 50.69, 50.32, 49.92, 49.57, 49.16, 48.8, 48.44, 48.09, 47.76, 47.4, 47.04, 46.68, 46.31, 45.94, 45.57, 45.25, 44.94, 44.62, 44.3, 43.98, 43.65, 43.34, 43.05, 42.76, 42.47, 42.19, 41.89, 41.56, 41.25, 40.94, 40.65, 40.37, 40.11, 39.83, 39.56, 39.31, 39.05, 38.8, 38.55, 38.27, 37.98, 37.7, 37.41, 37.09, 36.79, 36.45, 36.1, 35.72, 35.29, 34.84, 34.2, 33.53, 32.59, 30.53
+] as const;
+const YONSEI_INQUIRY_CONVERSION: Record<string, number> = Object.fromEntries(
+  YONSEI_INQUIRY_CONVERSION_VALUES.map((value, index) => [String(100 - index), value]),
+);
+if (YONSEI_INQUIRY_CONVERSION_VALUES.length !== 101 || YONSEI_INQUIRY_CONVERSION_VALUES.some((value, index, all) =>
+  !Number.isFinite(value) || (index > 0 && value > all[index - 1]))) {
+  throw new Error("연세대 2027 탐구 통합변환점수표 101개 값 검증 실패");
+}
+
+// 연세대학교 서울캠퍼스 2027 정시 최종 모집요강 및 2026-12-16 공개 공식 수능 산출방법·변환점수표 재대조 (2026-12-17). 신학과는 제외하고 예능계열 음악대학은 나군으로 포함한다.
 const YONSEI_ROWS: { id: string; department: string; majorGroup: string; kind: string; recruitmentCount: number; group?: "가" | "나" | "다" }[] = [
   { id: "korean-language", department: "국어국문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 18 },
   { id: "chinese-language", department: "중어중문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 13 },
@@ -120,7 +133,9 @@ export const yonseiAdmissions2027: RegularAdmission[] = YONSEI_ROWS.map((row) =>
     subjectScoreMultiplier: 1,
     finalScoreMultiplier: multiplier,
     inquiryConversionRequired: !music,
-    inquiryConversionPending: !music,
+    inquiryConversionTable: music ? undefined : YONSEI_INQUIRY_CONVERSION,
+    inquiryConversionSourceUrl: music ? undefined : YONSEI_INQUIRY_SOURCE,
+    inquiryConversionPending: false,
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
     englishGradeTable: YONSEI_ENGLISH,
@@ -138,9 +153,9 @@ export const yonseiAdmissions2027: RegularAdmission[] = YONSEI_ROWS.map((row) =>
     additionalEligibilityNote: medicine ? "의예과: 1단계 2.5배수 선발 후 면접 50점 반영. 면접 미응시 시 불합격." : international ? "국제계열: 1단계 3배수 선발 후 영어 제시문 기반 면접 50점 반영. 면접 미응시 시 불합격." : physicalEducation ? "체육교육학과: 교원의 자질·적성·인성을 확인하는 면접 50점 필수." : contract ? "계약학과(시스템반도체공학과·디스플레이융합공학과): 산학협력 계약 및 별도 지원자격·장학·취업연계 조건 확인 필요." : undefined,
     calculationVerified: !music,
     benchmarkComparable: false,
-    note: music ? `2027 서울캠퍼스 정시 일반전형 예능계열 나군 ${row.recruitmentCount}명. 수능 유형 IV: 국어 표준점수+영어 등급 환산점수(총 300점). 실기평가 비중 및 단계별 선발 절차가 필수이며 실기 결과 미입력으로 최종 환산·합격판정 보류.` : `2027 서울캠퍼스 정시 일반전형 ${row.kind} 유형 가군 ${row.recruitmentCount}명. ${typeI ? "유형 I: 국어 표준점수×1.5+수학 표준점수+탐구 변환점수 합, 총점×950/800. 사탐 과목별 변환점수 3% 가산." : typeII ? `유형 II: 국어 표준점수+수학 표준점수×1.5+탐구 변환점수 합×1.5, 총점×${medicine ? "1" : "950/900"}. 과탐 과목별 변환점수 3% 가산.` : "유형 III: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.5, 총점×950/600(국제계열은 900/600)."} 영어 등급점수 및 한국사 감점 반영. 탐구 변환점수표는 2026-12-11 수능 성적 통지 후 공지 예정이며 학생부 교과·출결, 학교폭력 및 별도 면접·실기 자료가 미입력되어 최종 판정 보류.`,
+    note: music ? `2027 서울캠퍼스 정시 일반전형 예능계열 나군 ${row.recruitmentCount}명. 수능 유형 IV: 국어 표준점수+영어 등급 환산점수(총 300점). 실기평가 비중 및 단계별 선발 절차가 필수이며 실기 결과 미입력으로 최종 환산·합격판정 보류.` : `2027 서울캠퍼스 정시 일반전형 ${row.kind} 유형 가군 ${row.recruitmentCount}명. ${typeI ? "유형 I: 국어 표준점수×1.5+수학 표준점수+탐구 변환점수 합, 총점×950/800. 사탐 과목별 변환점수 3% 가산." : typeII ? `유형 II: 국어 표준점수+수학 표준점수×1.5+탐구 변환점수 합×1.5, 총점×${medicine ? "1" : "950/900"}. 과탐 과목별 변환점수 3% 가산.` : "유형 III: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.5, 총점×950/600(국제계열은 900/600)."} 2026-12-16 공개된 공식 탐구 통합변환점수표(사탐·과탐)를 적용. 영어 등급점수 및 한국사 감점 반영. 학생부 교과·출결, 학교폭력 및 별도 면접·실기 자료가 미입력되어 해당 평가가 필요한 모집단위의 최종 판정은 보류.`,
     sourceUrl: YONSEI_SOURCE,
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-17",
   };
 });
 

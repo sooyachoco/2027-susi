@@ -189,6 +189,20 @@ export function calculateRegularAdmission(
     : undefined;
   const inquiryType1 = score.inquiry1Type ?? fallbackInquiryType;
   const inquiryType2 = score.inquiry2Type ?? fallbackInquiryType;
+  if (admission.requiredInquiryTypeCombinations?.length) {
+    if (!inquiryType1 || !inquiryType2) {
+      missingRules.push("대학 지정 탐구 과목 조합 확인을 위해 두 과목의 사탐·과탐 유형 입력 필요");
+    } else {
+      const allowed = admission.requiredInquiryTypeCombinations.some(([first, second]) =>
+        (inquiryType1 === first && inquiryType2 === second) ||
+        (inquiryType1 === second && inquiryType2 === first)
+      );
+      if (!allowed) {
+        disqualified = true;
+        missingRules.push("지원 불가: 대학이 지정한 탐구 과목 조합을 충족하지 않음");
+      }
+    }
+  }
   let inquiry1 = inquiryValue(admission, score.inquiry1, score.inquiry1Percentile, score.inquiry1Grade, inquiryType1);
   let inquiry2 = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best"
     ? inquiryValue(admission, score.inquiry2, score.inquiry2Percentile, score.inquiry2Grade, inquiryType2)
@@ -224,48 +238,74 @@ export function calculateRegularAdmission(
     }
   }
 
+  let inquiryPercentileBonus = 0;
+
   if (admission.inquiryTypeBonusRequired) {
     const type1 = inquiryType1;
     const type2 = inquiryType2;
-    let rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
-    let rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
-      ? admission.inquiryTypeBonusRate?.[type2]
-      : undefined;
-    if (admission.scienceInquiryBonusRatesByCount) {
-      if (!type1 || !type2) {
-        rate1 = undefined;
-        rate2 = undefined;
-      } else {
-        const scienceCount = Number(type1 === "과탐") + Number(type2 === "과탐");
-        const scienceRate = scienceCount === 2
-          ? admission.scienceInquiryBonusRatesByCount.twoScience
-          : admission.scienceInquiryBonusRatesByCount.oneScience;
-        rate1 = type1 === "과탐" ? scienceRate : 0;
-        rate2 = type2 === "과탐" ? scienceRate : 0;
-      }
-    }
-    const flat1 = type1 ? admission.inquiryTypeBonusPerSubject?.[type1] ?? 0 : undefined;
-    const flat2 = type2 ? admission.inquiryTypeBonusPerSubject?.[type2] ?? 0 : undefined;
     const sameTypeRequired = admission.inquiryBonusRequiresSameType;
     const sameTypeKnown = !sameTypeRequired || Boolean(type1 && type2);
     const sameTypeMatched = !sameTypeRequired || (sameTypeKnown && type1 === sameTypeRequired && type2 === sameTypeRequired);
     if (sameTypeRequired && sameTypeKnown && !sameTypeMatched) {
       missingRules.push(`탐구 영역은 ${sameTypeRequired} 2과목 응시 필수`);
     }
-    const effectiveRate1 = !sameTypeKnown ? undefined : sameTypeMatched ? rate1 : 0;
-    const effectiveRate2 = !sameTypeKnown ? undefined : sameTypeMatched ? rate2 : 0;
-    const valid1 = typeof effectiveRate1 === "number";
-    const secondSubjectUsed = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best";
-    const valid2 = !secondSubjectUsed || typeof effectiveRate2 === "number";
 
-    if (!valid1 || !valid2) {
-      missingRules.push("탐구 과목별 선택유형 또는 가산율 규칙 미입력");
-      inquiry1 = undefined;
-      if (secondSubjectUsed) inquiry2 = undefined;
+    if (admission.inquiryPercentileBonusRate) {
+      const rate1 = type1 ? admission.inquiryPercentileBonusRate[type1] : undefined;
+      const rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
+        ? admission.inquiryPercentileBonusRate[type2]
+        : undefined;
+      const effectiveRate1 = !sameTypeKnown ? undefined : sameTypeMatched ? rate1 : 0;
+      const effectiveRate2 = !sameTypeKnown ? undefined : sameTypeMatched ? rate2 : 0;
+      const secondSubjectUsed = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best";
+      const validRates = typeof effectiveRate1 === "number" &&
+        (!secondSubjectUsed || typeof effectiveRate2 === "number");
+      const validPercentiles = score.inquiry1Percentile != null &&
+        (!secondSubjectUsed || score.inquiry2Percentile != null);
+      if (!validRates || !validPercentiles) {
+        missingRules.push("탐구 백분위 기준 가산점 산출에 필요한 백분위·선택유형 확인 필요");
+        inquiry1 = undefined;
+        if (secondSubjectUsed) inquiry2 = undefined;
+      } else {
+        inquiryPercentileBonus += (score.inquiry1Percentile ?? 0) * effectiveRate1! +
+          (secondSubjectUsed ? (score.inquiry2Percentile ?? 0) * (effectiveRate2 ?? 0) : 0);
+        appliedComponents.push("탐구 백분위 기준 과목별 가산점");
+      }
     } else {
-      if (inquiry1 != null) inquiry1 = inquiry1 * (1 + effectiveRate1!) + (flat1 ?? 0);
-      if (inquiry2 != null && effectiveRate2 != null) inquiry2 = inquiry2 * (1 + effectiveRate2) + (flat2 ?? 0);
-      appliedComponents.push("탐구 과목별 선택유형 가산율·과목별 고정 가산점");
+      let rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
+      let rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
+        ? admission.inquiryTypeBonusRate?.[type2]
+        : undefined;
+      if (admission.scienceInquiryBonusRatesByCount) {
+        if (!type1 || !type2) {
+          rate1 = undefined;
+          rate2 = undefined;
+        } else {
+          const scienceCount = Number(type1 === "과탐") + Number(type2 === "과탐");
+          const scienceRate = scienceCount === 2
+            ? admission.scienceInquiryBonusRatesByCount.twoScience
+            : admission.scienceInquiryBonusRatesByCount.oneScience;
+          rate1 = type1 === "과탐" ? scienceRate : 0;
+          rate2 = type2 === "과탐" ? scienceRate : 0;
+        }
+      }
+      const flat1 = type1 ? admission.inquiryTypeBonusPerSubject?.[type1] ?? 0 : undefined;
+      const flat2 = type2 ? admission.inquiryTypeBonusPerSubject?.[type2] ?? 0 : undefined;
+      const effectiveRate1 = !sameTypeKnown ? undefined : sameTypeMatched ? rate1 : 0;
+      const effectiveRate2 = !sameTypeKnown ? undefined : sameTypeMatched ? rate2 : 0;
+      const valid1 = typeof effectiveRate1 === "number";
+      const secondSubjectUsed = admission.inquirySubjects === 2 || admission.inquiryAggregation === "best";
+      const valid2 = !secondSubjectUsed || typeof effectiveRate2 === "number";
+
+      if (!valid1 || !valid2) {
+        missingRules.push("탐구 과목별 선택유형 또는 가산율 규칙 미입력");
+        inquiry1 = undefined;
+        if (secondSubjectUsed) inquiry2 = undefined;
+      } else {
+        if (inquiry1 != null) inquiry1 = inquiry1 * (1 + effectiveRate1!) + (flat1 ?? 0);
+        if (inquiry2 != null && effectiveRate2 != null) inquiry2 = inquiry2 * (1 + effectiveRate2) + (flat2 ?? 0);
+        appliedComponents.push("탐구 과목별 선택유형 가산율·과목별 고정 가산점");
+      }
     }
   }
 
@@ -308,6 +348,7 @@ export function calculateRegularAdmission(
   let baseScore = 0;
   let bonusScore = 0;
   let postMultiplierBonus = 0;
+  postMultiplierBonus += inquiryPercentileBonus;
   let schoolViolencePenaltyRate = 0;
 
   if (calculationMode === "normalized-standard-sum") {
@@ -333,16 +374,22 @@ export function calculateRegularAdmission(
     const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : !koreanIsUsed ? 100 : undefined));
     const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (maxima?.math ?? (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : !mathIsUsed ? 100 : undefined));
     const inquiryMetricForMax = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
-    const inquiryMax = admission.inquiryConversionRequired || admission.inquiryConversionTable
-      ? maxima?.inquiry
-      : inquiryMetricForMax === "백분위" || inquiryMetricForMax === "등급" ? 100 : maxima?.inquiry;
+    const inquiryUsesRawStandard = !admission.inquiryConversionRequired && !admission.inquiryConversionTable &&
+      !admission.inquiryConversionTablesByType && inquiryMetricForMax === "표준점수";
+    const inquiryHasTypeSpecificMaxima = Boolean(admission.inquiryConversionTablesByType && admission.inquiryConversionMaximaByType);
+    const inquiryMax = inquiryHasTypeSpecificMaxima
+      ? undefined
+      : admission.inquiryConversionRequired || admission.inquiryConversionTable || admission.inquiryConversionTablesByType
+        ? maxima?.inquiry
+        : inquiryMetricForMax === "백분위" || inquiryMetricForMax === "등급" ? 100 : maxima?.inquiry;
     const normalizeSubjectScore = (value: number, maximum: number) => {
       const normalizedValue = value / maximum;
       return admission.capSubjectScoresAtMaximum ? Math.min(normalizedValue, 1) : normalizedValue;
     };
     if (koreanIsUsed && koreanMetricForMax === "표준점수" && !(typeof koreanMax === "number" && koreanMax > 0)) missingRules.push("당해 연도 국어 표준점수 최고점 미확보");
     if (mathIsUsed && mathMetricForMax === "표준점수" && !(typeof mathMax === "number" && mathMax > 0)) missingRules.push("당해 연도 수학 표준점수 최고점 미확보");
-    if (admission.inquiryWeight > 0 && !(typeof inquiryMax === "number" && inquiryMax > 0)) {
+    if (admission.inquiryWeight > 0 && !inquiryUsesRawStandard && !inquiryHasTypeSpecificMaxima &&
+        !(typeof inquiryMax === "number" && inquiryMax > 0)) {
       missingRules.push("당해 연도 탐구 변환표준점수 최고점 미확보");
     }
     let normalized = 0;
@@ -370,9 +417,20 @@ export function calculateRegularAdmission(
       }
     }
     let inquiryNormalized: number | undefined;
-    const inquiryUsesRawStandard = !admission.inquiryConversionRequired && !admission.inquiryConversionTable &&
-      inquiryMetricForMax === "표준점수";
-    if (inquiryUsesRawStandard) {
+    if (inquiryHasTypeSpecificMaxima) {
+      const maximum1 = inquiryType1 ? admission.inquiryConversionMaximaByType?.[inquiryType1] : undefined;
+      const maximum2 = inquiryType2 ? admission.inquiryConversionMaximaByType?.[inquiryType2] : undefined;
+      if (admission.inquirySubjects !== 2 || inquiry1 == null || inquiry2 == null ||
+          typeof maximum1 !== "number" || maximum1 <= 0 ||
+          typeof maximum2 !== "number" || maximum2 <= 0) {
+        missingRules.push("탐구 과목별 변환표준점수 최고점 또는 선택유형 확인 필요");
+      } else {
+        // Each subject is normalized against the maximum from its own official table,
+        // then the two equally weighted subject ratios are averaged.
+        inquiryNormalized = (normalizeSubjectScore(inquiry1, maximum1) + normalizeSubjectScore(inquiry2, maximum2)) / 2;
+        appliedComponents.push("탐구 과목별 변환표준점수 최고점 정규화");
+      }
+    } else if (inquiryUsesRawStandard) {
       const normalizeInquirySubject = (value: number | undefined, subject: InquirySubject | undefined, fallbackMaximum: number | undefined) => {
         if (value == null) return undefined;
         const maximum = fallbackMaximum ?? (subject ? INQUIRY_2027_MAXIMUM[subject] : undefined);
@@ -539,6 +597,34 @@ export function calculateRegularAdmission(
         }
       } else {
         missingRules.push("성적순 영역 가중치 계산에 필요한 4개 영역 점수 미입력");
+      }
+    }
+    if (admission.subjectContributionRoundingDecimals != null) {
+      const decimals = admission.subjectContributionRoundingDecimals;
+      const factor = 10 ** decimals;
+      const simpleWeightedFormula =
+        Number.isInteger(decimals) && decimals >= 0 && decimals <= 6 &&
+        admission.koreanWeight + admission.mathWeight + admission.englishWeight + admission.inquiryWeight === 100 &&
+        !admission.languageMathMode && !admission.mathInquiryMode && !admission.englishInquiryMode &&
+        !admission.languageMathBestSubjectOnly && !admission.mathScoreBonusRate && !admission.englishBonusRequired &&
+        !admission.scienceCombinationAdjustmentRequired &&
+        !admission.topAreaWeights && !admission.rankedAreaWeights && !admission.fixedAreaRankedWeights &&
+        !admission.alternateWeighting && admission.inquiryWeightedAreaBonusRate == null &&
+        admission.inquiryTopSubjectBonusRate == null;
+      if (!simpleWeightedFormula || typeof koreanMax !== "number" || typeof mathMax !== "number" ||
+          (admission.inquiryWeight > 0 && inquiryNormalized == null) ||
+          (admission.englishWeight > 0 && englishNormalized == null)) {
+        missingRules.push("과목별 반영점수 반올림 규칙을 적용할 수 있는 단순 가중합 산식인지 확인 필요");
+      } else {
+        const roundContribution = (value: number) => Math.round((value * finalMultiplier + Number.EPSILON) * factor) / factor;
+        const roundedContributions = [
+          admission.koreanWeight > 0 ? roundContribution(normalizeSubjectScore(korean, koreanMax) * admission.koreanWeight / 100) : 0,
+          admission.mathWeight > 0 ? roundContribution(normalizeSubjectScore(math, mathMax) * admission.mathWeight / 100) : 0,
+          admission.inquiryWeight > 0 ? roundContribution((inquiryNormalized ?? 0) * admission.inquiryWeight / 100) : 0,
+          admission.englishWeight > 0 ? roundContribution((englishNormalized ?? 0) * admission.englishWeight / 100) : 0,
+        ];
+        normalized = roundedContributions.reduce((sum, value) => sum + value, 0) / finalMultiplier;
+        appliedComponents.push(`영역별 반영점수 소수점 ${decimals + 1}자리에서 반올림 후 합산`);
       }
     }
     if (admission.inquiryWeightedAreaBonusRate != null) {

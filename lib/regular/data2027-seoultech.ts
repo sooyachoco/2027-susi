@@ -2,7 +2,7 @@ import type { RegularAdmission } from "./types";
 
 // 2027학년도 서울과학기술대학교 정시모집요강: 전형 p.9, 모집단위 p.20-22, 수능 반영 p.42-44 대조.
 // 모집인원은 수능100%와 수능+실기 전형을 별도 행으로 유지한다.
-// 2027 수능 표준점수 최고점은 12/11 성적 발표 전이므로 해당 기준값은 아직 미확정.
+// 2026-12-11 평가원 성적통지 및 공식 표준점수 도수분포 공개 후 국어·수학 최고점 139점 확인. 원문: https://www.korea.kr/common/download.do?fileId=198607518&tblKey=GMN
 // 학교폭력 감점의 지원자별 입력을 엔진에서 완전히 검증하기 전까지 판정은 보류한다.
 const SEOULTECH_SOURCE = "https://admission.seoultech.ac.kr/cms/FR_BBS_CON/BoardView.do?MENU_ID=380&CONTENTS_NO=5&SITE_NO=2&BOARD_SEQ=3&BBS_SEQ=534";
 // 2027 정시 모집요강 p.40: 영어 가상 표준점수, 한국사 등급별 감산 점수.
@@ -408,6 +408,9 @@ export const seoultechAdmissions2027: RegularAdmission[] = rows.map(([key, depar
     inquirySubjects: 2,
     inquiryAggregation: "mean",
     calculationMode: "normalized-standard-sum",
+    subjectMaximumScores: { korean: 139, math: 139 },
+    finalScoreMultiplier: 1000,
+    gradeAdjustmentsAfterFinalMultiplier: true,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical
       ? type === "sportsPractical"
@@ -426,11 +429,11 @@ export const seoultechAdmissions2027: RegularAdmission[] = rows.map(([key, depar
     schoolViolencePenaltyByLevel: { 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 },
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027 서울과기대 정시 수능전형: 전형 환산 총점 1,000점 기준 1~3호 각 5점, 4~7호 각 10점, 8~9호 각 30점 감점. 복수 기록은 사건별 최고 감점을 건별 누적하나 사건별 묶음 입력은 미지원이므로 복수 입력 시 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: !practical,
     sourceUrl: SEOULTECH_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-17",
     note: practical
       ? "2027 정시 나군 수능+실기 모집인원. 실기 반영 및 1단계·2단계 산식 미구현으로 합격 점수 판정 보류."
-      : "2027 정시 일반전형 수능100% 모집인원. 국어·수학·탐구 표준점수 최고점 정규화, 영어 가상 표준점수, 한국사 감산 및 학교폭력 감점의 완전한 엔진 검증 전까지 판정 보류.",
+      : "2027 정시 일반전형 수능100% 모집인원. 국어·수학 139점 최고점 대비 정규화, 탐구 과목별 최고 표준점수 대비 평균, 영어 가상 표준점수, 한국사 감산을 1,000점 만점으로 검증. 복수 학교폭력 조치는 사건별 묶음 입력이 없어 해당 지원자만 판정 보류.",
   };
 });

@@ -77,6 +77,8 @@ export type RegularAdmission = {
   fixedBaseScore?: number;
   /** Some universities subtract English/history deductions after scaling the raw CSAT subtotal. */
   gradeAdjustmentsAfterFinalMultiplier?: boolean;
+  /** Round each weighted subject contribution separately before summing, when the official formula requires it. */
+  subjectContributionRoundingDecimals?: number;
   cohortNormalizationRequired?: boolean;
   curriculumEvaluationRequired?: boolean;
   scienceCombinationAdjustmentRequired?: boolean;
@@ -85,6 +87,8 @@ export type RegularAdmission = {
   inquiryConversionTable?: Record<string, number>;
   /** Official percentile conversion tables split by inquiry response type. */
   inquiryConversionTablesByType?: Partial<Record<"사탐" | "과탐" | "직탐", Record<string, number>>>;
+  /** Per-inquiry-type maxima for formulas that normalize each converted subject against its own official table maximum. */
+  inquiryConversionMaximaByType?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
   /** Official source for the separately published inquiry conversion table. */
   inquiryConversionSourceUrl?: string;
   inquiryConversionRequired?: boolean;
@@ -105,8 +109,12 @@ export type RegularAdmission = {
   inquiryTypeBonusPoints?: Partial<Record<"사탐" | "과탐" | "혼합", number>>;
   /** Multiplicative bonus rate applied to each converted inquiry subject, e.g. 0.05 for 5%. */
   inquiryTypeBonusRate?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
+  /** Additive bonus calculated from each selected inquiry subject percentile, not its converted score. */
+  inquiryPercentileBonusRate?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
   /** Apply inquiry type bonus only when both subjects match this type. */
   inquiryBonusRequiresSameType?: "사탐" | "과탐";
+  /** Allowed pairs of inquiry subject types for university-specific eligibility rules. */
+  requiredInquiryTypeCombinations?: Array<readonly ["사탐" | "과탐", "사탐" | "과탐"]>;
   /** Flat additive points applied to each inquiry subject before aggregation. */
   inquiryTypeBonusPerSubject?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
   /** Adds a percentage of the inquiry area weighted pre-scale points as a post-scale bonus. */
@@ -161,6 +169,8 @@ export type RegularAdmission = {
   interviewEvaluationNote?: string;
   /** Accurate missing-score message for practical components with university-specific weights. */
   practicalEvaluationNote?: string;
+  /** Explicitly false for non-general/special-track rows that must never enter the general-high-school regular pool. */
+  generalRegularAdmission?: boolean;
   /** Requires a separate pass/fail eligibility check that is not a CSAT score component. */
   additionalEligibilityRequired?: boolean;
   /** Exact university-specific eligibility requirement shown when the check is not recorded. */

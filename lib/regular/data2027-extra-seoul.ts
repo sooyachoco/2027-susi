@@ -51,7 +51,7 @@ export const hansungAdmissions2027: RegularAdmission[] = HANSUNG_ROWS.map((row) 
     schoolViolencePenaltyNote: "2027 한성대 정시: 총점 1,000점 기준 1~3호 감점 없음, 4호 100점, 5호 200점, 6호 300점, 7호 400점 감점, 8~9호 불합격(사정제외). 모집요강에 복수 조치사항 처리 방식이 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: true,
     sourceUrl: HANSUNG_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-17",
   };
   if (row.field === "engineering") return {
     ...common, koreanWeight:25, mathWeight:35, englishWeight:20, inquiryWeight:20,
@@ -121,10 +121,23 @@ if (duksungAdmissions2027.length !== 10
   throw new Error("덕성여대 2027 정시 모집인원 또는 미완성 전형요소 검증 실패");
 }
 
-// 광운대학교 2027 정시 최종 모집요강 및 2027 신입학 주요사항 공식 원문 재대조 (2026-12-09).
+// 광운대학교 2027 정시 최종 모집요강 및 공식 탐구 변환표(2026-12-17) 반영.
+// 입학처 공식 공지 첨부 PDF의 일반학생전형용 사탐·과탐 통합표 백분위 100~0, 101개 값을 전수 입력.
+// PDF 우측 특성화고졸업자전형용 사탐·과탐·직탐 표는 일반고 일반 정시 범위에서 제외.
 // 일반학생전형 31개 모집단위, 700명: 가군 164명, 나군 111명, 다군 425명(자율전공 403명+스포츠융합과학과 22명).
-// 다군 스포츠융합과학과는 수능 40%(400점)·학생부 30%(300점)·실기 30%(300점) 일괄합산. 공식 환산식은 검증 완료, 탐구 변환표 및 학생부·실기 입력 전 최종 계산 보류.
+// 다군 스포츠융합과학과는 수능 40%(400점)·학생부 30%(300점)·실기 30%(300점) 일괄합산. 공식 환산식·탐구 변환표 검증 완료, 학생부·실기 입력 전 최종 계산 보류.
 const KWANGWOON_SOURCE = "https://iphak.kw.ac.kr/mojib/mojib.php?m_type=JEONGSI&m_year=2027";
+const KWANGWOON_INQUIRY_SOURCE = "https://iphak.kw.ac.kr/help/notice_view.php?bn=45044";
+const KWANGWOON_INQUIRY_VALUES = [
+  69.24,68.44,67.43,66.78,66.25,65.72,65.27,64.82,64.35,63.90,63.53,63.13,62.76,62.44,62.13,61.82,61.50,61.18,60.85,60.57,60.27,59.97,59.68,59.39,59.12,58.82,58.52,58.18,57.81,57.45,57.10,56.75,56.43,56.08,55.73,55.37,55.01,54.66,54.28,53.90,53.53,53.13,52.75,52.30,51.90,51.48,51.07,50.69,50.31,49.93,49.57,49.16,48.80,48.44,48.09,47.76,47.40,47.04,46.68,46.31,45.94,45.57,45.25,44.94,44.62,44.30,43.98,43.65,43.34,43.05,42.76,42.47,42.19,41.89,41.56,41.25,40.94,40.65,40.37,40.11,39.83,39.56,39.31,39.05,38.80,38.55,38.27,37.98,37.70,37.41,37.09,36.79,36.45,36.10,35.72,35.29,34.84,34.20,33.50,32.41,30.71
+] as const;
+const KWANGWOON_INQUIRY_CONVERSION: Record<string, number> = Object.fromEntries(
+  KWANGWOON_INQUIRY_VALUES.map((value,index) => [String(100-index),value]),
+);
+if (KWANGWOON_INQUIRY_VALUES.length !== 101 || KWANGWOON_INQUIRY_VALUES.some((value,index,all) =>
+  !Number.isFinite(value) || (index > 0 && value > all[index-1]))) {
+  throw new Error("광운대 2027 일반학생전형 탐구 변환표 101개 값 검증 실패");
+}
 const KWANGWOON_ENGLISH = { 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 } as const;
 const KWANGWOON_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
 const KWANGWOON_ROWS = [
@@ -374,7 +387,10 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionTable: KWANGWOON_INQUIRY_CONVERSION,
+    inquiryConversionPending: false,
+    inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE,
+    subjectMaximumScores: { korean: 139, math: 139, inquiry: 69.24 },
     koreanHistoryRequired: true,
     englishGradeTable: KWANGWOON_ENGLISH,
     englishMaximumScore: 200,
@@ -388,7 +404,8 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: { 1:3, 2:3, 3:3, 4:30, 5:30, 6:50, 7:50 },
     schoolViolenceDisqualificationLevels: [8,9],
-    schoolViolencePenaltyNote: "2027 광운대 정시 수능전형(일반학생·스포츠융합과학과·기회균형·농어촌·특성화고): 전형 총점 1,000점 기준 1~3호 각 3점, 4~5호 각 30점, 6~7호 각 50점 감점, 8~9호 부적격. 복수 조치사항은 누적 감점.",
+    schoolViolenceMultipleActionHandlingRequired: false,
+    schoolViolencePenaltyNote: "2027 광운대 정시 일반학생전형(일반 모집단위 및 스포츠융합과학과) 기준: 전형 총점 1,000점 기준 1~3호 각 3점, 4~5호 각 30점, 6~7호 각 50점 감점, 8~9호 부적격. 복수 조치사항은 누적 감점. 기회균형·농어촌·특성화고졸업자 등 별도 전형 자료는 이 일반고 정시 일반전형 데이터에서 제외.",
     practicalEvaluationRequired: sports,
     practicalEvaluationNote: sports ? "실기평가 점수 미입력(전형 총점의 30%)" : undefined,
     studentRecordWeight: sports ? 30 : undefined,
@@ -396,10 +413,10 @@ const kwangwoonAdmissions2027: RegularAdmission[] = KWANGWOON_ROWS.map((row) => 
     studentRecordEvaluationNote: sports ? "학생부 30% 반영 점수 미입력(대학별 산출자료 필요)" : undefined,
     calculationVerified: true,
     sourceUrl: KWANGWOON_SOURCE,
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-17",
     note: sports
-      ? "스포츠융합과학과 일반학생전형: 수능 400점(전형 40%)·학생부 300점·실기 300점. 국어40·영어30·탐구30(수학 미반영). 탐구 변환표 및 학생부·실기 입력 전 최종 판정 보류. 학교폭력 감점·결격 기준은 별도 적용."
-      : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부·스포츠융합과학과 제외). 탐구 변환표 미공개로 최종 계산 보류."
+      ? "스포츠융합과학과 일반학생전형: 수능 400점(전형 40%)·학생부 300점·실기 300점. 국어40·영어30·탐구30(수학 미반영). 탐구 변환표 검증 완료, 학생부·실기 입력 전 최종 판정 보류. 학교폭력 감점·결격 기준은 별도 적용."
+      : "2027 정시 일반학생전형. 국어·수학 표준점수, 영어 등급별 변환점수, 탐구 2과목 백분위 기반 대학 자체 변환표준점수 합산. 2026-12-17 공개된 일반학생전형용 사탐·과탐 통합표 101개 값을 반영. 한국사 가산점 반영. 자연계열은 미적분·기하 수학 및 과학탐구 가산점 3%(정보융합학부·스포츠융합과학과 제외). 스포츠융합과학과는 학생부·실기 입력 전 최종 계산 보류."
   };
 });
 const kwangwoonTotals = kwangwoonAdmissions2027.reduce<Record<"가"|"나"|"다",number>>(
@@ -411,7 +428,7 @@ if (kwangwoonAdmissions2027.length !== 31 || kwangwoonTotals.가 !== 164 || kwan
 }
 
 // 2027학년도 상명대학교 서울캠퍼스 정시 수능전형: 모집요강 p.6 모집단위·인원, p.31~33 수능 반영방법
-const SANGMYUNG_SOURCE = "https://admission.smu.ac.kr/_seoul/board/bbs.html?bbsid=seoul_notice&bltn_seq=62349&ctg_cd=jungsi&mode=view&page=1";
+const SANGMYUNG_SOURCE = "https://admission.smu.ac.kr/bbs/fileview.php?bbsid=seoul_mojib&file_seq=8635";
 const SANGMYUNG_ENGLISH = { 1:100, 2:98, 3:96, 4:94, 5:90, 6:80, 7:60, 8:40, 9:0 } as const;
 const SANGMYUNG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.8, 6:9.6, 7:9.4, 8:9.2, 9:9 } as const;
 const SANGMYUNG_ROWS = [
@@ -504,6 +521,13 @@ const SANGMYUNG_ROWS = [
     "department": "글로벌경영학과",
     "group": "나",
     "recruitmentCount": 19,
+    "field": "humanities"
+  },
+  {
+    "key": "national-security-conditional",
+    "department": "국가안보학과(수시 미충원 이월 시)",
+    "group": "나",
+    "recruitmentCount": 0,
     "field": "humanities"
   },
   {
@@ -609,12 +633,14 @@ const SANGMYUNG_ROWS = [
     "department": "애니메이션전공",
     "group": "나",
     "recruitmentCount": 9,
-    "field": "natural"
+    "field": "animation"
   }
 ] as const;
 const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => {
   const natural = row.field === "natural";
-  const bonusEligible = natural && row.key !== "animation";
+  const animation = row.field === "animation";
+  const conditional = row.key === "national-security-conditional";
+  const bonusEligible = natural;
   return {
     id: `sangmyung-seoul-${row.key}`,
     universityId: "sangmyung-seoul",
@@ -643,21 +669,32 @@ const sangmyungAdmissions2027: RegularAdmission[] = SANGMYUNG_ROWS.map((row) => 
     mathChoiceBonusRate: bonusEligible ? { "미적분":0.10, "기하":0.10, "확률과통계":0 } : undefined,
     inquiryTypeBonusRequired: bonusEligible,
     inquiryTypeBonusRate: bonusEligible ? { "사탐":0, "과탐":0.05, "직탐":0 } : undefined,
+    topAreaWeights: animation ? { areas:["korean","math","english"], count:2, weight:40 } : undefined,
+    practicalEvaluationRequired: animation,
+    practicalEvaluationNote: animation
+      ? "공식 모집요강 p.4는 애니메이션전공 9명을 실기전형으로 표기하지만 p.16 실기전형 세부 모집단위에는 누락되어 있고, p.29 영역 반영표와 p.30 산출 예시도 서로 달라 전형요소 비율·산식 확인 전 최종 환산·합격판정 보류."
+      : undefined,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:0, 5:5, 6:5, 7:5, 8:10, 9:10 },
     schoolViolencePenaltyCap: 10,
     schoolViolenceMultipleActionHandlingRequired: false,
     schoolViolencePenaltyNote: "2027학년도 서울캠퍼스 정시모집요강 p.33 기준: 1~4호 감점 없음, 5~7호 각 5점, 8~9호 각 10점. 학교폭력 조치 건수에 따라 누적 감점하되 총 감점은 최대 10점.",
-    calculationVerified: true,
+    calculationVerified: !animation,
     sourceUrl: SANGMYUNG_SOURCE,
-    verifiedAt: "2026-12-07",
-    note: row.key === "animation"
-      ? "2027학년도 상명대 서울캠퍼스 수능전형 애니메이션전공. 국어25·수학35·영어20·탐구20, 자연계열과 반영비율은 같지만 미적분·기하 및 과학탐구 가산점은 미적용. 학교폭력 감점은 누적 적용(총 10점 상한)."
-      : "2027학년도 상명대 서울캠퍼스 수능전형. 국어·수학·탐구 백분위와 영어 등급 환산점수 반영, 탐구 상위 1과목, 한국사 가산점. 자연계열은 미적분·기하 수학 10%, 과학탐구 5% 가산. 학교폭력 감점은 누적 적용(총 10점 상한)."
+    verifiedAt: "2026-12-15",
+    note: conditional
+      ? "국가안보학과는 공식 모집요강의 △(수시 미충원 이월 인원) 표시로 확정 모집인원 미공개. 이월 공지 확인 전 추천 후보에서 제외."
+      : animation
+        ? "2027학년도 상명대 서울캠퍼스 애니메이션전공 9명. p.4 모집인원표는 실기전형으로 표시하나 p.16 실기전형 세부표에는 누락. p.29 영역 반영표와 p.30 산출 예시도 상충하여 전형요소 비율·환산식 검증 전 계산·추천 보류."
+        : "2027학년도 상명대 서울캠퍼스 나군 수능전형. 인문·자유전공 국어35·수학25·영어20·탐구 상위1과목20, 자연계열 국어25·수학35·영어20·탐구 상위1과목20. 자연계열은 미적분·기하 수학 10%, 과탐 5% 가산. 공식 요약표 수능 489명과 행별 확정 합계 480명 간 9명 차이는 국가안보학과 △ 이월 인원으로 보류. 학교폭력 감점은 누적 적용(총 10점 상한)."
   };
 });
-if (sangmyungAdmissions2027.length !== 28 || sangmyungAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 489) {
-  throw new Error("상명대 2027 서울캠퍼스 수능전형 모집단위·인원 검증 실패");
+if (sangmyungAdmissions2027.length !== 29 ||
+    sangmyungAdmissions2027.filter((row) => (row.recruitmentCount ?? 0) > 0).length !== 28 ||
+    sangmyungAdmissions2027.filter((row) => !row.practicalEvaluationRequired && (row.recruitmentCount ?? 0) > 0).reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 480 ||
+    sangmyungAdmissions2027.filter((row) => row.practicalEvaluationRequired).reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 9 ||
+    sangmyungAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 489) {
+  throw new Error("상명대 2027 서울캠퍼스 행별 모집단위·확정 인원 검증 실패");
 }
 
 // 성신여자대학교 2027 정시 일반학생전형 최종 모집요강 p.6, p.18~19, p.42~43, p.48 공식 원문 재대조 (2026-12-07).
@@ -1066,6 +1103,9 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     koreanHistoryGradePoints: SUNGSHIN_HISTORY,
     inquiryTopSubjectBonusRate: scienceBonus ? 0.10 : undefined,
     inquiryTopSubjectBonusType: scienceBonus ? "과탐" : undefined,
+    requiredInquiryTypeCombinations: row.key === "ga-nursing-human"
+      ? [["사탐","사탐"],["사탐","과탐"]]
+      : row.key === "ga-nursing-natural" ? [["과탐","과탐"]] : undefined,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical ? `실기평가 점수 미입력(수능 ${csatShare}%, 실기 ${100-csatShare}%)` : undefined,
     schoolViolencePenaltyRequired: true,
@@ -1073,13 +1113,13 @@ const sungshinAdmissions2027: RegularAdmission[] = SUNGSHIN_ROWS.map((row) => {
     schoolViolenceDisqualificationLevels: [7,8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "일반학생전형: 학교폭력 1호 3점, 2호 6점, 3호 9점, 4호 12점, 5호 15점, 6호 20점 감점, 7~9호 불합격. 복수 조치 시 7~9호 결격이 없으면 공식 처리 기준 미명시로 판정 보류.",
-    calculationVerified: !nursing,
+    calculationVerified: true,
     sourceUrl: SUNGSHIN_SOURCE,
     verifiedAt: "2026-12-08",
     note: practical
       ? `2027 정시 일반학생전형 실기 모집단위. 수능 ${csatShare}%와 실기 ${100-csatShare}% 반영, 수능은 국어·수학·영어·탐구 중 상위 3개 영역 각 1/3. 실기 점수 미입력으로 판정 보류.`
       : nursing
-        ? "2027 정시 일반학생전형 간호학과. 인문은 사회탐구 2과목 또는 사회·과학 각 1과목, 자연은 과학탐구 2과목 응시 필수. 과목 조합 자동검증 미지원으로 판정 보류."
+        ? "2027 정시 일반학생전형 간호학과. 인문은 사탐 2과목 또는 사탐·과탐 각 1과목, 자연은 과탐 2과목 필수. 허용 조합을 엔진에서 검증하며 미입력·비허용 조합은 판정 보류 또는 지원 불가 처리."
         : "2027 정시 일반학생전형 수능100%. 국어·수학·탐구 백분위, 영어 등급별 백분위 환산, 탐구 2과목 평균, 한국사 가산점. 자연·AI·공학계열은 과탐 최상위 1과목 백분위의 10%를 환산 후 가산. 학교폭력 1~6호 감점 반영, 7~9호는 결격 판정 미지원으로 판정 보류."
   };
 });
@@ -1186,7 +1226,7 @@ const dongdukAdmissions2027: RegularAdmission[] = DONGDUK_ROWS.map((row) => {
     schoolViolencePenaltyNote: "2027학년도 정시모집요강 p.26 기준(전 전형): 1~3호 각 10점, 4~5호 각 30점, 6~7호 각 100점, 8호 200점, 9호 400점 감점. 복수 조치사항 처리 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: true,
     sourceUrl: DONGDUK_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-15",
     note: pharmacy
       ? "2027 수능우수자전형 약학과: 국어25·수학35·영어20·탐구20, 수학 미적분/기하 및 과학탐구 2과목 필수. 점수 환산식·한국사 가산·학교폭력 호수별 감점 검증 완료. 복수 학교폭력 조치 입력 시 대학 기준 미명시로 판정 보류."
       : "2027 수능우수자전형. 국어·수학 중 우수 영역 35%, 나머지 25%, 영어20%, 탐구 상위 1과목20%. 반영 영역 미응시 시 부적격. 영어·한국사 환산 및 학교폭력 호수별 감점 검증 완료. 복수 학교폭력 조치 입력 시 대학 기준 미명시로 판정 보류."
@@ -1196,7 +1236,7 @@ if (dongdukAdmissions2027.length !== 7 || dongdukAdmissions2027.reduce((sum,row)
   throw new Error("동덕여대 2027 수능우수자전형 모집단위·인원 검증 실패");
 }
 
-// 명지대학교 2027 정시 최종 모집요강 p.16, p.44~47 공식 원문 재대조 (인문캠퍼스 서울, 2026-12-07).
+// 명지대학교 2027 정시 모집요강 p.16, p.44~47과 정시 입학처 공지 목록을 2026-12-17 재확인. 12/16 스포츠학부 실기 배점표 공지는 일반 수능전형 6개 모집단위 데이터와 별도 관리.
 // 서울캠퍼스 6개 모집단위 428명: 가군 150명, 나군 196명, 다군 82명. 자연캠퍼스 자료는 별도 파일에서 관리.
 // 수능 일반전형: 인문사회(경영대학 외) 35·25·20·20, 경영 30·30·20·20, 자연공학 25·35·20·20; 과탐은 탐구 반영점수 10% 가산.
 // 공식 모집요강 공지: https://iphak.mju.ac.kr/pages/?b=B_1_1&bn=30405&m=read&p=9
@@ -1283,7 +1323,7 @@ const myongjiAdmissions2027: RegularAdmission[] = MYONGJI_ROWS.map((row) => {
     schoolViolencePenaltyNote: "2027학년도 정시모집요강 p.47 기준(수능 일반전형): 1~3호 감점 없음, 4~5호 각 150점, 6~7호 각 300점 감점, 8~9호 결격 처리. 복수 조치사항 처리 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: true,
     sourceUrl: MYONGJI_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-17",
     note: natural
       ? "2027 정시 수능 일반전형 명지대 인문캠퍼스(서울) 자연공학계열. 국어25·수학35·영어20·탐구 상위1과목20, 과탐 선택 시 탐구 백분위 반영점수 10% 가산. 영어·한국사 환산 및 학교폭력 호수별 감점 검증 완료. 복수 조치 입력 시 판정 보류."
       : business

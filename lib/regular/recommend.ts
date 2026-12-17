@@ -76,20 +76,29 @@ function toEngineScore(profile: RegularStudentProfile): RegularStudentScore {
   };
 }
 
+function getBenchmarkComparisonScale(admission: RegularAdmission): number | undefined {
+  // Raw weighted sums do not share the normalized 0–1 scoring scale used by the tier thresholds.
+  if (admission.calculationMode === "weighted-sum-with-additive-bonuses") return undefined;
+  const scale = admission.finalScoreCap ?? admission.finalScoreMultiplier;
+  return typeof scale === "number" && Number.isFinite(scale) && scale > 1 ? scale : undefined;
+}
+
 function getCutline(admission: RegularAdmission): number | undefined {
   if (admission.benchmarkComparable !== true || admission.calculationVerified !== true) return undefined;
   // A 95% cutoff is not interchangeable with a 70% cutoff; never feed it into the same tier thresholds.
   const raw = admission.benchmarkCutline70 ?? admission.expectedCutline70 ?? admission.expectedCutline;
   const total = admission.benchmarkTotalScore;
-  // A comparison is only meaningful when its year, official source and original score scale are recorded.
+  const currentScale = getBenchmarkComparisonScale(admission);
+  // Never rescale different total-score systems into a fabricated common 1,000-point scale.
   if (
     !Number.isInteger(admission.benchmarkYear) ||
     !admission.benchmarkSourceUrl?.trim() ||
     !/^https?:\/\//i.test(admission.benchmarkSourceUrl) ||
     typeof total !== "number" || !Number.isFinite(total) || total <= 0 ||
+    currentScale == null || Math.abs(total - currentScale) > 1e-9 ||
     typeof raw !== "number" || !Number.isFinite(raw) || raw < 0 || raw > total
   ) return undefined;
-  return (raw / total) * 1000;
+  return raw;
 }
 
 function getBenchmarkHoldLabel(admission: RegularAdmission, result: ReturnType<typeof calculateRegularAdmission>): string {
@@ -98,6 +107,17 @@ function getBenchmarkHoldLabel(admission: RegularAdmission, result: ReturnType<t
   }
   if (admission.note?.includes("전년도 환산점수는 비교 기준으로 사용하지 않음")) {
     return "판정 보류 (전년도 환산식 변경으로 기준점 비교 불가)";
+  }
+  if (admission.benchmarkComparable === true && getBenchmarkComparisonScale(admission) == null) {
+    return "판정 보류 (현재 환산식의 비교 기준 만점 확인 필요)";
+  }
+  if (
+    admission.benchmarkComparable === true &&
+    typeof admission.benchmarkTotalScore === "number" &&
+    getBenchmarkComparisonScale(admission) != null &&
+    Math.abs(admission.benchmarkTotalScore - getBenchmarkComparisonScale(admission)!) > 1e-9
+  ) {
+    return "판정 보류 (전년도·2027 환산 총점 만점 불일치)";
   }
   return "판정 보류 (비교 가능한 전년도 기준점 없음)";
 }

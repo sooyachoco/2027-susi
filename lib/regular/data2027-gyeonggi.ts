@@ -6,6 +6,7 @@ const ERICA_HISTORY = { 1: 10, 2: 9.9, 3: 9.8, 4: 9.7, 5: 9.6, 6: 9.0, 7: 9.0, 8
 const SOURCES = {
   gachon: "https://admission.gachon.ac.kr/admission/html/regular/guide.asp",
   ajou: "https://www.iajou.ac.kr/notice/view.php?bn=78759",
+  ajouInquiry: "https://www.iajou.ac.kr/notice/?m_type=JEONGSI",
   kyonggi: "https://enter.kyonggi.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=4376&BOARD_SEQ=1&CONTENTS_NO=3&MENU_ID=210&SITE_NO=2",
   dankook: "https://ipsi.dankook.ac.kr/jukjeon/",
   erica: "https://goerica.hanyang.ac.kr/admission/html/regular/guide.asp",
@@ -28,12 +29,13 @@ const AJOU_BASE = {
   gradeAdjustmentsAfterFinalMultiplier: true,
   inquiryConversionRequired: true,
     inquiryConversionPending: true,
+  inquiryConversionSourceUrl: SOURCES.ajouInquiry,
   koreanHistoryRequired: true,
   koreanHistoryGradePoints: AJOU_HISTORY,
   englishGradeTable: AJOU_ENGLISH,
   calculationVerified: false,
   sourceUrl: SOURCES.ajou,
-  verifiedAt: "2026-11-23",
+  verifiedAt: "2026-12-14",
 };
 type AjouRow = {
   id: string;
@@ -108,7 +110,7 @@ const ajouAdmissions: RegularAdmission[] = AJOU_ROWS.map((row) => {
     inquiryTypeBonusRate: scienceMath ? { 사탐: 0, 과탐: 0.03, 직탐: 0 } : undefined,
     interviewEvaluationRequired: natural2,
     interviewEvaluationNote: natural2 ? "의학과 일반전형1은 수능 95% + 면접 5% 일괄합산. 면접 점수 입력 전 최종 합격판정 보류." : undefined,
-    note: `2027 아주대 ${row.admissionType} 기준. ${row.department} ${row.group}군 ${row.recruitmentCount}명. ${natural2 ? "자연2 국20·수40·영10·탐30, 수능 95% + 면접 5%. 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : natural ? "자연1 국20·수35·영15·탐30, 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : humanitiesBusiness ? "인문1 국25·수40·영15·탐20." : "인문2 국35·수25·영15·탐25."} 국어·수학 표준점수, 탐구 백분위 기반 자체변환점수 2과목, 영어 등급환산, 한국사 5등급부터 감점. 탐구 변환표와 해당 수능 최고점 확정 전이므로 계산 판정 보류.`,
+    note: `2027 아주대 ${row.admissionType} 기준. ${row.department} ${row.group}군 ${row.recruitmentCount}명. ${natural2 ? "자연2 국20·수40·영10·탐30, 수능 95% + 면접 5%. 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : natural ? "자연1 국20·수35·영15·탐30, 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : humanitiesBusiness ? "인문1 국25·수40·영15·탐20." : "인문2 국35·수25·영15·탐25."} 국어·수학 표준점수, 탐구 백분위 기반 자체변환점수 2과목, 영어 등급환산, 한국사 5등급부터 감점. 2026-12-14 공식 정시 공지사항에는 2027 탐구 변환표가 없고 2026학년도 표만 확인됨. 2027 변환표 및 해당 수능 최고점 확정 전이므로 계산 판정 보류.`,
   };
 });
 

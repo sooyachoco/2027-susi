@@ -1,40 +1,11 @@
 import type { RegularAdmission } from "./types";
 import { kookminAdmissions2027 } from "./data2027-kookmin";
 
-const SOONGSIL_SOURCE = "https://iphak.ssu.ac.kr/upload/SSU%281%29_261012134914.pdf";
+const SOONGSIL_SOURCE = "https://admission.ssu.ac.kr/upload/SSU%282%29_26101911225.pdf";
 
 
-const DANKOOK_SOURCE = "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_info&file_seq=6904";
-const DANKOOK_ENGLISH = { 1: 100, 2: 98, 3: 95, 4: 85, 5: 70, 6: 40, 7: 15, 8: 5, 9: 0 } as const;
-const DANKOOK_HISTORY = { 1: 5, 2: 5, 3: 5, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1, 9: 0 } as const;
-const DANKOOK_ROWS = [["english-humanities-ga","영미인문학과","인문·어문","가",14,35,25,20,20,"B"],["media-communication-ga","미디어커뮤니케이션학부","인문·사회","가",14,35,25,20,20,"B"],["counseling-ga","상담학과","인문·사회","가",9,35,25,20,20,"B"],["international-business-ga","국제경영학과","경영·경제","가",22,25,35,20,20,"BIZ"],["electrical-electronics-ga","전자전기공학과","자연·공학","가",21,20,35,20,25,"N"],["convergence-semiconductor-ga","융합반도체공학과","자연·공학","가",18,20,35,20,25,"N"],["polymer-engineering-ga","고분자시스템공학부(고분자공학전공)","자연·공학","가",14,20,35,20,25,"N"],["convergence-materials-ga","고분자시스템공학부(융합소재공학전공)","자연·공학","가",10,20,35,20,25,"N"],["infrastructure-construction-ga","인프라건설공학과","자연·공학","가",24,20,35,20,25,"N"],["mechanical-engineering-ga","기계공학과","자연·공학","가",16,20,35,20,25,"N"],["chemical-engineering-ga","화학공학과","자연·공학","가",27,20,35,20,25,"N"],["architecture-engineering-ga","건축학부(건축공학전공)","자연·공학","가",11,20,35,20,25,"N"],["film-theory-ga","공연영화학부(영화전공 이론·연출·스탭)","예술·인문","가",15,35,25,20,20,"B"],["theatre-directing-ga","공연영화학부(연극전공 연출)","예술·인문","가",5,35,25,20,20,"B"],["korean-language-na","국어국문학과","인문·어문","나",14,35,25,20,20,"B"],["history-na","사학과","인문·어문","나",14,35,25,20,20,"B"],["philosophy-na","철학과","인문·어문","나",8,35,25,20,20,"B"],["law-na","법학과","인문·사회","나",24,35,25,20,20,"B"],["political-science-na","정치외교학과","인문·사회","나",11,35,25,20,20,"B"],["public-administration-na","행정학과","인문·사회","나",10,35,25,20,20,"B"],["urban-planning-real-estate-na","도시계획·부동산학부","인문·사회","나",13,35,25,20,20,"B"],["economics-na","경제학과","경영·경제","나",12,25,35,20,20,"BIZ"],["trade-na","무역학과","경영·경제","나",13,25,35,20,20,"BIZ"],["business-na","경영학부","경영·경제","나",61,25,35,20,20,"BIZ"],["architecture-five-year-na","건축학부(건축학전공(5년제))","자연·공학","나",15,35,25,20,20,"B"],["software-na","소프트웨어학과","자연·공학","나",13,20,35,15,30,"N"],["computer-engineering-na","컴퓨터공학과","자연·공학","나",13,20,35,15,30,"N"],["statistics-data-science-na","통계데이터사이언스학과","자연·공학","나",16,20,35,15,30,"N"],["cyber-security-na","사이버보안학과","자연·공학","나",16,20,35,15,30,"N"],["artificial-intelligence-na","인공지능학과","자연·공학","나",19,20,35,15,30,"N"],["ai-architecture-na","AI건축융합학과","자연·공학","나",8,20,35,15,30,"N"],["toegye-general-da","퇴계혁신칼리지(광역)","자율전공","다",145,30,30,20,20,"B"],["toegye-social-da","퇴계혁신칼리지(사회계열광역)","인문·사회","다",30,30,30,20,20,"B"],["mobile-systems-da","모바일시스템공학과","자연·공학","다",18,20,35,15,30,"N"],["toegye-engineering-da","퇴계혁신칼리지(공학계열광역)","자연·공학","다",20,20,35,20,25,"N"],["classical-education-da","한문교육과","교육","다",12,35,25,20,20,"B"],["special-education-da","특수교육과","교육","다",18,35,25,20,20,"B"],["math-education-da","수학교육과","교육·자연","다",10,20,35,15,30,"N"],["science-education-da","과학교육과","교육·자연","다",14,20,35,15,30,"N"],["physical-education-da","체육교육과","교육·체육","다",30,40,10,20,30,"N"]] as const;
-const dankookAdmissions: RegularAdmission[] = DANKOOK_ROWS.map(([key, department, majorGroup, group, recruitmentCount, koreanWeight, mathWeight, englishWeight, inquiryWeight, type]) => ({
-  id: `dankook-jukjeon-${key}`, universityId: "dankook-jukjeon", universityName: "단국대학교(죽전)", region: "경기",
-  department, majorGroup, group, recruitmentCount, scoreMetric: "백분위",
-  subjectMetrics: { korean: "백분위", math: "백분위", inquiry: "백분위" },
-  koreanWeight, mathWeight, englishWeight, inquiryWeight, inquirySubjects: 2, inquiryAggregation: "mean",
-  calculationMode: "normalized-standard-sum", subjectMaximumScores: { korean: 100, math: 100, inquiry: 100 },
-  finalScoreMultiplier: department === "체육교육과" ? 700 : 1000, gradeAdjustmentsAfterFinalMultiplier: true,
-  ...(department === "체육교육과" ? {
-    practicalEvaluationRequired: true,
-    practicalEvaluationNote: "체육교육과는 수능 700점 + 실기 300점 반영. 실기 300점 입력 전 최종 점수·합격 판정 보류.",
-  } : {}),
-  englishGradeTable: DANKOOK_ENGLISH, koreanHistoryRequired: true, koreanHistoryGradePoints: DANKOOK_HISTORY,
-  ...(type === "N" ? {
-    mathChoiceBonusRequired: true,
-    mathChoiceBonusRate: { "미적분": 0.05, "기하": 0.05, "확률과통계": 0 },
-    inquiryTypeBonusRequired: true,
-    inquiryTypeBonusRate: { "사탐": 0, "과탐": 0.05, "직탐": 0 },
-  } : {}),
-  calculationVerified: true,
-  benchmarkComparable: false,
-  schoolViolencePenaltyRequired: true,
-  schoolViolencePenaltyNote: "2027 정시 모집요강 p.29의 학교폭력 조치사항 반영표(총점 1,000점 기준): 1~3호 감점 없음, 4~5호 10점 감점, 6~7호 30점 감점, 8~9호 50점 감점. 지원자별 조치사항 입력 기능이 없어 개인별 감점 적용 전 최종 점수·합격 판정 보류.",
-  note: `2027 죽전 수능위주 일반학생 ${group}군 ${recruitmentCount}명. 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight}, 백분위, 탐구 2과목 평균. ${type === "N" ? (department === "체육교육과" ? "체육교육과 수능 70%(700점)+실기 30%(300점), 수학 미적분·기하 및 과탐 각 5% 가산." : "건축학전공 제외 자연계열은 수학 미적분·기하 및 과탐 각 5% 가산.") : "계열별 일반 반영."} 영어 등급 환산 및 한국사 가산점 반영. 2027학년도 정시 모집요강 배포본(2026.09.04) pp.28-30 대조 완료.`,
-  sourceUrl: DANKOOK_SOURCE, verifiedAt: "2026-11-25",
-}));
 
-// 서강대학교 2027 정시 수능(일반) 최종 모집요강 p.5, p.8, p.11, p.34 공식 원문 재대조 (2026-12-07).
+// 서강대학교 2027 정시 수능(일반) 최종 모집요강 및 탐구 변환표 게시 여부 재확인 (2026-12-17).
 const SOGANG_SOURCE = "https://admission.sogang.ac.kr/upload/GUIDES/202509011514258V5BHK.pdf";
 const SOGANG_ENGLISH = { 1:100, 2:99.5, 3:98.5, 4:97, 5:95, 6:92.5, 7:89.5, 8:86, 9:82 } as const;
 const SOGANG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.5, 6:9, 7:8.5, 8:8, 9:7.5 } as const;
@@ -231,10 +202,10 @@ const sogangAdmissions2027: RegularAdmission[] = SOGANG_ROWS.map((row) => ({
   schoolViolenceDisqualificationLevels: [2,3,4,5,6,7,8,9],
   schoolViolenceUseMostSevereOnly: true,
   schoolViolencePenaltyNote: "2027 전형계획 및 정시요강: 전 전형 학교폭력 1호 100점 감점, 2~9호 과락(선발 제외). 복수 조치 시 중한 조치 기준 적용.",
-  calculationVerified: false,
+  calculationVerified: true,
   sourceUrl: SOGANG_SOURCE,
-  verifiedAt: "2026-12-07",
-  note: "2027 정시 수능(일반). A형(K 1.1·M 1.3·탐구합 0.6)과 B형(K 1.3·M 1.1·탐구합 0.6) 중 높은 점수 자동 반영. 국어·수학 표준점수, 탐구 2과목 백분위 기반 자체 변환표준점수, 영어·한국사 등급별 가산점 적용. 학교폭력 1호 100점 감점 및 2~9호 부적격 규칙 반영. 탐구 변환표 미발표로 최종 환산·합격 판정 보류."
+  verifiedAt: "2026-12-17",
+  note: "2027 서강대 정시 수능(일반). 전 계열 국어 표준점수×1.1 + 수학 표준점수×1.3 + 탐구 2과목 변환표준점수 합×0.6 + 영어·한국사 등급별 가산점 적용. 2026-12-17 기준 2027학년도 탐구 변환표 미게시 상태를 재확인하여 최종 환산·판정 보류."
 }));
 if (sogangAdmissions2027.length !== 23 || sogangAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 623) {
   throw new Error("서강대 2027 일반전형 모집단위·인원 검증 실패");
@@ -287,6 +258,112 @@ const SOONGSIL_ROWS = [
   { key:"film-arts-na", department:"예술창작학부(영화예술전공)", group:"나", count:0, field:"humanities" },
 ] as const;
 
+// 2026.12.11 숭실대 입학처 공개 2027학년도 일반전형 사탐·과탐 통합 변환표. 전 백분위 101개 값 전사 대조.
+// 최고 환산점수는 과목당 69.24점이며, 두 과목 합산 최고점 138.48점을 탐구 정규화 분모로 사용.
+const SOONGSIL_INQUIRY_CONVERSION: Record<string, number> = Object.fromEntries([
+  [100, 69.24],
+  [99, 68.44],
+  [98, 67.43],
+  [97, 66.78],
+  [96, 66.25],
+  [95, 65.72],
+  [94, 65.27],
+  [93, 64.82],
+  [92, 64.35],
+  [91, 63.90],
+  [90, 63.53],
+  [89, 63.13],
+  [88, 62.76],
+  [87, 62.44],
+  [86, 62.13],
+  [85, 61.82],
+  [84, 61.50],
+  [83, 61.18],
+  [82, 60.85],
+  [81, 60.57],
+  [80, 60.27],
+  [79, 59.97],
+  [78, 59.68],
+  [77, 59.39],
+  [76, 59.12],
+  [75, 58.82],
+  [74, 58.52],
+  [73, 58.18],
+  [72, 57.81],
+  [71, 57.45],
+  [70, 57.10],
+  [69, 56.75],
+  [68, 56.43],
+  [67, 56.08],
+  [66, 55.73],
+  [65, 55.37],
+  [64, 55.01],
+  [63, 54.66],
+  [62, 54.28],
+  [61, 53.90],
+  [60, 53.53],
+  [59, 53.13],
+  [58, 52.74],
+  [57, 52.30],
+  [56, 51.89],
+  [55, 51.48],
+  [54, 51.07],
+  [53, 50.69],
+  [52, 50.32],
+  [51, 49.92],
+  [50, 49.57],
+  [49, 49.16],
+  [48, 48.80],
+  [47, 48.44],
+  [46, 48.09],
+  [45, 47.76],
+  [44, 47.40],
+  [43, 47.04],
+  [42, 46.68],
+  [41, 46.31],
+  [40, 45.94],
+  [39, 45.57],
+  [38, 45.25],
+  [37, 44.94],
+  [36, 44.62],
+  [35, 44.30],
+  [34, 43.98],
+  [33, 43.65],
+  [32, 43.34],
+  [31, 43.05],
+  [30, 42.76],
+  [29, 42.47],
+  [28, 42.19],
+  [27, 41.89],
+  [26, 41.56],
+  [25, 41.25],
+  [24, 40.94],
+  [23, 40.65],
+  [22, 40.37],
+  [21, 40.11],
+  [20, 39.83],
+  [19, 39.56],
+  [18, 39.31],
+  [17, 39.05],
+  [16, 38.80],
+  [15, 38.55],
+  [14, 38.27],
+  [13, 37.98],
+  [12, 37.70],
+  [11, 37.41],
+  [10, 37.09],
+  [9, 36.79],
+  [8, 36.45],
+  [7, 36.10],
+  [6, 35.72],
+  [5, 35.29],
+  [4, 34.84],
+  [3, 34.20],
+  [2, 33.50],
+  [1, 32.47],
+  [0, 30.53]
+]);
+const SOONGSIL_INQUIRY_SOURCE = "https://admission.ssu.ac.kr/board/notice_view.asp?flag=&keyword=&number=2356&page=1&page_no=2_1_&srchoption=";
 const SOONGSIL_ENGLISH_HUMANITIES = { 1:100, 2:100, 3:98.5, 4:96.5, 5:80, 6:72, 7:60, 8:36, 9:0 } as const;
 const SOONGSIL_ENGLISH_OTHERS = { 1:100, 2:100, 3:98.6667, 4:96.6667, 5:80, 6:72, 7:60, 8:36, 9:0 } as const;
 const soongsilAdmissions2027: RegularAdmission[] = SOONGSIL_ROWS.map((row) => {
@@ -307,22 +384,26 @@ const soongsilAdmissions2027: RegularAdmission[] = SOONGSIL_ROWS.map((row) => {
     department:row.department, majorGroup:business ? "경영·경제" : natural ? "자연·공학" : "인문·사회",
     group:row.group, recruitmentCount:row.count, scoreMetric:"표준점수",
     koreanWeight, mathWeight, englishWeight, inquiryWeight, inquirySubjects:2, inquiryAggregation:"sum",
-    calculationMode:"normalized-standard-sum", subjectMaximumScores:{ inquiry:200 },
+    calculationMode:"normalized-standard-sum", subjectMaximumScores:{ inquiry:138.48 },
     finalScoreMultiplier:1000, gradeAdjustmentsAfterFinalMultiplier:true,
-    inquiryConversionRequired:true, inquiryConversionPending:true,
+    inquiryConversionRequired:true, inquiryConversionTable:SOONGSIL_INQUIRY_CONVERSION, inquiryConversionSourceUrl:SOONGSIL_INQUIRY_SOURCE, inquiryConversionPending:false,
     ...(natural ? {
       mathChoiceBonusRequired:true,
       mathChoiceBonusRate:{ "미적분": natural1 ? 0.07 : 0.05, "기하": natural1 ? 0.07 : 0.05, "확률과통계":0 },
-      inquiryTypeBonusRequired:true, inquiryTypeBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 },
+      inquiryTypeBonusRequired:true, inquiryPercentileBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 },
     } : {
-      inquiryTypeBonusRequired:true, inquiryTypeBonusRate:{ "사탐":0.03, "과탐":0, "직탐":0 },
+      inquiryTypeBonusRequired:true, inquiryPercentileBonusRate:{ "사탐":0.03, "과탐":0, "직탐":0 },
     }),
     englishGradeTable: humanities ? SOONGSIL_ENGLISH_HUMANITIES : SOONGSIL_ENGLISH_OTHERS,
     koreanHistoryRequired:true,
     koreanHistoryGradePoints:{ 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-2.5, 7:-3, 8:-3.5, 9:-4 },
-    calculationVerified:false,
-    sourceUrl:SOONGSIL_SOURCE, verifiedAt:"2026-12-02",
-    note:`2027 수능위주 일반전형 ${row.group}군 ${row.department} ${row.count}명. ${fieldLabel}: 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight} (탐구 각 과목 ${inquiryWeight/2}). ${natural ? (natural1 ? "미적분·기하 수학 표준점수 7%" : "미적분·기하 수학 표준점수 5%") + " 및 과탐 과목별 백분위 3% 가산." : "사탐 과목별 백분위 3% 가산."} 영어 등급 환산 및 한국사 5~9등급 감점 반영. 국어·수학 표준점수 최고점 환산 기준과 탐구 백분위변환표준점수는 수능 성적 공개 후 발표 예정이므로 최종 환산·합격 판정 보류. 공식 2027 정시모집요강 pp.8, 11, 18, 45 대조.`,
+    schoolViolencePenaltyRequired:true,
+    schoolViolencePenaltyByLevel:{ 1:0, 2:0, 3:0, 4:2, 5:2, 6:5, 7:5 },
+    schoolViolenceDisqualificationLevels:[8,9],
+    schoolViolenceMultipleActionHandlingRequired:true,
+    calculationVerified:true,
+    sourceUrl:SOONGSIL_SOURCE, verifiedAt:"2026-12-15",
+    note:`2027 수능위주 일반전형 ${row.group}군 ${row.department} ${row.count}명. ${fieldLabel}: 국어${koreanWeight}·수학${mathWeight}·영어${englishWeight}·탐구${inquiryWeight} (탐구 각 과목 ${inquiryWeight/2}). ${natural ? (natural1 ? "미적분·기하 수학 표준점수 7%" : "미적분·기하 수학 표준점수 5%") + " 및 과탐 과목별 백분위 3% 가산." : "사탐 과목별 백분위 3% 가산."} 영어 등급 환산, 한국사 5~9등급 총점 감점, 학교폭력 1~3호 0점·4~5호 2점·6~7호 5점 감점 및 8~9호 부적격을 공식 요강과 대조. 2026.12.11. 입학처 공개 사탐·과탐 공통 변환표 101개 백분위 값을 반영. 복수 조치의 누적 기준은 별도 명시가 없어 복수 조치 입력 시 최종 판정을 보류.`,
   };
 });
 if (soongsilAdmissions2027.length !== 43 || soongsilAdmissions2027.reduce((sum,row)=>sum+(row.recruitmentCount ?? 0),0) !== 1168) {
@@ -333,7 +414,6 @@ export const regularAdmissions2027: RegularAdmission[] = [
   ...kookminAdmissions2027,
   ...sogangAdmissions2027,
   ...soongsilAdmissions2027,
-  ...dankookAdmissions,
   {
     id: "myongji-yongin-ga-natural", universityId: "myongji-yongin", universityName: "명지대학교(자연)", region: "경기",
     department: "자연공학계열", majorGroup: "자연·공학", group: "가", scoreMetric: "백분위",

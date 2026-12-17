@@ -1,14 +1,27 @@
 import type { RegularAdmission } from "./types";
 
-// 한국외국어대학교 2027 정시 최종 모집요강 p.18-19, p.30-31 재대조 (서울캠퍼스, 2026-12-09). 반영식·영어·한국사·학교폭력 기준 확인.
+// 한국외국어대학교 2027 정시 최종 모집요강 p.18-19, p.30-31 재대조 (서울캠퍼스, 2026-12-09). 2026-12-15 대학 발표 인용 기사로 서울 모집인원·군별 합계 및 계열별 반영비율 재확인.
 // 서울캠퍼스 47개 모집단위 547명: 가군 160명, 나군 312명, 다군 75명.
 // 글로벌·송도 캠퍼스는 경기권·인천권 작업 순서에 따라 기존 검증일을 유지한다.
-// 탐구 변환표준점수와 2027 국어·수학 표준점수 최고점 미공개, 학교폭력 복수 조치 처리 기준 미명시로 최종 계산·판정은 보류한다.
+// 2027 탐구 통합변환표는 2026-12-15 입학처 공식 첨부 PDF를 반영했다. 학교폭력 복수 조치 처리 기준 미명시로 복수 조치 입력 시 최종 판정은 보류한다. 국어·수학 최고점은 139점, 탐구 변환표 최고점은 69.24점으로 반영.
 const HUFS_SOURCE = "https://adms.hufs.ac.kr/cms/FR_CON/index.do?MENU_ID=180";
 const HUFS_ENGLISH_20 = { 1:200, 2:198, 3:194, 4:188, 5:180, 6:170, 7:150, 8:120, 9:0 } as const;
 const HUFS_ENGLISH_15 = { 1:150, 2:148.5, 3:145.5, 4:141, 5:135, 6:127.5, 7:112.5, 8:90, 9:0 } as const;
 // The normalized-standard-sum branch applies history adjustments after the final multiplier; store official point deductions directly.
 const HUFS_HISTORY = { 1:0, 2:0, 3:0, 4:-0.2, 5:-0.4, 6:-0.6, 7:-0.8, 8:-1, 9:-2 } as const;
+
+const HUFS_INQUIRY_CONVERSION_SOURCE = "https://adms.hufs.ac.kr/cms/FrBbsCon/BoardView.do?BBS_SEQ=21234&BOARD_SEQ=4&MENU_ID=380&SITE_NO=2";
+// 2026-12-15 한국외대 입학처 공식 첨부 PDF의 인문·자연 공통 사탐·과탐 변환표(백분위 100→0).
+const HUFS_INQUIRY_CONVERSION_VALUES = [
+  69.24, 69.18, 68.82, 68.18, 68.1, 67.51, 67.4, 67.14, 65.85, 65.75, 65.54, 65.11, 64.78, 64.59, 64.03, 63.55, 63.43, 62.6, 62.35, 61.73, 61.68, 61.12, 61.05, 60.72, 60.6, 59.74, 59.62, 58.42, 58.17, 57.94, 57.55, 57.44, 56.78, 56.36, 56.24, 56.05, 55.15, 54.69, 54.52, 54.37, 54.11, 53.04, 52.95, 52.83, 52.12, 51.85, 51.58, 50.91, 50.52, 50.41, 50.05, 49.87, 49.08, 48.47, 48.41, 48.13, 47.35, 47.24, 46.71, 46.53, 46.07, 45.7, 45.16, 44.66, 44.55, 44.04, 43.75, 43.4, 42.92, 42.61, 41.81, 41.76, 41.28, 40.88, 40.6, 40.06, 39.79, 39.25, 39.23, 38.95, 38.01, 37.79, 37.28, 37.02, 36.65, 36.44, 35.91, 35.48, 35.19, 34.69, 34.28, 34.03, 33.63, 33, 32.51, 32.36, 32.04, 31.64, 31.1, 30.73, 30.39
+] as const;
+const HUFS_INQUIRY_CONVERSION: Record<string, number> = Object.fromEntries(
+  HUFS_INQUIRY_CONVERSION_VALUES.map((value, index) => [String(100 - index), value]),
+);
+if (HUFS_INQUIRY_CONVERSION_VALUES.length !== 101 || HUFS_INQUIRY_CONVERSION_VALUES.some((value, index, all) =>
+  !Number.isFinite(value) || (index > 0 && value > all[index - 1]))) {
+  throw new Error("한국외대 2027 탐구 변환표 101개 값 검증 실패");
+}
 
 type Row = { campus: "seoul" | "global" | "songdo"; group: "가" | "나" | "다"; key: string; department: string; count: number; field: "A" | "B" | "N"; majorGroup?: string };
 const HUFS_ROWS: Row[] = [
@@ -122,6 +135,7 @@ export const hufsAdmissions2027: RegularAdmission[] = HUFS_ROWS.map((row) => {
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
+    subjectMaximumScores: { korean: 139, math: 139, inquiry: 69.24 },
     finalScoreMultiplier: 1000,
     englishMaximumScore: english20 ? 200 : 150,
     englishGradeTable: english20 ? HUFS_ENGLISH_20 : HUFS_ENGLISH_15,
@@ -129,7 +143,9 @@ export const hufsAdmissions2027: RegularAdmission[] = HUFS_ROWS.map((row) => {
     koreanHistoryGradePoints: HUFS_HISTORY,
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionTable: HUFS_INQUIRY_CONVERSION,
+    inquiryConversionSourceUrl: HUFS_INQUIRY_CONVERSION_SOURCE,
+    inquiryConversionPending: false,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.01, 3:0.01, 4:0.10, 5:0.10, 6:0.20, 7:0.20, 8:1, 9:1 },
     schoolViolencePenaltyBaseScore: 1000,
@@ -139,8 +155,8 @@ export const hufsAdmissions2027: RegularAdmission[] = HUFS_ROWS.map((row) => {
     calculationVerified: row.campus === "seoul",
     benchmarkComparable: false,
     sourceUrl: HUFS_SOURCE,
-    verifiedAt: row.campus === "seoul" ? "2026-12-09" : "2026-11-25",
-    note: "2027 정시 일반전형 수능 100%(총점 1,000). 국어·수학 표준점수, 탐구 2과목 백분위 활용 자체 변환표준점수 합산. 한국사 4~9등급 총점 감점 적용. 탐구 변환표와 2027 표준점수 최고점 미공개, 학교폭력 복수 조치 처리 기준 미명시로 최종 판정 보류. 모집인원은 수시 이월 전 기준.",
+    verifiedAt: row.campus === "seoul" ? "2026-12-17" : "2026-11-25",
+    note: "2027 정시 일반전형 수능 100%(총점 1,000). 국어·수학 표준점수, 탐구 2과목 백분위 활용 자체 변환표준점수 합산. 2026-12-15 공개된 인문·자연 공통 사탐·과탐 공식 변환표를 반영. 한국사 4~9등급 총점 감점 적용. 학교폭력 복수 조치 처리 기준 미명시로 복수 조치 입력 시 최종 판정 보류. 모집인원은 수시 이월 전 기준.",
   };
 });
 

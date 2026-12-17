@@ -15,6 +15,10 @@ const regularProfileFormSource = readFileSync(new URL("../components/RegularProf
 const regularMainPageSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?\n\}/)?.[0] ?? "";
 assert.match(cutlineFunctionSource, /benchmarkCutline70 \?\? admission\.expectedCutline70 \?\? admission\.expectedCutline/);
+assert.match(cutlineFunctionSource, /Math\.abs\(total - currentScale\) > 1e-9/);
+assert.match(cutlineFunctionSource, /return raw;/);
+assert.match(regularRecommendationSource, /function getBenchmarkComparisonScale/);
+assert.match(regularRecommendationSource, /weighted-sum-with-additive-bonuses/);
 assert.doesNotMatch(cutlineFunctionSource, /benchmarkCutline95|expectedCutline95/);
 assert.match(regularRecommendationSource, /keywords: \["체육", "스포츠", "운동"\], groups: \["예체능·체육"\]/);
 assert.match(regularRecommendationSource, /keywords: \["공연", "연극", "영화", "연기", "뮤지컬"\], groups: \["예체능·공연"\]/);
@@ -30,6 +34,8 @@ assert.match(regularMainPageSource, /rec\.formulaVerified/);
 assert.match(regularMainPageSource, /최종 점수 산출 보류/);
 assert.match(regularMainPageSource, /공식 환산식 확인 여부와 최종 점수 산출 가능 여부를 구분/);
 assert.match(regularAuditSource, /const effectiveTotal = fixedAreas\.reduce/);
+assert.match(regularAuditSource, /item\.practicalEvaluationRequired === true/);
+assert.match(regularAuditSource, /\.every\(\(weight\) => weight === 0\)\) return false/);
 assert.match(regularAuditSource, /\+ config\.count \* config\.weight/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedAreas\.length !== item\.fixedAreaRankedWeights\.rankedWeights\.length/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedWeights\.reduce/);
@@ -38,8 +44,9 @@ assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\?\.rankedAreas\.i
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\?\.fixedAreas\.some/);
 assert.match(regularAuditSource, /item\.topAreaWeights\?\.areas\.includes\("inquiry"\)/);
 assert.match(regularAuditSource, /item\.topAreaWeights\?\.fixedAreas\?\.some/);
-assert.match(regularAuditSource, /config\.areas\.includes\("english"\) \|\| fixedNames\.includes\("english"\) \? 0 : item\.englishWeight/);
-assert.match(regularAuditSource, /config\.areas\.includes\("inquiry"\) \|\| fixedNames\.includes\("inquiry"\) \? 0 : item\.inquiryWeight/);
+assert.match(regularAuditSource, /const selected(?:: Set<string>)? = new Set\(config\.areas\)/);
+assert.match(regularAuditSource, /filter\(\(\[area\]\) => !selected\.has\(area\) && !fixedNames\.has\(area\)\)/);
+assert.match(regularAuditSource, /\+ remainingAreaTotal/);
 assert.match(engineSource, /config\.areas\.includes\("inquiry"\) \|\| fixedAreaNames\.includes\("inquiry"\) \? 0 : \(inquiryNormalized \?\? 0\) \* admission\.inquiryWeight/);
 assert.match(regularAuditPageSource, /requiresAdditionalEligibilityInput/);
 assert.match(regularAuditPageSource, /recruitmentByGroup/);
@@ -48,8 +55,7 @@ assert.match(regularAuditPageSource, /확인된 총 모집인원/);
 assert.match(regularAuditPageSource, /universityQuery/);
 assert.match(regularAuditPageSource, /universityRegion/);
 assert.match(regularAuditPageSource, /recruitmentTotalsByRegion/);
-assert.match(regularAuditPageSource, /고려대 특별전형 지원자격/);
-assert.match(regularAuditPageSource, /eligibleDepartmentNames/);
+assert.doesNotMatch(regularAuditPageSource, /특별전형 지원자격|eligibleDepartmentNames/, "일반고 일반 정시 감사 화면에 별도 지원자격 전형을 노출하지 않음");
 assert.match(regularAuditPageSource, /sourceCoverage/);
 assert.match(regularAuditPageSource, /formulaCoverage/);
 assert.match(regularAuditPageSource, /학교폭력 규칙 미검토/);
@@ -68,6 +74,8 @@ assert.match(regularAuditSource, /schoolViolencePenaltyCap < 0/);
 assert.match(regularAuditSource, /rate < 0 \|\| rate > 1/);
 assert.match(regularAuditSource, /schoolViolencePenaltyBaseScore <= 0/);
 assert.match(regularAuditSource, /const hasComparableBenchmark70/);
+assert.match(regularAuditSource, /const benchmarkComparisonScale/);
+assert.match(regularAuditSource, /Math\.abs\(total - currentScale\) <= 1e-9/);
 assert.match(regularAuditSource, /benchmarkCutline70 \?\? item\.expectedCutline70 \?\? item\.expectedCutline/);
 assert.match(regularAuditSource, /benchmarkComparable: admissions\.filter\(hasComparableBenchmark70\)\.length/);
 assert.match(regularAuditSource, /requiresInterviewEvaluation/);
@@ -97,7 +105,9 @@ assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url),
 
 const sookmyungSource = readFileSync(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url), "utf8");
 assert.match(sookmyungSource, /recruitmentCount/);
-assert.match(sookmyungSource, /https:\/\/admission\.sookmyung\.ac\.kr\/admission\/html\/regular\/noticeView\.asp\?p_board_idx=54906/, "숙명여대 2027 탐구 변환표 공식 공개 공지 링크");
+assert.match(sookmyungSource, /const SOURCE = "https:\/\/admission\.sookmyung\.ac\.kr\/upload\/BBS0021\/20260917112125PB7VLW\.PDF"/, "숙명여대 2027 정시 모집요강 원문을 대표 출처로 사용");
+assert.match(sookmyungSource, /const INQUIRY_CONVERSION_SOURCE = "https:\/\/admission\.sookmyung\.ac\.kr\/admission\/html\/regular\/noticeView\.asp\?p_board_idx=54906"/, "숙명여대 2027 탐구 변환표 공지는 별도 출처로 관리");
+assert.match(sookmyungSource, /inquiryConversionSourceUrl: INQUIRY_CONVERSION_SOURCE/);
 assert.equal((sookmyungSource.match(/verifiedAt: "2026-12-14"/g) ?? []).length, 1, "숙명여대 공식 변환표 공개 공지 확인일");
 assert.ok(sookmyungSource.includes("activeRows.length !== 52 || totals.가 !== 648 || totals.나 !== 408 || totals.다 !== 0"));
 assert.match(sookmyungSource, /학교폭력 정량감점/);
@@ -132,6 +142,25 @@ assert.equal(sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-g
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
+const soongsilSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
+const soongsilTableMatch = soongsilSource.match(/const SOONGSIL_INQUIRY_CONVERSION: Record<string, number> = Object\.fromEntries\((\[[\s\S]*?\])\);/);
+assert.ok(soongsilTableMatch, "숭실대 2027 일반전형 탐구 변환표 배열 파싱 가능");
+const soongsilPairs = JSON.parse(soongsilTableMatch[1]);
+assert.equal(soongsilPairs.length, 101, "숭실대 일반전형 탐구 변환표 백분위 0~100 전체 101개");
+assert.deepEqual(soongsilPairs[0], [100, 69.24]);
+assert.deepEqual(soongsilPairs.find(([percentile]) => percentile === 90), [90, 63.53]);
+assert.deepEqual(soongsilPairs.find(([percentile]) => percentile === 50), [50, 49.57]);
+assert.deepEqual(soongsilPairs.at(-1), [0, 30.53]);
+assert.deepEqual(soongsilPairs.map(([percentile]) => percentile), Array.from({length:101}, (_, index) => 100-index));
+assert.ok(soongsilPairs.every(([percentile, value], index) =>
+  Number.isInteger(percentile) && Number.isFinite(value) && value > 0 &&
+  (index === 0 || value <= soongsilPairs[index-1][1])
+), "숭실대 탐구 변환표 백분위·환산값 유효성 및 단조성");
+assert.match(soongsilSource, /subjectMaximumScores:\{ inquiry:138\.48 \}/, "숭실대 탐구 2과목 변환 최고점 69.24×2");
+assert.match(soongsilSource, /inquiryConversionTable:SOONGSIL_INQUIRY_CONVERSION, inquiryConversionSourceUrl:SOONGSIL_INQUIRY_SOURCE, inquiryConversionPending:false/);
+assert.match(soongsilSource, /const SOONGSIL_INQUIRY_SOURCE = "https:\/\/admission\.ssu\.ac\.kr\/board\/notice_view\.asp\?flag=&keyword=&number=2356&page=1&page_no=2_1_&srchoption="/, "숭실대 탐구 변환표 출처는 2027 공식 입학처 공지로 연결");
+assert.match(soongsilSource, /schoolViolenceMultipleActionHandlingRequired:true/);
+assert.match(soongsilSource, /verifiedAt:"2026-12-15"/);
 const snueSource = readFileSync(new URL("../lib/regular/data2027-snue.ts", import.meta.url), "utf8");
 assert.match(snueSource, /subjectMaximumScores: \{ korean: 160, math: 160, inquiry: 160 \}/, "서울교대 영역별 표준점수 160점 상한");
 assert.match(snueSource, /capSubjectScoresAtMaximum: true/);
@@ -149,8 +178,13 @@ assert.match(seoultechDataSource, /SEOULTECH_ENGLISH = \{ 1:135, 2:132, 3:128, 4
 assert.match(seoultechDataSource, /SEOULTECH_HISTORY = \{ 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 \}/);
 assert.match(seoultechDataSource, /inquiryTypeBonusRate: type === "natural" \? \{ 사탐: 0, 과탐: 0\.07, 직탐: 0 \}/);
 assert.match(seoultechDataSource, /schoolViolencePenaltyByLevel: \{ 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 \}/);
-assert.match(seoultechDataSource, /calculationVerified: false/);
-assert.match(seoultechDataSource, /복수 입력 시 판정 보류/);
+assert.match(seoultechDataSource, /finalScoreMultiplier: 1000/);
+assert.match(seoultechDataSource, /gradeAdjustmentsAfterFinalMultiplier: true/);
+assert.match(seoultechDataSource, /calculationVerified: !practical/);
+assert.match(seoultechDataSource, /국어·수학 최고점 139점 확인/);
+assert.match(seoultechDataSource, /fileId=198607518/);
+assert.match(seoultechDataSource, /subjectMaximumScores: \{ korean: 139, math: 139 \}/);
+assert.match(seoultechDataSource, /사건별 묶음 입력이 없어 해당 지원자만 판정 보류/);
 assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8").includes("...seoultechAdmissions2027"), "서울과기대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
 const extraSeoulSource = readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url), "utf8");
@@ -173,11 +207,11 @@ assert.match(hansungSection, /export const hansungAdmissions2027: RegularAdmissi
 const myongjiSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const MYONGJI_ROWS = ["), extraSeoulSource.indexOf("export const regularAdmissions2027SeoulExtra"));
 assert.ok(myongjiSection.includes('universityId: "myongji-seoul"'));
 assert.ok(myongjiSection.includes('sourceUrl: MYONGJI_SOURCE'));
-const myongjiAuditSection = extraSeoulSource.slice(extraSeoulSource.indexOf("// 명지대학교 2027 정시 최종"), extraSeoulSource.indexOf("const MYONGJI_ROWS"));
-assert.match(myongjiAuditSection, /p\.16, p\.44~47 공식 원문 재대조 \(인문캠퍼스 서울, 2026-12-07\)/);
+const myongjiAuditSection = extraSeoulSource.slice(extraSeoulSource.indexOf("// 명지대학교 2027 정시 모집요강"), extraSeoulSource.indexOf("const MYONGJI_ROWS"));
+assert.match(myongjiAuditSection, /p\.16, p\.44~47과 정시 입학처 공지 목록을 2026-12-17 재확인/);
 assert.match(myongjiAuditSection, /6개 모집단위 428명: 가군 150명, 나군 196명, 다군 82명/);
 assert.match(myongjiAuditSection, /https:\/\/iphak\.mju\.ac\.kr\/pages\/\?b=B_1_1&bn=30405/);
-assert.match(myongjiSection, /verifiedAt: "2026-12-07"/);
+assert.match(myongjiSection, /verifiedAt: "2026-12-17"/);
 assert.match(myongjiSection, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(extraSeoulSource, /const MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
 assert.match(myongjiSection, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.10, "직탐":0 \}/);
@@ -302,6 +336,7 @@ assert.match(inhaSource, /INHA_ENGLISH_NATURAL = \{ 1:100, 2:98, 3:96, 4:90, 5:8
 assert.match(inhaSource, /const INHA_SOURCE = "https:\/\/admission\.inha\.ac\.kr\/cms\/FR_CON\/index\.do\?MENU_ID=120"/);
 assert.match(inhaSource, /INHA_ENGLISH_HUMANITIES = \{ 1:150, 2:148, 3:145, 4:135, 5:120, 6:100, 7:80, 8:40, 9:0 \}/);
 assert.match(inhaSource, /INHA_HISTORY = \{ 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-2, 7:-3, 8:-4, 9:-5 \}/);
+assert.match(inhaSource, /subjectMaximumScores:\{ korean:139, math:139 \}/, "인하대 2027 수능 국어·수학 최고점 139 반영");
 assert.match(inhaSource, /inquiryConversionRequired:true/);
 assert.match(inhaSource, /inquiryConversionPending:true/);
 assert.match(inhaSource, /alternateWeighting:row.id === "design-technology"/);
@@ -337,25 +372,31 @@ assert.deepEqual(hufsTotals, {
 assert.equal(hufsRows.some((row) => row[2] === "다" && row[3] === "global-bio-business-songdo" && Number(row[4]) === 20 && row[5] === "B"), true);
 assert.match(hufsSource, /majorGroup: row\.majorGroup \?\? \(row\.field === "N"/);
 assert.match(hufsSource, /inquiryConversionRequired: true/);
-assert.match(hufsSource, /inquiryConversionPending: true/);
+assert.match(hufsSource, /inquiryConversionPending: false/);
+assert.match(hufsSource, /HUFS_INQUIRY_CONVERSION_VALUES\.length !== 101/);
+assert.match(hufsSource, /inquiryConversionSourceUrl: HUFS_INQUIRY_CONVERSION_SOURCE/);
+assert.match(hufsSource, /subjectMaximumScores: \{ korean: 139, math: 139, inquiry: 69\.24 \}/, "한국외대 국어·수학 최고점 및 탐구 변환표 최고점 반영");
 assert.match(hufsSource, /HUFS_ENGLISH_20 = \{ 1:200, 2:198, 3:194, 4:188, 5:180, 6:170, 7:150, 8:120, 9:0 \}/);
 assert.match(hufsSource, /HUFS_ENGLISH_15 = \{ 1:150, 2:148\.5, 3:145\.5, 4:141, 5:135, 6:127\.5, 7:112\.5, 8:90, 9:0 \}/);
 assert.match(hufsSource, /HUFS_HISTORY = \{ 1:0, 2:0, 3:0, 4:-0\.2, 5:-0\.4, 6:-0\.6, 7:-0\.8, 8:-1, 9:-2 \}/);
 assert.match(hufsSource, /koreanHistoryRequired: true/);
-assert.match(hufsSource, /verifiedAt: row\.campus === "seoul" \? "2026-12-09" : "2026-11-25"/);
+assert.match(hufsSource, /verifiedAt: row\.campus === "seoul" \? "2026-12-17" : "2026-11-25"/);
 assert.match(hufsSource, /schoolViolencePenaltyRequired: true/);
 assert.match(hufsSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.01, 3:0\.01, 4:0\.10, 5:0\.10, 6:0\.20, 7:0\.20, 8:1, 9:1 \}/);
 assert.match(hufsSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(hufsSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hufsSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hufsSource, /calculationVerified: row\.campus === "seoul"/);
+assert.match(hufsSource, /2026-12-15 대학 발표 인용 기사로 서울 모집인원·군별 합계 및 계열별 반영비율 재확인/);
+assert.match(hufsSource, /inquiryConversionPending: false/);
+assert.match(hufsSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 
 assert.match(regularAuditSource, /englishConversionPending !== true/);
 assert.match(regularAuditSource, /inquiryConversionPending !== true/);
 const yonseiPendingSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
 const koreaPendingSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
 const skkuPendingSource = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
-assert.match(yonseiPendingSource, /inquiryConversionPending: !music/);
+assert.match(yonseiPendingSource, /inquiryConversionPending: false/);
 for (const source of [koreaPendingSource, skkuPendingSource]) {
   assert.match(source, /inquiryConversionPending: true/);
 }
@@ -473,9 +514,33 @@ assert.match(sejongSource, /const weights = sports \|\| creative/);
 assert.match(sejongSource, /finalScoreMultiplier: sports \|\| creative \? 500 : 1000/);
 assert.match(sejongSource, /koreanHistoryRequired: !sports && !creative/);
 assert.match(sejongSource, /additionalEligibilityRequired: creative/);
-assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);
-assert.match(sejongSource, /verifiedAt: "2026-12-14"/);
-assert.match(sejongSource, /https:\/\/ipsi\.jiniworks\.com\/ipsi\/regular\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
+assert.match(sejongSource, /창의소프트학부 일반학생전형은 국어·수학·영어·탐구 2과목·한국사 응시가 지원자격/);assert.match(sejongSource, /verifiedAt: "2026-12-15"/);
+assert.match(sejongSource, /https:\/\/ipsi\.sejong\.ac\.kr\/ipsi\/regular\/notice\.do\?articleNo=2805&attachNo=2898&mode=download/);
+const sejongSocialPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_SOCIAL_SCIENCE: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
+const sejongVocationalPairsMatch = sejongSource.match(/const SEJONG_INQUIRY_CONVERSION_VOCATIONAL: Record<string, number> = Object\.fromEntries\((\[\[[\s\S]*?\])\);/);
+assert.ok(sejongSocialPairsMatch && sejongVocationalPairsMatch, "세종대 2027 공식 탐구 변환표 원자료를 추출할 수 있어야 함");
+const sejongSocialPairs = JSON.parse(sejongSocialPairsMatch[1]);
+const sejongVocationalPairs = JSON.parse(sejongVocationalPairsMatch[1]);
+assert.equal(sejongSocialPairs.length, 101, "세종대 사회·과학 변환표는 백분위 0~100 전체 101개 값");
+assert.equal(sejongVocationalPairs.length, 101, "세종대 직업탐구 변환표는 백분위 0~100 전체 101개 값");
+for (const [label, pairs, maximum, minimum] of [
+  ["사회·과학", sejongSocialPairs, 69.24, 30.53],
+  ["직업탐구", sejongVocationalPairs, 69.17, 30.17],
+]) {
+  assert.deepEqual(pairs[0], [100, maximum], `세종대 ${label} 백분위 100 공식 최고 환산점`);
+  assert.deepEqual(pairs.at(-1), [0, minimum], `세종대 ${label} 백분위 0 공식 최저 환산점`);
+  assert.ok(pairs.every(([percentile, value]) => Number.isInteger(percentile) && Number.isFinite(value) && value > 0),
+    `세종대 ${label} 변환표 값은 모두 유효한 수치`);
+  assert.deepEqual(pairs.find(([percentile]) => percentile === 90), [90, label === "사회·과학" ? 63.53 : 64.14],
+    `세종대 ${label} 백분위 90 공식 환산점`);
+  assert.deepEqual(pairs.find(([percentile]) => percentile === 50), [50, label === "사회·과학" ? 49.57 : 49.15],
+    `세종대 ${label} 백분위 50 공식 환산점`);
+  assert.deepEqual(pairs.map(([percentile]) => percentile), Array.from({length:101}, (_, index) => 100-index),
+    `세종대 ${label} 변환표 백분위 100~0 연속성`);
+  for (let index = 1; index < pairs.length; index += 1) {
+    assert.ok(pairs[index][1] <= pairs[index-1][1], `세종대 ${label} 변환점수는 백분위가 낮아질수록 증가하지 않음`);
+  }
+}
 
 assert.match(sejongSource, /mathChoiceBonusRate: bonusRate \? \{ "미적분":bonusRate, "기하":bonusRate, "확률과통계":0 \}/);
 assert.match(sejongSource, /inquiryTypeBonusRate: bonusRate \? \{ "사탐":0, "과탐":bonusRate, "직탐":0 \}/);
@@ -483,8 +548,8 @@ assert.match(sejongSource, /schoolViolencePenaltyRequired: true/);
 assert.match(sejongSource, /practicalEvaluationRequired: sports/);
 assert.match(sejongSource, /calculationVerified: true/);
 const sejongRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
-assert.match(sejongRepositorySource, /import \{ sejongAdmissions2027 \} from "\.\/data2027-sejong"/);
-assert.match(sejongRepositorySource, /\.\.\.sejongAdmissions2027/);
+assert.match(sejongRepositorySource, /import \{ sejongAdmissions2027 \} from "\.\/data2027-sejong"/, "서울 소재 세종대 정시 데이터 연결");
+assert.match(sejongRepositorySource, /\.\.\.sejongAdmissions2027/, "세종대 정시 모집단위 저장소 포함");
 
 const sejongDataModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sejong.ts", import.meta.url)));
 const sejongMappedRows2027 = sejongDataModule2027.sejongAdmissions2027;
@@ -512,7 +577,10 @@ assert.deepEqual(ewhaRows.reduce((totals, row) => {
 assert.match(ewhaSource, /EWHA_ENGLISH = \{ 1:100, 2:98, 3:94, 4:88, 5:84, 6:80, 7:76, 8:72, 9:68 \}/);
 assert.match(ewhaSource, /EWHA_HISTORY_HUMANITIES = \{ 1:10, 2:10, 3:10, 4:9\.8, 5:9\.6, 6:9\.4, 7:9\.2, 8:9, 9:8\.5 \}/);
 assert.match(ewhaSource, /inquiryConversionRequired: true/);
-assert.match(ewhaSource, /inquiryConversionPending: true/);
+assert.match(ewhaSource, /inquiryConversionPending: false/);
+assert.match(ewhaSource, /inquiryConversionTablesByType: EWHA_INQUIRY_CONVERSION_TABLES/);
+assert.match(ewhaSource, /inquiryConversionMaximaByType: \{ "사탐":68\.78, "과탐":69\.75 \}/);
+assert.match(ewhaSource, /20261214161257P769KT\.PDF/);
 assert.match(ewhaSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.06, "직탐":0 \}/);
 assert.match(ewhaSource, /koreanHistoryGradePoints: dual \? undefined/);
 assert.match(ewhaSource, /schoolViolencePenaltyRequired: true/);
@@ -524,6 +592,7 @@ assert.match(ewhaSource, /복수 조치사항의 적용 방식은 모집요강�
 assert.match(ewhaSource, /calculationVerified: !dual/);
 assert.match(ewhaSource, /const humanitiesWeights = \{ koreanWeight:30, mathWeight:30, englishWeight:20, inquiryWeight:20 \}/);
 assert.match(ewhaSource, /const naturalWeights = \{ koreanWeight:25, mathWeight:30, englishWeight:20, inquiryWeight:25 \}/);
+assert.match(ewhaSource, /subjectMaximumScores: \{ korean:139, math:139 \}/, "이화여대 국어·수학 공식 최고 표준점수 139점 명시");
 assert.match(ewhaSource, /\.\.\.\(dual \? \{ alternateWeighting: humanitiesWeights \} : \{\}\)/);
 assert.match(ewhaSource, /inquirySubjects: 2/);
 assert.match(ewhaSource, /inquiryAggregation: "sum"/);
@@ -535,13 +604,34 @@ assert.match(ewhaSource, /간호학부/);
 assert.match(ewhaSource, /계열별 통합선발\(인문계열\)/);
 assert.match(ewhaSource, /계열별 통합선발\(자연계열\)/);
 assert.match(ewhaSource, /EWHA_SOURCE = "https:\/\/admission\.ewha\.ac\.kr\/upload\/BBS0012\/20260901163445DCYX54\.PDF"/);
-assert.equal((ewhaSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "이화여대 2027 정시 공식 원문 재대조일");
+assert.match(ewhaSource, /EWHA_INQUIRY_SOURCE = "https:\/\/admission\.ewha\.ac\.kr\/upload\/BBS0004\/20261214161257P769KT\.PDF"/);
+assert.match(ewhaSource, /inquiryConversionSourceUrl: EWHA_INQUIRY_SOURCE/);
+assert.match(ewhaSource, /2027학년도 정시모집 수능 성적 산출 방법 및 탐구영역 변환표준점수표 안내/);
+assert.match(ewhaSource, /공식 PDF의 사탐·과탐 변환표 101개 값과 계열별 최고점을 전수 입력/);
+assert.equal((ewhaSource.match(/verifiedAt: "2026-12-15"/g) ?? []).length, 1, "이화여대 전체 모집단위에 공통 검증일 적용");
 const ewhaMappedModuleForFormula2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-ewha.ts", import.meta.url)));
 const ewhaMappedFormulaRows2027 = ewhaMappedModuleForFormula2027.ewhaAdmissions2027;
 assert.equal(ewhaMappedFormulaRows2027.filter((row) => row.calculationVerified).length, 20, "이화여대 일반 인문·자연 20개 모집단위 공식 산식 검증");
 assert.equal(ewhaMappedFormulaRows2027.filter((row) => !row.calculationVerified).length, 2, "이화여대 복수 산식·한국사 분기 미지원 2개 모집단위 판정 보류");
+const ewhaSocialValuesMatch2027 = ewhaSource.match(/const EWHA_SOCIAL_CONVERSION_VALUES = \[([\s\S]*?)\] as const;/);
+const ewhaScienceValuesMatch2027 = ewhaSource.match(/const EWHA_SCIENCE_CONVERSION_VALUES = \[([\s\S]*?)\] as const;/);
+assert.ok(ewhaSocialValuesMatch2027 && ewhaScienceValuesMatch2027);
+const ewhaSocialValues2027 = [...ewhaSocialValuesMatch2027[1].matchAll(/\d+\.\d+/g)].map((match) => Number(match[0]));
+const ewhaScienceValues2027 = [...ewhaScienceValuesMatch2027[1].matchAll(/\d+\.\d+/g)].map((match) => Number(match[0]));
+for (const [label, values, expectedSum, expectedWeightedSum, first, last] of [
+  ["사탐", ewhaSocialValues2027, 5052.17, 282228.38, 68.78, 30.33],
+  ["과탐", ewhaScienceValues2027, 5050.99, 282182.00, 69.75, 30.75],
+]) {
+  assert.equal(values.length, 101, "이화여대 " + label + " 변환표 백분위 100~0 전 구간");
+  assert.equal(values[0], first);
+  assert.equal(values[100], last);
+  assert.ok(values.every((value, index) => index === 0 || value <= values[index - 1]), "이화여대 " + label + " 변환표 단조 감소");
+  assert.ok(Math.abs(values.reduce((sum, value) => sum + value, 0) - expectedSum) < 1e-8, "이화여대 " + label + " 변환표 합계 체크섬");
+  assert.ok(Math.abs(values.reduce((sum, value, index) => sum + value * (100 - index), 0) - expectedWeightedSum) < 1e-7, "이화여대 " + label + " 변환표 가중합 체크섬");
+}
+
 const ewhaMappedHumanitiesFormula2027 = ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities");
-assert.ok(ewhaMappedHumanitiesFormula2027?.calculationVerified && ewhaMappedHumanitiesFormula2027.inquiryConversionPending);
+assert.ok(ewhaMappedHumanitiesFormula2027?.calculationVerified && !ewhaMappedHumanitiesFormula2027.inquiryConversionPending);
 const ewhaRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(ewhaRepositorySource, /import \{ ewhaAdmissions2027 \} from "\.\/data2027-ewha"/);
 assert.match(ewhaRepositorySource, /\.\.\.ewhaAdmissions2027/);
@@ -557,7 +647,7 @@ assert.match(hongikViolenceSource, /inquiryWeight: art \? 0 : natural \? 30 : 25
 assert.match(hongikViolenceSource, /topAreaWeights: art \? \{ areas:\["korean","math","inquiry"\], count:2, weight:40 \} : undefined/);
 assert.match(hongikViolenceSource, /mathChoiceBonusRate: natural \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/);
 assert.match(hongikViolenceSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.03, "직탐":0 \}/);
-assert.equal((hongikViolenceSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "홍익대 서울 2027 정시 공식 원문 재대조일");
+assert.equal((hongikViolenceSource.match(/verifiedAt: "2026-12-17"/g) ?? []).length, 1, "홍익대 서울 2027 정시 공식 원문 재대조일");
 assert.equal(hongikViolenceSource.includes("schoolViolencePenaltyBaseScore"), false);
 assert.match(hongikViolenceSource, /schoolViolenceDisqualificationLevels: \[5,6,7,8,9\]/);
 assert.match(hongikViolenceSource, /복수 조치사항은 각 조치사항별 개별 감점 적용/);
@@ -591,10 +681,19 @@ assert.ok(donggukRowsMatch);
 const donggukRows = JSON.parse(donggukRowsMatch[1]);
 assert.equal(donggukRows.length, 55);
 assert.match(donggukSource, /https:\/\/ipsi\.dongguk\.edu\/upload\/file\/20260916161730JHGHCW\.PDF/, "동국대 2027 정시 최종 모집요강 공식 원문");
-assert.equal((donggukSource.match(/verifiedAt: "2026-12-07"/g) ?? []).length, 1, "동국대 공통 매핑 공식 원문 재대조일");
+assert.equal((donggukSource.match(/verifiedAt: "2026-12-17"/g) ?? []).length, 1, "동국대 데이터 검증일");
 assert.match(donggukSource, /const csatShare = practical \? 60 : row\.group === "다" \? 90 : 100/);
 assert.match(donggukSource, /studentRecordWeight: row\.group === "다" \? 10/);
-assert.match(donggukSource, /탐구 변환표준점수표 미공개 및 다군 학생부 정성평가\/실기 미입력/);
+assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
+assert.doesNotMatch(donggukSource, /탐구 변환표 미공개/, "공식 게시된 동국대 탐구 변환표를 미공개로 표시하지 않음");
+assert.match(donggukSource, /탐구 변환표는 2026-12-14 공식 XLSX 원본의 백분위 0~100 전 구간을 반영·대조 완료/);
+assert.match(donggukSource, /inquiryConversionPending: false/);
+assert.match(donggukSource, /inquiryConversionTablesByType: DONGGUK_INQUIRY_CONVERSION_TABLES/);
+assert.match(donggukSource, /const DONGGUK_INQUIRY_CONVERSION_SOCIAL_SCIENCE/);
+assert.match(donggukSource, /const DONGGUK_INQUIRY_CONVERSION_VOCATIONAL/);
+assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/common\/downLoad\.asp\?strFileName=/);
+assert.match(donggukSource, /2026-12-14/);
+assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
 assert.deepEqual(donggukRows.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
@@ -605,6 +704,25 @@ assert.match(donggukSource, /studentRecordWeight: row.group === "다" \? 10/);
 assert.match(donggukSource, /practicalEvaluationRequired: practical/);
 const donggukModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-dongguk.ts", import.meta.url)));
 const donggukMappedRows2027 = donggukModule2027.donggukAdmissions2027;
+assert.equal(donggukMappedRows2027[0].inquiryConversionPending, false, "동국대 공식 탐구 변환표 전수 반영");
+assert.equal(donggukMappedRows2027[0].inquiryConversionTablesByType["사탐"]["100"], 69.24);
+assert.equal(donggukMappedRows2027[0].inquiryConversionTablesByType["과탐"]["0"], 30.53);
+assert.equal(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]["100"], 69.17);
+assert.equal(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]["0"], 30.17);
+assert.equal(Object.keys(donggukMappedRows2027[0].inquiryConversionTablesByType["사탐"]).length, 101);
+assert.equal(Object.keys(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]).length, 101);
+const hashDonggukInquiryTable = (table) => {
+  const serialized = Object.entries(table).sort((a, b) => Number(b[0]) - Number(a[0])).map(([percentile, score]) => `${percentile}:${Number(score).toFixed(2)}`).join("|");
+  let hash = 2166136261;
+  for (const character of serialized) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash;
+};
+assert.equal(hashDonggukInquiryTable(donggukMappedRows2027[0].inquiryConversionTablesByType["사탐"]), 1837478211, "동국대 공식 사탐·과탐 변환표 101개 원본값 해시");
+assert.equal(hashDonggukInquiryTable(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]), 4248689163, "동국대 공식 직업탐구 변환표 101개 원본값 해시");
+assert.equal(donggukMappedRows2027.every((row) => row.calculationVerified === true), true, "동국대 일반전형 수능 환산식 전 모집단위 공식 예시 기반 검증 완료");
 assert.equal(donggukMappedRows2027.length, 55, "동국대 실제 매핑 모집단위 55개");
 assert.equal(donggukMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1166, "동국대 실제 매핑 모집인원 1,166명");
 const donggukMappedById2027 = (id) => donggukMappedRows2027.find((row) => row.id === id);
@@ -612,6 +730,7 @@ const donggukHumanities2027 = donggukMappedById2027("dongguk-seoul-ga-cultural-h
 const donggukNaturalMath2027 = donggukMappedById2027("dongguk-seoul-ga-physics");
 const donggukNaturalScience2027 = donggukMappedById2027("dongguk-seoul-ga-chemistry");
 const donggukNaturalBoth2027 = donggukMappedById2027("dongguk-seoul-ga-electrical-electronics");
+const donggukComputerAiHumanities2027 = donggukMappedById2027("dongguk-seoul-na-computer-ai-humanities");
 const donggukSports2027 = donggukMappedById2027("dongguk-seoul-ga-physical-education");
 const donggukSculpture2027 = donggukMappedById2027("dongguk-seoul-na-sculpture");
 const donggukDa2027 = donggukMappedById2027("dongguk-seoul-da-business");
@@ -630,6 +749,13 @@ assert.equal(donggukNaturalScience2027.inquiryTypeBonusRequired, true, "동국�
 assert.equal(donggukNaturalBoth2027.mathChoiceBonusRequired, true, "동국대 자연3 수학 가산");
 assert.equal(donggukNaturalBoth2027.inquiryTypeBonusRequired, true, "동국대 자연3 과탐 가산");
 assert.deepEqual(
+  [donggukComputerAiHumanities2027.koreanWeight, donggukComputerAiHumanities2027.mathWeight, donggukComputerAiHumanities2027.englishWeight, donggukComputerAiHumanities2027.inquiryWeight],
+  [25,35,15,25],
+  "동국대 컴퓨터·AI학부(인문)는 자연계열 반영비율 적용"
+);
+assert.equal(donggukComputerAiHumanities2027.inquiryTypeBonusRate["사탐"], 0.03, "동국대 컴퓨터·AI학부(인문) 사탐 과목별 3% 가산");
+assert.equal(donggukComputerAiHumanities2027.inquiryTypeBonusRate["과탐"], 0, "동국대 컴퓨터·AI학부(인문) 과탐 가산 미적용");
+assert.deepEqual(
   [donggukSports2027.koreanWeight, donggukSports2027.mathWeight, donggukSports2027.englishWeight, donggukSports2027.inquiryWeight, donggukSports2027.finalScoreMultiplier],
   [35, 25, 15, 25, 600],
   "동국대 체육교육과 수능 60% 반영"
@@ -644,14 +770,17 @@ assert.deepEqual(
   [900, 10, true],
   "동국대 다군 수능 90% 및 학생부평가 10%"
 );
-assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true),
-  "동국대 탐구 변환표 미공개 상태에서 모든 모집단위 최종 환산 보류");
+assert.ok(donggukMappedRows2027.every((row) => row.inquiryConversionPending === false),
+  "동국대 공식 XLSX 탐구 변환표 101개 백분위 전수 반영 완료");
+assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === true && row.subjectContributionRoundingDecimals === 3),
+  "동국대 과목별 소수점 4자리 반올림 산식 검증 완료; 학생부·실기 입력 대기는 별도 처리");
 assert.equal(donggukMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum, row) => sum + row.recruitmentCount, 0), 26,
   "동국대 체육교육과·조소전공 실기 모집인원 26명");
 assert.ok(donggukMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true),
   "동국대 복수 학교폭력 조치는 최상위 조치 적용");
 
 assert.match(donggukSource, /inquiryConversionRequired: true/);
+assert.match(donggukSource, /20261214160352NZJM2M\.XLSX/, "동국대 공식 변환표 XLSX 원본 링크 연결");
 assert.match(donggukSource, /schoolViolencePenaltyByLevel: \{ 1:0, 2:0, 3:0, 4:100, 5:200, 6:300, 7:400 \}/);
 assert.match(donggukSource, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(donggukSource, /schoolViolenceUseMostSevereOnly: true/);
@@ -661,12 +790,15 @@ assert.match(seoultechSource, /서울과학기술대학교/);
 assert.match(seoultechSource, /const SEOULTECH_SOURCE = "https:\/\/admission\.seoultech\.ac\.kr\/cms\/FR_BBS_CON\/BoardView\.do\?MENU_ID=380&CONTENTS_NO=5&SITE_NO=2&BOARD_SEQ=3&BBS_SEQ=534"/);
 assert.match(seoultechSource, /SEOULTECH_ENGLISH = \{ 1:135, 2:132, 3:128, 4:120, 5:100, 6:80, 7:60, 8:30, 9:0 \}/);
 assert.match(seoultechSource, /SEOULTECH_HISTORY = \{ 1:0, 2:0, 3:0, 4:-1, 5:-2, 6:-3, 7:-4, 8:-5, 9:-10 \}/);
+assert.match(seoultechSource, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "서울과기대 2027 수능 국어·수학 최고점 139 반영");
 assert.match(seoultechSource, /englishMaximumScore: 135/);
 assert.match(seoultechSource, /schoolViolencePenaltyByLevel: \{ 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 \}/);
 assert.match(seoultechSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(seoultechSource, /사건별 최고 감점을 건별 누적/);
 assert.match(seoultechSource, /koreanHistoryGradePoints: SEOULTECH_HISTORY/);
-assert.match(seoultechSource, /calculationVerified: false/);
+assert.match(seoultechSource, /finalScoreMultiplier: 1000/);
+assert.match(seoultechSource, /gradeAdjustmentsAfterFinalMultiplier: true/);
+assert.match(seoultechSource, /calculationVerified: !practical/);
 assert.match(seoultechSource, /practicalEvaluationRequired: practical/);
 assert.ok(seoultechSource.includes("2단계는 1단계 성적 80%+실기 20%"), "스포츠과학 실기 반영비율 80:20 누락");
 assert.ok(seoultechSource.includes("2단계는 1단계 성적 50%+실기 50%"), "도예·조형예술 실기 반영비율 50:50 누락");
@@ -717,8 +849,8 @@ assert.ok(sogangAdmissionsRows2027Match);
 const sogangAdmissionsRows2027 = JSON.parse(sogangAdmissionsRows2027Match[1]);
 assert.equal(sogangAdmissionsRows2027.length, 23);
 const sogangAuditBlock = sogangSource.slice(sogangSource.indexOf("// 서강대학교 2027 정시"), sogangSource.indexOf("// 2027학년도 숭실대"));
-assert.match(sogangAuditBlock, /최종 모집요강 p\.5, p\.8, p\.11, p\.34 공식 원문 재대조 \(2026-12-07\)/);
-assert.match(sogangAuditBlock, /verifiedAt: "2026-12-07"/);
+assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-17\)/);
+assert.match(sogangAuditBlock, /verifiedAt: "2026-12-17"/);
 assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
@@ -728,6 +860,10 @@ assert.match(sogangSource, /SOGANG_ENGLISH = \{ 1:100, 2:99\.5, 3:98\.5, 4:97, 5
 assert.match(sogangSource, /SOGANG_SOURCE = "https:\/\/admission\.sogang\.ac\.kr\/upload\/GUIDES\/202509011514258V5BHK\.pdf"/);
 assert.match(sogangSource, /englishWeight: 100/, "서강대 영어 등급별 가산점은 엔진에 반영되어야 함");
 assert.match(sogangSource, /inquiryConversionRequired: true/);
+assert.match(sogangAuditBlock, /inquiryConversionPending: true/, "서강대 2027 탐구 변환표는 별도 발표 대기");
+assert.match(sogangAuditBlock, /calculationVerified: true/, "서강대 공식 산출 예시 검증과 탐구 변환표 대기 상태를 분리");
+assert.match(sogangAuditBlock, /전 계열 국어 표준점수×1\.1 \+ 수학 표준점수×1\.3 \+ 탐구 2과목 변환표준점수 합×0\.6/);
+assert.equal(sogangAuditBlock.includes("숭실"), false, "서강대 데이터에 숭실대 설명이 섞이지 않아야 함");
 assert.match(sogangSource, /schoolViolencePenaltyByLevel: \{ 1: 100 \}/);
 assert.match(sogangSource, /schoolViolenceDisqualificationLevels: \[2,3,4,5,6,7,8,9\]/);
 assert.match(sogangSource, /schoolViolenceUseMostSevereOnly: true/);
@@ -759,7 +895,7 @@ const dongdukAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 
 assert.match(dongdukAuditSection, /최종 모집요강 p\.8, p\.25~26/);
 assert.match(dongdukAuditSection, /2026-12-07/);
 assert.match(dongdukAuditSection, /https:\/\/ipsi\.dongduk\.ac\.kr\/ipsi\/contents\/admhelper-notice\.do\?id=92278/);
-assert.match(dongdukAuditSection, /verifiedAt: "2026-12-07"/);
+assert.match(dongdukAuditSection, /verifiedAt: "2026-12-15"/);
 assert.match(dongdukAuditSection, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(dongdukAuditSection, /calculationVerified: true/);
 
@@ -774,23 +910,26 @@ const sungshinTotals = sungshinRows.reduce((totals, row) => {
 }, { 가: 0, 나: 0, 다: 0, total: 0, practical: 0 });
 assert.deepEqual(sungshinTotals, { 가: 411, 나: 274, 다: 36, total: 721, practical: 182 });
 assert.equal(sungshinRows.some((row) => /대표/.test(row.department)), false);
-const sungshinAuditBlock = seoulExtraSource.slice(seoulExtraSource.indexOf("// 성신여자대학교 2027"), seoulExtraSource.indexOf("// 2027학년도 동덕여자대학교"));
+const sungshinAuditBlock = seoulExtraSource.slice(seoulExtraSource.indexOf("// 성신여자대학교 2027"), seoulExtraSource.indexOf("// 동덕여자대학교 2027 정시"));
 assert.match(sungshinAuditBlock, /최종 모집요강 p\.6, p\.18~19, p\.42~43, p\.48 공식 원문 재대조 \(2026-12-07\)/);
-assert.match(sungshinAuditBlock, /verifiedAt: "2026-12-07"/);
+assert.match(sungshinAuditBlock, /verifiedAt: "2026-12-08"/);
 assert.match(sungshinAuditBlock, /SUNGSHIN_SOURCE = "https:\/\/ipsi\.sungshin\.ac\.kr\/bbs\/fileview\.php\?bbsid=guideline&file_seq=2989"/);
 assert.match(seoulExtraSource, /SUNGSHIN_ENGLISH = \{ 1:100, 2:97, 3:94, 4:85, 5:60, 6:40, 7:25, 8:10, 9:0 \}/);
 assert.match(seoulExtraSource, /실기평가 점수 미입력\(수능/);
 assert.match(seoulExtraSource, /schoolViolencePenaltyByLevel: \{ 1:3, 2:6, 3:9, 4:12, 5:15, 6:20 \}/);
 assert.match(seoulExtraSource, /schoolViolenceDisqualificationLevels: \[7,8,9\]/);
 assert.match(seoulExtraSource, /schoolViolenceMultipleActionHandlingRequired: true/);
-assert.match(seoulExtraSource, /calculationVerified: !nursing/);
-assert.match(seoulExtraSource, /간호학과.*사회탐구 2과목 또는 사회·과학 각 1과목/);
+assert.match(seoulExtraSource, /calculationVerified: true/);
+assert.match(seoulExtraSource, /requiredInquiryTypeCombinations: row\.key === "ga-nursing-human"/);
+assert.match(seoulExtraSource, /간호학과.*인문은 사탐 2과목 또는 사탐·과탐 각 1과목, 자연은 과탐 2과목 필수/);
 assert.match(seoulExtraSource, /복수 조치 시 7~9호 결격이 없으면 공식 처리 기준 미명시로 판정 보류/);
-assert.match(seoulExtraSource, /과목 조합 자동검증 미지원으로 판정 보류/);
+assert.match(seoulExtraSource, /허용 조합을 엔진에서 검증하며 미입력·비허용 조합은 판정 보류 또는 지원 불가 처리/);
 assert.match(seoulExtraSource, /자연·AI·공학계열은 과탐 최상위 1과목 백분위의 10%를 환산 후 가산/);
 assert.ok(sangmyungRowsMatch);
 const sangmyungRows = JSON.parse(sangmyungRowsMatch[1]);
-assert.equal(sangmyungRows.length, 28);
+assert.equal(sangmyungRows.length, 29, "상명대 조건부 국가안보학과 행 포함 전체 29개");
+assert.equal(sangmyungRows.filter((row) => row.recruitmentCount > 0).length, 28, "상명대 확정 모집단위 28개");
+assert.equal(sangmyungRows.find((row) => row.key === "national-security-conditional").recruitmentCount, 0, "상명대 국가안보학과는 이월인원 미확정");
 assert.equal(sangmyungRows.reduce((sum, row) => sum + row.recruitmentCount, 0), 489);
 assert.equal(sangmyungRows.every((row) => row.group === "나"), true);
 assert.equal(sangmyungRows.some((row) => /대표/.test(row.department)), false);
@@ -809,11 +948,13 @@ assert.equal(kwangwoonRows.reduce((sum,row)=>sum+row.recruitmentCount,0),700,"�
 assert.equal(kwangwoonRows.find(row=>row.key==="da-sports").recruitmentCount,22,"광운대 스포츠융합과학과 다군 22명");
 assert.equal(kwangwoonRows.find(row=>row.key==="da-autonomous-natural").recruitmentCount+kwangwoonRows.find(row=>row.key==="da-autonomous-humanities").recruitmentCount,403,"광운대 자율전공학부 다군 403명");
 const kwangwoonAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 광운대학교 2027 정시 최종"), seoulExtraSource.indexOf("// 2027학년도 상명대학교"));
-assert.match(kwangwoonAuditSection, /2026-12-09/);
+assert.match(kwangwoonAuditSection, /2026-12-17/);
+assert.match(kwangwoonAuditSection, /KWANGWOON_INQUIRY_SOURCE = "https:\/\/iphak\.kw\.ac\.kr\/help\/notice_view\.php\?bn=45044"/);
 assert.match(kwangwoonAuditSection, /31개 모집단위, 700명/);
 assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.php\?m_type=JEONGSI&m_year=2027/);
-assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-09"/);
-assert.match(kwangwoonAuditSection, /inquiryConversionPending: true/);
+assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-17"/);
+assert.match(kwangwoonAuditSection, /inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE/);
+assert.match(kwangwoonAuditSection, /inquiryConversionPending: false/);
 assert.match(kwangwoonAuditSection, /calculationVerified: true/);
 assert.match(seoulExtraSource, /KWANGWOON_ENGLISH = \{ 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 \}/);
 assert.match(seoulExtraSource, /englishMaximumScore: 200/);
@@ -869,6 +1010,27 @@ const compiled = ts.transpileModule(source, {
 const sandbox = { exports: {}, require };
 vm.runInNewContext(compiled, sandbox, { filename: "engine2027.cjs" });
 const { calculateRegularAdmission } = sandbox.exports;
+
+const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
+  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities"),
+  {
+    korean:119, math:129, inquiry1:0, inquiry2:0,
+    inquiry1Percentile:86, inquiry2Percentile:92,
+    inquiry1Type:"사탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  },
+);
+assert.ok(Math.abs(ewhaMappedHumanitiesOfficialExample2027.totalScore - 924.03742) < 1e-5, "이화여대 인문계열 공식 산출 예시 924.03742점 재현");
+const ewhaMappedNaturalOfficialExample2027 = calculateRegularAdmission(
+  ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-natural"),
+  {
+    korean:119, math:129, inquiry1:0, inquiry2:0,
+    inquiry1Percentile:86, inquiry2Percentile:92,
+    inquiry1Type:"과탐", inquiry2Type:"과탐", englishGrade:2, koreanHistoryGrade:2,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  },
+);
+assert.ok(Math.abs(ewhaMappedNaturalOfficialExample2027.totalScore - 939.92848) < 1e-5, "이화여대 자연계열 공식 산출 예시 939.92848점 재현");
 
 const euljiGeneral1Natural = {
   id: "eulji-g1-science-bonus-regression",
@@ -935,8 +1097,7 @@ const sejongBonusScore2027 = {
   inquiry2Type: "과탐",
 };
 for (const [row, rate, mathDelta, inquiryDelta, label] of [
-  [sejongNaturalFive2027, 0.05, 11.9, 12.1875, "5%"],
-  [sejongNaturalThree2027, 0.03, 7.14, 7.3125, "3%"],
+  [sejongNaturalFive2027, 0.05, 11.9, 12.1875, "5%"],  [sejongNaturalThree2027, 0.03, 7.14, 7.3125, "3%"],
 ]) {
   const baseAdmission = {
     ...sejongFormulaFixture(row),
@@ -969,14 +1130,15 @@ for (const [row, rate, mathDelta, inquiryDelta, label] of [
   assert.equal(inquiryBonus.calculationVerified, true);
 }
 
-const ewhaMappedFormulaPending2027 = calculateRegularAdmission(ewhaMappedHumanitiesFormula2027, {
+const ewhaMappedFormulaVerified2027 = calculateRegularAdmission(ewhaMappedHumanitiesFormula2027, {
   korean:128, math:131, englishGrade:2, inquiry1:67.11, inquiry2:65.71,
   inquiry1Percentile:99, inquiry2Percentile:97, koreanHistoryGrade:3,
   mathType:"미적분", inquiry1Type:"사탐", inquiry2Type:"사탐",
   schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
 });
-assert.equal(ewhaMappedFormulaPending2027.formulaVerified, true, "이화여대 공식 산식 확인과 실제 변환표 입력 상태를 분리");
-assert.equal(ewhaMappedFormulaPending2027.calculationVerified, false, "이화여대 당해 연도 최고점·탐구 변환표 미확보 시 최종 환산 보류");
+assert.equal(ewhaMappedFormulaVerified2027.formulaVerified, true, "이화여대 공식 산식 확인과 실제 변환표 입력 상태를 분리");
+assert.equal(ewhaMappedFormulaVerified2027.calculationVerified, true, "이화여대 공식 최고점·탐구 변환표 확보 시 일반 인문계열 최종 환산 가능");
+assert.equal(ewhaMappedFormulaVerified2027.missingRules.length, 0, "이화여대 공식 산출 입력값이 모두 있으면 미확인 계산 규칙이 남지 않음");
 
 // Exercise the actual recommendation function with synthetic admissions:
 // 6 universities per group, each with 2 departments. Results must retain 5
@@ -1009,8 +1171,10 @@ const repositoryFixtureRows = [
   { id:"scope-theology-name", universityId:"scope-theology", universityName:"서울 테스트대", region:"서울", department:"신학과", majorGroup:"인문·사회", group:"가", recruitmentCount:10 },
   { id:"scope-theology-group", universityId:"scope-theology-2", universityName:"서울 테스트대", region:"서울", department:"일반학과", majorGroup:"신학", group:"가", recruitmentCount:10 },
   { id:"scope-conditional", universityId:"scope-conditional", universityName:"서울 테스트대", region:"서울", department:"조건부학과", majorGroup:"인문·사회", group:"가", recruitmentCount:0 },
+  { id:"scope-special", universityId:"scope-special", universityName:"서울 테스트대", region:"서울", department:"특성화고교졸업자전형학과", majorGroup:"인문·사회", group:"가", recruitmentCount:8, generalRegularAdmission:false, additionalEligibilityRequired:true },
   { id:"scope-gyeonggi", universityId:"scope-gyeonggi", universityName:"경기 테스트대", region:"경기", department:"경영학과", majorGroup:"경영·경제", group:"나", recruitmentCount:20 },
   { id:"scope-incheon", universityId:"scope-incheon", universityName:"인천 테스트대", region:"인천", department:"간호학과", majorGroup:"의약·보건", group:"다", recruitmentCount:30 },
+  { id:"scope-medical-check", universityId:"scope-medical-check", universityName:"서울 테스트대", region:"서울", department:"항공운항학과", majorGroup:"항공·운항", group:"나", recruitmentCount:10, additionalEligibilityRequired:true, additionalEligibilityNote:"항공신체검사 통과 필요" },
   { id:"scope-outside", universityId:"scope-outside", universityName:"부산 테스트대", region:"부산", department:"경영학과", majorGroup:"경영·경제", group:"가", recruitmentCount:40 },
 ];
 repositoryModuleStubs["./data2027"].regularAdmissions2027 = repositoryFixtureRows;
@@ -1023,20 +1187,21 @@ const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryMo
 const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
   Array.from(scopedFixtureAdmissions, (item) => item.id),
-  ["scope-seoul", "scope-gyeonggi", "scope-incheon"],
-  "정시 Repository는 서울·경기·인천만 노출하고 신학·0명·중복·타지역 행을 제외해야 함",
+  ["scope-seoul", "scope-medical-check"],
+  "정시 Repository는 1단계 서울 일반전형만 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
-  sourceRows: 4,
+  sourceRows: 3,
+  excludedNonGeneralRegularRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
-  uniqueIds: 3,
+  uniqueIds: 2,
   duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
 });
 assert.deepEqual(
   Array.from(regularRepositoryModule.getRegularTrackPolicies2027(), (policy) => policy.id),
   ["scope-policy-seoul"],
-  "특별전형 정책도 서울·경기·인천 범위만 노출해야 함",
+  "특별전형 정책도 1단계 서울 범위만 노출해야 함",
 );
 const strategyModule = loadTsModule(strategyPath, { "./engine2027": sandbox.exports });
 const recommendationModule = loadTsModule(recommendationPath, {
@@ -1265,6 +1430,23 @@ assert.equal(incompleteBenchmarkRecommendation[0].calculationVerified, true);
 assert.equal(incompleteBenchmarkRecommendation[0].hasComparableBenchmark, false);
 assert.equal(incompleteBenchmarkRecommendation[0].tier, "판정 보류");
 
+const mismatchedBenchmarkScaleAdmission = {
+  ...repeatedUniversityPortfolioAdmissions[0],
+  id: "benchmark-mismatched-scale",
+  universityId: "benchmark-mismatched-scale-university",
+  universityName: "만점 불일치 기준점 테스트대학",
+  finalScoreMultiplier: 900,
+  benchmarkTotalScore: 1000,
+};
+const mismatchedBenchmarkScaleRecommendation = recommendationModule.recommendRegular(
+  syntheticProfile,
+  [mismatchedBenchmarkScaleAdmission],
+);
+assert.equal(mismatchedBenchmarkScaleRecommendation[0].calculationVerified, true);
+assert.equal(mismatchedBenchmarkScaleRecommendation[0].hasComparableBenchmark, false, "전년도 1,000점 만점과 2027 900점 만점은 자동 비교 금지");
+assert.equal(mismatchedBenchmarkScaleRecommendation[0].tier, "판정 보류");
+assert.match(mismatchedBenchmarkScaleRecommendation[0].reason, /환산 총점 만점 불일치/);
+
 const cauNatural = {
   id: "cau-engine-smoke",
   universityId: "cau",
@@ -1316,6 +1498,28 @@ const sampleScore = {
   inquiryType: "과탐",
   unexcusedAbsenceDays: 4,
 };
+
+const donggukMappedProbeResults2027 = donggukMappedRows2027.map((row) => {
+  const inquiryType = row.id === "dongguk-seoul-na-computer-ai-humanities" ? "사탐" : "과탐";
+  return calculateRegularAdmission(row, {
+    ...sampleScore,
+    mathType:"미적분",
+    inquiryType, inquiry1Type:inquiryType, inquiry2Type:inquiryType,
+    englishGrade:2, koreanHistoryGrade:5,
+    schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+  });
+});
+assert.ok(donggukMappedProbeResults2027.every((result) => result.formulaVerified),
+  "동국대 55개 모집단위 전체 공식 환산식 검증 플래그 유지");
+assert.ok(donggukMappedRows2027.every((row, index) => {
+  const result = donggukMappedProbeResults2027[index];
+  return row.group === "다" || row.practicalEvaluationRequired
+    ? !result.calculationVerified && result.missingRules.length > 0
+    : result.calculationVerified && result.missingRules.length === 0;
+}), "동국대 다군 학생부 및 실기 모집단위만 별도 평가 입력 전 최종 점수 판정 보류");
+
+
+
 
 // 2027학년도 선택과목별 최고점 정규화 회귀검증: 탐구 과목별 만점이 서로 다르다.
 const subjectMaxFixture2027 = {
@@ -1432,8 +1636,7 @@ for (const row of catholicSeonguiRows2027) {
 const samyukNoViolence2027 = calculateRegularAdmission(samyukHumanities2027, {
   ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
 });
-assert.equal(samyukNoViolence2027.calculationVerified, true, "삼육대 학교폭력 조치 없음은 검증된 수능 환산식으로 계산");
-const samyukSingleAction2027 = calculateRegularAdmission(samyukHumanities2027, {
+assert.equal(samyukNoViolence2027.calculationVerified, true, "삼육대 학교폭력 조치 없음은 검증된 수능 환산식으로 계산");const samyukSingleAction2027 = calculateRegularAdmission(samyukHumanities2027, {
   ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2],
 });
 assert.equal(samyukSingleAction2027.calculationVerified, true, "삼육대 단일 학교폭력 조치는 공식 감점 적용 후 계산");
@@ -1448,6 +1651,24 @@ assert.ok(samyukMultipleActions2027.missingRules.some((rule) => rule.includes("�
 const hufsDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hufs.ts", import.meta.url)));
 const hufsHistoryRow = hufsDataModule.hufsAdmissions2027.find((row) => row.id === "hufs-seoul-가-malay-indonesia");
 assert.ok(hufsHistoryRow);
+assert.equal(hufsHistoryRow.inquiryConversionPending, false, "한국외대 2027 공식 탐구 변환표 반영 완료");
+assert.equal(Object.keys(hufsHistoryRow.inquiryConversionTable ?? {}).length, 101, "한국외대 탐구 변환표 백분위 0~100 전 구간");
+assert.deepEqual(
+  [hufsHistoryRow.inquiryConversionTable?.["100"], hufsHistoryRow.inquiryConversionTable?.["93"], hufsHistoryRow.inquiryConversionTable?.["92"], hufsHistoryRow.inquiryConversionTable?.["50"], hufsHistoryRow.inquiryConversionTable?.["0"]],
+  [69.24, 67.14, 65.85, 50.05, 30.39],
+  "한국외대 공식 변환표 대표 백분위 값",
+);
+const hufsInquiryProbe2027 = calculateRegularAdmission({
+  ...hufsHistoryRow,
+  schoolViolencePenaltyRequired: false,
+  schoolViolenceMultipleActionHandlingRequired: false,
+  calculationVerified: true,
+}, {
+  ...sampleScore,
+  inquiry1Type:"사탐", inquiry2Type:"과탐",
+});
+assert.equal(hufsInquiryProbe2027.calculationVerified, true, "한국외대 공식 탐구 변환표로 서울 모집단위 환산 계산");
+assert.ok(hufsInquiryProbe2027.appliedComponents.includes("탐구 변환표준점수표"), "한국외대 공식 탐구 변환표 적용 표시");
 const hufsHistoryFixture = {
   ...hufsHistoryRow,
   subjectMaximumScores: { korean:200, math:200, inquiry:400 },
@@ -1464,12 +1685,40 @@ const hufsHistoryGradeFour = calculateRegularAdmission(hufsHistoryFixture, {
 });
 assert.ok(Math.abs(hufsHistoryGradeOne.totalScore - hufsHistoryGradeFour.totalScore - 0.2) < 0.000001, "한국외대 한국사 4등급은 총점에서 0.2점 감점");
 assert.equal(hufsHistoryGradeFour.calculationVerified, true, "한국외대 한국사 감점 산식 적용");
+const hufsViolenceFixture = {
+  ...hufsHistoryRow,
+  subjectMaximumScores: { korean:200, math:200, inquiry:400 },
+  inquiryConversionRequired: false,
+  inquiryConversionPending: false,
+  calculationVerified: true,
+};
+const hufsViolenceBase = calculateRegularAdmission(hufsViolenceFixture, {
+  ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+for (const [level, expectedPenalty] of [[1,10],[4,100],[6,200]]) {
+  const result = calculateRegularAdmission(hufsViolenceFixture, {
+    ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[level],
+  });
+  assert.equal(hufsViolenceBase.totalScore - result.totalScore, expectedPenalty,
+    `한국외대 학교폭력 ${level}호 단일 조치 ${expectedPenalty}점 감점`);
+  assert.equal(result.calculationVerified, true, `한국외대 학교폭력 ${level}호 단일 조치 계산`);
+}
+const hufsViolenceMultiple = calculateRegularAdmission(hufsViolenceFixture, {
+  ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,4],
+});
+assert.equal(hufsViolenceMultiple.calculationVerified, false, "한국외대 복수 학교폭력 조치 처리 기준 미확인 시 최종 계산 보류");
+assert.ok(hufsViolenceMultiple.missingRules.some((rule) => rule.includes("복수 학교폭력 조치")), "한국외대 복수 학교폭력 조치 기준 대기 사유 노출");
+const hufsViolenceDisqualified = calculateRegularAdmission(hufsViolenceFixture, {
+  ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8],
+});
+assert.equal(hufsViolenceDisqualified.disqualified, true, "한국외대 학교폭력 8호는 사정 제외");
+
 
 const sungshinDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url)));
 const sungshinFormulaRow = sungshinDataModule.regularAdmissions2027SeoulExtra.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
 assert.ok(sungshinFormulaRow);
 const sungshinViolenceBase = calculateRegularAdmission(sungshinFormulaRow, {
-  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음",
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[], schoolViolenceStatus:"해당 없음",
 });
 const sungshinViolenceLevelOne = calculateRegularAdmission(sungshinFormulaRow, {
   ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1],
@@ -1919,21 +2168,21 @@ const sogangSchoolViolenceDisqualified = calculateRegularAdmission({
   schoolViolenceDisqualificationLevels:[2,3,4,5,6,7,8,9], schoolViolenceUseMostSevereOnly:true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2] });
 assert.equal(sogangSchoolViolenceDisqualified.disqualified, true, "서강대 학교폭력 2~9호 부적격");
-const uosMultipleViolencePending = calculateRegularAdmission({
+const uosCappedViolence = calculateRegularAdmission({
   ...sogang,
-  id: "uos-multiple-violence-pending-smoke",
+  id: "uos-capped-violence-smoke",
   schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyByLevel: {1:1,2:1,3:1,4:10,5:10,6:20,7:20,8:30,9:30},
-  schoolViolenceMultipleActionHandlingRequired: true,
+  schoolViolencePenaltyCap: 30,
+  schoolViolenceMultipleActionHandlingRequired: false,
   schoolViolenceCommitteeReviewRequired: true,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,8] });
-assert.ok(Math.abs(uosMultipleViolencePending.totalScore - sogangResult.totalScore) < 0.000001, "서울시립대 복수 조치는 공식 처리 방식 미확인으로 감점 보류");
-assert.ok(uosMultipleViolencePending.missingRules.some((rule) => rule.includes("복수 학교폭력 조치의 대학별 반영 기준 확인")), "서울시립대 복수 조치 처리 방식 확인 필요");
-assert.ok(uosMultipleViolencePending.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대 위원회 심의 별도 확인 필요");
+assert.ok(Math.abs(uosCappedViolence.totalScore - (sogangResult.totalScore - 30)) < 0.000001, "서울시립대 복수 조치 40점은 공식 상한 30점으로 제한");
+assert.ok(uosCappedViolence.appliedComponents.includes("학교폭력 조치 호수별 개별 감점"), "서울시립대 복수 조치 중복 감점 적용");
+assert.ok(uosCappedViolence.missingRules.some((rule) => rule.includes("입학전형위원회 별도 심의")), "서울시립대 위원회 심의는 정량 감점과 별도 확인");
 
 const sookmyungCappedViolence = calculateRegularAdmission({
-  ...sogang, schoolViolencePenaltyRequired:true,
-  schoolViolencePenaltyByLevel:{1:1,2:10,3:10,4:30,5:40,6:50,7:50,8:100,9:100},
+  ...sogang, schoolViolencePenaltyRequired:true,  schoolViolencePenaltyByLevel:{1:1,2:10,3:10,4:30,5:40,6:50,7:50,8:100,9:100},
   schoolViolencePenaltyCap:100,
 }, { ...sogangOfficialExampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8,9] });
 assert.ok(Math.abs(sookmyungCappedViolence.totalScore - (sogangResult.totalScore - 100)) < 0.000001, "숙명여대 복수 조치 감점은 합산 후 최대 100점으로 제한");
@@ -2403,14 +2652,14 @@ const hufsViolenceLevel8 = calculateRegularAdmission({
   schoolViolencePenaltyBaseScore: 1000, schoolViolenceDisqualificationLevels: [8,9]
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [8] });
 assert.equal(hufsViolenceLevel8.disqualified, true);
-const hufsViolenceMultiple = calculateRegularAdmission({
+const hufsViolenceMultipleNormFixture = calculateRegularAdmission({
   ...normFixture, schoolViolencePenaltyRequired: true,
   schoolViolencePenaltyRateByLevel: { 1:0.01, 2:0.01, 3:0.01, 4:0.10, 5:0.10, 6:0.20, 7:0.20, 8:1, 9:1 },
   schoolViolencePenaltyBaseScore: 1000, schoolViolenceDisqualificationLevels: [8,9],
   schoolViolenceMultipleActionHandlingRequired: true
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [1,4] });
-assert.equal(hufsViolenceMultiple.calculationVerified, false);
-assert.ok(hufsViolenceMultiple.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
+assert.equal(hufsViolenceMultipleNormFixture.calculationVerified, false);
+assert.ok(hufsViolenceMultipleNormFixture.missingRules.includes("복수 학교폭력 조치의 대학별 반영 기준 확인 필요"));
 
 const yonseiViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 const yonseiViolenceMostSevere = calculateRegularAdmission({
@@ -2432,7 +2681,6 @@ const yonseiViolenceLevel4 = calculateRegularAdmission({
   schoolViolenceUseMostSevereOnly: true
 }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "조치 있음", schoolViolenceActionLevels: [4] });
 assert.equal(yonseiViolenceBase.totalScore - yonseiViolenceLevel4.totalScore, 25, "연세대 학교폭력 4호 감점 25점");
-
 const seoultechViolenceBase = calculateRegularAdmission({ ...normFixture }, { ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5 });
 const seoultechViolenceSingle = calculateRegularAdmission({
   ...normFixture, schoolViolencePenaltyRequired: true,
@@ -2503,8 +2751,7 @@ assert.equal(donggukNatural.calculationVerified, true);
 assert.ok(donggukNatural.appliedComponents.includes("수학 선택과목 가산율"));
 
 // 동국대 3% 가산율 엔진 회귀검증.
-// 탐구 변환표 자체는 아직 미등록이므로, 여기서는 표준점수 입력값을 이용해
-// 가산율 계산 순서와 과목별 적용 여부만 분리 검증한다.
+// 실제 변환표 전수 대조 테스트와 별개로, 원점수 기반 단순 fixture에서 가산 적용 순서를 분리 검증한다.
 const donggukBonusBaseAdmission = {
   ...normFixture,
   koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25,
@@ -2535,6 +2782,75 @@ assert.ok(Math.abs((donggukMathBonus.totalScore - donggukBonusBase.totalScore) -
   "동국대 수학 미적분·기하 3% 가산은 수학 반영비율 35%에 정확히 적용");
 assert.ok(Math.abs((donggukInquiryBonus.totalScore - donggukBonusBase.totalScore) - 4.9125) < 1e-9,
   "동국대 과탐 2과목 각각 3% 가산은 탐구 합산 후 반영비율 25%에 정확히 적용");
+
+// 동국대 2027 공식 영역별 반영비율·가산율 조합에 대한 엔진 산술 회귀검증.
+// 아래 탐구 변환점수 67.11·65.71은 모집요강 p.51 산출 예시 입력값이며, 실제 2027 변환표의 백분위 환산값과 혼동하지 않는다.
+// 국어 128, 수학(미적분) 131, 탐구 예시 변환점수 67.11·65.71, 영어 2등급, 한국사 5등급.
+const donggukSyntheticFormulaCheck2027 = calculateRegularAdmission({
+  ...normFixture,
+  koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25,
+  subjectMetrics:{korean:"표준점수",math:"표준점수",inquiry:"백분위"},
+  subjectMaximumScores:{korean:200,math:200,inquiry:200},
+  inquirySubjects:2, inquiryAggregation:"sum",
+  inquiryConversionRequired:true, inquiryConversionTable:{"100":67.11,"98":65.71},
+  mathChoiceBonusRequired:true,
+  mathChoiceBonusRate:{미적분:0.03,기하:0.03,확률과통계:0},
+  inquiryTypeBonusRequired:true,
+  inquiryTypeBonusRate:{사탐:0,과탐:0.03,직탐:0},
+  englishGradeTable:{1:200,2:199,3:197,4:190,5:180,6:140,7:90,8:20,9:0},
+  englishMaximumScore:200,
+  koreanHistoryRequired:true,
+  koreanHistoryGradePoints:{1:0,2:0,3:0,4:0,5:-2,6:-4,7:-6,8:-8,9:-10},
+  finalScoreMultiplier:1000,
+  gradeAdjustmentsAfterFinalMultiplier:true,
+  subjectContributionRoundingDecimals:3,
+  schoolViolencePenaltyRequired:false,
+  calculationVerified:true,
+}, {
+  ...sampleScore,
+  korean:128, math:131, mathType:"미적분",
+  inquiry1Percentile:100, inquiry2Percentile:98,
+  inquiry1Type:"과탐", inquiry2Type:"과탐",
+  englishGrade:2, koreanHistoryGrade:5,
+});
+assert.equal(donggukSyntheticFormulaCheck2027.totalScore,714.384,
+  "동국대 2027 모집요강 p.51 자연계열 유형③ 공식 예시 환산점수 714.384점");
+assert.equal(donggukSyntheticFormulaCheck2027.calculationVerified,true,
+  "공식 예시 입력을 사용한 반영식 산술 회귀검증");
+assert.ok(donggukSyntheticFormulaCheck2027.appliedComponents.includes("영역별 반영점수 소수점 4자리에서 반올림 후 합산"),
+  "동국대는 각 영역별 점수를 소수점 넷째 자리에서 반올림한 후 합산");
+
+const donggukComputerAiHumanitiesSample = calculateRegularAdmission({
+  ...donggukComputerAiHumanities2027,
+  inquiryConversionTablesByType: undefined,
+  inquiryConversionTable: { "100":68.11, "98":66.23 },
+}, {
+  ...sampleScore,
+  korean:129, math:142,
+  inquiry1Percentile:100, inquiry2Percentile:98,
+  inquiry1Type:"사탐", inquiry2Type:"사탐",
+  englishGrade:1, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(donggukComputerAiHumanitiesSample.totalScore,732.713,
+  "동국대 컴퓨터·AI학부(인문) 공식 예시 732.713점 및 사탐 3% 가산");
+
+const donggukComputerAiHumanitiesNoBonus = calculateRegularAdmission({
+  ...donggukComputerAiHumanities2027,
+  inquiryConversionTablesByType: undefined,
+  inquiryConversionTable: { "100":68.11, "98":66.23 },
+  inquiryTypeBonusRequired:false,
+}, {
+  ...sampleScore,
+  korean:129, math:142,
+  inquiry1Percentile:100, inquiry2Percentile:98,
+  inquiry1Type:"사탐", inquiry2Type:"사탐",
+  englishGrade:1, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(donggukComputerAiHumanitiesNoBonus.totalScore,727.675,
+  "동국대 컴퓨터·AI학부(인문) 사탐 가산 미적용 비교 예시 727.675점");
+
 
 const kookminNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 30, mathWeight: 40, englishWeight: 10, inquiryWeight: 20,
@@ -2673,7 +2989,7 @@ assert.ok(kookminViolenceDisqualified.missingRules.includes("학교폭력 조치
 const uosSame = calculateRegularAdmission({
   ...normFixture, inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0.03, 과탐: 0, 직탐: 0 },
   inquiryBonusRequiresSameType: "사탐", subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
-}, { ...sampleScore, inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
+}, { ...sampleScore, inquiry1Subject: "생활과 윤리", inquiry2Subject: "사회·문화", inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
 const uosMixed = calculateRegularAdmission({
   ...normFixture, inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0.03, 과탐: 0, 직탐: 0 },
   inquiryBonusRequiresSameType: "사탐", subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
@@ -2708,11 +3024,19 @@ assert.equal(kwangwoonNatural.calculationVerified, true);
 const soongsilNatural = calculateRegularAdmission({
   ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30,
   mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.07, 기하: 0.07, 확률과통계: 0 },
-  inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
+  inquiryTypeBonusRequired: true, inquiryPercentileBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
   englishGradeTable: { 1: 100, 2: 100, 3: 98.6667, 4: 96.6667, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
 }, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(soongsilNatural.calculationVerified, true);
+const soongsilNaturalWithoutInquiryBonus = calculateRegularAdmission({
+  ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 15, inquiryWeight: 30,
+  mathChoiceBonusRequired: true, mathChoiceBonusRate: { 미적분: 0.07, 기하: 0.07, 확률과통계: 0 },
+  englishGradeTable: { 1: 100, 2: 100, 3: 98.6667, 4: 96.6667, 5: 80, 6: 72, 7: 60, 8: 36, 9: 0 },
+  koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -2.5, 7: -3, 8: -3.5, 9: -4 },
+}, { ...sampleScore, mathType: "미적분", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
+assert.ok(Math.abs(soongsilNatural.totalScore - soongsilNaturalWithoutInquiryBonus.totalScore - ((96 + 99) * 0.03)) < 0.000001,
+  "숭실대 과탐 가산은 변환표준점수가 아닌 원 백분위의 과목별 3%를 총점에 더함");
 
 const kookminDataSource = readFileSync(new URL("../lib/regular/data2027-kookmin.ts", import.meta.url), "utf8");
 const kookminRowsBlock = kookminDataSource.slice(kookminDataSource.indexOf("const KOOKMIN_ROWS = ["), kookminDataSource.indexOf("] as const;", kookminDataSource.indexOf("const KOOKMIN_ROWS = [")));
@@ -2747,8 +3071,8 @@ assert.deepEqual(soongsilRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4
 assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(인문)" && row[4]==="165" && row[5]==="freeHumanities"));
 assert.ok(soongsilRows.some(row=>row[2]==="자유전공학부(자연)" && row[4]==="192" && row[5]==="freeNatural"));
 assert.ok(soongsilDataSource.includes('"미적분": natural1 ? 0.07 : 0.05'), "숭실대 자연1·자연2 수학 가산율 분리");
-assert.ok(soongsilDataSource.includes('inquiryTypeBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 }'), "숭실대 자연계 과탐 과목별 3% 가산");
-assert.ok(soongsilDataSource.includes("calculationVerified:false"), "숭실대 환산 최고점·탐구 변환표 확인 전 최종 판정 보류");
+assert.ok(soongsilDataSource.includes('inquiryPercentileBonusRate:{ "사탐":0, "과탐":0.03, "직탐":0 }'), "숭실대 자연계 과탐 백분위 과목별 3% 가산");
+assert.ok(soongsilDataSource.includes("calculationVerified:true") && soongsilDataSource.includes("inquiryConversionPending:false") && soongsilDataSource.includes('verifiedAt:"2026-12-15"'), "숭실대 공식 탐구 변환표·최고점 반영 및 환산식 검증 완료");
 
 
 const dankookNatural = calculateRegularAdmission({
@@ -2780,6 +3104,23 @@ const dankookBonusBaseAdmission = {
 };
 const dankookBonusFixture = {...sampleScore,mathType:"미적분",inquiry1Type:"과탐",inquiry2Type:"과탐",englishGrade:2,koreanHistoryGrade:5};
 const dankookBonusBase = calculateRegularAdmission(dankookBonusBaseAdmission,dankookBonusFixture);
+const dankookSports700 = calculateRegularAdmission({
+  ...dankookBonusBaseAdmission,
+  finalScoreMultiplier:700,
+  calculationVerified:true,
+  schoolViolencePenaltyRequired:false,
+  practicalEvaluationRequired:false,
+},dankookBonusFixture);
+const dankookSports1000 = calculateRegularAdmission({
+  ...dankookBonusBaseAdmission,
+  finalScoreMultiplier:1000,
+  calculationVerified:true,
+  schoolViolencePenaltyRequired:false,
+  practicalEvaluationRequired:false,
+},dankookBonusFixture);
+assert.ok(Math.abs(dankookSports700.baseScore - dankookSports1000.baseScore * 0.7) < 1e-9,
+  "단국대 체육교육과 수능 70% 배율은 엔진 기초 환산점수에 정확히 적용");
+
 const dankookMathBonus = calculateRegularAdmission({
   ...dankookBonusBaseAdmission,
   mathChoiceBonusRequired:true,
@@ -2872,8 +3213,7 @@ const incheonViolenceHighest = calculateRegularAdmission({
   schoolViolencePenaltyBaseScore:1000,schoolViolenceDisqualificationLevels:[6,7,8,9],
   schoolViolenceMultipleActionHandlingRequired:true,schoolViolenceUseMostSevereOnly:true,
 }, {...sampleScore,englishGrade:2,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[2,4]});
-assert.ok(Math.abs(incheonHumanities.totalScore-incheonViolenceHighest.totalScore-100)<1e-9,
-  "인천대 복수 학교폭력 조치는 최상위 4호 1건만 반영");
+assert.ok(Math.abs(incheonHumanities.totalScore-incheonViolenceHighest.totalScore-100)<1e-9,  "인천대 복수 학교폭력 조치는 최상위 4호 1건만 반영");
 
 const incheonViolenceDisqualified = calculateRegularAdmission({
   id:"incheon-violence-disqualified",universityName:"인천대학교",region:"인천",department:"인문계열",group:"가",
@@ -3066,31 +3406,40 @@ assert.equal(hongikRaw.missingRules.length, 0);
 
 // 2027 SeoulTech standard-score, Seoul Women's/Duksung ranked-area, Sungshin inquiry bonus.
 const seoultechNatural = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 20, mathWeight: 35, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.07, 직탐: 0 },
-  englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
+  englishGradeTable: { 1: 135, 2: 132, 3: 128, 4: 120, 5: 100, 6: 80, 7: 60, 8: 30, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
-}, { ...sampleScore, inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
-assert.equal(seoultechNatural.calculationVerified, true);
+}, { ...sampleScore, inquiry1Subject: "물리학Ⅰ", inquiry2Subject: "화학Ⅰ", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
+assert.equal(seoultechNatural.calculationVerified, true, `서울과기대 계산 검증 실패: ${JSON.stringify({ missingRules: seoultechNatural.missingRules, formulaVerified: seoultechNatural.formulaVerified, totalScore: seoultechNatural.totalScore })}`);
+assert.ok(Math.abs(seoultechNatural.totalScore - 980.8831822740566) < 0.000001, "서울과기대 1,000점 환산·탐구 과목별 최고점·평균·과탐 7% 가산·영어 가상 표준점수·한국사 감산 합산");
 const seoultechNaturalNoBonus = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 20, mathWeight: 35, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: false,
-  englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
+  englishGradeTable: { 1: 135, 2: 132, 3: 128, 4: 120, 5: 100, 6: 80, 7: 60, 8: 30, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
-}, { ...sampleScore, inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
-assert.ok(Math.abs((seoultechNatural.totalScore - seoultechNaturalNoBonus.totalScore) - 11.4625) < 0.000001, "서울과기대 자연계열 과탐 각 과목 표준점수 7% 가산을 탐구 반영비율에 정확히 반영");
+}, { ...sampleScore, inquiry1Subject: "물리학Ⅰ", inquiry2Subject: "화학Ⅰ", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
+assert.ok(Math.abs((seoultechNatural.totalScore - seoultechNaturalNoBonus.totalScore) - 16.49094202898551) < 0.000001, "서울과기대 자연계열 과탐 각 과목 표준점수 7% 가산을 과목별 최고점 정규화 후 탐구 평균에 정확히 반영");
 const seoultechHumanitiesNoScienceBonus = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 30, mathWeight: 25, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 30, mathWeight: 25, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.07, 직탐: 0 },
-  englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
+  englishGradeTable: { 1: 135, 2: 132, 3: 128, 4: 120, 5: 100, 6: 80, 7: 60, 8: 30, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
-}, { ...sampleScore, inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
+}, { ...sampleScore, inquiry1Subject: "생활과 윤리", inquiry2Subject: "사회·문화", inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
 const seoultechHumanitiesNoBonus = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 30, mathWeight: 25, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 30, mathWeight: 25, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: false,
-  englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
+  englishGradeTable: { 1: 135, 2: 132, 3: 128, 4: 120, 5: 100, 6: 80, 7: 60, 8: 30, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
-}, { ...sampleScore, inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
+}, { ...sampleScore, inquiry1Subject: "생활과 윤리", inquiry2Subject: "사회·문화", inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.ok(Math.abs(seoultechHumanitiesNoScienceBonus.totalScore - seoultechHumanitiesNoBonus.totalScore) < 0.000001, "서울과기대 인문계열은 사탐 7% 가산 미적용");
 
 const swuRanked = calculateRegularAdmission({
@@ -3282,29 +3631,28 @@ assert.equal(keimyungExact.calculationVerified, true);
 
 
 // 2027 단국대 죽전 수능위주 일반학생 모집단위 및 계열별 산식 검사
-const dankookData = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
-assert.match(dankookData, /DANKOOK_ENGLISH = \{ 1: 100, 2: 98, 3: 95, 4: 85, 5: 70, 6: 40, 7: 15, 8: 5, 9: 0 \}/);
-assert.match(dankookData, /DANKOOK_HISTORY = \{ 1: 5, 2: 5, 3: 5, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1, 9: 0 \}/);
+const dankookData = readFileSync(new URL("../lib/regular/data2027-dankook.ts", import.meta.url), "utf8");
+assert.match(dankookData, /const ENGLISH = \{ 1:100, 2:98, 3:95, 4:85, 5:70, 6:40, 7:15, 8:5, 9:0 \}/);
+assert.match(dankookData, /const HISTORY = \{ 1:5, 2:5, 3:5, 4:5, 5:4, 6:3, 7:2, 8:1, 9:0 \}/);
 assert.match(dankookData, /schoolViolencePenaltyRequired: true/);
-assert.match(dankookData, /calculationVerified: true,\s*benchmarkComparable: false/);
-assert.match(dankookData, /inquirySubjects: 2, inquiryAggregation: "mean"/);
-assert.match(dankookData, /schoolViolencePenaltyNote: "2027 정시 모집요강 p\.29의 학교폭력 조치사항 반영표\(총점 1,000점 기준\): 1~3호 감점 없음, 4~5호 10점 감점, 6~7호 30점 감점, 8~9호 50점 감점\./);
-assert.match(dankookData, /2027학년도 정시 모집요강 배포본\(2026\.09\.04\) pp\.28-30 대조 완료/);
-assert.match(dankookData, /sourceUrl: DANKOOK_SOURCE, verifiedAt: "2026-11-25"/);
-const dankookCurrentRowsText = dankookData.slice(dankookData.indexOf("const DANKOOK_ROWS = ["), dankookData.indexOf("const dankookAdmissions"));
-const dankookDetailedRows = [...dankookCurrentRowsText.matchAll(/\["[^"]+","[^"]+","[^"]+","([가나다])",(\d+),/g)];
+assert.match(dankookData, /calculationVerified: false/);
+assert.match(dankookData, /inquirySubjects: 2,\s*inquiryAggregation: "mean"/);
+assert.match(dankookData, /학교폭력 조치사항 감점 적용\(모집요강 p\.29\)/);
+assert.match(dankookData, /sourceUrl: SOURCE,\s*verifiedAt: "2026-11-26"/);
+const dankookCurrentRowsText = dankookData.slice(dankookData.indexOf("const ROWS = ["), dankookData.indexOf("] as const;"));
+const dankookDetailedRows = [...dankookCurrentRowsText.matchAll(/"([가나다])",\s*(\d+),\s*"[a-z]+"/g)];
 assert.equal(dankookDetailedRows.length, 40);
 const dankookTotals = dankookDetailedRows.reduce((totals, row) => {
   totals[row[1]] += Number(row[2]);
   return totals;
 }, { 가: 0, 나: 0, 다: 0 });
 assert.deepEqual(dankookTotals, { 가: 220, 나: 280, 다: 297 });
-assert.match(dankookData, /\["mobile-systems-da","모바일시스템공학과","자연·공학","다",18,20,35,15,30,"N"\]/);
-assert.match(dankookData, /\["business-na","경영학부","경영·경제","나",61,25,35,20,20,"BIZ"\]/);
-assert.match(dankookData, /\["physical-education-da","체육교육과","교육·체육","다",30,40,10,20,30,"N"\]/);
-assert.match(dankookData, /finalScoreMultiplier: department === "체육교육과" \? 700 : 1000/);
-assert.match(dankookData, /체육교육과는 수능 700점 \+ 실기 300점 반영/);
-assert.match(dankookData, /practicalEvaluationRequired: true/);
+assert.match(dankookData, /"da-mobile-systems",\s*"모바일시스템공학과",\s*"다",\s*18,\s*"natural"/);
+assert.match(dankookData, /"na-business",\s*"경영학부",\s*"나",\s*61,\s*"business"/);
+assert.match(dankookData, /"da-physical-education",\s*"체육교육과",\s*"다",\s*30,\s*"sports"/);
+assert.match(dankookData, /practicalEvaluationRequired: sports/);
+assert.match(dankookData, /finalScoreMultiplier: sports \? 700 : 1000/, "단국대 체육교육과 수능 반영 70%는 700점 배율");
+assert.match(dankookData, /수능 70% \+ 실기 30%/);
 
 // 2027 경기대 일반학생Ⅰ 비실기: 모집단위별 군·인원·계열 반영비율 데이터 검사
 const kyonggiData = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts", import.meta.url), "utf8");
@@ -3354,6 +3702,9 @@ assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[7]] += Number(row
 assert.deepEqual(ajouRows.reduce((totals, row) => { totals[row[4]] += Number(row[5]); totals.total += Number(row[5]); return totals; }, { 나: 0, 다: 0, total: 0 }), { 나: 131, 다: 485, total: 616 });
 assert.ok(ajouRows.some((row) => row[2] === "의학과" && row[7] === "일반전형1" && Number(row[5]) === 10));
 assert.ok(!ajouRows.some((row) => row[2] === "국방디지털융합학과"));
+assert.match(ajouData, /ajouInquiry: "https:\/\/www\.iajou\.ac\.kr\/notice\/\?m_type=JEONGSI"/);
+assert.match(ajouData, /inquiryConversionSourceUrl: SOURCES\.ajouInquiry/);
+assert.match(ajouData, /2026-12-14 공식 정시 공지사항에는 2027 탐구 변환표가 없고 2026학년도 표만 확인됨/);
 assert.match(ajouData, /AJOU_ENGLISH = \{ 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 \}/);
 assert.match(ajouData, /AJOU_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 \}/);
 assert.match(ajouData, /AJOU_MEDICINE_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -4\.75, 6: -9\.5, 7: -19, 8: -28\.5, 9: -38 \}/);
@@ -3370,8 +3721,7 @@ const kauRows = [...kauRowsText.matchAll(/\["([^"]+)","([^"]+)","([^"]+)","([가
 assert.equal(kauRows.length, 8);
 const kauTotals = kauRows.reduce((totals, row) => {
   totals[row[4]] += Number(row[5]);
-  return totals;
-}, { 가: 0, 나: 0, 다: 0 });
+  return totals;}, { 가: 0, 나: 0, 다: 0 });
 assert.deepEqual(kauTotals, { 가: 99, 나: 67, 다: 55 });
 assert.equal(kauRows.reduce((sum, row) => sum + Number(row[5]), 0), 221);
 assert.match(kauData, /KAU_ENGLISH = \{ 1: 136, 2: 134, 3: 132, 4: 127, 5: 122, 6: 117, 7: 112, 8: 107, 9: 102 \}/);
@@ -3555,15 +3905,17 @@ assert.equal(new Set(yonseiGeneralRows.map((row) => row[1])).size, 64);
 assert.equal(yonseiGeneralRows.reduce((sum, row) => sum + Number(row[5]), 0), 1373);
 assert.deepEqual(yonseiGeneralRows.reduce((totals, row) => { totals[row[4]] = (totals[row[4]] ?? 0) + Number(row[5]); return totals; }, {}), { I: 473, II: 548, II_MED: 47, III: 206, III_INT: 48, SPORT_PE: 27, SPORT_APP: 24 });
 assert.match(yonseiData, /inquiryConversionRequired: !music/);
-assert.match(yonseiData, /inquiryConversionPending: !music/);
+assert.match(yonseiData, /inquiryConversionPending: false/);
+assert.match(yonseiData, /YONSEI_INQUIRY_CONVERSION_VALUES\.length !== 101/);
+assert.match(yonseiData, /inquiryConversionSourceUrl: music \? undefined : YONSEI_INQUIRY_SOURCE/);
 assert.match(yonseiData, /inquiryTypeBonusRate: inquiryBonus/);
 assert.doesNotMatch(yonseiData, /inquiryBonusRequiresSameType/);
 assert.match(yonseiData, /studentRecordWeight: sports \|\| music \? 0 : 50/);
 assert.match(yonseiData, /practicalEvaluationRequired: sports/);
 assert.match(yonseiData, /additionalEligibilityRequired: interview \|\| contract/);
 assert.match(yonseiData, /calculationVerified: !music/);
-assert.match(yonseiData, /2026-12-11/);
-assert.match(yonseiData, /verifiedAt: "2026-12-09"/);
+assert.match(yonseiData, /2026-12-16 공개된 공식 탐구 통합변환점수표/);
+assert.match(yonseiData, /verifiedAt: "2026-12-17"/);
 assert.ok(yonseiData.includes("schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 }"));
 
 // 2027 고려대 서울캠퍼스 정시 일반전형: 가군 모집단위별 정원·계열 산식 검증
@@ -3592,9 +3944,9 @@ assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.16
 assert.match(koreaData, /KOREA_HISTORY_70 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0\.14/);
 assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practical \? KOREA_ENGLISH_70 : KOREA_ENGLISH/);
 assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
-assert.match(koreaData, /verifiedAt: "2026-12-09"/);
+assert.match(koreaData, /verifiedAt: "2026-12-17"/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
-assert.match(koreaData, /verifiedAt: "2026-12-09"/);
+assert.match(koreaData, /verifiedAt: "2026-12-17"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
 const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
 const koreaSmartMobilityRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-smart-mobility");
@@ -3705,7 +4057,13 @@ for (const [label, row] of [["경영학과", yonseiBusinessMapped2027], ["의예
   assert.ok(row, `연세대 실제 매핑 누락: ${label}`);
 }
 assert.deepEqual([yonseiBusinessMapped2027.koreanWeight, yonseiBusinessMapped2027.mathWeight, yonseiBusinessMapped2027.inquiryWeight, yonseiBusinessMapped2027.finalScoreMultiplier], [150, 100, 100, 950 / 800]);
-assert.equal(yonseiBusinessMapped2027.inquiryConversionPending, true);
+assert.equal(yonseiBusinessMapped2027.inquiryConversionPending, false);
+assert.equal(Object.keys(yonseiBusinessMapped2027.inquiryConversionTable ?? {}).length, 101, "연세대 공식 탐구 통합변환점수표 백분위 0~100 전 구간");
+assert.deepEqual(
+  [yonseiBusinessMapped2027.inquiryConversionTable?.["100"], yonseiBusinessMapped2027.inquiryConversionTable?.["99"], yonseiBusinessMapped2027.inquiryConversionTable?.["93"], yonseiBusinessMapped2027.inquiryConversionTable?.["53"], yonseiBusinessMapped2027.inquiryConversionTable?.["52"], yonseiBusinessMapped2027.inquiryConversionTable?.["0"]],
+  [69.24, 68.19, 64.82, 50.69, 50.32, 30.53],
+  "연세대 공식 탐구 통합변환점수표 대표값",
+);
 assert.equal(yonseiBusinessMapped2027.calculationVerified, true);
 assert.equal(yonseiMusicMapped2027.calculationVerified, false);
 assert.equal(yonseiSportsMapped2027.calculationVerified, true);
@@ -3727,15 +4085,49 @@ const yonseiMixedInquiryWithBonus2027 = calculateRegularAdmission(yonseiMixedInq
 const yonseiMixedInquiryWithoutBonus2027 = calculateRegularAdmission({
   ...yonseiMixedInquiryRow2027, inquiryTypeBonusRequired: false,
 }, yonseiMixedInquiryScore2027);
-assert.ok(Math.abs((yonseiMixedInquiryWithBonus2027.totalScore - yonseiMixedInquiryWithoutBonus2027.totalScore) - 2.85) < 0.000001, "연세대 유형 I 혼합 탐구에서 사탐 과목에만 3% 가산");
+const yonseiExpectedSocialBonus2027 = (yonseiBusinessMapped2027.inquiryConversionTable?.["80"] ?? 0) * 0.03 * yonseiBusinessMapped2027.finalScoreMultiplier;
+assert.ok(Math.abs((yonseiMixedInquiryWithBonus2027.totalScore - yonseiMixedInquiryWithoutBonus2027.totalScore) - yonseiExpectedSocialBonus2027) < 0.000001, "연세대 유형 I 혼합 탐구에서 변환점수로 환산한 사탐 과목에만 3% 가산");
 assert.ok(yonseiMixedInquiryWithBonus2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
 assert.ok(!yonseiMixedInquiryWithBonus2027.missingRules.some((rule) => rule.includes("사탐 2과목 응시 필수")));
 const yonseiFinalScorePending2027 = calculateRegularAdmission(yonseiBusinessMapped2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
-assert.equal(yonseiFinalScorePending2027.calculationVerified, false, "연세대 공식 환산식 검증과 탐구 변환표·학생부 미입력에 따른 최종 계산 보류 분리");
-assert.ok(yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.equal(yonseiFinalScorePending2027.calculationVerified, false, "연세대 학생부 평가 미입력에 따른 최종 계산 보류");
+assert.ok(!yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.ok(yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("대학별 교과평가 점수 미입력")));
+const yonseiOfficialTypeIExample2027 = calculateRegularAdmission({
+  ...yonseiBusinessMapped2027,
+  studentRecordWeight: 0,
+  curriculumEvaluationRequired: false,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+}, {
+  korean:131, math:128, inquiry1:0, inquiry2:0,
+  inquiry1Percentile:93, inquiry2Percentile:96,
+  inquiry1Type:"사탐", inquiry2Type:"사탐",
+  englishGrade:2, koreanHistoryGrade:3,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(Math.abs(yonseiOfficialTypeIExample2027.totalScore - 658.4712) < 0.0001,
+  "연세대 2027 공식 유형 I 예시 658.4712점 재현");
+assert.ok(yonseiOfficialTypeIExample2027.appliedComponents.includes("탐구 변환표준점수표"));
+const yonseiPhysicsMapped2027 = yonseiMappedByDepartment2027("물리학과");
+assert.ok(yonseiPhysicsMapped2027);
+const yonseiOfficialTypeIIExample2027 = calculateRegularAdmission({
+  ...yonseiPhysicsMapped2027,
+  studentRecordWeight: 0,
+  curriculumEvaluationRequired: false,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+}, {
+  korean:131, math:128, inquiry1:0, inquiry2:0,
+  inquiry1Percentile:89, inquiry2Percentile:95,
+  inquiry1Type:"과탐", inquiry2Type:"과탐",
+  englishGrade:2, koreanHistoryGrade:4,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(Math.abs(yonseiOfficialTypeIIExample2027.totalScore - 651.3551) < 0.0001,
+  "연세대 2027 공식 유형 II 예시 651.3551점 재현");
 assert.equal(yonseiBusinessMapped2027.studentRecordWeight, 50);
 assert.equal(yonseiMedicineMapped2027.finalScoreMultiplier, 1);
 assert.equal(yonseiMedicineMapped2027.additionalEligibilityRequired, true);
@@ -3763,20 +4155,29 @@ assert.deepEqual(hanyangRows.reduce((totals, row) => { totals[row[6]] = (totals[
 assert.match(hanyangData, /studentRecordWeight: standard \? 10 : 0/);
 assert.match(hanyangData, /curriculumEvaluationRequired: standard/);
 assert.match(hanyangData, /inquiryConversionRequired: inquiryRequired/);
+assert.match(hanyangData, /inquiryConversionPending: inquiryRequired/);
 assert.match(hanyangData, /practicalEvaluationRequired: practical/);
 assert.match(hanyangData, /additionalEligibilityRequired: contract/);
 assert.match(hanyangData, /schoolViolencePenaltyByLevel: \{ 1:30, 2:100, 3:100, 4:200, 5:200, 6:300, 7:300 \}/);
 assert.match(hanyangData, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hanyangData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류/);
-assert.match(hanyangData, /calculationVerified: true/);
+assert.match(hanyangData, /calculationVerified: false/);
 assert.match(hanyangData, /calculationMode: "normalized-standard-sum"/);
-assert.match(hanyangData, /verifiedAt: "2026-12-09"/);
-assert.ok(!hanyangData.includes("subjectMaximumScores:"), "한양대 2027 표준점수 최고점 미공개 상태에서 임의 상한을 넣지 않음");
+assert.match(hanyangData, /verifiedAt: "2026-12-17"/);
+assert.match(hanyangData, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "한양대 2027 탐구 변환표 공지 전에는 2026 최고점 69.44를 재사용하지 않음");
 const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
 assert.equal(hanyangMappedAdmissions2027.length, 60);
 assert.equal(hanyangMappedAdmissions2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1297);
+const hanyangMechanicalMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-가-mechanical").subjectMaximumScores;
+assert.equal(hanyangMechanicalMax2027.korean, 139);
+assert.equal(hanyangMechanicalMax2027.math, 139);
+assert.equal(hanyangMechanicalMax2027.inquiry, undefined, "한양대 2027 탐구 변환표 미공개로 최고점 미등록");
+const hanyangSportsScienceMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-나-sports-science").subjectMaximumScores;
+assert.equal(hanyangSportsScienceMax2027.korean, 139);
+assert.equal(hanyangSportsScienceMax2027.math, 139);
+assert.equal(hanyangSportsScienceMax2027.inquiry, undefined, "한양대 2027 탐구 변환표 미공개로 최고점 미등록");
 const hanyangMappedById2027 = (id) => hanyangMappedAdmissions2027.find((row) => row.id === id);
 const hanyangNatural2027 = hanyangMappedById2027("hanyang-seoul-가-mechanical");
 const hanyangHumanities2027 = hanyangMappedById2027("hanyang-seoul-가-korean-language");
@@ -3843,8 +4244,18 @@ assert.deepEqual(
 );
 assert.ok(hanyangMappedAdmissions2027.every((row) => row.schoolViolenceMultipleActionHandlingRequired === true),
   "한양대 학교폭력 복수 조치사항 미명시 시 판정 보류");
-assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === true && row.calculationMode === "normalized-standard-sum" && row.benchmarkComparable === false),
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === false && row.calculationMode === "normalized-standard-sum" && row.benchmarkComparable === false),
   "한양대 공식 수능 환산식은 검증하되 당해 연도 최고점·탐구 변환표·학생부·실기 입력 전 최종 계산은 보류");
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.inquiryConversionPending === row.inquiryConversionRequired),
+  "한양대 2027 탐구 변환표 미공개 모집단위는 pending으로 집계");
+assert.match(hanyangData, /verifiedAt: "2026-12-17"/);
+const hanyangFinalScorePending = calculateRegularAdmission(hanyangNatural2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(hanyangFinalScorePending.calculationVerified, false,
+  "한양대 2027 탐구 변환표 공지 전에는 최종 환산을 보류");
+assert.ok(hanyangFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
+  "한양대 2027 공식 탐구 변환표 미등록 사유를 명시");
 
 
 // 2027 서울시립대 정시 일반전형: 모집단위별 가·나군 인원 및 예체능 별도요소 검증
@@ -3855,20 +4266,37 @@ assert.equal(uosRows.length, 45);
 assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
 assert.match(uosData, /서울시립대학교 2027 정시 최종 모집요강 p\.14~18, p\.43 공식 원문 재대조 \(2026-12-09\)/);
-assert.match(uosData, /verifiedAt: "2026-12-09"/);
+assert.match(uosData, /verifiedAt: "2026-12-15"/);
 assert.match(uosData, /UOS_SOURCE = "https:\/\/file\.uos\.ac\.kr\/upload\/admission\/2027/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
 assert.match(uosData, /calculationVerified: true/);
+const uosBenchmarksBlock = uosData.match(/const UOS_BENCHMARKS_2026:[\s\S]*?= \{([\s\S]*?)\n\};/)?.[1] ?? "";
+for (const [id, cutoff, ruCd] of [
+  ["economics", "908.33", "0018541"],
+  ["business", "906.32", "0014775"],
+  ["taxation", "907.93", "0224815"],
+]) {
+  const entryStart = uosBenchmarksBlock.indexOf(`${id}: {`);
+  const entryEnd = entryStart >= 0 ? uosBenchmarksBlock.indexOf("\n  },", entryStart) : -1;
+  const entry = entryStart >= 0 && entryEnd >= 0 ? uosBenchmarksBlock.slice(entryStart, entryEnd) : "";
+  assert.ok(entry, `서울시립대 2026 ${id} 기준점 등록`);
+  assert.match(entry, new RegExp("benchmarkCutline70: " + cutoff));
+  assert.match(entry, /benchmarkTotalScore: 1000/);
+  assert.match(entry, /benchmarkComparable: true/);
+  assert.ok(entry.includes("ruCd=" + ruCd), `서울시립대 ${id} 공식 입결 출처`);
+}
+assert.equal((uosBenchmarksBlock.match(/benchmarkComparable: true/g) ?? []).length, 3, "서울시립대 비교 가능 기준점은 확인된 3개 모집단위만 등록");
+
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 219, 나: 566 });
 assert.deepEqual(uosRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { humanities1: 217, natural: 356, humanities2: 95, sports: 30, design: 29, sculpture: 36, music: 22 });
 assert.match(uosData, /inquiryBonusRequiresSameType: typeI \? "사탐" : natural \? "과탐"/);
-assert.match(uosData, /practicalEvaluationRequired: practical/);
-assert.match(uosData, /additionalEligibilityRequired: interview/);
+assert.match(uosData, /practicalEvaluationRequired: practical/);assert.match(uosData, /additionalEligibilityRequired: interview/);
 assert.match(uosData, /studentRecordWeight/);
 assert.match(uosData, /schoolViolencePenaltyByLevel: \{ 1:1, 2:1, 3:1, 4:10, 5:10, 6:20, 7:20, 8:30, 9:30 \}/);
-assert.match(uosData, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(uosData, /schoolViolencePenaltyCap: 30/);
+assert.match(uosData, /schoolViolenceMultipleActionHandlingRequired: false/);
 assert.match(uosData, /schoolViolenceCommitteeReviewRequired: true/);
-assert.match(uosData, /복수 조치의 합산 방식은 모집요강에 명시되지 않아 수동 확인 필요/);
+assert.match(uosData, /복수 조치사항은 중복 감점하되 최대 30점까지 적용/);
 assert.match(uosData, /입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어/);
 assert.match(uosData, /calculationVerified: true/);
 
@@ -3959,6 +4387,12 @@ assert.match(seoulBatchSource, /englishBonusRequired: !practical/);
 assert.match(seoulBatchSource, /koreanHistoryRequired: !practical/);
 assert.match(seoulBatchSource, /koreanHistoryGradePoints: practical \? undefined : GANGSEO_HISTORY/);
 assert.match(seoulBatchSource, /calculationVerified: !practical/);
+const gangseoPracticalDataStart = seoulBatchSource.indexOf("export const gangseoAdmissions2027");
+const gangseoPracticalDataBlock = seoulBatchSource.slice(gangseoPracticalDataStart);
+assert.match(gangseoPracticalDataBlock, /practicalEvaluationRequired: practical/);
+assert.match(gangseoPracticalDataBlock, /koreanWeight: practical \? 0/);
+assert.match(gangseoPracticalDataBlock, /mathWeight: practical \? 0/);
+assert.match(gangseoPracticalDataBlock, /inquiryWeight: practical \? 0/);
 assert.equal(gangseoRows.length, 7, "강서대 정시 신학과 제외 일반학생 6개 + 결원 조건부 자유전공 1개");
 assert.equal(new Set(gangseoRows.map((row) => row[1])).size, 7, "강서대 모집단위 ID 중복 금지");
 assert.equal(gangseoRows.reduce((sum, row) => sum + Number(row[4]), 0), 25, "강서대 신학과 제외 정원 내 정시 일반학생 25명(조건부 자유전공 0명)");
@@ -4084,13 +4518,15 @@ assert.match(cauSource, /inquiryTypeBonusRequired: weightType === "humanities" \
 assert.match(cauSource, /"사탐":0\.05, "과탐":0/);
 assert.match(cauSource, /"사탐":0, "과탐":0\.05/);
 assert.match(cauSource, /inquiryConversionPending: true/);
+assert.match(cauSource, /inquiryConversionSourceUrl: "https:\/\/admission\.cau\.ac\.kr\/submenu\.do\?menuurl=veJEDRas9jPuZlc1XLA3Yg%3D%3D"/);
+assert.match(cauSource, /2026-12-17 공식 정시 공지 목록 재확인: 12\/15 입학상담 안내, 12\/09 학생부 제출 안내가 최신이며 2027 탐구 변환표 공지는 없어/);
 assert.match(cauSource, /cauTotals\.서울 !== 1444/);
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
 assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57개");
 assert.equal(cauRows.filter(row=>row[2] === "서울").length, 44, "중앙대 서울캠퍼스 44개 모집단위");
 assert.equal(cauRows.filter(row=>row[2] === "다빈치").length, 13, "중앙대 다빈치캠퍼스 기존 데이터 13개");
 assert.match(cauSource,/CAU_SOURCE = "https:\/\/admission\.cau\.ac\.kr\/file\/pdfDown\.pdf\?ofn=cau2027\.pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2\.pdf"/);
-assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-10" : "2026-12-01"/);
+assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-17" : "2026-12-01"/);
 const cauTotals = cauRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);totals[row[2]]+=Number(row[4]);totals.total+=Number(row[4]);return totals;},{가:0,나:0,다:0,서울:0,다빈치:0,total:0});
 assert.deepEqual(cauTotals,{가:601,나:670,다:447,서울:1444,다빈치:274,total:1718});
 assert.match(cauSource,/CAU_ENGLISH = \{ 1:100, 2:98, 3:95, 4:92, 5:86, 6:75, 7:64, 8:58, 9:50 \}/);
@@ -4138,6 +4574,23 @@ const cauFormulaFixture2027 = calculateRegularAdmission({
 });
 assert.equal(cauFormulaFixture2027.calculationVerified, true, "중앙대 공식 예시 점수로 수능·출결 환산식 확인");
 assert.equal(Number(cauFormulaFixture2027.totalScore.toFixed(3)), 801.023, "중앙대 공식 예시 수능 701.523점 + 출결 99.5점");
+
+const cauViolenceFixture2027 = (levels) => calculateRegularAdmission({
+  ...cauMappedBusiness2027,
+  inquiryConversionTable: { "80":65.34, "85":67.24 },
+}, {
+  ...sampleScore,
+  korean:134, math:136, inquiry1Percentile:80, inquiry2Percentile:85,
+  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:5,
+  schoolViolenceStatus: levels.length ? "조치 있음" : "해당 없음",
+  schoolViolenceActionLevels: levels,
+});
+const cauViolenceBase2027 = cauViolenceFixture2027([]);
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([1]).totalScore).toFixed(3)),10,"중앙대 학교폭력 1~3호 10점 감점");
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([5]).totalScore).toFixed(3)),50,"중앙대 학교폭력 4~5호 50점 감점");
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([7]).totalScore).toFixed(3)),100,"중앙대 학교폭력 6~7호 100점 감점");
+assert.equal(Number((cauViolenceBase2027.totalScore-cauViolenceFixture2027([3,6]).totalScore).toFixed(3)),100,"중앙대 복수 조치는 누적하지 않고 가장 높은 호수만 적용");
+assert.equal(cauViolenceFixture2027([8]).disqualified,true,"중앙대 학교폭력 8~9호 부적격");
 
 const cauMappedSports2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-physical-education");
 assert.ok(cauMappedSports2027);
@@ -4218,7 +4671,7 @@ const hongikTotals = hongikRows.reduce((totals, row) => {
 }, { 가:0, 나:0, 다:0, total:0 });
 assert.deepEqual(hongikTotals, { 가:0, 나:80, 다:770, total:850 });
 assert.match(hongikSource, /HONGIK_SOURCE = "https:\/\/www\.hongik\.ac\.kr\/kr\/admission\/recruitment-regular\.do\?articleNo=155914&attachNo=94256&mode=download"/);
-assert.equal((hongikSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "홍익대 공통 매핑 공식 원문 재대조일");
+assert.equal((hongikSource.match(/verifiedAt: "2026-12-17"/g) ?? []).length, 1, "홍익대 공통 매핑 공식 원문 재대조일");
 assert.match(hongikSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.02, 3:0\.03, 4:1 \}/);
 assert.match(hongikSource, /schoolViolenceDisqualificationLevels: \[5,6,7,8,9\]/);
 assert.match(hongikSource, /4호 100%\(0점 부여\), 5~9호 부적합/);
@@ -4360,8 +4813,7 @@ const interviewGuard = calculateRegularAdmission({
   interviewEvaluationRequired: true,
   interviewEvaluationNote: "면접평가 점수 입력 필요",
 }, sampleScore);
-assert.equal(interviewGuard.calculationVerified, false);
-assert.ok(interviewGuard.missingRules.includes("면접평가 점수 입력 필요"));
+assert.equal(interviewGuard.calculationVerified, false);assert.ok(interviewGuard.missingRules.includes("면접평가 점수 입력 필요"));
 
 const swuTopThree = calculateRegularAdmission({
   ...normFixture, scoreMetric:"백분위", subjectMetrics:{korean:"백분위",math:"백분위",inquiry:"백분위"},
@@ -4378,7 +4830,7 @@ assert.ok(swuTopThree.missingRules.some(rule=>rule.includes("실기평가")));
 assert.ok(swuTopThree.missingRules.some(rule=>rule.includes("학교폭력")));
 const swuData=readFileSync(new URL("../lib/regular/data2027-seoulwomen.ts",import.meta.url),"utf8");
 assert.ok(swuData.includes('const SOURCE="https://admission.swu.ac.kr/bbs/pdf_view.php?bo_table=flashpaper&no=0&sca=%EC%A0%95%EC%8B%9C&wr_id=27980"'),"서울여대 공식 2027 정시 모집요강 원문 링크 유지");
-assert.ok(swuData.includes('verifiedAt:"2026-12-09"'),"서울여대 공식 원문 재대조일 갱신");
+assert.ok(swuData.includes('verifiedAt:"2026-12-15"'),"서울여대 공식 원문 재대조일 갱신");
 const swuRows=[...swuData.matchAll(/\["([^"]+)","([^"]+)","([^"]+)","([가나다])",(\d+),"([^"]+)"\]/g)];
 assert.equal(swuRows.length,44);
 const swuActiveRows=swuRows.filter((row)=>Number(row[5])>0);
@@ -4442,6 +4894,21 @@ const swuSchoolViolence4 = calculateRegularAdmission(swuStandardRow, {
   ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4],
 });
 assert.ok(Math.abs(swuSchoolViolence4.totalScore - (expectedSwuStandard - 20)) < 0.000001, "서울여대 학교폭력 4~6호 20점 감점");
+for (const [level, expectedPenalty] of [[1,0],[2,10],[3,10],[4,20],[5,20],[6,20]]) {
+  const levelResult = calculateRegularAdmission(swuStandardRow, {
+    ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[level],
+  });
+  assert.ok(
+    Math.abs(levelResult.totalScore - (expectedSwuStandard - expectedPenalty)) < 0.000001,
+    `서울여대 학교폭력 ${level}호 단일 조치 감점 ${expectedPenalty}점`,
+  );
+}
+for (const level of [7,8,9]) {
+  const levelResult = calculateRegularAdmission(swuStandardRow, {
+    ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[level],
+  });
+  assert.equal(levelResult.disqualified, true, `서울여대 학교폭력 ${level}호 부적격`);
+}
 const swuSchoolViolenceDisqualified = calculateRegularAdmission(swuStandardRow, {
   ...swuStandardScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[7],
 });
@@ -4471,9 +4938,11 @@ assert.match(uosDataSource, /UOS_ENGLISH_NATURAL = \{ 1: 100, 2: 97, 3: 90, 4: 8
 assert.match(uosDataSource, /UOS_ENGLISH_DESIGN = \{ 1: 100, 2: 97\.5, 3: 90, 4: 80, 5: 63\.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
 assert.match(uosDataSource, /UOS_ENGLISH_SPORTS = \{ 1: 100, 2: 96\.8, 3: 89\.6, 4: 80, 5: 63\.2, 6: 49\.6, 7: 29\.6, 8: 9\.6, 9: 0 \}/);
 assert.match(uosDataSource, /UOS_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 \}/);
-assert.match(uosDataSource, /schoolViolenceMultipleActionHandlingRequired: true/);
+assert.match(uosDataSource, /schoolViolencePenaltyCap: 30/);
+assert.match(uosDataSource, /schoolViolenceMultipleActionHandlingRequired: false/);
 assert.match(uosDataSource, /schoolViolenceCommitteeReviewRequired: true/);
-assert.match(uosDataSource, /복수 조치의 합산 방식은 모집요강에 명시되지 않아 수동 확인 필요/);
+assert.match(uosDataSource, /복수 조치사항은 중복 감점하되 최대 30점까지 적용/);
+assert.doesNotMatch(uosDataSource, /복수 조치 합산 방식은 요강에 명시되지 않아 수동 확인 처리/);
 const uosModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-uos.ts", import.meta.url)));
 const uosMappedAdmissions2027 = uosModule.uosAdmissions2027;
 assert.equal(uosMappedAdmissions2027.length, 45);
@@ -4491,6 +4960,9 @@ assert.deepEqual([uosHumanitiesII.koreanWeight, uosHumanitiesII.mathWeight, uosH
 assert.deepEqual([uosNatural.koreanWeight, uosNatural.mathWeight, uosNatural.englishWeight, uosNatural.inquiryWeight], [30,40,10,20]);
 assert.equal(uosHumanitiesI.inquiryBonusRequiresSameType, "사탐");
 assert.equal(uosNatural.inquiryBonusRequiresSameType, "과탐");
+assert.equal(uosHumanitiesI.inquiryConversionPending, true, "서울시립대 인문계열 탐구 변환표 발표 대기 상태");
+assert.equal(uosNatural.inquiryConversionPending, true, "서울시립대 자연계열 탐구 변환표 발표 대기 상태");
+assert.equal(uosDesign.inquiryConversionPending, false, "서울시립대 디자인계열은 탐구 변환표 미적용");
 assert.equal(uosSports.finalScoreMultiplier, 500);
 assert.equal(uosSports.studentRecordWeight, 20);
 assert.equal(uosDesign.finalScoreMultiplier, 400);
@@ -4501,6 +4973,9 @@ assert.equal(uosMusic.finalScoreMultiplier, 300);
 assert.deepEqual([uosSports.inquiryWeight, uosSports.inquirySubjects], [0,1]);
 assert.deepEqual([uosMusic.inquiryWeight, uosMusic.inquirySubjects], [0,1]);
 assert.equal(uosHumanitiesI.calculationMode, "normalized-standard-sum");
+assert.deepEqual(JSON.parse(JSON.stringify(uosHumanitiesI.subjectMaximumScores)), { korean: 139, math: 139 });
+assert.deepEqual(JSON.parse(JSON.stringify(uosNatural.subjectMaximumScores)), { korean: 139, math: 139 });
+assert.deepEqual(JSON.parse(JSON.stringify(uosDesign.subjectMaximumScores)), { korean: 139 });
 assert.deepEqual(JSON.parse(JSON.stringify(uosHumanitiesII.englishGradeTable)), {1:100,2:97,3:92,4:80,5:65,6:50,7:30,8:10,9:0});
 assert.deepEqual(JSON.parse(JSON.stringify(uosNatural.englishGradeTable)), {1:100,2:97,3:90,4:80,5:65,6:50,7:30,8:10,9:0});
 assert.deepEqual(JSON.parse(JSON.stringify(uosSports.englishGradeTable)), {1:100,2:96.8,3:89.6,4:80,5:63.2,6:49.6,7:29.6,8:9.6,9:0});
@@ -4510,16 +4985,32 @@ const uosFinalScorePending = calculateRegularAdmission(uosHumanitiesI, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(uosFinalScorePending.calculationVerified, false, "서울시립대 공식식 검증과 입력자료 미확보에 따른 최종 산출 보류는 분리");
-assert.ok(uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
+assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
+assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 수학 표준점수 최고점 미확보")));
 assert.ok(uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.deepEqual(JSON.parse(JSON.stringify(uosHumanitiesI.englishGradeTable)), {1:100,2:97.33333333333333,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
-assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, true);
+assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, false);
+const uosComparableBenchmarkIds = new Set([
+  "uos-seoul-나-economics",
+  "uos-seoul-나-business",
+  "uos-seoul-나-taxation",
+]);
 for (const row of uosMappedAdmissions2027) {
-  assert.equal(row.schoolViolenceMultipleActionHandlingRequired, true, `서울시립대 복수 학교폭력 조치 수동 확인: ${row.id}`);
+  assert.equal(row.schoolViolenceMultipleActionHandlingRequired, false, `서울시립대 복수 학교폭력 조치 누적 감점 상한 적용: ${row.id}`);
   assert.equal(row.schoolViolenceCommitteeReviewRequired, true, `서울시립대 위원회 심의 확인: ${row.id}`);
   assert.equal(row.calculationVerified, true, `서울시립대 공식 환산식 검증: ${row.id}`);
-  assert.equal(row.benchmarkComparable, false, `전년도 비교 기준 미확보: ${row.id}`);
+  assert.equal(row.benchmarkComparable, uosComparableBenchmarkIds.has(row.id),
+    `서울시립대 전년도 비교 가능 범위 확인: ${row.id}`);
+  if (uosComparableBenchmarkIds.has(row.id)) {
+    assert.equal(row.benchmarkYear, 2026, `서울시립대 전년도 기준연도: ${row.id}`);
+    assert.equal(row.benchmarkTotalScore, 1000, `서울시립대 전년도 환산 총점: ${row.id}`);
+    assert.equal(typeof row.benchmarkCutline70, "number", `서울시립대 전년도 70%컷: ${row.id}`);
+    assert.ok((row.benchmarkSourceUrl ?? "").startsWith("https://www.adiga.kr/"),
+      `서울시립대 전년도 공식 입결 출처: ${row.id}`);
+  }
 }
+assert.equal(uosMappedAdmissions2027.filter((row) => row.benchmarkComparable).length, 3,
+  "서울시립대 비교 가능 기준점은 공식적으로 확인된 3개 모집단위만 적용");
 assert.ok(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8").includes("...uosAdmissions2027"), "서울시립대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
 const duksungData=readFileSync(new URL("../lib/regular/data2027-extra-seoul.ts",import.meta.url),"utf8");
@@ -4772,13 +5263,13 @@ assert.match(chugyeRepositorySource, /\.\.\.chugyeAdmissions2027/);
 
 assert.match(seoulExtraSource, /KWANGWOON_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:9\.8, 6:9\.6, 7:9\.4, 8:9\.2, 9:9 \}/, "광운대 한국사 가산점은 1,000점 총점에 10~9점 가산");
 assert.match(seoulExtraSource, /SANGMYUNG_HISTORY = \{ 1:10, 2:10, 3:10, 4:10, 5:9\.8, 6:9\.6, 7:9\.4, 8:9\.2, 9:9 \}/, "상명대 한국사 가산점은 공식 총점 기준 10~9점");
-assert.match(seoulExtraSource, /SANGMYUNG_SOURCE = "https:\/\/admission\.smu\.ac\.kr\/_seoul\/board\/bbs\.html\?bbsid=seoul_notice&bltn_seq=62349/, "상명대 서울캠퍼스 공식 정시 공지 출처");
+assert.match(seoulExtraSource, /SANGMYUNG_SOURCE = "https:\/\/admission\.smu\.ac\.kr\/bbs\/fileview\.php\?bbsid=seoul_mojib&file_seq=8635"/, "상명대 서울캠퍼스 2027 정시모집요강 공식 PDF 출처");
 const sangmyungFormulaStart = seoulExtraSource.indexOf("const sangmyungAdmissions2027");
 const sangmyungFormulaEnd = seoulExtraSource.indexOf("// 2027학년도 성신여자대학교", sangmyungFormulaStart);
 const sangmyungFormulaBlock = seoulExtraSource.slice(sangmyungFormulaStart, sangmyungFormulaEnd);
 assert.match(sangmyungFormulaBlock, /inquirySubjects: 2/);
 assert.match(sangmyungFormulaBlock, /inquiryAggregation: "best"/);
-assert.match(sangmyungFormulaBlock, /const bonusEligible = natural && row\.key !== "animation"/);
+assert.match(sangmyungFormulaBlock, /const bonusEligible = natural;/, "상명대 가산점은 자연계열에만 적용하고 애니메이션은 자연계열이 아니므로 제외");
 assert.match(sangmyungFormulaBlock, /mathChoiceBonusRequired: bonusEligible/);
 assert.match(sangmyungFormulaBlock, /inquiryTypeBonusRequired: bonusEligible/);
 assert.ok(sangmyungFormulaBlock.includes("schoolViolencePenaltyByLevel: { 1:0, 2:0, 3:0, 4:0, 5:5, 6:5, 7:5, 8:10, 9:10 }"));
@@ -4793,10 +5284,10 @@ for (const [level, penalty] of [[1,0],[2,0],[3,0],[4,0],[5,5],[6,5],[7,5],[8,10]
 }
 const sangmyungViolenceCapped = calculateRegularAdmission(sangmyungViolenceAdmission,{...sampleScore,schoolViolenceStatus:"조치 있음",schoolViolenceActionLevels:[5,8]});
 assert.equal(sangmyungViolenceBase.totalScore-sangmyungViolenceCapped.totalScore,10,"상명대 복수 조치는 누적하되 총 감점 10점 상한 적용");
-assert.match(sangmyungFormulaBlock, /calculationVerified: true/);
-assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-07"/);
-assert.match(sangmyungFormulaBlock, /row\.key === "animation"[\s\S]*?가산점은 미적용/);
-assert.match(sangmyungFormulaBlock, /자연계열은 미적분·기하 수학 10%, 과학탐구 5% 가산/);
+assert.match(sangmyungFormulaBlock, /calculationVerified: !animation/, "상명대 애니메이션은 산식 충돌로 최종 계산 검증 보류");
+assert.match(sangmyungFormulaBlock, /verifiedAt: "2026-12-15"/, "상명대 공식 모집요강 재확인 날짜");
+assert.match(sangmyungFormulaBlock, /practicalEvaluationNote: animation[\s\S]*?전형요소 비율·산식 확인 전 최종 환산·합격판정 보류/, "상명대 애니메이션 실기·산식 불일치 안내 유지");
+assert.match(sangmyungFormulaBlock, /자연계열은 미적분·기하 수학 10%, 과탐 5% 가산/, "상명대 자연계열 가산점 안내 문구");
 
 assert.match(seoulExtraSource, /mathChoiceBonusRate: natural && !info \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/, "광운대 확통 선택 시 수학 가산율 0을 명시");
 const regularRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
@@ -4820,7 +5311,7 @@ const koreaRepositoryPolicySource = readFileSync(new URL("../lib/regular/reposit
 assert.match(koreaRepositoryPolicySource, /getRegularTrackPolicies2027/);
 assert.match(koreaRepositoryPolicySource, /\.\.\.koreaAdmissions2027/);
 const koreaAuditRouteSource = readFileSync(new URL("../app/api/regular-audit/route.ts", import.meta.url), "utf8");
-assert.match(koreaAuditRouteSource, /specialTrackPolicies/);
+assert.doesNotMatch(koreaAuditRouteSource, /specialTrackPolicies|invalidSpecialTrackEligibilityIds/, "일반 정시 감사 API는 별도 지원자격 전형을 노출하지 않음");
 assert.match(koreaAuditRouteSource, /item\.rankedAreaWeights\.length > 4/, "성적순 영역 가중치는 최대 4개 영역까지만 허용");
 
 // 고려대 2027 특별전형 지원가능(◉) 모집단위는 공식 모집요강의 병합 셀 범위를 반영한 트랙별 ID 목록으로 관리한다.
@@ -4839,15 +5330,15 @@ assert.match(koreaDataSource, /전문교과를 30단위/);
 const koreaTrackProfileSource = readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8");
 assert.match(koreaTrackProfileSource, /koreaSpecialTrackEligibility/);
 const koreaTrackFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
-assert.match(koreaTrackFormSource, /대학별 특별전형 자격 확인/);
-assert.match(koreaTrackFormSource, /korea-seoul-ga-rural/);
-assert.match(koreaTrackFormSource, /korea-seoul-ga-specialized-high-school/);
+assert.doesNotMatch(koreaTrackFormSource, /대학별 특별전형 자격 확인/);
+assert.doesNotMatch(koreaTrackFormSource, /korea-seoul-ga-rural/);
+assert.doesNotMatch(koreaTrackFormSource, /korea-seoul-ga-specialized-high-school/);
 const koreaTrackRecommendSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
 assert.match(koreaTrackRecommendSource, /getKoreaSpecialTrackCandidates/);
 assert.match(koreaTrackRecommendSource, /majorFit\(profile\.desiredMajor, admission\) > 0/);
 const koreaTrackHomeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-assert.match(koreaTrackHomeSource, /특별전형 자격별 참고/);
-assert.match(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
+assert.doesNotMatch(koreaTrackHomeSource, /특별전형 자격별 참고/);
+assert.doesNotMatch(koreaTrackHomeSource, /getRegularTrackPolicies2027/);
 
 
 const khuSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-khu-special.ts", import.meta.url), "utf8");
@@ -4856,8 +5347,7 @@ assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 76/);
 assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 38/);
 assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 67/);
 assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 28/);
-assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 29/);
-assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 24/);
+assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 29/);assert.match(khuSpecialTrackSource, /totalRecruitmentCap: 24/);
 assert.match(khuSpecialTrackSource, /개별 학과 적합 판정에는 사용하지 않음/);
 assert.match(khuSpecialTrackSource, /totals\.가 !== 172/);
 assert.match(khuSpecialTrackSource, /totals\.나 !== 90/);
@@ -4879,7 +5369,7 @@ for (const id of [...khuSpecializedGaIds, ...khuSpecializedNaIds]) {
 assert.equal(khuSpecializedGaIds.length, 13);
 assert.equal(khuSpecializedNaIds.length, 10);
 assert.match(readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8"), /"khu-rural" \| "khu-beneficiary" \| "khu-specialized"/);
-assert.match(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /\["khu-specialized", "경희대 특성화고교졸업자전형"\]/);
+assert.doesNotMatch(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /khu-specialized|특성화고교졸업자전형/);
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"), /\.\.\.khuSpecialTrackPolicies2027/);
 const hanyangSpecialTrackSource = readFileSync(new URL("../lib/regular/data2027-hanyang-special.ts", import.meta.url), "utf8");
 assert.match(hanyangSpecialTrackSource, /"totalRecruitmentCap": 49/);
@@ -4896,7 +5386,7 @@ assert.match(hanyangSpecialTrackSource, /"applicantEligibilityKey": "hanyang-seo
 assert.match(hanyangSpecialTrackSource, /"applicantEligibilityKey": "hanyang-seoul-specialized"/);
 assert.match(hanyangSpecialTrackSource, /"applicantEligibilityKey": "hanyang-seoul-special-education"/);
 assert.match(readFileSync(new URL("../lib/regular/types.ts", import.meta.url), "utf8"), /hanyang-seoul-special-education/);
-assert.match(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /한양대 특수교육대상자전형/);
+assert.doesNotMatch(readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8"), /한양대 특수교육대상자전형/);
 assert.match(readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8"), /policy\.applicantEligibilityKey \?\? policy\.id/);
 assert.match(hanyangSpecialTrackSource, /모집단위별 최대가능인원/);
 assert.match(hanyangSpecialTrackSource, /전문교과 30단위 이상/);
@@ -4934,6 +5424,27 @@ assert.equal(konkukMappedNaturalBundle2027.inquiryConversionPending, true);
 assert.equal(konkukMappedFreeBundle2027.languageMathMode, "고득점 우선");
 assert.ok(konkukMappedFreeBundle2027.alternateWeighting);
 assert.deepEqual([konkukMappedPracticalBundle2027.koreanWeight, konkukMappedPracticalBundle2027.englishWeight, konkukMappedPracticalBundle2027.finalScoreMultiplier, konkukMappedPracticalBundle2027.practicalEvaluationRequired], [45,25,600,true]);
+assert.equal(JSON.stringify(konkukMappedPracticalBundle2027.topAreaWeights), JSON.stringify({ areas:["math","inquiry"], count:1, weight:30 }));
+assert.equal(konkukMappedPracticalBundle2027.koreanWeight + konkukMappedPracticalBundle2027.englishWeight + konkukMappedPracticalBundle2027.topAreaWeights.count * konkukMappedPracticalBundle2027.topAreaWeights.weight, 100, "건국대 예체능 수능 영역 실질 반영비율 100%");
+const konkukPracticalRowsForAudit2027 = konkukMappedBundleRows2027.filter((row) => row.practicalEvaluationRequired === true);
+assert.ok(konkukPracticalRowsForAudit2027.length > 0);
+for (const row of konkukPracticalRowsForAudit2027) {
+  const selected = new Set(row.topAreaWeights?.areas ?? []);
+  const fixedAreas = row.topAreaWeights?.fixedAreas ?? [];
+  const fixedNames = new Set(fixedAreas.map((fixed) => fixed.area));
+  const ordinary = {
+    korean: row.koreanWeight, math: row.mathWeight,
+    english: row.englishWeight, inquiry: row.inquiryWeight,
+  };
+  const remaining = Object.entries(ordinary)
+    .filter(([area]) => !selected.has(area) && !fixedNames.has(area))
+    .reduce((sum, [, weight]) => sum + weight, 0);
+  const effective = fixedAreas.reduce((sum, fixed) => sum + fixed.weight, 0)
+    + (row.topAreaWeights?.count ?? 0) * (row.topAreaWeights?.weight ?? 0)
+    + remaining;
+  assert.ok(Math.abs(effective - 100) <= 0.1,
+    `건국대 실기 모집단위의 실질 수능 영역 비율은 100%여야 함: ${row.id}=${effective}`);
+}
 assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified === true), true);
 assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === true), true);
 const konkukNaturalPending2027 = calculateRegularAdmission(konkukMappedNaturalBundle2027, {
@@ -4969,7 +5480,36 @@ assert.deepEqual([sejongMappedNaturalBundle2027.koreanWeight, sejongMappedNatura
 assert.equal(sejongMappedNaturalBundle2027.mathChoiceBonusRate["미적분"], 0.05);
 assert.equal(sejongMappedNaturalBundle2027.inquiryTypeBonusRate["과탐"], 0.05);
 assert.equal(sejongMappedNaturalBundle2027.inquiryConversionPending, false);
+assert.equal(sejongMappedNaturalBundle2027.sourceUrl, "https://ipsi.sejong.ac.kr/ipsi/regular/notice.do?articleNo=2779&attachNo=2887&mode=download", "세종대 2027 정시 모집요강 원문 출처");
+assert.equal(sejongMappedNaturalBundle2027.inquiryConversionSourceUrl, "https://ipsi.sejong.ac.kr/ipsi/regular/notice.do?articleNo=2805&attachNo=2898&mode=download", "세종대 2027 공식 탐구 변환표 첨부파일 출처");
 assert.equal(sejongMappedNaturalBundle2027.inquiryConversionTablesByType["과탐"]["96"], 66.25);
+const sejongSocialConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["사탐"];
+const sejongScienceConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["과탐"];
+const sejongVocationalConversion2027 = sejongMappedNaturalBundle2027.inquiryConversionTablesByType["직탐"];
+for (const [label, table, expectedSum, expectedWeightedSum] of [
+  ["사회탐구", sejongSocialConversion2027, 505122, 28218382],
+  ["과학탐구", sejongScienceConversion2027, 505122, 28218382],
+  ["직업탐구", sejongVocationalConversion2027, 505193, 28209253],
+]) {
+  assert.equal(Object.keys(table).length, 101, `세종대 ${label} 변환표 백분위 0~100 전체 수록`);
+  const percentiles = Array.from({ length: 101 }, (_, index) => String(100 - index));
+  assert.deepEqual(Object.keys(table).sort((a,b) => Number(b)-Number(a)), percentiles, `세종대 ${label} 변환표 백분위 누락·중복 없음`);
+  const values = percentiles.map((percentile) => table[percentile]);
+  assert.ok(values.every((value, index) => Number.isFinite(value) && value > 0 && (index === 0 || value <= values[index-1])), `세종대 ${label} 변환점수 유효성·단조성`);
+  assert.equal(values.reduce((sum,value) => sum + Math.round(value*100),0), expectedSum, `세종대 ${label} 공식표 전체 값 체크섬`);
+  assert.equal(values.reduce((sum,value,index) => sum + (100-index)*Math.round(value*100),0), expectedWeightedSum, `세종대 ${label} 공식표 백분위 가중 체크섬`);
+}
+assert.deepEqual(
+  [sejongSocialConversion2027["100"], sejongSocialConversion2027["90"], sejongSocialConversion2027["50"], sejongSocialConversion2027["0"]],
+  [69.24,63.53,49.57,30.53],
+);
+assert.deepEqual(
+  [sejongVocationalConversion2027["100"], sejongVocationalConversion2027["90"], sejongVocationalConversion2027["50"], sejongVocationalConversion2027["0"]],
+  [69.17,64.14,49.15,30.17],
+);
+assert.equal(sejongSocialConversion2027["98"], 67.43);
+assert.equal(sejongVocationalConversion2027["98"], 67.75, "직업탐구 변환표는 사탐·과탐 공통표와 별도 적용");
+
 assert.deepEqual([sejongMappedSportsBundle2027.finalScoreMultiplier, sejongMappedSportsBundle2027.practicalEvaluationRequired, sejongMappedSportsBundle2027.studentRecordWeight], [500,true,20]);
 assert.equal(sejongMappedSportsBundle2027.calculationVerified, true);
 assert.deepEqual([sejongMappedCreativeBundle2027.koreanWeight, sejongMappedCreativeBundle2027.englishWeight, sejongMappedCreativeBundle2027.finalScoreMultiplier], [50,50,500]);
@@ -4986,6 +5526,24 @@ const sejongSportsPending2027 = calculateRegularAdmission(sejongMappedSportsBund
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(sejongSportsPending2027.calculationVerified, false, "세종대 체육학과 실기·학생부 입력 전 최종 계산 보류");
+
+const sejongViolenceBase2027 = calculateRegularAdmission(
+  { ...sejongMappedNaturalBundle2027, schoolViolencePenaltyRequired:false },
+  { ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[] },
+);
+const sejongViolenceMultiple2027 = calculateRegularAdmission(
+  sejongMappedNaturalBundle2027,
+  { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[2,4] },
+);
+assert.ok(
+  Math.abs((sejongViolenceBase2027.totalScore - sejongViolenceMultiple2027.totalScore) - 30) < 1e-9,
+  "세종대 일반학생 인문·자연 복수 학교폭력 2호·4호는 10점+20점 누적 감점",
+);
+const sejongCreativeDisqualified2027 = calculateRegularAdmission(
+  sejongMappedCreativeBundle2027,
+  { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[6] },
+);
+assert.equal(sejongCreativeDisqualified2027.disqualified, true, "세종대 창의소프트학부는 학교폭력 6~9호 부적격");
 
 const hongikMappedBundleModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hongik.ts", import.meta.url)));
 const hongikMappedBundleRows2027 = hongikMappedBundleModule2027.hongikSeoulAdmissions2027;
@@ -5048,7 +5606,7 @@ const hufsMappedSeoulBundleRows2027 = hufsMappedBundleModule2027.hufsAdmissions2
 assert.equal(hufsMappedSeoulBundleRows2027.length, 47);
 assert.equal(hufsMappedSeoulBundleRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 547);
 assert.deepEqual(["가","나","다"].map((group) => hufsMappedSeoulBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [160,312,75]);
-assert.ok(hufsMappedSeoulBundleRows2027.every((row) => row.calculationVerified === true && row.benchmarkComparable === false && row.inquiryConversionPending === true));
+assert.ok(hufsMappedSeoulBundleRows2027.every((row) => row.calculationVerified === true && row.benchmarkComparable === false && row.inquiryConversionPending === false), "한국외대 서울캠퍼스 공식 2027 탐구 변환표 반영 및 모집단위별 환산식 검증 상태");
 const hufsMappedLanguageBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-가-malay-indonesia");
 const hufsMappedBusinessBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-나-economics");
 const hufsMappedScienceBundle2027 = hufsMappedSeoulBundleRows2027.find((row) => row.id === "hufs-seoul-가-ai-convergence-seoul");
@@ -5065,16 +5623,46 @@ assert.equal(ewhaMappedBundleRows2027.reduce((sum, row) => sum + row.recruitment
 assert.deepEqual(["가","나","다"].map((group) => ewhaMappedBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [126,587,102]);
 assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === true).length, 20);
 assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === false).length, 2);
-assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionPending === true));
+assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionPending === false));
+assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionSourceUrl === "https://admission.ewha.ac.kr/upload/BBS0004/20261214161257P769KT.PDF"), "이화여대 공식 2027 탐구 변환표 원본 PDF 연결");
 const ewhaMappedPharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-pharmacy");
 const ewhaMappedFuturePharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-future-pharmacy");
 const ewhaMappedNursingBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-nursing-dual");
-assert.ok(ewhaMappedPharmacyBundle2027 && ewhaMappedFuturePharmacyBundle2027 && ewhaMappedNursingBundle2027);
+const ewhaMappedHumanitiesBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities");
+const ewhaMappedNaturalBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-integrated-natural");
+assert.ok(ewhaMappedPharmacyBundle2027 && ewhaMappedFuturePharmacyBundle2027 && ewhaMappedNursingBundle2027 && ewhaMappedHumanitiesBundle2027 && ewhaMappedNaturalBundle2027);
 assert.deepEqual([ewhaMappedPharmacyBundle2027.koreanWeight, ewhaMappedPharmacyBundle2027.mathWeight, ewhaMappedPharmacyBundle2027.englishWeight, ewhaMappedPharmacyBundle2027.inquiryWeight], [25,30,20,25]);
 assert.equal(ewhaMappedPharmacyBundle2027.inquiryTypeBonusRate["과탐"], 0.06);
 assert.deepEqual([ewhaMappedFuturePharmacyBundle2027.koreanWeight, ewhaMappedFuturePharmacyBundle2027.alternateWeighting.koreanWeight, ewhaMappedFuturePharmacyBundle2027.inquiryTypeBonusRequired], [25,30,false]);
 assert.deepEqual([ewhaMappedNursingBundle2027.koreanWeight, ewhaMappedNursingBundle2027.alternateWeighting.koreanWeight, ewhaMappedNursingBundle2027.inquiryTypeBonusRequired], [25,30,true]);
 assert.equal(Array.from(ewhaMappedNursingBundle2027.schoolViolenceDisqualificationLevels).join(","), "8,9");
+assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]).length, 101);
+assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]).length, 101);
+assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["86"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["0"]], [68.78,61.90,30.33]);
+assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["92"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["0"]], [69.75,64.72,30.75]);
+assert.equal(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType["사탐"], 68.78);
+assert.equal(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType["과탐"], 69.75);
+assert.deepEqual([ewhaMappedHumanitiesBundle2027.koreanHistoryGradePoints[1], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[4], ewhaMappedNaturalBundle2027.koreanHistoryGradePoints[9]], [10,10,8.5], "이화여대 한국사 등급별 공식 가산점은 총점에 그대로 더함");
+
+const ewhaOfficialExampleScore2027 = {
+  korean:119, koreanChoice:"언어와 매체", math:129, mathType:"미적분", englishGrade:2,
+  inquiry1:0, inquiry1Percentile:86, inquiry1Type:"사탐",
+  inquiry2:0, inquiry2Percentile:92, inquiry2Type:"과탐",
+  koreanHistoryGrade:2, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+};
+const ewhaHumanitiesOfficialExample2027 = calculateRegularAdmission(ewhaMappedHumanitiesBundle2027, ewhaOfficialExampleScore2027);
+assert.ok(Math.abs(ewhaHumanitiesOfficialExample2027.totalScore - 924.03742) < 0.00001, "이화여대 인문계 공식 예시 924.03742 재현");
+assert.equal(ewhaHumanitiesOfficialExample2027.calculationVerified, true);
+const ewhaNaturalOfficialExample2027 = calculateRegularAdmission(ewhaMappedNaturalBundle2027, {
+  ...ewhaOfficialExampleScore2027, inquiry1Type:"과탐", inquiry2Type:"과탐",
+});
+assert.ok(Math.abs(ewhaNaturalOfficialExample2027.totalScore - 939.92848) < 0.00001, "이화여대 자연계 과탐 6% 가산 공식 예시 939.92848 재현");
+assert.equal(ewhaNaturalOfficialExample2027.calculationVerified, true);
+const ewhaMultipleViolencePending2027 = calculateRegularAdmission(ewhaMappedHumanitiesBundle2027, {
+  ...ewhaOfficialExampleScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2],
+});
+assert.equal(ewhaMultipleViolencePending2027.calculationVerified, false, "이화여대 복수 학교폭력 조치 적용기준 미공개 시 판정 보류");
+assert.ok(ewhaMultipleViolencePending2027.missingRules.some((rule) => rule.includes("복수 학교폭력")));
 
 const sookmyungMappedBundleModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sookmyung.ts", import.meta.url)));
 const sookmyungMappedBundleRows2027 = sookmyungMappedBundleModule2027.sookmyungAdmissions2027;
@@ -5123,7 +5711,7 @@ const sogangMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.univers
 assert.equal(sogangMappedRows2027.length, 23);
 assert.equal(sogangMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 623);
 assert.deepEqual(["가","나","다"].map((group) => sogangMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [0,513,110]);
-assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true));
+assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === true));
 const sogangMappedBusiness2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-business");
 const sogangMappedNatural2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-computer");
 assert.ok(sogangMappedBusiness2027 && sogangMappedNatural2027);
@@ -5132,12 +5720,19 @@ assert.equal(sogangMappedBusiness2027.languageMathMode, "고득점 우선");
 assert.equal(sogangMappedBusiness2027.schoolViolenceUseMostSevereOnly, true);
 assert.equal(Array.from(sogangMappedBusiness2027.schoolViolenceDisqualificationLevels).join(","), "2,3,4,5,6,7,8,9");
 assert.equal(sogangMappedNatural2027.inquiryConversionPending, true);
+const sogangPendingProbe2027 = calculateRegularAdmission(sogangMappedBusiness2027, sampleScore);
+assert.equal(sogangPendingProbe2027.calculationVerified, false, "서강대 2027 탐구 변환표 미발표 상태에서 최종 환산 보류");
+assert.ok(sogangPendingProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "서강대 탐구 변환표 미확보 사유 표시");
 
 const soongsilMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.universityId === "soongsil-seoul");
 assert.equal(soongsilMappedRows2027.length, 43);
 assert.equal(soongsilMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1168);
 assert.deepEqual(["가","나","다"].map((group) => soongsilMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [433,323,412]);
-assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true && row.inquirySubjects === 2));
+assert.ok(soongsilMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === false && row.inquirySubjects === 2 && Object.keys(row.inquiryConversionTable ?? {}).length === 101 && row.subjectMaximumScores?.inquiry === 138.48 && row.schoolViolencePenaltyRequired === true && row.schoolViolenceMultipleActionHandlingRequired === true));
+assert.match(soongsilSource, /2026\.12\.11 숭실대 입학처 공개 2027학년도 일반전형 사탐·과탐 통합 변환표/);
+assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["100"], 69.24, "숭실대 2027 변환표 백분위 100 공식 최고점");
+assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["90"], 63.53, "숭실대 2027 변환표 백분위 90");
+assert.equal(soongsilMappedRows2027[0].inquiryConversionTable?.["0"], 30.53, "숭실대 2027 변환표 백분위 0");
 const soongsilMappedHumanities2027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-korean-language-ga");
 const soongsilMappedBusiness2027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-business-ga");
 const soongsilMappedNatural12027 = soongsilMappedRows2027.find((row) => row.id === "soongsil-seoul-math-da");
@@ -5146,11 +5741,34 @@ const soongsilMappedFreeHumanities2027 = soongsilMappedRows2027.find((row) => ro
 assert.ok(soongsilMappedHumanities2027 && soongsilMappedBusiness2027 && soongsilMappedNatural12027 && soongsilMappedNatural22027 && soongsilMappedFreeHumanities2027);
 assert.deepEqual([soongsilMappedHumanities2027.koreanWeight, soongsilMappedHumanities2027.mathWeight, soongsilMappedHumanities2027.englishWeight, soongsilMappedHumanities2027.inquiryWeight], [35,20,20,25]);
 assert.deepEqual([soongsilMappedBusiness2027.koreanWeight, soongsilMappedBusiness2027.mathWeight, soongsilMappedBusiness2027.englishWeight, soongsilMappedBusiness2027.inquiryWeight], [25,35,15,25]);
-assert.equal(soongsilMappedBusiness2027.inquiryTypeBonusRate["사탐"], 0.03);
-assert.deepEqual([soongsilMappedNatural12027.mathChoiceBonusRate["미적분"], soongsilMappedNatural12027.inquiryTypeBonusRate["과탐"]], [0.07,0.03]);
-assert.deepEqual([soongsilMappedNatural22027.mathChoiceBonusRate["미적분"], soongsilMappedNatural22027.inquiryTypeBonusRate["과탐"]], [0.05,0.03]);
+assert.equal(soongsilMappedBusiness2027.inquiryPercentileBonusRate["사탐"], 0.03);
+assert.deepEqual([soongsilMappedNatural12027.mathChoiceBonusRate["미적분"], soongsilMappedNatural12027.inquiryPercentileBonusRate["과탐"]], [0.07,0.03]);
+assert.deepEqual([soongsilMappedNatural22027.mathChoiceBonusRate["미적분"], soongsilMappedNatural22027.inquiryPercentileBonusRate["과탐"]], [0.05,0.03]);
 assert.deepEqual([soongsilMappedFreeHumanities2027.koreanWeight, soongsilMappedFreeHumanities2027.mathWeight, soongsilMappedFreeHumanities2027.englishWeight, soongsilMappedFreeHumanities2027.inquiryWeight], [30,30,15,25]);
-assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -4);
+assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[5], -2, "숭실대 한국사 5등급 총점 -2점");
+assert.equal(soongsilMappedHumanities2027.koreanHistoryGradePoints[9], -4, "숭실대 한국사 9등급 총점 -4점");
+assert.deepEqual([soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[1], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[3], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[4], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[5], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[6], soongsilMappedHumanities2027.schoolViolencePenaltyByLevel[7]], [0,0,2,2,5,5]);
+assert.equal(Array.from(soongsilMappedHumanities2027.schoolViolenceDisqualificationLevels).join(","), "8,9");
+
+const soongsilProbeScore2027 = {
+  ...sampleScore, koreanChoice:"화법과 작문", mathType:"확률과통계",
+  inquiryType:"사탐", inquiry1Type:"사탐", inquiry2Type:"사탐",
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+};
+const soongsilVerifiedProbe2027 = calculateRegularAdmission(soongsilMappedHumanities2027, soongsilProbeScore2027);
+assert.equal(soongsilVerifiedProbe2027.calculationVerified, true, "숭실대 공개 탐구 변환표 포함 공식 수능 산식 검증");
+const soongsilHistoryFour2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, koreanHistoryGrade:4 });
+const soongsilHistoryFive2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, koreanHistoryGrade:5 });
+assert.ok(Math.abs((soongsilHistoryFour2027.totalScore - soongsilHistoryFive2027.totalScore) - 2) < 1e-9, "숭실대 한국사 5등급 총점 -2점 적용");
+const soongsilViolenceFour2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4] });
+const soongsilViolenceSix2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[6] });
+assert.ok(Math.abs((soongsilVerifiedProbe2027.totalScore - soongsilViolenceFour2027.totalScore) - 2) < 1e-9, "숭실대 학교폭력 4호 2점 감점");
+assert.ok(Math.abs((soongsilVerifiedProbe2027.totalScore - soongsilViolenceSix2027.totalScore) - 5) < 1e-9, "숭실대 학교폭력 6호 5점 감점");
+const soongsilViolenceMultiple2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,6] });
+assert.equal(soongsilViolenceMultiple2027.calculationVerified, false, "숭실대 복수 학교폭력 조치 누적 기준 미공개 시 최종 계산 보류");
+assert.ok(soongsilViolenceMultiple2027.missingRules.some((rule) => rule.includes("복수 학교폭력")));
+const soongsilViolenceDisqualified2027 = calculateRegularAdmission(soongsilMappedHumanities2027, { ...soongsilProbeScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[8] });
+assert.equal(soongsilViolenceDisqualified2027.disqualified, true, "숭실대 학교폭력 8~9호 부적격");
 
 const seoulExtraMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-extra-seoul.ts", import.meta.url)));
 const seoulExtraMappedRows2027 = seoulExtraMappedModule2027.regularAdmissions2027SeoulExtra;
@@ -5166,7 +5784,11 @@ const assertSeoulExtraTotals2027 = (universityId, count, total, groups) => {
 };
 
 const kwangwoonMappedRows2027 = assertSeoulExtraTotals2027("kwangwoon-seoul",31,700,[164,111,425]);
-assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === true));
+assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === false));
+assert.ok(kwangwoonMappedRows2027.every((row) => row.inquiryConversionTable?.["100"] === 69.24 && row.inquiryConversionTable?.["99"] === 68.44 && row.inquiryConversionTable?.["80"] === 60.27 && row.inquiryConversionTable?.["0"] === 30.71 && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "광운대 일반학생전형 사탐·과탐 변환표 101개 공식값");
+assert.ok(kwangwoonMappedRows2027.every((row) => row.schoolViolenceMultipleActionHandlingRequired === false && row.schoolViolencePenaltyByLevel[1] === 3 && row.schoolViolencePenaltyByLevel[4] === 30 && row.schoolViolencePenaltyByLevel[6] === 50 && row.schoolViolenceDisqualificationLevels.includes(8)), "광운대 일반학생전형 학교폭력 누적 감점·결격 기준");
+assert.ok(kwangwoonMappedRows2027.every((row) => row.schoolViolencePenaltyNote.includes("일반학생전형")), "광운대 학교폭력 안내는 일반학생전형으로 범위 한정");
+assert.ok(kwangwoonMappedRows2027.every((row) => row.verifiedAt === "2026-12-17" && row.inquiryConversionSourceUrl === "https://iphak.kw.ac.kr/help/notice_view.php?bn=45044"), "광운대 공식 탐구 변환표 공지 및 원문 대조 기록");
 const kwangwoonMappedHumanities2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-na-korean");
 const kwangwoonMappedNatural2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-autonomous-natural");
 const kwangwoonMappedSports2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-sports");
@@ -5176,16 +5798,36 @@ assert.equal(kwangwoonMappedHumanities2027.englishMaximumScore, 200);
 assert.equal(kwangwoonMappedNatural2027.mathChoiceBonusRate["미적분"], 0.03);
 assert.equal(kwangwoonMappedNatural2027.inquiryTypeBonusRate["과탐"], 0.03);
 assert.deepEqual([kwangwoonMappedSports2027.koreanWeight, kwangwoonMappedSports2027.mathWeight, kwangwoonMappedSports2027.englishWeight, kwangwoonMappedSports2027.inquiryWeight, kwangwoonMappedSports2027.studentRecordWeight, kwangwoonMappedSports2027.practicalEvaluationRequired, kwangwoonMappedSports2027.finalScoreMultiplier], [40,0,30,30,30,true,400]);
+assert.equal(kwangwoonMappedSports2027.inquirySubjects, 2, "광운대 스포츠융합과학과 탐구 2과목 반영");
+const kwangwoonRegularPending2027 = calculateRegularAdmission(kwangwoonMappedHumanities2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
+});
+assert.equal(kwangwoonRegularPending2027.calculationVerified, true, "광운대 일반 모집단위는 공식 탐구 변환표 반영 후 환산 가능");
+assert.ok(!kwangwoonRegularPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 const kwangwoonSportsPending2027 = calculateRegularAdmission(kwangwoonMappedSports2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(kwangwoonSportsPending2027.calculationVerified, false, "광운대 스포츠융합과학과는 수능 400점 환산식 검증과 학생부·실기 입력 대기를 분리");
-assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.ok(!kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("실기평가 점수 미입력")));
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("학생부 성적 미입력")));
 
-const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",28,489,[0,489,0]);
-assert.ok(sangmyungMappedRows2027.every((row) => row.calculationVerified === true));
+const kwangwoonViolenceBase2027 = calculateRegularAdmission(
+  { ...kwangwoonMappedHumanities2027, schoolViolencePenaltyRequired:false },
+  { ...sampleScore, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[] },
+);
+const kwangwoonViolenceMultiple2027 = calculateRegularAdmission(
+  kwangwoonMappedHumanities2027,
+  { ...sampleScore, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[4,6] },
+);
+assert.ok(
+  Math.abs((kwangwoonViolenceBase2027.totalScore - kwangwoonViolenceMultiple2027.totalScore) - 80) < 1e-9,
+  "광운대 일반학생전형 복수 학교폭력 4호·6호는 30점+50점 누적 감점",
+);
+
+const sangmyungMappedRows2027 = assertSeoulExtraTotals2027("sangmyung-seoul",29,489,[0,489,0]);
+assert.ok(sangmyungMappedRows2027.filter((row) => row.id !== "sangmyung-seoul-animation").every((row) => row.calculationVerified === true));
+assert.equal(sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-animation").calculationVerified, false, "상명대 애니메이션 산식 상충으로 계산 검증 보류");
 const sangmyungMappedHumanities2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-free-humanities");
 const sangmyungMappedNatural2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-free-science");
 const sangmyungMappedAnimation2027 = sangmyungMappedRows2027.find((row) => row.id === "sangmyung-seoul-animation");
@@ -5194,6 +5836,39 @@ assert.deepEqual([sangmyungMappedHumanities2027.koreanWeight, sangmyungMappedHum
 assert.deepEqual([sangmyungMappedNatural2027.mathChoiceBonusRate["미적분"], sangmyungMappedNatural2027.inquiryTypeBonusRate["과탐"]], [0.10,0.05]);
 assert.equal(sangmyungMappedAnimation2027.mathChoiceBonusRequired, false);
 assert.equal(sangmyungMappedHumanities2027.schoolViolencePenaltyCap, 10);
+assert.equal(sangmyungMappedAnimation2027.practicalEvaluationRequired, true, "상명대 애니메이션전공은 실기전형");
+assert.equal(sangmyungMappedAnimation2027.finalScoreMultiplier, 1000, "상명대 애니메이션은 전형요소 비율 상충으로 임시 점수 기준만 보존");
+assert.deepEqual(Array.from(sangmyungMappedAnimation2027.topAreaWeights.areas), ["korean","math","english"]);
+assert.equal(sangmyungMappedAnimation2027.topAreaWeights.count, 2);
+assert.equal(sangmyungMappedAnimation2027.topAreaWeights.weight, 40);
+assert.equal(sangmyungMappedRows2027.filter((row) => !row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 480, "상명대 행별 확정 수능전형 480명");
+assert.equal(sangmyungMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum,row)=>sum+row.recruitmentCount,0), 9, "상명대 애니메이션 실기전형 9명");
+const sangmyungConditional2027 = seoulExtraMappedRows2027.find((row) => row.department.includes("국가안보학과"));
+assert.equal(sangmyungConditional2027.recruitmentCount, 0, "상명대 국가안보학과 이월 인원은 미확정으로 보류");
+const sangmyungNaturalExample2027 = calculateRegularAdmission(sangmyungMappedNatural2027, {
+  korean:0, koreanPercentile:88, math:0, mathPercentile:90, englishGrade:1,
+  inquiry1:0, inquiry1Percentile:86, inquiry2:0, inquiry2Percentile:86,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", mathType:"미적분", koreanHistoryGrade:1,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(Math.abs(sangmyungNaturalExample2027.totalScore - 957.1) < 1e-9, "상명대 공식 자연계열 예시 957.100점과 일치");
+assert.equal(sangmyungNaturalExample2027.calculationVerified, true);
+const sangmyungViolenceExample2027 = calculateRegularAdmission(sangmyungMappedNatural2027, {
+  korean:0, koreanPercentile:88, math:0, mathPercentile:90, englishGrade:1,
+  inquiry1:0, inquiry1Percentile:86, inquiry2:0, inquiry2Percentile:86,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", mathType:"미적분", koreanHistoryGrade:1,
+  schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[5,8],
+});
+assert.ok(Math.abs(sangmyungViolenceExample2027.totalScore - 947.1) < 1e-9, "상명대 학교폭력 누적 감점은 최대 10점 상한 적용");
+const sangmyungAnimationPending2027 = calculateRegularAdmission(sangmyungMappedAnimation2027, {
+  korean:0, koreanPercentile:88, math:0, mathPercentile:90, englishGrade:1,
+  inquiry1:0, inquiry1Percentile:86, inquiry2:0, inquiry2Percentile:90,
+  koreanHistoryGrade:1, schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(sangmyungAnimationPending2027.formulaVerified, false, "상명대 애니메이션 공식표와 산출 예시 상충으로 산식 검증 보류");
+assert.equal(sangmyungAnimationPending2027.calculationVerified, false, "상명대 애니메이션 실기점수 입력 전 최종 계산 보류");
+assert.ok(sangmyungAnimationPending2027.missingRules.some((rule) => rule.includes("실기")));
+
 
 const dongdukMappedRows2027 = assertSeoulExtraTotals2027("dongduk-seoul",7,328,[160,168,0]);
 assert.ok(dongdukMappedRows2027.every((row) => row.calculationVerified === true));
@@ -5205,6 +5880,7 @@ assert.equal(dongdukMappedPharmacy2027.inquiryBonusRequiresSameType, "과탐");
 assert.equal(dongdukMappedStandard2027.languageMathMode, "고득점 우선");
 assert.equal(dongdukMappedStandard2027.inquiryAggregation, "best");
 assert.equal(dongdukMappedStandard2027.schoolViolenceMultipleActionHandlingRequired, true);
+assert.ok(dongdukMappedRows2027.every((row) => row.verifiedAt === "2026-12-15"), "동덕여대 2027 일반 정시 공식 공지 재확인일");
 
 const myongjiMappedRows2027 = assertSeoulExtraTotals2027("myongji-seoul",6,428,[150,196,82]);
 const myongjiMappedHumanities2027 = myongjiMappedRows2027.find((row) => row.id === "myongji-seoul-ga-autonomous-humanities");
@@ -5216,13 +5892,33 @@ assert.equal(myongjiMappedNatural2027.calculationVerified, true);
 
 const sungshinMappedRows2027 = assertSeoulExtraTotals2027("sungshin-seoul",51,721,[411,274,36]);
 const sungshinMappedMath2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
+const sungshinMappedNursingHuman2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-ga-nursing-human");
 const sungshinMappedNursing2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-ga-nursing-natural");
 const sungshinMappedArt2027 = sungshinMappedRows2027.find((row) => row.id === "sungshin-seoul-na-craft");
-assert.ok(sungshinMappedMath2027 && sungshinMappedNursing2027 && sungshinMappedArt2027);
+assert.ok(sungshinMappedMath2027 && sungshinMappedNursingHuman2027 && sungshinMappedNursing2027 && sungshinMappedArt2027);
 assert.equal(sungshinMappedMath2027.calculationVerified, true);
 assert.deepEqual([sungshinMappedMath2027.koreanWeight, sungshinMappedMath2027.mathWeight, sungshinMappedMath2027.englishWeight, sungshinMappedMath2027.inquiryWeight], [20,30,20,30]);
 assert.equal(sungshinMappedMath2027.inquiryTopSubjectBonusRate, 0.10);
-assert.equal(sungshinMappedNursing2027.calculationVerified, false);
+assert.equal(sungshinMappedNursingHuman2027.calculationVerified, true);
+assert.equal(JSON.stringify(sungshinMappedNursingHuman2027.requiredInquiryTypeCombinations), JSON.stringify([["사탐","사탐"],["사탐","과탐"]]));
+const sungshinNursingHumanValid2027 = calculateRegularAdmission(sungshinMappedNursingHuman2027, {
+  ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(sungshinNursingHumanValid2027.disqualified, false, "성신여대 간호학과 인문 사탐·과탐 조합 허용");
+assert.equal(sungshinNursingHumanValid2027.calculationVerified, true, "성신여대 간호학과 인문 허용 탐구 조합 자동검증");
+const sungshinNursingHumanInvalid2027 = calculateRegularAdmission(sungshinMappedNursingHuman2027, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐",
+});
+assert.equal(sungshinNursingHumanInvalid2027.disqualified, true, "성신여대 간호학과 인문 과탐·과탐 조합 지원 불가");
+assert.equal(JSON.stringify(sungshinMappedNursing2027.requiredInquiryTypeCombinations), JSON.stringify([["과탐","과탐"]]));
+const sungshinNursingNaturalValid2027 = calculateRegularAdmission(sungshinMappedNursing2027, {
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(sungshinNursingNaturalValid2027.calculationVerified, true, "성신여대 간호학과 자연 과탐 2과목 자동검증");
+const sungshinNursingNaturalInvalid2027 = calculateRegularAdmission(sungshinMappedNursing2027, {
+  ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐",
+});
+assert.equal(sungshinNursingNaturalInvalid2027.disqualified, true, "성신여대 간호학과 자연 사탐 혼합 조합 지원 불가");
 assert.deepEqual([sungshinMappedArt2027.finalScoreMultiplier, sungshinMappedArt2027.practicalEvaluationRequired], [275,true]);
 const sungshinPracticalRows2027 = sungshinMappedRows2027.filter((row) => row.practicalEvaluationRequired === true);
 assert.ok(sungshinPracticalRows2027.length > 0);
@@ -5269,7 +5965,78 @@ assert.equal(duksungFreeMajorPending2027.calculationVerified, false, "덕성여�
 assert.ok(duksungFreeMajorPending2027.missingRules.some((rule) => rule.includes("학생부 반영 점수 미입력")));
 assert.equal(duksungMappedPharmacy2027.schoolViolencePenaltyByLevel[7], 400);
 
+const khuSeoulAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)));
+const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
+assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
+assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true), "경희대 2027 탐구 변환표 미게시 상태에서 최종 환산 보류");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-17"), "경희대 2027 공식 입학처 공지 목록 재확인일");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.note.includes("탐구")), "경희대 탐구 변환표 미게시 사유 기록");
+
+const seoulBatchMappedModuleForWeightAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url)));
+const practicalWeightAuditRows2027 = [
+  ...konkukMappedBundleRows2027.filter((row) => row.practicalEvaluationRequired === true),
+  ...duksungMappedRows2027.filter((row) => row.practicalEvaluationRequired === true),
+  ...seoulBatchMappedModuleForWeightAudit2027.gangseoAdmissions2027.filter((row) => row.practicalEvaluationRequired === true),
+];
+assert.equal(practicalWeightAuditRows2027.length, 15, "건국대 12개·덕성여대 2개·강서대 1개 실기 모집단위 배점 감사 대상 15개");
+assert.deepEqual(
+  practicalWeightAuditRows2027.reduce((counts, row) => {
+    counts[row.universityId] = (counts[row.universityId] ?? 0) + 1;
+    return counts;
+  }, {}),
+  { "konkuk-seoul": 12, "duksung-seoul": 2, "gangseo-seoul": 1 },
+  "배점 감사 15건은 건국대 12개·덕성여대 2개·강서대 1개로 정확히 구성되어야 함",
+);
+
+
+const hasInvalidPercentageWeightTotal2027 = (item) => {
+  if ((item.calculationMode ?? "weighted-average") === "weighted-sum-with-additive-bonuses") return false;
+  if (item.practicalEvaluationRequired === true &&
+      [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight].every((weight) => weight === 0)) return false;
+  if (item.rankedAreaWeights != null) {
+    return item.rankedAreaWeights.length === 0 ||
+      Math.abs(item.rankedAreaWeights.reduce((sum, weight) => sum + weight, 0) - 100) > 0.1;
+  }
+  if (item.topAreaWeights) {
+    const config = item.topAreaWeights;
+    const fixedAreas = config.fixedAreas ?? [];
+    const selected = new Set(config.areas);
+    const fixedNames = new Set(fixedAreas.map((fixed) => fixed.area));
+    const ordinaryWeights = {
+      korean: item.koreanWeight, math: item.mathWeight,
+      english: item.englishWeight, inquiry: item.inquiryWeight,
+    };
+    const remaining = Object.entries(ordinaryWeights)
+      .filter(([area]) => !selected.has(area) && !fixedNames.has(area))
+      .reduce((sum, [, weight]) => sum + weight, 0);
+    const effective = fixedAreas.reduce((sum, fixed) => sum + fixed.weight, 0)
+      + config.count * config.weight + remaining;
+    return Number.isFinite(effective) && Math.abs(effective - 100) > 0.1;
+  }
+  const weights = [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight];
+  return weights.every(Number.isFinite) && Math.abs(weights.reduce((sum, weight) => sum + weight, 0) - 100) > 0.1;
+};
+assert.deepEqual(
+  practicalWeightAuditRows2027.filter(hasInvalidPercentageWeightTotal2027).map((row) => row.id),
+  [],
+  "건국·덕성·강서 실기 15개 모집단위의 수능 영역 배점은 각 대학별 실제 반영 방식 기준으로 100% 또는 실기전형 별도 배점이어야 함",
+);
+
+
 const seoulExtraRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 for (const token of ["...regularAdmissions2027SeoulExtra","...hansungAdmissions2027","...duksungAdmissions2027"]) {
   assert.ok(seoulExtraRepositoryCoverageSource2027.includes(token), "서울권 정시 저장소 연결 누락: " + token);
 }
+
+
+const hanyang2027Source = readFileSync(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url), "utf8");
+const hanyang2027Module = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
+const hanyang2027Rows = hanyang2027Module.hanyangSeoulAdmissions2027;
+assert.equal(hanyang2027Rows.length, 60, "한양대 서울 일반전형 60개 모집단위");
+assert.equal(hanyang2027Rows.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 1297, "한양대 서울 일반전형 모집인원 1,297명");
+assert.ok(hanyang2027Rows.every((row) => row.calculationVerified === false), "한양대 2027 수능 산출식·탐구 변환표·과목별 가산점 공식 공지 전 최종 환산 검증 보류");
+assert.ok(hanyang2027Rows.filter((row) => row.inquiryConversionRequired).every((row) => row.inquiryConversionPending === true), "한양대 탐구 반영 모집단위는 공식 변환표 발표 대기");
+assert.match(hanyang2027Source, /수능 성적 발표 후 별도 공지 예정/);
+assert.match(hanyang2027Source, /탐구 변환표준점수 및 과목별 가산점 미공개/);
+assert.match(hanyang2027Source, /verifiedAt: "2026-12-17"/, "한양대 공식 공지 최신 상태 재확인일");

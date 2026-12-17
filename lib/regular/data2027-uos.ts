@@ -7,11 +7,43 @@ const UOS_ENGLISH_NATURAL = { 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 
 const UOS_ENGLISH_DESIGN = { 1: 100, 2: 97.5, 3: 90, 4: 80, 5: 63.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_SPORTS = { 1: 100, 2: 96.8, 3: 89.6, 4: 80, 5: 63.2, 6: 49.6, 7: 29.6, 8: 9.6, 9: 0 } as const;
 const UOS_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 } as const;
-const UOS_SCHOOL_VIOLENCE = "2027 정시 모든 전형: 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치의 합산 방식은 모집요강에 명시되지 않아 수동 확인 필요. 사안의 중대성에 따라 입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어 위원회 심의 확인 필요.";
+const UOS_SCHOOL_VIOLENCE = "2027 정시 모든 전형: 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치사항은 중복 감점하되 최대 30점까지 적용. 사안의 중대성에 따라 입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어 위원회 심의 확인 필요.";
 
 // 서울시립대학교 2027 정시 최종 모집요강 p.14~18, p.43 공식 원문 재대조 (2026-12-09).
-// 수록 45개 모집단위 785명: 가군 219명, 나군 566명. 인문·자연 탐구 변환표준점수와 당해 연도 표준점수 최고점은 별도 확인 전까지 최종 계산 보류.
-// 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치 합산 방식은 요강에 명시되지 않아 수동 확인 처리; 위원회 별도 심의 가능.
+// 수록 45개 모집단위 785명: 가군 219명, 나군 566명. 2027 수능 국어·수학 표준점수 최고점 139점을 반영하고, 인문·자연 탐구 변환표준점수는 공식표 발표 전까지 최종 계산 보류.
+// 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치는 중복 감점하되 최대 30점 상한 적용; 위원회 별도 심의 가능.
+// 2026학년도 대입정보포털 최종등록자 70% 환산점수.
+// 2026·2027 인문계열Ⅰ의 영역별 반영비율, 영어 환산점수, 사탐 2과목 가산, 한국사 감점 및 총점(1,000점)이 일치하는 모집단위만 등록.
+// 2027 탐구 변환표준점수표가 확보되기 전까지 지원자별 최종 계산은 별도 보류된다.
+const UOS_BENCHMARKS_2026: Record<string, Pick<RegularAdmission,
+  "benchmarkYear" | "benchmarkCutline70" | "benchmarkTotalScore" | "benchmarkSourceUrl" | "benchmarkComparable" | "benchmarkDepartment"
+>> = {
+  economics: {
+    benchmarkYear: 2026,
+    benchmarkCutline70: 908.33,
+    benchmarkTotalScore: 1000,
+    benchmarkSourceUrl: "https://www.adiga.kr/ucp/cls/uni/classUnivAdmssPopup.do?ruCd=0018541&searchSyr=2026&unvCd=0000040",
+    benchmarkComparable: true,
+    benchmarkDepartment: "경제학부",
+  },
+  business: {
+    benchmarkYear: 2026,
+    benchmarkCutline70: 906.32,
+    benchmarkTotalScore: 1000,
+    benchmarkSourceUrl: "https://www.adiga.kr/ucp/cls/uni/classUnivAdmssPopup.do?ruCd=0014775&searchSyr=2026&unvCd=0000040",
+    benchmarkComparable: true,
+    benchmarkDepartment: "경영학부",
+  },
+  taxation: {
+    benchmarkYear: 2026,
+    benchmarkCutline70: 907.93,
+    benchmarkTotalScore: 1000,
+    benchmarkSourceUrl: "https://www.adiga.kr/ucp/cls/uni/classUnivAdmssPopup.do?ruCd=0224815&searchSyr=2026&unvCd=0000040",
+    benchmarkComparable: true,
+    benchmarkDepartment: "세무학과",
+  },
+};
+
 const UOS_ROWS = [
   { id: "city-administration", department: "도시행정학과", majorGroup: "경영·경제", recruitmentCount: 14, kind: "humanities1", group: "가" },
   { id: "free-major-humanities", department: "자유전공학부(인문)", majorGroup: "자율전공", recruitmentCount: 53, kind: "humanities1", group: "가" },
@@ -116,9 +148,11 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     inquirySubjects: inquiryRequired ? 2 : 1,
     inquiryAggregation: design || sculpture ? "sum" : "sum",
     calculationMode: "normalized-standard-sum",
+    subjectMaximumScores: { ...(weights.koreanWeight > 0 ? { korean: 139 } : {}), ...(weights.mathWeight > 0 ? { math: 139 } : {}) },
     finalScoreMultiplier: multiplier,
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: inquiryRequired && !design && !sculpture,
+    inquiryConversionPending: inquiryRequired && !design && !sculpture,
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
     inquiryBonusRequiresSameType: typeI ? "사탐" : natural ? "과탐" : undefined,
@@ -129,7 +163,8 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     curriculumEvaluationRequired: studentRecordWeight > 0,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyByLevel: { 1:1, 2:1, 3:1, 4:10, 5:10, 6:20, 7:20, 8:30, 9:30 },
-    schoolViolenceMultipleActionHandlingRequired: true,
+    schoolViolencePenaltyCap: 30,
+    schoolViolenceMultipleActionHandlingRequired: false,
     schoolViolenceCommitteeReviewRequired: true,
     schoolViolencePenaltyNote: UOS_SCHOOL_VIOLENCE,
     practicalEvaluationRequired: practical,
@@ -137,10 +172,11 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     additionalEligibilityRequired: interview,
     additionalEligibilityNote: design ? "디자인학과 2단계 면접 10점 필수. 면접 미응시 시 불합격." : sculpture ? "조각학과 2단계 면접 20점 필수. 면접 미응시 시 불합격." : undefined,
     calculationVerified: true,
-    benchmarkComparable: false,
-    note: `2027 서울시립대 정시 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${typeI ? "인문계열Ⅰ 국35·수35·영15·탐15, 사탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : typeII ? "인문계열Ⅱ 국35·수25·영20·탐20." : natural ? "자연계열 국30·수40·영10·탐20, 과탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : sports ? "스포츠과학과 수능 50%+학생부20%+실기30%." : design ? "디자인학과 수능40%+실기50%+면접10%." : sculpture ? "조각학과 수능30%+실기50%+면접20%." : "음악학과 수능30%+실기60%+학생부10%."} 국어·수학 표준점수는 당해 연도 최고점 대비 비율, 인문·자연 탐구 변환표준점수는 2026년 12월 발표 예정. 영어 등급 및 한국사 감점 반영. 학교폭력 조치사항 입력 및 위원회 심의 여부 확인, 학생부·실기·면접 자료 미입력으로 최종 판정 보류.`,
+    ...(UOS_BENCHMARKS_2026[row.id] ?? {}),
+    benchmarkComparable: UOS_BENCHMARKS_2026[row.id]?.benchmarkComparable ?? false,
+    note: `2027 서울시립대 정시 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${typeI ? "인문계열Ⅰ 국35·수35·영15·탐15, 사탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : typeII ? "인문계열Ⅱ 국35·수25·영20·탐20." : natural ? "자연계열 국30·수40·영10·탐20, 과탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : sports ? "스포츠과학과 수능 50%+학생부20%+실기30%." : design ? "디자인학과 수능40%+실기50%+면접10%." : sculpture ? "조각학과 수능30%+실기50%+면접20%." : "음악학과 수능30%+실기60%+학생부10%."} 국어·수학 표준점수는 2027 수능 확정 최고점 139점 대비 비율, 인문·자연 탐구 변환표준점수는 공식표 미확보로 최종 환산 보류. 영어 등급 및 한국사 감점 반영. 학교폭력 조치사항 입력 및 위원회 심의 여부 확인, 학생부·실기·면접 자료 미입력으로 최종 판정 보류.`,
     sourceUrl: UOS_SOURCE,
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-15",
   };
 });
 

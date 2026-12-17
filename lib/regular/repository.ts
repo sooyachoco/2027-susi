@@ -40,7 +40,7 @@ import { dankookJukjeonAdmissions2027 } from "./data2027-dankook";
 import { knsuAdmissions2027, gangseoAdmissions2027 } from "./data2027-seoul-batch";
 import type { RegularAdmission } from "./types";
 
-const TARGET_REGIONS = new Set(["서울", "경기", "인천"]);
+const TARGET_REGIONS = new Set(["서울"]);
 
 const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...regularAdmissions2027,
@@ -95,10 +95,15 @@ function hasConfirmedRecruitmentCount(item: RegularAdmission) {
   return item.recruitmentCount == null || item.recruitmentCount > 0;
 }
 
+function isGeneralRegularAdmission(item: RegularAdmission) {
+  // 일반전형 내 별도 통과 요건(예: 항공신체검사)은 유지하고, 전형 자체가 일반전형이 아닌 행만 제외한다.
+  return item.generalRegularAdmission !== false;
+}
+
 export function getRegularAdmissions(): RegularAdmission[] {
   const seen = new Set<string>();
   return ALL_REGULAR_ADMISSIONS_2027.filter((item) => {
-    if (!TARGET_REGIONS.has(item.region) || isExcludedAdmission(item) || !hasConfirmedRecruitmentCount(item)) return false;
+    if (!TARGET_REGIONS.has(item.region) || isExcludedAdmission(item) || !hasConfirmedRecruitmentCount(item) || !isGeneralRegularAdmission(item)) return false;
     if (seen.has(item.id)) return false;
     seen.add(item.id);
     return true;
@@ -117,14 +122,16 @@ export function getRegularAdmissionSourceAudit() {
   const scopedRows = ALL_REGULAR_ADMISSIONS_2027.filter((item) =>
     TARGET_REGIONS.has(item.region) && !isExcludedAdmission(item),
   );
-  const sourceRows = scopedRows.filter(hasConfirmedRecruitmentCount);
+  const eligibleRows = scopedRows.filter(isGeneralRegularAdmission);
+  const sourceRows = eligibleRows.filter(hasConfirmedRecruitmentCount);
   const counts = sourceRows.reduce<Record<string, number>>((result, item) => {
     result[item.id] = (result[item.id] ?? 0) + 1;
     return result;
   }, {});
   return {
     sourceRows: sourceRows.length,
-    excludedNonPositiveRecruitmentRows: scopedRows.length - sourceRows.length,
+    excludedNonGeneralRegularRows: scopedRows.length - eligibleRows.length,
+    excludedNonPositiveRecruitmentRows: eligibleRows.length - sourceRows.length,
     uniqueIds: Object.keys(counts).length,
     duplicateIds: Object.entries(counts)
       .filter(([, count]) => count > 1)

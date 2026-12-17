@@ -1,29 +1,11 @@
-import { getRegularAdmissions, getRegularAdmissionSourceAudit, getRegularTrackPolicies2027 } from "@/lib/regular/repository";
+import { getRegularAdmissions, getRegularAdmissionSourceAudit } from "@/lib/regular/repository";
 
-const TARGET_REGIONS = ["서울", "경기", "인천"] as const;
+const TARGET_REGIONS = ["서울"] as const;
 const GROUPS = ["가", "나", "다"] as const;
 
 export async function GET() {
   const admissions = getRegularAdmissions();
   const sourceAudit = getRegularAdmissionSourceAudit();
-  const specialTrackPolicies = getRegularTrackPolicies2027();
-  const admissionIds = new Set(admissions.map((item) => item.id));
-  const specialTrackPolicyAudit = specialTrackPolicies.map((policy) => {
-    const eligibleDepartmentIds = policy.eligibleDepartmentIds ?? [];
-    const invalidEligibleDepartmentIds = eligibleDepartmentIds.filter((id) => !admissionIds.has(id));
-    return {
-      id: policy.id,
-      universityName: policy.universityName,
-      region: policy.region,
-      trackName: policy.trackName,
-      eligibleDepartmentCount: eligibleDepartmentIds.length,
-      count: invalidEligibleDepartmentIds.length,
-      invalidEligibleDepartmentIds,
-    };
-  });
-  const invalidSpecialTrackEligibilityIds = specialTrackPolicyAudit.filter((policy) =>
-    policy.invalidEligibleDepartmentIds.length > 0,
-  );
   const byRegion = Object.fromEntries(
     TARGET_REGIONS.map((region) => [region, admissions.filter((item) => item.region === region).length]),
   );
@@ -78,17 +60,37 @@ export async function GET() {
     // Only percentage-based modes must total 100 across subject areas.
     const mode = item.calculationMode ?? "weighted-average";
     if (mode === "weighted-sum-with-additive-bonuses") return false;
-    // topAreaWeights replaces ordinary area weights. Fixed areas and the
-    // selected top N areas receive their declared weights; English/inquiry
-    // are added separately only when they are not already represented.
+    // Practical-only admissions may intentionally have no CSAT subject weights.
+    // Their practical/school-record components are audited separately; zero CSAT share is not a 100% weight error.
+    if (item.practicalEvaluationRequired === true &&
+        [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight].every((weight) => weight === 0)) return false;
+    // Ranked-area formulas replace the ordinary four-area weights entirely.
+    // Validate the active ranked weights, not the unused fallback weight fields.
+    if (item.rankedAreaWeights != null) {
+      const total = item.rankedAreaWeights.reduce((sum, weight) => sum + weight, 0);
+      return item.rankedAreaWeights.length === 0 ||
+        Math.abs(total - 100) > 0.1;
+    }
+    // topAreaWeights replaces only the selected areas. Preserve ordinary
+    // weights for every non-selected area, plus any explicitly fixed areas.
     if (item.topAreaWeights) {
       const config = item.topAreaWeights;
       const fixedAreas = config.fixedAreas ?? [];
-      const fixedNames = fixedAreas.map((fixed) => fixed.area);
+      // Object.entries() exposes keys as strings; use string sets for lookup.
+      const selected: Set<string> = new Set(config.areas);
+      const fixedNames: Set<string> = new Set(fixedAreas.map((fixed) => fixed.area));
+      const ordinaryWeights = {
+        korean: item.koreanWeight,
+        math: item.mathWeight,
+        english: item.englishWeight,
+        inquiry: item.inquiryWeight,
+      };
+      const remainingAreaTotal = Object.entries(ordinaryWeights)
+        .filter(([area]) => !selected.has(area) && !fixedNames.has(area))
+        .reduce((sum, [, weight]) => sum + weight, 0);
       const effectiveTotal = fixedAreas.reduce((sum, fixed) => sum + fixed.weight, 0)
         + config.count * config.weight
-        + (config.areas.includes("english") || fixedNames.includes("english") ? 0 : item.englishWeight)
-        + (config.areas.includes("inquiry") || fixedNames.includes("inquiry") ? 0 : item.inquiryWeight);
+        + remainingAreaTotal;
       return Number.isFinite(effectiveTotal) && Math.abs(effectiveTotal - 100) > 0.1;
     }
     const groups = [
@@ -205,27 +207,38 @@ export async function GET() {
   const scoreResultsReleased = Date.now() >= Date.parse("2026-12-11T00:00:00+09:00");
   const pendingMaximumScores = scoreResultsReleased ? [] : maximumScoresNeeded;
   const missingMaximumScores = scoreResultsReleased ? maximumScoresNeeded : [];
+  const benchmarkComparisonScale = (item: typeof admissions[number]) => {
+    if (item.calculationMode === "weighted-sum-with-additive-bonuses") return undefined;
+    const scale = item.finalScoreCap ?? item.finalScoreMultiplier;
+    return typeof scale === "number" && Number.isFinite(scale) && scale > 1 ? scale : undefined;
+  };
   const invalidBenchmarkMetadata = admissions.filter((item) => {
     if (item.benchmarkComparable !== true) return false;
     const cutlines = [item.benchmarkCutline70, item.benchmarkCutline95, item.expectedCutline, item.expectedCutline70, item.expectedCutline95]
       .filter((value): value is number => typeof value === "number");
+    const total = item.benchmarkTotalScore;
+    const currentScale = benchmarkComparisonScale(item);
     return !Number.isInteger(item.benchmarkYear) || !item.benchmarkSourceUrl?.trim() ||
       !/^https?:\/\//i.test(item.benchmarkSourceUrl) ||
-      !(typeof item.benchmarkTotalScore === "number" && Number.isFinite(item.benchmarkTotalScore) && item.benchmarkTotalScore > 0) ||
+      !(typeof total === "number" && Number.isFinite(total) && total > 0) ||
+      currentScale == null || (typeof total === "number" && Math.abs(total - currentScale) > 1e-9) ||
       cutlines.length === 0 ||
-      cutlines.some((value) => !Number.isFinite(value) || value < 0 || value > (item.benchmarkTotalScore ?? 0));
+      cutlines.some((value) => !Number.isFinite(value) || value < 0 || value > (total ?? 0));
   });
   // A 70% cutoff is required for the current tier thresholds. 95% cutoffs remain visible as source data,
   // but are never treated as equivalent and cannot increase comparable-benchmark coverage.
+  // The prior-year maximum must exactly match the current normalized scoring scale.
   const hasComparableBenchmark70 = (item: typeof admissions[number]) => {
     const cutline = item.benchmarkCutline70 ?? item.expectedCutline70 ?? item.expectedCutline;
     const total = item.benchmarkTotalScore;
+    const currentScale = benchmarkComparisonScale(item);
     return item.benchmarkComparable === true &&
       item.calculationVerified === true &&
       Number.isInteger(item.benchmarkYear) &&
       Boolean(item.benchmarkSourceUrl?.trim()) &&
       /^https?:\/\//i.test(item.benchmarkSourceUrl ?? "") &&
       typeof total === "number" && Number.isFinite(total) && total > 0 &&
+      currentScale != null && Math.abs(total - currentScale) <= 1e-9 &&
       typeof cutline === "number" && Number.isFinite(cutline) && cutline >= 0 && cutline <= total;
   };
   const missingBenchmark = admissions.filter((item) => !hasComparableBenchmark70(item));
@@ -340,7 +353,7 @@ export async function GET() {
 
   return Response.json({
     generatedAt: new Date().toISOString(),
-    scope: "2027 정시 / 서울·경기·인천",
+    scope: "2027 일반고 정시 / 서울 1단계",
     totals: {
       admissions: admissions.length,
       sourceRows: sourceAudit.sourceRows,
@@ -354,13 +367,6 @@ export async function GET() {
       recruitmentByEvaluation,
     },
     universityCoverage,
-    specialTrackPolicies: specialTrackPolicies.map((policy) => ({
-      ...policy,
-      eligibleDepartmentNames: (policy.eligibleDepartmentIds ?? []).map((id) =>
-        admissions.find((item) => item.id === id)?.department ?? id,
-      ),
-    })),
-    specialTrackPolicyAudit,
     genericSourceUniversitySummary,
     quality: {
       calculationVerified: admissions.length - unverifiedCalculation.length,
@@ -403,7 +409,6 @@ export async function GET() {
       placeholderDepartments: placeholderDepartments.length,
       duplicateIds: duplicateIds.length,
       integrityErrors: integrityErrors.length,
-      invalidSpecialTrackEligibilityIds: invalidSpecialTrackEligibilityIds.length,
       requiresStudentRecordEvaluation: admissions.filter((item) => item.studentRecordEvaluationRequired === true).length,
     },
     issues: {
@@ -435,7 +440,6 @@ export async function GET() {
       placeholderDepartments: summarize(placeholderDepartments),
       duplicateIds,
       integrityErrors: summarize(integrityErrors),
-      invalidSpecialTrackEligibilityIds,
       requiresStudentRecordEvaluation: summarize(admissions.filter((item) => item.studentRecordEvaluationRequired === true)),
     },
   });
