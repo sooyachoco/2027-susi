@@ -5748,10 +5748,11 @@ const assertSeoulExtraTotals2027 = (universityId, count, total, groups) => {
 };
 
 const kwangwoonMappedRows2027 = assertSeoulExtraTotals2027("kwangwoon-seoul",31,700,[164,111,425]);
-assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === true));
+assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === false));
+assert.ok(kwangwoonMappedRows2027.every((row) => row.inquiryConversionTable?.["100"] === 69.24 && row.inquiryConversionTable?.["99"] === 68.44 && row.inquiryConversionTable?.["80"] === 60.27 && row.inquiryConversionTable?.["0"] === 30.71 && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "광운대 일반학생전형 사탐·과탐 변환표 101개 공식값");
 assert.ok(kwangwoonMappedRows2027.every((row) => row.schoolViolenceMultipleActionHandlingRequired === false && row.schoolViolencePenaltyByLevel[1] === 3 && row.schoolViolencePenaltyByLevel[4] === 30 && row.schoolViolencePenaltyByLevel[6] === 50 && row.schoolViolenceDisqualificationLevels.includes(8)), "광운대 일반학생전형 학교폭력 누적 감점·결격 기준");
 assert.ok(kwangwoonMappedRows2027.every((row) => row.schoolViolencePenaltyNote.includes("일반학생전형")), "광운대 학교폭력 안내는 일반학생전형으로 범위 한정");
-assert.ok(kwangwoonMappedRows2027.every((row) => row.verifiedAt === "2026-12-15" && row.inquiryConversionSourceUrl === "https://iphak.kw.ac.kr/help/notice_list.php"), "광운대 공식 공지사항 2026-12-15 재확인 기록");
+assert.ok(kwangwoonMappedRows2027.every((row) => row.verifiedAt === "2026-12-17" && row.inquiryConversionSourceUrl === "https://iphak.kw.ac.kr/help/notice_view.php?bn=45044"), "광운대 공식 탐구 변환표 공지 및 원문 대조 기록");
 const kwangwoonMappedHumanities2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-na-korean");
 const kwangwoonMappedNatural2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-autonomous-natural");
 const kwangwoonMappedSports2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-sports");
@@ -5765,13 +5766,13 @@ assert.equal(kwangwoonMappedSports2027.inquirySubjects, 2, "광운대 스포츠�
 const kwangwoonRegularPending2027 = calculateRegularAdmission(kwangwoonMappedHumanities2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
 });
-assert.equal(kwangwoonRegularPending2027.calculationVerified, false, "광운대 일반 모집단위도 2027 탐구 변환표 미발표 시 최종 환산 보류");
-assert.ok(kwangwoonRegularPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.equal(kwangwoonRegularPending2027.calculationVerified, true, "광운대 일반 모집단위는 공식 탐구 변환표 반영 후 환산 가능");
+assert.ok(!kwangwoonRegularPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 const kwangwoonSportsPending2027 = calculateRegularAdmission(kwangwoonMappedSports2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(kwangwoonSportsPending2027.calculationVerified, false, "광운대 스포츠융합과학과는 수능 400점 환산식 검증과 학생부·실기 입력 대기를 분리");
-assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.ok(!kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("실기평가 점수 미입력")));
 assert.ok(kwangwoonSportsPending2027.missingRules.some((rule) => rule.includes("학생부 성적 미입력")));
 
