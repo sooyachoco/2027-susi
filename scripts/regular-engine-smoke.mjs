@@ -676,7 +676,7 @@ assert.ok(donggukRowsMatch);
 const donggukRows = JSON.parse(donggukRowsMatch[1]);
 assert.equal(donggukRows.length, 55);
 assert.match(donggukSource, /https:\/\/ipsi\.dongguk\.edu\/upload\/file\/20260916161730JHGHCW\.PDF/, "동국대 2027 정시 최종 모집요강 공식 원문");
-assert.equal((donggukSource.match(/verifiedAt: "2026-12-15"/g) ?? []).length, 1, "동국대 데이터 검증일");
+assert.equal((donggukSource.match(/verifiedAt: "2026-12-17"/g) ?? []).length, 1, "동국대 데이터 검증일");
 assert.match(donggukSource, /const csatShare = practical \? 60 : row\.group === "다" \? 90 : 100/);
 assert.match(donggukSource, /studentRecordWeight: row\.group === "다" \? 10/);
 assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
