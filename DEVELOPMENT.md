@@ -1,196 +1,75 @@
-# 수시6 v0.1 — Cursor 개발 명세
+# 2027 정시합격 개발 안내
 
-## 목표
-2027학년도 수시 지원 전략을 설계하는 모바일 우선 웹앱이다. 학생의 내신·모의고사·학생부 경쟁력·희망 전공과 대학별 전형 데이터를 바탕으로 수시 6장을 전략적으로 구성한다.
+## 프로젝트 목표
 
-현재 `susi6_v0_1.html`은 UI/UX 프로토타입이다.
+2027학년도 **일반고 학생의 정원 내 일반 정시 지원**을 돕는 웹앱이다.
 
-## Cursor 역할 최소화 원칙
-- 기존 HTML의 시각적 방향과 UX를 최대한 유지한다.
-- 현재 단계에서는 외부 API, 실제 입시 데이터, 크롤러를 연결하지 않는다.
-- mock 데이터만 사용한다.
-- 계산 로직과 데이터 접근 계층을 분리한다.
-- 이후 실제 데이터 수집기를 연결할 수 있는 인터페이스만 만든다.
-- 임의로 실제 대학 입시 데이터를 만들거나 합격률을 추정하지 않는다.
-- API 키를 코드에 넣지 않는다.
+- 현재 우선 범위: 서울 소재 캠퍼스
+- 다음 확장 범위: 경기·인천
+- 제외: 수시, 특성화고 등 별도 특별전형, 신학 관련 모집단위
+- 공식 모집요강과 입학처 공지에서 확인한 값만 검증 데이터로 사용한다.
+- 미공개 변환표·가산점·별도 평가 점수는 추정하지 않고 발표 대기 또는 계산 보류로 표시한다.
 
-## 권장 스택
-- Next.js
-- TypeScript
-- React
-- 현재 디자인을 유지하는 CSS
-- 향후 Supabase/PostgreSQL
-- 향후 OpenAI API
+## 기술 스택과 배포
 
-## 화면
-1. Home — “그래서, 어디에 써야 할까?”
-2. Student Profile — 내신/계열/전공/모의고사/학생부 전공연계/수능최저 가능성
-3. Competitiveness — 교과/학종/수능최저/종합 경쟁력
-4. Recommended 6 — 상향 2, 적정 3, 안정 1
-5. Portfolio — 안정성 및 전략 코멘트
+- Next.js 15 / React 19 / TypeScript
+- Node.js 22 / npm 10
+- Cloudflare Workers + OpenNext Cloudflare adapter 1.20.17
 
-## 컴포넌트
-```text
-components/
-  Header
-  Hero
-  ScorePanel
-  StudentProfileForm
-  CompetitivenessCard
-  UniversityCard
-  PortfolioSummary
-  StrategyComment
+Cloudflare 배포는 GitHub Actions의 `.github/workflows/deploy.yml`에서 `main` push를 기준으로 실행한다. 검증은 `.github/workflows/verify.yml`에서 수행한다.
+
+## 주요 경로
+
+- `app/page.tsx`: 정시 성적 입력 및 지원 후보 화면
+- `app/regular-audit/page.tsx`: 정시 데이터 감사 화면
+- `app/api/regular-audit/route.ts`: 데이터 품질·커버리지 감사 API
+- `app/susi/page.tsx`: 구형 경로를 홈으로 돌리는 호환 리다이렉트
+- `components/RegularProfileForm.tsx`: 정시 성적 입력 UI
+- `lib/regular/repository.ts`: 활성 정시 데이터와 지역·전형 필터
+- `lib/regular/recommend.ts`: 모집단위별 환산 규칙 검증 및 후보 산출
+- `lib/regular/portfolio.ts`: 가·나·다군 지원 조합
+- `lib/regular/types.ts`: 정시 데이터 및 학생 프로필 타입
+- `lib/regular/data2027-*.ts`: 대학별 2027 정시 원천 데이터
+- `scripts/regular-engine-smoke.mjs`: 환산 엔진·데이터 무결성 회귀 테스트
+- `docs/SEOUL_2027_DATA_AUDIT.md`: 공식 원문 대조 기록
+- `docs/SEOUL_2027_COVERAGE.md`: 서울권 작업 범위와 진행 원칙
+
+## 개발 및 검증 명령
+
+```bash
+npm ci
+npx tsc --noEmit
+npm run test:regular
+npm run build
+npm run build:worker
 ```
 
-## 데이터 모델
-```ts
-type University = {
-  id: string;
-  name: string;
-  region?: string;
-};
+배포는 검증 성공 후 `main`에 병합해 GitHub Actions가 실행하도록 한다. 직접 배포가 필요할 때만 `npm run deploy`를 사용한다.
 
-type Department = {
-  id: string;
-  universityId: string;
-  name: string;
-  category?: string;
-};
+## 데이터 검증 원칙
 
-type Admission = {
-  id: string;
-  universityId: string;
-  departmentId: string;
-  academicYear: number;
-  name: string;
-  type: "교과" | "학종" | "논술" | "기타";
-  모집인원?: number;
-  studentRecordWeight?: number;
-  interview?: boolean;
-  csatMinimum?: { enabled: boolean; description?: string };
-  source?: {
-    type: "university" | "adiga" | "kcue" | "other";
-    url?: string;
-    document?: string;
-    page?: number;
-    academicYear: number;
-    collectedAt?: string;
-    verifiedAt?: string;
-    confidence?: number;
-  };
-};
+모집인원, 환산식, 탐구 변환표, 영어·한국사 환산, 가산점, 전년도 입결 비교 가능 여부는 서로 다른 검증 항목이다.
 
-type StudentProfile = {
-  gradeAverage: number;
-  track: string;
-  desiredMajor: string;
-  mockAverage: number;
-  studentRecordLink: number;
-  csatMinimumChance: number;
-};
-```
+- `calculationVerified`: 해당 모집단위의 수능 환산 규칙과 엔진 계산이 검증되었는지 나타낸다.
+- `inquiryConversionPending`: 대학의 2027 탐구 변환표가 아직 공개되지 않았는지 나타낸다.
+- 별도 실기·면접·학생부·지원자격 등이 필요한 모집단위는 추가 입력 전 최종 판정을 보류한다.
+- 전년도 입결은 출처, 모집단위, 환산 방식, 만점이 비교 가능한 경우에만 사용한다.
+- 대학 공식 문서가 최우선이다. 비공식 자료는 공식 문서 탐색을 위한 보조 자료로만 사용한다.
 
-## 경쟁력 계산
-프로토타입 계산식을 유지하되 `lib/scoring/competitiveness.ts`로 분리한다.
+데이터 수정 시 모집인원·모집군 집계, 공식 산출 예시, 선택과목별 가산, 학교폭력 규칙, 미공개 항목 보류 상태를 smoke test에 추가하거나 갱신한다.
 
-```text
-gradeScore = 100 - (gradeAverage - 1) * 10.5
-holistic = gradeScore * .45 + studentRecordLinkScore * .55
-mockScore = 100 - (mockAverage - 1) * 9
-csat = mockScore * .7 + csatMinimumChanceScore * .3
-total = 교과*.30 + 학종*.45 + 수능최저*.25
-```
+## 사용자 화면 원칙
 
-45~98 범위 제한을 유지한다. 이 점수는 현재 UX 프로토타입용이며 실제 합격예측 점수로 표현하지 않는다.
+- 화면에 표시하는 지역 범위는 실제 Repository 필터와 일치해야 한다.
+- 현재 서울 단계에서는 서울권 대학으로 안내한다. 경기·인천 데이터가 활성화되기 전에는 해당 지역을 지원 범위로 표현하지 않는다.
+- 수시 관련 안내·전형·데이터를 정시 추천 흐름에 포함하지 않는다.
+- 검증 완료와 최종 합격 가능성을 혼동하지 않는다. 환산점수는 참고값이며 합격을 보장하지 않는다.
 
-## 추천 6장
-```ts
-recommendSix(student, admissions)
-```
-으로 분리하고 다음을 반환한다.
-```ts
-{
-  tier: "상향" | "적정" | "안정",
-  admissionId: string,
-  score: number,
-  reason: string
-}
-```
-초기 mock은 상향 2 / 적정 3 / 안정 1.
+## 작업 우선순위
 
-## Repository
-```ts
-interface AdmissionRepository {
-  getUniversities(): Promise<University[]>;
-  getDepartments(universityId?: string): Promise<Department[]>;
-  getAdmissions(params?: {
-    academicYear?: number;
-    universityId?: string;
-    departmentId?: string;
-    type?: Admission["type"];
-  }): Promise<Admission[]>;
-}
-```
-초기에는 `MockAdmissionRepository`만 구현한다.
-
-## 향후 데이터 수집
-실제 2027 데이터는 다음 우선순위를 사용한다.
-1. 대학 공식 모집요강
-2. 대학 공식 입학처
-3. 대교협/교육부
-4. 대입정보포털 어디가
-
-향후 저장해야 할 출처 정보:
-`source_type`, `source_url`, `source_document`, `source_page`, `academic_year`, `collected_at`, `verified_at`, `confidence`
-
-현재는 크롤러를 만들지 않는다.
-
-## AI 원칙
-AI는 숫자 계산을 담당하지 않는다. 전략 엔진이 공식 데이터와 규칙으로 후보군을 계산하고, AI는 결과를 설명한다. “무조건 합격”, “100% 합격” 등의 표현은 금지한다.
-
-## 작업 순서
-1. 현재 HTML 실행
-2. Next.js + TypeScript 전환
-3. UI 컴포넌트 분리
-4. StudentProfile 상태 구현
-5. 경쟁력 계산 분리
-6. mock 데이터 분리
-7. 추천 6장 로직 분리
-8. Repository 인터페이스 추가
-9. 모바일/데스크톱 검수
-10. 이후 실제 데이터 수집 연결
-
-## 완료 조건
-- `npm run dev` 실행
-- 모바일/desktop 정상
-- 입력값 변경 시 점수 즉시 변경
-- 추천 6장 표시
-- mock 데이터 명확히 분리
-- 추천 로직 별도 파일
-- 데이터 타입 별도 파일
-- Repository 인터페이스 존재
-- 외부 API/크롤러/API 키 없음
-
-## Cursor에 최초로 전달할 명령
-```text
-이 폴더의 susi6_v0_1.html과 DEVELOPMENT.md를 읽어라.
-
-DEVELOPMENT.md를 우선 명세로 삼아 현재 HTML 프로토타입을 Next.js + TypeScript 웹앱으로 전환한다.
-
-중요:
-- 기존 UI/UX를 최대한 유지한다.
-- 실제 입시 데이터나 외부 API는 연결하지 않는다.
-- mock 데이터만 사용한다.
-- 추천 계산 로직과 데이터 접근 계층을 컴포넌트에서 분리한다.
-- AdmissionRepository 인터페이스를 만든다.
-- 실제 크롤러는 만들지 않는다.
-- API 키를 사용하지 않는다.
-
-먼저 프로젝트 상태를 검사하고 필요한 파일 구조를 만든 뒤 구현한다.
-
-완료 후 변경 파일 목록, 실행 방법, mock으로 남은 부분, 다음 단계를 간단히 보고한다.
-```
-
-## 배포 확인
-- Cloudflare Workers 빌드는 `npm run build` 성공 후 배포 단계로 진행한다.
-- 배포 전 TypeScript 오류가 발생하면 해당 오류를 먼저 수정한다.
+1. 서울권 일반 정시 모집단위와 모집인원 누락 보강
+2. 공식 출처가 대학 홈페이지 메인 주소로만 등록된 데이터의 직접 링크 교체
+3. 미공개 탐구 변환표 공지 모니터링 및 원문 전수 반영
+4. 대학별 환산식과 공식 산출 예시 회귀검증
+5. 별도 평가·자격 입력 및 최종 판정 보류 조건 검증
+6. 서울 단계 품질 확인 후 경기·인천 확장
