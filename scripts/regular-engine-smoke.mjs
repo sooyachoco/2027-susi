@@ -34,6 +34,8 @@ assert.match(regularMainPageSource, /rec\.formulaVerified/);
 assert.match(regularMainPageSource, /최종 점수 산출 보류/);
 assert.match(regularMainPageSource, /공식 환산식 확인 여부와 최종 점수 산출 가능 여부를 구분/);
 assert.match(regularAuditSource, /const effectiveTotal = fixedAreas\.reduce/);
+assert.match(regularAuditSource, /item\.practicalEvaluationRequired === true/);
+assert.match(regularAuditSource, /\.every\(\(weight\) => weight === 0\)\) return false/);
 assert.match(regularAuditSource, /\+ config\.count \* config\.weight/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedAreas\.length !== item\.fixedAreaRankedWeights\.rankedWeights\.length/);
 assert.match(regularAuditSource, /item\.fixedAreaRankedWeights\.rankedWeights\.reduce/);
