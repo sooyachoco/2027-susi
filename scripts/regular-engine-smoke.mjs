@@ -3336,7 +3336,9 @@ const seoultechNaturalNoBonus = calculateRegularAdmission({
 }, { ...sampleScore, inquiry1Subject: "물리학Ⅰ", inquiry2Subject: "화학Ⅰ", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.ok(Math.abs((seoultechNatural.totalScore - seoultechNaturalNoBonus.totalScore) - 16.49094202898551) < 0.000001, "서울과기대 자연계열 과탐 각 과목 표준점수 7% 가산을 과목별 최고점 정규화 후 탐구 평균에 정확히 반영");
 const seoultechHumanitiesNoScienceBonus = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 30, mathWeight: 25, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 30, mathWeight: 25, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.07, 직탐: 0 },
   englishGradeTable: { 1: 135, 2: 132, 3: 128, 4: 120, 5: 100, 6: 80, 7: 60, 8: 30, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
