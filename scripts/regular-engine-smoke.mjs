@@ -1110,15 +1110,15 @@ for (const [row, rate, mathDelta, inquiryDelta, label] of [
   assert.equal(inquiryBonus.calculationVerified, true);
 }
 
-const ewhaMappedFormulaPending2027 = calculateRegularAdmission(ewhaMappedHumanitiesFormula2027, {
+const ewhaMappedFormulaVerified2027 = calculateRegularAdmission(ewhaMappedHumanitiesFormula2027, {
   korean:128, math:131, englishGrade:2, inquiry1:67.11, inquiry2:65.71,
   inquiry1Percentile:99, inquiry2Percentile:97, koreanHistoryGrade:3,
   mathType:"미적분", inquiry1Type:"사탐", inquiry2Type:"사탐",
   schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
 });
-assert.equal(ewhaMappedFormulaPending2027.formulaVerified, true, "이화여대 공식 산식 확인과 실제 변환표 입력 상태를 분리");
-assert.equal(ewhaMappedFormulaPending2027.calculationVerified, true, "이화여대 공식 최고점·탐구 변환표 확보 시 일반 인문계열 최종 환산 가능");
-assert.deepEqual(ewhaMappedFormulaPending2027.missingRules, [], "이화여대 공식 산출 입력값이 모두 있으면 미확인 계산 규칙이 남지 않음");
+assert.equal(ewhaMappedFormulaVerified2027.formulaVerified, true, "이화여대 공식 산식 확인과 실제 변환표 입력 상태를 분리");
+assert.equal(ewhaMappedFormulaVerified2027.calculationVerified, true, "이화여대 공식 최고점·탐구 변환표 확보 시 일반 인문계열 최종 환산 가능");
+assert.deepEqual(ewhaMappedFormulaVerified2027.missingRules, [], "이화여대 공식 산출 입력값이 모두 있으면 미확인 계산 규칙이 남지 않음");
 
 // Exercise the actual recommendation function with synthetic admissions:
 // 6 universities per group, each with 2 departments. Results must retain 5
