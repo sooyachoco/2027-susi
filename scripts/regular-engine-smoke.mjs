@@ -5420,6 +5420,25 @@ assert.ok(konkukMappedFreeBundle2027.alternateWeighting);
 assert.deepEqual([konkukMappedPracticalBundle2027.koreanWeight, konkukMappedPracticalBundle2027.englishWeight, konkukMappedPracticalBundle2027.finalScoreMultiplier, konkukMappedPracticalBundle2027.practicalEvaluationRequired], [45,25,600,true]);
 assert.deepEqual(konkukMappedPracticalBundle2027.topAreaWeights, { areas:["math","inquiry"], count:1, weight:30 });
 assert.equal(konkukMappedPracticalBundle2027.koreanWeight + konkukMappedPracticalBundle2027.englishWeight + konkukMappedPracticalBundle2027.topAreaWeights.count * konkukMappedPracticalBundle2027.topAreaWeights.weight, 100, "건국대 예체능 수능 영역 실질 반영비율 100%");
+const konkukPracticalRowsForAudit2027 = konkukMappedBundleRows2027.filter((row) => row.practicalEvaluationRequired === true);
+assert.ok(konkukPracticalRowsForAudit2027.length > 0);
+for (const row of konkukPracticalRowsForAudit2027) {
+  const selected = new Set(row.topAreaWeights?.areas ?? []);
+  const fixedAreas = row.topAreaWeights?.fixedAreas ?? [];
+  const fixedNames = new Set(fixedAreas.map((fixed) => fixed.area));
+  const ordinary = {
+    korean: row.koreanWeight, math: row.mathWeight,
+    english: row.englishWeight, inquiry: row.inquiryWeight,
+  };
+  const remaining = Object.entries(ordinary)
+    .filter(([area]) => !selected.has(area) && !fixedNames.has(area))
+    .reduce((sum, [, weight]) => sum + weight, 0);
+  const effective = fixedAreas.reduce((sum, fixed) => sum + fixed.weight, 0)
+    + (row.topAreaWeights?.count ?? 0) * (row.topAreaWeights?.weight ?? 0)
+    + remaining;
+  assert.ok(Math.abs(effective - 100) <= 0.1,
+    `건국대 실기 모집단위의 실질 수능 영역 비율은 100%여야 함: ${row.id}=${effective}`);
+}
 assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified === true), true);
 assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === true), true);
 const konkukNaturalPending2027 = calculateRegularAdmission(konkukMappedNaturalBundle2027, {
