@@ -5880,7 +5880,7 @@ const sungshinNursingNaturalValid2027 = calculateRegularAdmission(sungshinMapped
   ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
 });
 assert.equal(sungshinNursingNaturalValid2027.calculationVerified, true, "성신여대 간호학과 자연 과탐 2과목 자동검증");
-const sungshinNursingNaturalInvalid2027 = calculateRegularAdmission(sungshinNursingNatural2027, {
+const sungshinNursingNaturalInvalid2027 = calculateRegularAdmission(sungshinMappedNursing2027, {
   ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐",
 });
 assert.equal(sungshinNursingNaturalInvalid2027.disqualified, true, "성신여대 간호학과 자연 사탐 혼합 조합 지원 불가");
