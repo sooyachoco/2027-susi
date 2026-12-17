@@ -1,6 +1,6 @@
 import type { RegularAdmission } from "./types";
 
-// 건국대학교 서울캠퍼스 2027 정시 최종 모집요강 p.9~10, p.22~23 공식 원문 재대조 (2026-12-09).
+// 건국대학교 서울캠퍼스 2027 정시 최종 모집요강 p.9~10, p.22~23 및 12/15 대학 공식 모집인원 발표 재대조 (2026-12-18).
 // 표준점수·영어 환산·한국사 감점의 1,000점 환산식을 검증하고 탐구 변환표·실기 입력은 별도 보류.
 const KONKUK_SOURCE = "https://www.konkuk.ac.kr/bbs/admission/6282/1204956/artclView.do";
 const KONKUK_ENGLISH = { 1:200, 2:197, 3:194, 4:190, 5:185, 6:180, 7:170, 8:160, 9:150 } as const;
@@ -433,7 +433,7 @@ export const konkukAdmissions2027: RegularAdmission[] = KONKUK_ROWS.map((row) =>
     schoolViolencePenaltyNote: "2027 건국대 서울 정시 전 전형: 전형별 총점 1,000점 기준. 1호 감점 없음, 2호 20점(2%), 3호 30점(3%), 4호 200점(20%), 5호 300점(30%), 6~9호 각 500점(50%) 감점. 복수 조치사항의 합산·적용 방식은 요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
     calculationVerified: true,
     sourceUrl: KONKUK_SOURCE,
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-18",
     note: practical
       ? "2027 KU일반학생 예체능: 수능60%+실기40%, 국어45%·영어25%·수학/탐구 중 반영점수가 높은 영역30%. 실기점수와 탐구 변환표 미입력으로 판정 보류."
       : free
