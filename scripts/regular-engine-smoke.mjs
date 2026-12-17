@@ -3315,7 +3315,8 @@ assert.equal(hongikRaw.missingRules.length, 0);
 
 // 2027 SeoulTech standard-score, Seoul Women's/Duksung ranked-area, Sungshin inquiry bonus.
 const seoultechNatural = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.07, 직탐: 0 },
   englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
