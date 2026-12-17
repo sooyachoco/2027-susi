@@ -4162,9 +4162,9 @@ assert.match(hanyangData, /schoolViolencePenaltyByLevel: \{ 1:30, 2:100, 3:100, 
 assert.match(hanyangData, /schoolViolenceDisqualificationLevels: \[8,9\]/);
 assert.match(hanyangData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류/);
-assert.match(hanyangData, /calculationVerified: true/);
+assert.match(hanyangData, /calculationVerified: false/);
 assert.match(hanyangData, /calculationMode: "normalized-standard-sum"/);
-assert.match(hanyangData, /verifiedAt: "2026-12-15"/);
+assert.match(hanyangData, /verifiedAt: "2026-12-17"/);
 assert.match(hanyangData, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "한양대 2027 탐구 변환표 공지 전에는 2026 최고점 69.44를 재사용하지 않음");
 const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
