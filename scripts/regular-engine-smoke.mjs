@@ -1655,6 +1655,7 @@ assert.deepEqual(
 const hufsInquiryProbe2027 = calculateRegularAdmission({
   ...hufsHistoryRow,
   schoolViolencePenaltyRequired: false,
+  schoolViolenceMultipleActionHandlingRequired: false,
   calculationVerified: true,
 }, {
   ...sampleScore,
