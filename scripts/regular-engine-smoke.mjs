@@ -948,7 +948,7 @@ assert.match(kwangwoonAuditSection, /31개 모집단위, 700명/);
 assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.php\?m_type=JEONGSI&m_year=2027/);
 assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-15"/);
 assert.match(kwangwoonAuditSection, /inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE/);
-assert.match(kwangwoonAuditSection, /inquiryConversionPending: true/);
+assert.match(kwangwoonAuditSection, /inquiryConversionPending: false/);
 assert.match(kwangwoonAuditSection, /calculationVerified: true/);
 assert.match(seoulExtraSource, /KWANGWOON_ENGLISH = \{ 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 \}/);
 assert.match(seoulExtraSource, /englishMaximumScore: 200/);
