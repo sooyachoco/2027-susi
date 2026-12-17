@@ -409,6 +409,8 @@ export const seoultechAdmissions2027: RegularAdmission[] = rows.map(([key, depar
     inquiryAggregation: "mean",
     calculationMode: "normalized-standard-sum",
     subjectMaximumScores: { korean: 139, math: 139 },
+    finalScoreMultiplier: 1000,
+    gradeAdjustmentsAfterFinalMultiplier: true,
     practicalEvaluationRequired: practical,
     practicalEvaluationNote: practical
       ? type === "sportsPractical"
@@ -427,11 +429,11 @@ export const seoultechAdmissions2027: RegularAdmission[] = rows.map(([key, depar
     schoolViolencePenaltyByLevel: { 1:5, 2:5, 3:5, 4:10, 5:10, 6:10, 7:10, 8:30, 9:30 },
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027 서울과기대 정시 수능전형: 전형 환산 총점 1,000점 기준 1~3호 각 5점, 4~7호 각 10점, 8~9호 각 30점 감점. 복수 기록은 사건별 최고 감점을 건별 누적하나 사건별 묶음 입력은 미지원이므로 복수 입력 시 판정 보류.",
-    calculationVerified: false,
+    calculationVerified: !practical,
     sourceUrl: SEOULTECH_SOURCE,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-17",
     note: practical
       ? "2027 정시 나군 수능+실기 모집인원. 실기 반영 및 1단계·2단계 산식 미구현으로 합격 점수 판정 보류."
-      : "2027 정시 일반전형 수능100% 모집인원. 국어·수학 2027 수능 최고 표준점수 139점 정규화, 탐구 표준점수 정규화, 영어 가상 표준점수, 한국사 감산 및 학교폭력 감점의 완전한 엔진 검증 전까지 판정 보류.",
+      : "2027 정시 일반전형 수능100% 모집인원. 국어·수학 139점 최고점 대비 정규화, 탐구 과목별 최고 표준점수 대비 평균, 영어 가상 표준점수, 한국사 감산을 1,000점 만점으로 검증. 복수 학교폭력 조치는 사건별 묶음 입력이 없어 해당 지원자만 판정 보류.",
   };
 });
