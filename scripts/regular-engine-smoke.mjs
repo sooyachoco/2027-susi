@@ -647,7 +647,7 @@ assert.match(hongikViolenceSource, /inquiryWeight: art \? 0 : natural \? 30 : 25
 assert.match(hongikViolenceSource, /topAreaWeights: art \? \{ areas:\["korean","math","inquiry"\], count:2, weight:40 \} : undefined/);
 assert.match(hongikViolenceSource, /mathChoiceBonusRate: natural \? \{ "미적분":0\.03, "기하":0\.03, "확률과통계":0 \}/);
 assert.match(hongikViolenceSource, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.03, "직탐":0 \}/);
-assert.equal((hongikViolenceSource.match(/verifiedAt: "2026-12-09"/g) ?? []).length, 1, "홍익대 서울 2027 정시 공식 원문 재대조일");
+assert.equal((hongikViolenceSource.match(/verifiedAt: "2026-12-17"/g) ?? []).length, 1, "홍익대 서울 2027 정시 공식 원문 재대조일");
 assert.equal(hongikViolenceSource.includes("schoolViolencePenaltyBaseScore"), false);
 assert.match(hongikViolenceSource, /schoolViolenceDisqualificationLevels: \[5,6,7,8,9\]/);
 assert.match(hongikViolenceSource, /복수 조치사항은 각 조치사항별 개별 감점 적용/);
