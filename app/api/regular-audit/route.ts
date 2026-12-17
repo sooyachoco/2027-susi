@@ -60,17 +60,32 @@ export async function GET() {
     // Only percentage-based modes must total 100 across subject areas.
     const mode = item.calculationMode ?? "weighted-average";
     if (mode === "weighted-sum-with-additive-bonuses") return false;
-    // topAreaWeights replaces ordinary area weights. Fixed areas and the
-    // selected top N areas receive their declared weights; English/inquiry
-    // are added separately only when they are not already represented.
+    // Ranked-area formulas replace the ordinary four-area weights entirely.
+    // Validate the active ranked weights, not the unused fallback weight fields.
+    if (item.rankedAreaWeights != null) {
+      const total = item.rankedAreaWeights.reduce((sum, weight) => sum + weight, 0);
+      return item.rankedAreaWeights.length === 0 ||
+        Math.abs(total - 100) > 0.1;
+    }
+    // topAreaWeights replaces only the selected areas. Preserve ordinary
+    // weights for every non-selected area, plus any explicitly fixed areas.
     if (item.topAreaWeights) {
       const config = item.topAreaWeights;
       const fixedAreas = config.fixedAreas ?? [];
-      const fixedNames = fixedAreas.map((fixed) => fixed.area);
+      const selected = new Set(config.areas);
+      const fixedNames = new Set(fixedAreas.map((fixed) => fixed.area));
+      const ordinaryWeights = {
+        korean: item.koreanWeight,
+        math: item.mathWeight,
+        english: item.englishWeight,
+        inquiry: item.inquiryWeight,
+      };
+      const remainingAreaTotal = Object.entries(ordinaryWeights)
+        .filter(([area]) => !selected.has(area) && !fixedNames.has(area))
+        .reduce((sum, [, weight]) => sum + weight, 0);
       const effectiveTotal = fixedAreas.reduce((sum, fixed) => sum + fixed.weight, 0)
         + config.count * config.weight
-        + (config.areas.includes("english") || fixedNames.includes("english") ? 0 : item.englishWeight)
-        + (config.areas.includes("inquiry") || fixedNames.includes("inquiry") ? 0 : item.inquiryWeight);
+        + remainingAreaTotal;
       return Number.isFinite(effectiveTotal) && Math.abs(effectiveTotal - 100) > 0.1;
     }
     const groups = [
