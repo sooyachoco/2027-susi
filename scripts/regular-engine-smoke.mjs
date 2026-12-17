@@ -4960,6 +4960,9 @@ assert.deepEqual([uosHumanitiesII.koreanWeight, uosHumanitiesII.mathWeight, uosH
 assert.deepEqual([uosNatural.koreanWeight, uosNatural.mathWeight, uosNatural.englishWeight, uosNatural.inquiryWeight], [30,40,10,20]);
 assert.equal(uosHumanitiesI.inquiryBonusRequiresSameType, "사탐");
 assert.equal(uosNatural.inquiryBonusRequiresSameType, "과탐");
+assert.equal(uosHumanitiesI.inquiryConversionPending, true, "서울시립대 인문계열 탐구 변환표 발표 대기 상태");
+assert.equal(uosNatural.inquiryConversionPending, true, "서울시립대 자연계열 탐구 변환표 발표 대기 상태");
+assert.equal(uosDesign.inquiryConversionPending, false, "서울시립대 디자인계열은 탐구 변환표 미적용");
 assert.equal(uosSports.finalScoreMultiplier, 500);
 assert.equal(uosSports.studentRecordWeight, 20);
 assert.equal(uosDesign.finalScoreMultiplier, 400);
