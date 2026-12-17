@@ -211,7 +211,7 @@ const myongjiAuditSection = extraSeoulSource.slice(extraSeoulSource.indexOf("// 
 assert.match(myongjiAuditSection, /p\.16, p\.44~47 공식 원문 재대조 \(인문캠퍼스 서울, 2026-12-07\)/);
 assert.match(myongjiAuditSection, /6개 모집단위 428명: 가군 150명, 나군 196명, 다군 82명/);
 assert.match(myongjiAuditSection, /https:\/\/iphak\.mju\.ac\.kr\/pages\/\?b=B_1_1&bn=30405/);
-assert.match(myongjiSection, /verifiedAt: "2026-12-07"/);
+assert.match(myongjiSection, /verifiedAt: "2026-12-17"/);
 assert.match(myongjiSection, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(extraSeoulSource, /const MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
 assert.match(myongjiSection, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0\.10, "직탐":0 \}/);
@@ -849,7 +849,7 @@ assert.ok(sogangAdmissionsRows2027Match);
 const sogangAdmissionsRows2027 = JSON.parse(sogangAdmissionsRows2027Match[1]);
 assert.equal(sogangAdmissionsRows2027.length, 23);
 const sogangAuditBlock = sogangSource.slice(sogangSource.indexOf("// 서강대학교 2027 정시"), sogangSource.indexOf("// 2027학년도 숭실대"));
-assert.match(sogangAuditBlock, /최종 모집요강 p\.5, p\.8, p\.11, p\.34 공식 원문 재대조 \(2026-12-07\)/);
+assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-17\)/);
 assert.match(sogangAuditBlock, /verifiedAt: "2026-12-07"/);
 assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
