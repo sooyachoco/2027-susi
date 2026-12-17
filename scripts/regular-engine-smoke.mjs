@@ -717,7 +717,7 @@ const hashDonggukInquiryTable = (table) => {
 };
 assert.equal(hashDonggukInquiryTable(donggukMappedRows2027[0].inquiryConversionTablesByType["사탐"]), 1837478211, "동국대 공식 사탐·과탐 변환표 101개 원본값 해시");
 assert.equal(hashDonggukInquiryTable(donggukMappedRows2027[0].inquiryConversionTablesByType["직탐"]), 4248689163, "동국대 공식 직업탐구 변환표 101개 원본값 해시");
-assert.equal(donggukMappedRows2027.every((row) => row.calculationVerified === false), true, "탐구표 반영과 별도 환산식 검증을 분리");
+assert.equal(donggukMappedRows2027.every((row) => row.calculationVerified === true), true, "동국대 일반전형 수능 환산식 전 모집단위 공식 예시 기반 검증 완료");
 assert.equal(donggukMappedRows2027.length, 55, "동국대 실제 매핑 모집단위 55개");
 assert.equal(donggukMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1166, "동국대 실제 매핑 모집인원 1,166명");
 const donggukMappedById2027 = (id) => donggukMappedRows2027.find((row) => row.id === id);
@@ -725,6 +725,7 @@ const donggukHumanities2027 = donggukMappedById2027("dongguk-seoul-ga-cultural-h
 const donggukNaturalMath2027 = donggukMappedById2027("dongguk-seoul-ga-physics");
 const donggukNaturalScience2027 = donggukMappedById2027("dongguk-seoul-ga-chemistry");
 const donggukNaturalBoth2027 = donggukMappedById2027("dongguk-seoul-ga-electrical-electronics");
+const donggukComputerAiHumanities2027 = donggukMappedById2027("dongguk-seoul-na-computer-ai-humanities");
 const donggukSports2027 = donggukMappedById2027("dongguk-seoul-ga-physical-education");
 const donggukSculpture2027 = donggukMappedById2027("dongguk-seoul-na-sculpture");
 const donggukDa2027 = donggukMappedById2027("dongguk-seoul-da-business");
@@ -743,6 +744,13 @@ assert.equal(donggukNaturalScience2027.inquiryTypeBonusRequired, true, "동국�
 assert.equal(donggukNaturalBoth2027.mathChoiceBonusRequired, true, "동국대 자연3 수학 가산");
 assert.equal(donggukNaturalBoth2027.inquiryTypeBonusRequired, true, "동국대 자연3 과탐 가산");
 assert.deepEqual(
+  [donggukComputerAiHumanities2027.koreanWeight, donggukComputerAiHumanities2027.mathWeight, donggukComputerAiHumanities2027.englishWeight, donggukComputerAiHumanities2027.inquiryWeight],
+  [25,35,15,25],
+  "동국대 컴퓨터·AI학부(인문)는 자연계열 반영비율 적용"
+);
+assert.equal(donggukComputerAiHumanities2027.inquiryTypeBonusRate["사탐"], 0.03, "동국대 컴퓨터·AI학부(인문) 사탐 과목별 3% 가산");
+assert.equal(donggukComputerAiHumanities2027.inquiryTypeBonusRate["과탐"], 0, "동국대 컴퓨터·AI학부(인문) 과탐 가산 미적용");
+assert.deepEqual(
   [donggukSports2027.koreanWeight, donggukSports2027.mathWeight, donggukSports2027.englishWeight, donggukSports2027.inquiryWeight, donggukSports2027.finalScoreMultiplier],
   [35, 25, 15, 25, 600],
   "동국대 체육교육과 수능 60% 반영"
@@ -759,8 +767,8 @@ assert.deepEqual(
 );
 assert.ok(donggukMappedRows2027.every((row) => row.inquiryConversionPending === false),
   "동국대 공식 XLSX 탐구 변환표 101개 백분위 전수 반영 완료");
-assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === false),
-  "탐구 변환표 반영 완료와 별도 환산식·학생부·실기 검증 상태를 분리");
+assert.ok(donggukMappedRows2027.every((row) => row.calculationVerified === true && row.subjectContributionRoundingDecimals === 3),
+  "동국대 과목별 소수점 4자리 반올림 산식 검증 완료; 학생부·실기 입력 대기는 별도 처리");
 assert.equal(donggukMappedRows2027.filter((row) => row.practicalEvaluationRequired).reduce((sum, row) => sum + row.recruitmentCount, 0), 26,
   "동국대 체육교육과·조소전공 실기 모집인원 26명");
 assert.ok(donggukMappedRows2027.every((row) => row.schoolViolenceUseMostSevereOnly === true),
@@ -2748,6 +2756,7 @@ const donggukSyntheticFormulaCheck2027 = calculateRegularAdmission({
   koreanHistoryGradePoints:{1:0,2:0,3:0,4:0,5:-2,6:-4,7:-6,8:-8,9:-10},
   finalScoreMultiplier:1000,
   gradeAdjustmentsAfterFinalMultiplier:true,
+  subjectContributionRoundingDecimals:3,
   schoolViolencePenaltyRequired:false,
   calculationVerified:true,
 }, {
@@ -2757,10 +2766,41 @@ const donggukSyntheticFormulaCheck2027 = calculateRegularAdmission({
   inquiry1Type:"과탐", inquiry2Type:"과탐",
   englishGrade:2, koreanHistoryGrade:5,
 });
-assert.equal(donggukSyntheticFormulaCheck2027.totalScore,714.38325,
-  "동국대 공식 반영비율·가산율 합성 입력의 산술 결과");
+assert.equal(donggukSyntheticFormulaCheck2027.totalScore,714.384,
+  "동국대 2027 모집요강 p.51 자연계열 유형③ 공식 예시 환산점수 714.384점");
 assert.equal(donggukSyntheticFormulaCheck2027.calculationVerified,true,
   "합성 입력을 사용한 공식 반영식 산술 회귀검증");
+
+const donggukComputerAiHumanitiesSample = calculateRegularAdmission({
+  ...donggukComputerAiHumanities2027,
+  inquiryConversionTablesByType: undefined,
+  inquiryConversionTable: { "100":68.11, "98":66.23 },
+}, {
+  ...sampleScore,
+  korean:129, math:142,
+  inquiry1Percentile:100, inquiry2Percentile:98,
+  inquiry1Type:"사탐", inquiry2Type:"사탐",
+  englishGrade:1, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(donggukComputerAiHumanitiesSample.totalScore,732.713,
+  "동국대 컴퓨터·AI학부(인문) 공식 예시 732.713점 및 사탐 3% 가산");
+
+const donggukComputerAiHumanitiesNoBonus = calculateRegularAdmission({
+  ...donggukComputerAiHumanities2027,
+  inquiryConversionTablesByType: undefined,
+  inquiryConversionTable: { "100":68.11, "98":66.23 },
+  inquiryTypeBonusRequired:false,
+}, {
+  ...sampleScore,
+  korean:129, math:142,
+  inquiry1Percentile:100, inquiry2Percentile:98,
+  inquiry1Type:"사탐", inquiry2Type:"사탐",
+  englishGrade:1, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(donggukComputerAiHumanitiesNoBonus.totalScore,727.675,
+  "동국대 컴퓨터·AI학부(인문) 사탐 가산 미적용 비교 예시 727.675점");
 
 
 const kookminNatural = calculateRegularAdmission({
