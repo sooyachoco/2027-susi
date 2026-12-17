@@ -360,6 +360,8 @@ export function calculateRegularAdmission(
     const koreanMax = koreanMetricForMax === "백분위" || koreanMetricForMax === "등급" ? 100 : (maxima?.korean ?? (score.koreanChoice ? KOREAN_2027_MAXIMUM[score.koreanChoice] : !koreanIsUsed ? 100 : undefined));
     const mathMax = mathMetricForMax === "백분위" || mathMetricForMax === "등급" ? 100 : (maxima?.math ?? (score.mathType ? MATH_2027_MAXIMUM[score.mathType === "확률과통계" ? "확률과 통계" : score.mathType] : !mathIsUsed ? 100 : undefined));
     const inquiryMetricForMax = admission.subjectMetrics?.inquiry ?? admission.scoreMetric;
+    const inquiryUsesRawStandard = !admission.inquiryConversionRequired && !admission.inquiryConversionTable &&
+      !admission.inquiryConversionTablesByType && inquiryMetricForMax === "표준점수";
     const inquiryHasTypeSpecificMaxima = Boolean(admission.inquiryConversionTablesByType && admission.inquiryConversionMaximaByType);
     const inquiryMax = inquiryHasTypeSpecificMaxima
       ? undefined
@@ -372,7 +374,8 @@ export function calculateRegularAdmission(
     };
     if (koreanIsUsed && koreanMetricForMax === "표준점수" && !(typeof koreanMax === "number" && koreanMax > 0)) missingRules.push("당해 연도 국어 표준점수 최고점 미확보");
     if (mathIsUsed && mathMetricForMax === "표준점수" && !(typeof mathMax === "number" && mathMax > 0)) missingRules.push("당해 연도 수학 표준점수 최고점 미확보");
-    if (admission.inquiryWeight > 0 && !inquiryHasTypeSpecificMaxima && !(typeof inquiryMax === "number" && inquiryMax > 0)) {
+    if (admission.inquiryWeight > 0 && !inquiryUsesRawStandard && !inquiryHasTypeSpecificMaxima &&
+        !(typeof inquiryMax === "number" && inquiryMax > 0)) {
       missingRules.push("당해 연도 탐구 변환표준점수 최고점 미확보");
     }
     let normalized = 0;
@@ -400,8 +403,6 @@ export function calculateRegularAdmission(
       }
     }
     let inquiryNormalized: number | undefined;
-    const inquiryUsesRawStandard = !admission.inquiryConversionRequired && !admission.inquiryConversionTable &&
-      !admission.inquiryConversionTablesByType && inquiryMetricForMax === "표준점수";
     if (inquiryHasTypeSpecificMaxima) {
       const maximum1 = inquiryType1 ? admission.inquiryConversionMaximaByType?.[inquiryType1] : undefined;
       const maximum2 = inquiryType2 ? admission.inquiryConversionMaximaByType?.[inquiryType2] : undefined;
