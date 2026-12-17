@@ -2900,7 +2900,7 @@ assert.ok(kookminViolenceDisqualified.missingRules.includes("학교폭력 조치
 const uosSame = calculateRegularAdmission({
   ...normFixture, inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0.03, 과탐: 0, 직탐: 0 },
   inquiryBonusRequiresSameType: "사탐", subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
-}, { ...sampleScore, inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
+}, { ...sampleScore, inquiry1Subject: "생활과 윤리", inquiry2Subject: "사회·문화", inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
 const uosMixed = calculateRegularAdmission({
   ...normFixture, inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0.03, 과탐: 0, 직탐: 0 },
   inquiryBonusRequiresSameType: "사탐", subjectMaximumScores: { korean: 200, math: 200, inquiry: 200 },
@@ -3327,12 +3327,14 @@ const seoultechNatural = calculateRegularAdmission({
 assert.equal(seoultechNatural.calculationVerified, true, `서울과기대 계산 검증 실패: ${JSON.stringify({ missingRules: seoultechNatural.missingRules, formulaVerified: seoultechNatural.formulaVerified, totalScore: seoultechNatural.totalScore })}`);
 assert.ok(Math.abs(seoultechNatural.totalScore - 930.1836267185009) < 0.000001, "서울과기대 1,000점 환산·탐구 과목별 최고점·평균·과탐 7% 가산·영어 135점 만점·한국사 감산 합산");
 const seoultechNaturalNoBonus = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 20, mathWeight: 35, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: false,
   englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
 }, { ...sampleScore, inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
-assert.ok(Math.abs((seoultechNatural.totalScore - seoultechNaturalNoBonus.totalScore) - 11.4625) < 0.000001, "서울과기대 자연계열 과탐 각 과목 표준점수 7% 가산을 탐구 반영비율에 정확히 반영");
+assert.ok(Math.abs((seoultechNatural.totalScore - seoultechNaturalNoBonus.totalScore) - 16.49094202898551) < 0.000001, "서울과기대 자연계열 과탐 각 과목 표준점수 7% 가산을 과목별 최고점 정규화 후 탐구 평균에 정확히 반영");
 const seoultechHumanitiesNoScienceBonus = calculateRegularAdmission({
   ...normFixture, koreanWeight: 30, mathWeight: 25, englishWeight: 20, inquiryWeight: 25,
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.07, 직탐: 0 },
@@ -3340,7 +3342,9 @@ const seoultechHumanitiesNoScienceBonus = calculateRegularAdmission({
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
 }, { ...sampleScore, inquiry1Type: "사탐", inquiry2Type: "사탐", englishGrade: 2, koreanHistoryGrade: 5 });
 const seoultechHumanitiesNoBonus = calculateRegularAdmission({
-  ...normFixture, koreanWeight: 30, mathWeight: 25, englishWeight: 20, inquiryWeight: 25,
+  ...normFixture, subjectMaximumScores: { korean: 139, math: 139 },
+  koreanWeight: 30, mathWeight: 25, englishWeight: 20, englishMaximumScore: 135, inquiryWeight: 25,
+  inquiryAggregation: "mean",
   inquiryTypeBonusRequired: false,
   englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
