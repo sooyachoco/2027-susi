@@ -860,6 +860,8 @@ assert.match(sogangSource, /SOGANG_ENGLISH = \{ 1:100, 2:99\.5, 3:98\.5, 4:97, 5
 assert.match(sogangSource, /SOGANG_SOURCE = "https:\/\/admission\.sogang\.ac\.kr\/upload\/GUIDES\/202509011514258V5BHK\.pdf"/);
 assert.match(sogangSource, /englishWeight: 100/, "서강대 영어 등급별 가산점은 엔진에 반영되어야 함");
 assert.match(sogangSource, /inquiryConversionRequired: true/);
+assert.match(sogangAuditBlock, /inquiryConversionPending: true/, "서강대 2027 탐구 변환표는 별도 발표 대기");
+assert.match(sogangAuditBlock, /calculationVerified: true/, "서강대 공식 산출 예시 검증과 탐구 변환표 대기 상태를 분리");
 assert.match(sogangAuditBlock, /전 계열 국어 표준점수×1\.1 \+ 수학 표준점수×1\.3 \+ 탐구 2과목 변환표준점수 합×0\.6/);
 assert.equal(sogangAuditBlock.includes("숭실"), false, "서강대 데이터에 숭실대 설명이 섞이지 않아야 함");
 assert.match(sogangSource, /schoolViolencePenaltyByLevel: \{ 1: 100 \}/);
