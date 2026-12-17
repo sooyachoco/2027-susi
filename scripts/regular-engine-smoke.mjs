@@ -781,7 +781,9 @@ assert.match(seoultechSource, /schoolViolencePenaltyByLevel: \{ 1:5, 2:5, 3:5, 4
 assert.match(seoultechSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(seoultechSource, /사건별 최고 감점을 건별 누적/);
 assert.match(seoultechSource, /koreanHistoryGradePoints: SEOULTECH_HISTORY/);
-assert.match(seoultechSource, /calculationVerified: false/);
+assert.match(seoultechSource, /finalScoreMultiplier: 1000/);
+assert.match(seoultechSource, /gradeAdjustmentsAfterFinalMultiplier: true/);
+assert.match(seoultechSource, /calculationVerified: !practical/);
 assert.match(seoultechSource, /practicalEvaluationRequired: practical/);
 assert.ok(seoultechSource.includes("2단계는 1단계 성적 80%+실기 20%"), "스포츠과학 실기 반영비율 80:20 누락");
 assert.ok(seoultechSource.includes("2단계는 1단계 성적 50%+실기 50%"), "도예·조형예술 실기 반영비율 50:50 누락");
@@ -3317,8 +3319,9 @@ const seoultechNatural = calculateRegularAdmission({
   inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.07, 직탐: 0 },
   englishGradeTable: { 1: 100, 2: 97.7778, 3: 94.8148, 4: 88.8889, 5: 74.0741, 6: 59.2593, 7: 44.4444, 8: 22.2222, 9: 0 },
   koreanHistoryGradePoints: { 1: 0, 2: 0, 3: 0, 4: -1, 5: -2, 6: -3, 7: -4, 8: -5, 9: -10 },
-}, { ...sampleScore, inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
+}, { ...sampleScore, inquiry1Subject: "물리학Ⅰ", inquiry2Subject: "화학Ⅰ", inquiry1Type: "과탐", inquiry2Type: "과탐", englishGrade: 2, koreanHistoryGrade: 5 });
 assert.equal(seoultechNatural.calculationVerified, true);
+assert.ok(Math.abs(seoultechNatural.totalScore - 980.8831822740565) < 0.000001, "서울과기대 1,000점 환산·과탐 7% 가산·한국사 감산 합산");
 const seoultechNaturalNoBonus = calculateRegularAdmission({
   ...normFixture, koreanWeight: 20, mathWeight: 35, englishWeight: 20, inquiryWeight: 25,
   inquiryTypeBonusRequired: false,
