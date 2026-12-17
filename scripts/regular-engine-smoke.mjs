@@ -6031,3 +6031,4 @@ assert.ok(hanyang2027Rows.every((row) => row.calculationVerified === false), "�
 assert.ok(hanyang2027Rows.filter((row) => row.inquiryConversionRequired).every((row) => row.inquiryConversionPending === true), "한양대 탐구 반영 모집단위는 공식 변환표 발표 대기");
 assert.match(hanyang2027Source, /수능점수 발표 이후 공지 예정/);
 assert.match(hanyang2027Source, /탐구 변환표준점수 및 과목별 가산점 미공개/);
+assert.match(hanyang2027Source, /verifiedAt: "2026-12-17"/, "한양대 공식 공지 최신 상태 재확인일");
