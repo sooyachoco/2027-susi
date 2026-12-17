@@ -5967,6 +5967,15 @@ const practicalWeightAuditRows2027 = [
   ...seoulBatchMappedModuleForWeightAudit2027.gangseoAdmissions2027.filter((row) => row.practicalEvaluationRequired === true),
 ];
 assert.equal(practicalWeightAuditRows2027.length, 15, "건국대 12개·덕성여대 2개·강서대 1개 실기 모집단위 배점 감사 대상 15개");
+assert.deepEqual(
+  practicalWeightAuditRows2027.reduce((counts, row) => {
+    counts[row.universityId] = (counts[row.universityId] ?? 0) + 1;
+    return counts;
+  }, {}),
+  { "konkuk-seoul": 12, "duksung-seoul": 2, "gangseo-seoul": 1 },
+  "배점 감사 15건은 건국대 12개·덕성여대 2개·강서대 1개로 정확히 구성되어야 함",
+);
+
 
 const hasInvalidPercentageWeightTotal2027 = (item) => {
   if ((item.calculationMode ?? "weighted-average") === "weighted-sum-with-additive-bonuses") return false;
