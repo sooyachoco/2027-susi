@@ -207,7 +207,7 @@ assert.match(hansungSection, /export const hansungAdmissions2027: RegularAdmissi
 const myongjiSection = extraSeoulSource.slice(extraSeoulSource.indexOf("const MYONGJI_ROWS = ["), extraSeoulSource.indexOf("export const regularAdmissions2027SeoulExtra"));
 assert.ok(myongjiSection.includes('universityId: "myongji-seoul"'));
 assert.ok(myongjiSection.includes('sourceUrl: MYONGJI_SOURCE'));
-const myongjiAuditSection = extraSeoulSource.slice(extraSeoulSource.indexOf("// 명지대학교 2027 정시 최종"), extraSeoulSource.indexOf("const MYONGJI_ROWS"));
+const myongjiAuditSection = extraSeoulSource.slice(extraSeoulSource.indexOf("// 명지대학교 2027 정시 모집요강"), extraSeoulSource.indexOf("const MYONGJI_ROWS"));
 assert.match(myongjiAuditSection, /p\.16, p\.44~47과 정시 입학처 공지 목록을 2026-12-17 재확인/);
 assert.match(myongjiAuditSection, /6개 모집단위 428명: 가군 150명, 나군 196명, 다군 82명/);
 assert.match(myongjiAuditSection, /https:\/\/iphak\.mju\.ac\.kr\/pages\/\?b=B_1_1&bn=30405/);
