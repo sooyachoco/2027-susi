@@ -135,7 +135,7 @@ export const hufsAdmissions2027: RegularAdmission[] = HUFS_ROWS.map((row) => {
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
-    subjectMaximumScores: { korean: 139, math: 139 },
+    subjectMaximumScores: { korean: 139, math: 139, inquiry: 69.24 },
     finalScoreMultiplier: 1000,
     englishMaximumScore: english20 ? 200 : 150,
     englishGradeTable: english20 ? HUFS_ENGLISH_20 : HUFS_ENGLISH_15,
