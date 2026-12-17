@@ -895,7 +895,7 @@ const dongdukAuditSection = seoulExtraSource.slice(seoulExtraSource.indexOf("// 
 assert.match(dongdukAuditSection, /최종 모집요강 p\.8, p\.25~26/);
 assert.match(dongdukAuditSection, /2026-12-07/);
 assert.match(dongdukAuditSection, /https:\/\/ipsi\.dongduk\.ac\.kr\/ipsi\/contents\/admhelper-notice\.do\?id=92278/);
-assert.match(dongdukAuditSection, /verifiedAt: "2026-12-07"/);
+assert.match(dongdukAuditSection, /verifiedAt: "2026-12-15"/);
 assert.match(dongdukAuditSection, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(dongdukAuditSection, /calculationVerified: true/);
 
