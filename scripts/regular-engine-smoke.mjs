@@ -6030,6 +6030,13 @@ for (const token of ["...regularAdmissions2027SeoulExtra","...hansungAdmissions2
 }
 
 
+const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
+assert.match(uos2027StatusSource, /verifiedAt: "2026-12-18"/, "서울시립대 공식 공지 재확인일");
+assert.match(uos2027StatusSource, /inquiryConversionPending: inquiryRequired && !design && !sculpture/);
+const cau2027StatusSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
+assert.match(cau2027StatusSource, /서울캠퍼스, 2026-12-18/);
+assert.match(cau2027StatusSource, /campus === "서울" \? "2026-12-18" : "2026-12-01"/);
+assert.match(cau2027StatusSource, /inquiryConversionPending: true/);
 const hanyang2027Source = readFileSync(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url), "utf8");
 const hanyang2027Module = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyang2027Rows = hanyang2027Module.hanyangSeoulAdmissions2027;
@@ -6039,4 +6046,4 @@ assert.ok(hanyang2027Rows.every((row) => row.calculationVerified === false), "�
 assert.ok(hanyang2027Rows.filter((row) => row.inquiryConversionRequired).every((row) => row.inquiryConversionPending === true), "한양대 탐구 반영 모집단위는 공식 변환표 발표 대기");
 assert.match(hanyang2027Source, /수능 성적 발표 후 별도 공지 예정/);
 assert.match(hanyang2027Source, /탐구 변환표준점수 및 과목별 가산점 미공개/);
-assert.match(hanyang2027Source, /verifiedAt: "2026-12-17"/, "한양대 공식 공지 최신 상태 재확인일");
+assert.match(hanyang2027Source, /verifiedAt: "2026-12-18"/, "한양대 공식 공지 최신 상태 재확인일");
