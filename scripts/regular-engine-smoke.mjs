@@ -6020,3 +6020,14 @@ const seoulExtraRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regu
 for (const token of ["...regularAdmissions2027SeoulExtra","...hansungAdmissions2027","...duksungAdmissions2027"]) {
   assert.ok(seoulExtraRepositoryCoverageSource2027.includes(token), "서울권 정시 저장소 연결 누락: " + token);
 }
+
+
+const hanyang2027Source = readFileSync(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url), "utf8");
+const hanyang2027Module = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
+const hanyang2027Rows = hanyang2027Module.hanyangSeoulAdmissions2027;
+assert.equal(hanyang2027Rows.length, 60, "한양대 서울 일반전형 60개 모집단위");
+assert.equal(hanyang2027Rows.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 1297, "한양대 서울 일반전형 모집인원 1,297명");
+assert.ok(hanyang2027Rows.every((row) => row.calculationVerified === false), "한양대 2027 수능 산출식·탐구 변환표·과목별 가산점 공식 공지 전 최종 환산 검증 보류");
+assert.ok(hanyang2027Rows.filter((row) => row.inquiryConversionRequired).every((row) => row.inquiryConversionPending === true), "한양대 탐구 반영 모집단위는 공식 변환표 발표 대기");
+assert.match(hanyang2027Source, /수능점수 발표 이후 공지 예정/);
+assert.match(hanyang2027Source, /탐구 변환표준점수 및 과목별 가산점 미공개/);
