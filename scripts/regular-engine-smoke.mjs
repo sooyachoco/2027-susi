@@ -393,7 +393,7 @@ assert.match(regularAuditSource, /inquiryConversionPending !== true/);
 const yonseiPendingSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
 const koreaPendingSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
 const skkuPendingSource = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
-assert.match(yonseiPendingSource, /inquiryConversionPending: !music/);
+assert.match(yonseiPendingSource, /inquiryConversionPending: false/);
 for (const source of [koreaPendingSource, skkuPendingSource]) {
   assert.match(source, /inquiryConversionPending: true/);
 }
@@ -3898,15 +3898,17 @@ assert.equal(new Set(yonseiGeneralRows.map((row) => row[1])).size, 64);
 assert.equal(yonseiGeneralRows.reduce((sum, row) => sum + Number(row[5]), 0), 1373);
 assert.deepEqual(yonseiGeneralRows.reduce((totals, row) => { totals[row[4]] = (totals[row[4]] ?? 0) + Number(row[5]); return totals; }, {}), { I: 473, II: 548, II_MED: 47, III: 206, III_INT: 48, SPORT_PE: 27, SPORT_APP: 24 });
 assert.match(yonseiData, /inquiryConversionRequired: !music/);
-assert.match(yonseiData, /inquiryConversionPending: !music/);
+assert.match(yonseiData, /inquiryConversionPending: false/);
+assert.match(yonseiData, /YONSEI_INQUIRY_CONVERSION_VALUES\.length !== 101/);
+assert.match(yonseiData, /inquiryConversionSourceUrl: music \? undefined : YONSEI_INQUIRY_SOURCE/);
 assert.match(yonseiData, /inquiryTypeBonusRate: inquiryBonus/);
 assert.doesNotMatch(yonseiData, /inquiryBonusRequiresSameType/);
 assert.match(yonseiData, /studentRecordWeight: sports \|\| music \? 0 : 50/);
 assert.match(yonseiData, /practicalEvaluationRequired: sports/);
 assert.match(yonseiData, /additionalEligibilityRequired: interview \|\| contract/);
 assert.match(yonseiData, /calculationVerified: !music/);
-assert.match(yonseiData, /2026-12-11/);
-assert.match(yonseiData, /verifiedAt: "2026-12-09"/);
+assert.match(yonseiData, /2026-12-16 공개된 공식 탐구 통합변환점수표/);
+assert.match(yonseiData, /verifiedAt: "2026-12-17"/);
 assert.ok(yonseiData.includes("schoolViolencePenaltyByLevel: { 1:0, 2:10, 3:10, 4:25, 5:25, 6:50, 7:50, 8:100, 9:100 }"));
 
 // 2027 고려대 서울캠퍼스 정시 일반전형: 가군 모집단위별 정원·계열 산식 검증
@@ -4048,7 +4050,13 @@ for (const [label, row] of [["경영학과", yonseiBusinessMapped2027], ["의예
   assert.ok(row, `연세대 실제 매핑 누락: ${label}`);
 }
 assert.deepEqual([yonseiBusinessMapped2027.koreanWeight, yonseiBusinessMapped2027.mathWeight, yonseiBusinessMapped2027.inquiryWeight, yonseiBusinessMapped2027.finalScoreMultiplier], [150, 100, 100, 950 / 800]);
-assert.equal(yonseiBusinessMapped2027.inquiryConversionPending, true);
+assert.equal(yonseiBusinessMapped2027.inquiryConversionPending, false);
+assert.equal(Object.keys(yonseiBusinessMapped2027.inquiryConversionTable ?? {}).length, 101, "연세대 공식 탐구 통합변환점수표 백분위 0~100 전 구간");
+assert.deepEqual(
+  [yonseiBusinessMapped2027.inquiryConversionTable?.["100"], yonseiBusinessMapped2027.inquiryConversionTable?.["99"], yonseiBusinessMapped2027.inquiryConversionTable?.["93"], yonseiBusinessMapped2027.inquiryConversionTable?.["53"], yonseiBusinessMapped2027.inquiryConversionTable?.["52"], yonseiBusinessMapped2027.inquiryConversionTable?.["0"]],
+  [69.24, 68.19, 64.82, 50.69, 50.32, 30.53],
+  "연세대 공식 탐구 통합변환점수표 대표값",
+);
 assert.equal(yonseiBusinessMapped2027.calculationVerified, true);
 assert.equal(yonseiMusicMapped2027.calculationVerified, false);
 assert.equal(yonseiSportsMapped2027.calculationVerified, true);
@@ -4076,9 +4084,42 @@ assert.ok(!yonseiMixedInquiryWithBonus2027.missingRules.some((rule) => rule.incl
 const yonseiFinalScorePending2027 = calculateRegularAdmission(yonseiBusinessMapped2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
-assert.equal(yonseiFinalScorePending2027.calculationVerified, false, "연세대 공식 환산식 검증과 탐구 변환표·학생부 미입력에 따른 최종 계산 보류 분리");
-assert.ok(yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.equal(yonseiFinalScorePending2027.calculationVerified, false, "연세대 학생부 평가 미입력에 따른 최종 계산 보류");
+assert.ok(!yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 assert.ok(yonseiFinalScorePending2027.missingRules.some((rule) => rule.includes("대학별 교과평가 점수 미입력")));
+const yonseiOfficialTypeIExample2027 = calculateRegularAdmission({
+  ...yonseiBusinessMapped2027,
+  studentRecordWeight: 0,
+  curriculumEvaluationRequired: false,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+}, {
+  korean:131, math:128, inquiry1:0, inquiry2:0,
+  inquiry1Percentile:93, inquiry2Percentile:96,
+  inquiry1Type:"사탐", inquiry2Type:"사탐",
+  englishGrade:2, koreanHistoryGrade:3,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(Math.abs(yonseiOfficialTypeIExample2027.totalScore - 658.4712) < 0.0001,
+  "연세대 2027 공식 유형 I 예시 658.4712점 재현");
+assert.ok(yonseiOfficialTypeIExample2027.appliedComponents.includes("탐구 변환표준점수표"));
+const yonseiPhysicsMapped2027 = yonseiMappedByDepartment2027("물리학과");
+assert.ok(yonseiPhysicsMapped2027);
+const yonseiOfficialTypeIIExample2027 = calculateRegularAdmission({
+  ...yonseiPhysicsMapped2027,
+  studentRecordWeight: 0,
+  curriculumEvaluationRequired: false,
+  schoolViolencePenaltyRequired: false,
+  calculationVerified: true,
+}, {
+  korean:131, math:128, inquiry1:0, inquiry2:0,
+  inquiry1Percentile:89, inquiry2Percentile:95,
+  inquiry1Type:"과탐", inquiry2Type:"과탐",
+  englishGrade:2, koreanHistoryGrade:4,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(Math.abs(yonseiOfficialTypeIIExample2027.totalScore - 651.3551) < 0.0001,
+  "연세대 2027 공식 유형 II 예시 651.3551점 재현");
 assert.equal(yonseiBusinessMapped2027.studentRecordWeight, 50);
 assert.equal(yonseiMedicineMapped2027.finalScoreMultiplier, 1);
 assert.equal(yonseiMedicineMapped2027.additionalEligibilityRequired, true);
