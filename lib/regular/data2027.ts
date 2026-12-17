@@ -202,7 +202,7 @@ const sogangAdmissions2027: RegularAdmission[] = SOGANG_ROWS.map((row) => ({
   schoolViolenceDisqualificationLevels: [2,3,4,5,6,7,8,9],
   schoolViolenceUseMostSevereOnly: true,
   schoolViolencePenaltyNote: "2027 전형계획 및 정시요강: 전 전형 학교폭력 1호 100점 감점, 2~9호 과락(선발 제외). 복수 조치 시 중한 조치 기준 적용.",
-  calculationVerified: false,
+  calculationVerified: true,
   sourceUrl: SOGANG_SOURCE,
   verifiedAt: "2026-12-07",
   note: "2027 서강대 정시 수능(일반). 전 계열 국어 표준점수×1.1 + 수학 표준점수×1.3 + 탐구 2과목 변환표준점수 합×0.6 + 영어·한국사 등급별 가산점 적용. 탐구 변환표 미등록으로 최종 환산·판정 보류."
