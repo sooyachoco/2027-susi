@@ -17,7 +17,7 @@ if (YONSEI_INQUIRY_CONVERSION_VALUES.length !== 101 || YONSEI_INQUIRY_CONVERSION
   throw new Error("연세대 2027 탐구 통합변환점수표 101개 값 검증 실패");
 }
 
-// 연세대학교 서울캠퍼스 2027 정시 최종 모집요강 p.3, p.6~7, p.17~30 재대조 (2026-12-09). 신학과는 제외하고 예능계열 음악대학은 나군으로 포함한다.
+// 연세대학교 서울캠퍼스 2027 정시 최종 모집요강 및 2026-12-16 공개 공식 수능 산출방법·변환점수표 재대조 (2026-12-17). 신학과는 제외하고 예능계열 음악대학은 나군으로 포함한다.
 const YONSEI_ROWS: { id: string; department: string; majorGroup: string; kind: string; recruitmentCount: number; group?: "가" | "나" | "다" }[] = [
   { id: "korean-language", department: "국어국문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 18 },
   { id: "chinese-language", department: "중어중문학과", majorGroup: "인문·어문", kind: "I", recruitmentCount: 13 },
