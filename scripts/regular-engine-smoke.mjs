@@ -1118,7 +1118,7 @@ const ewhaMappedFormulaVerified2027 = calculateRegularAdmission(ewhaMappedHumani
 });
 assert.equal(ewhaMappedFormulaVerified2027.formulaVerified, true, "이화여대 공식 산식 확인과 실제 변환표 입력 상태를 분리");
 assert.equal(ewhaMappedFormulaVerified2027.calculationVerified, true, "이화여대 공식 최고점·탐구 변환표 확보 시 일반 인문계열 최종 환산 가능");
-assert.deepEqual(ewhaMappedFormulaVerified2027.missingRules, [], "이화여대 공식 산출 입력값이 모두 있으면 미확인 계산 규칙이 남지 않음");
+assert.equal(ewhaMappedFormulaVerified2027.missingRules.length, 0, "이화여대 공식 산출 입력값이 모두 있으면 미확인 계산 규칙이 남지 않음");
 
 // Exercise the actual recommendation function with synthetic admissions:
 // 6 universities per group, each with 2 departments. Results must retain 5
