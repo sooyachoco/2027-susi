@@ -2703,8 +2703,7 @@ assert.equal(donggukNatural.calculationVerified, true);
 assert.ok(donggukNatural.appliedComponents.includes("수학 선택과목 가산율"));
 
 // 동국대 3% 가산율 엔진 회귀검증.
-// 탐구 변환표 자체는 아직 미등록이므로, 여기서는 표준점수 입력값을 이용해
-// 가산율 계산 순서와 과목별 적용 여부만 분리 검증한다.
+// 실제 변환표 전수 대조 테스트와 별개로, 원점수 기반 단순 fixture에서 가산 적용 순서를 분리 검증한다.
 const donggukBonusBaseAdmission = {
   ...normFixture,
   koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25,
@@ -2737,8 +2736,8 @@ assert.ok(Math.abs((donggukInquiryBonus.totalScore - donggukBonusBase.totalScore
   "동국대 과탐 2과목 각각 3% 가산은 탐구 합산 후 반영비율 25%에 정확히 적용");
 
 // 동국대 2027 공식 영역별 반영비율·가산율 조합에 대한 엔진 산술 회귀검증.
-// 아래 탐구 환산값은 계산 경로 검증용 합성 입력이며, 공식 변환표/공식 산출 예시로 취급하지 않는다.
-// 국어 128, 수학(미적분) 131, 탐구 합성 입력 67.11·65.71, 영어 2등급, 한국사 5등급.
+// 아래 탐구 변환점수 67.11·65.71은 모집요강 p.51 산출 예시 입력값이며, 실제 2027 변환표의 백분위 환산값과 혼동하지 않는다.
+// 국어 128, 수학(미적분) 131, 탐구 예시 변환점수 67.11·65.71, 영어 2등급, 한국사 5등급.
 const donggukSyntheticFormulaCheck2027 = calculateRegularAdmission({
   ...normFixture,
   koreanWeight:25, mathWeight:35, englishWeight:15, inquiryWeight:25,
@@ -2769,7 +2768,9 @@ const donggukSyntheticFormulaCheck2027 = calculateRegularAdmission({
 assert.equal(donggukSyntheticFormulaCheck2027.totalScore,714.384,
   "동국대 2027 모집요강 p.51 자연계열 유형③ 공식 예시 환산점수 714.384점");
 assert.equal(donggukSyntheticFormulaCheck2027.calculationVerified,true,
-  "합성 입력을 사용한 공식 반영식 산술 회귀검증");
+  "공식 예시 입력을 사용한 반영식 산술 회귀검증");
+assert.ok(donggukSyntheticFormulaCheck2027.appliedComponents.includes("영역별 반영점수 소수점 4자리에서 반올림 후 합산"),
+  "동국대는 각 영역별 점수를 소수점 넷째 자리에서 반올림한 후 합산");
 
 const donggukComputerAiHumanitiesSample = calculateRegularAdmission({
   ...donggukComputerAiHumanities2027,
