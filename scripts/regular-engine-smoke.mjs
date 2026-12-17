@@ -1713,7 +1713,7 @@ const sungshinDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/da
 const sungshinFormulaRow = sungshinDataModule.regularAdmissions2027SeoulExtra.find((row) => row.id === "sungshin-seoul-ga-math-fintech");
 assert.ok(sungshinFormulaRow);
 const sungshinViolenceBase = calculateRegularAdmission(sungshinFormulaRow, {
-  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음",
+  ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[], schoolViolenceStatus:"해당 없음",
 });
 const sungshinViolenceLevelOne = calculateRegularAdmission(sungshinFormulaRow, {
   ...sampleScore, inquiry1Type:"과탐", inquiry2Type:"과탐", schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1],
@@ -5867,7 +5867,7 @@ assert.equal(sungshinMappedMath2027.inquiryTopSubjectBonusRate, 0.10);
 assert.equal(sungshinMappedNursingHuman2027.calculationVerified, true);
 assert.equal(JSON.stringify(sungshinMappedNursingHuman2027.requiredInquiryTypeCombinations), JSON.stringify([["사탐","사탐"],["사탐","과탐"]]));
 const sungshinNursingHumanValid2027 = calculateRegularAdmission(sungshinMappedNursingHuman2027, {
-  ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐",
+  ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"과탐", schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
 });
 assert.equal(sungshinNursingHumanValid2027.disqualified, false, "성신여대 간호학과 인문 사탐·과탐 조합 허용");
 assert.equal(sungshinNursingHumanValid2027.calculationVerified, true, "성신여대 간호학과 인문 허용 탐구 조합 자동검증");
