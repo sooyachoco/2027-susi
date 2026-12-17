@@ -673,7 +673,7 @@ assert.match(konkukSource, /schoolViolencePenaltyRateByLevel: \{ 1:0, 2:0\.02, 3
 assert.match(konkukSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(konkukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(konkukSource, /calculationVerified: true/);
-assert.match(konkukSource, /verifiedAt: "2026-12-09"/);
+assert.match(konkukSource, /verifiedAt: "2026-12-18"/);
 assert.equal(konkukSource.includes("대표"), false);
 assert.match(konkukSource, /const KONKUK_SOURCE = "https:\/\/www\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1204956\/artclView\.do"/);
 const donggukRowsMatch = donggukSource.match(/const DONGGUK_ROWS = (\[[\s\S]*?\]) as const;/);
@@ -849,7 +849,7 @@ assert.ok(sogangAdmissionsRows2027Match);
 const sogangAdmissionsRows2027 = JSON.parse(sogangAdmissionsRows2027Match[1]);
 assert.equal(sogangAdmissionsRows2027.length, 23);
 const sogangAuditBlock = sogangSource.slice(sogangSource.indexOf("// 서강대학교 2027 정시"), sogangSource.indexOf("// 2027학년도 숭실대"));
-assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-17\)/);
+assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-18\)/);
 assert.match(sogangAuditBlock, /verifiedAt: "2026-12-18"/);
 assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
