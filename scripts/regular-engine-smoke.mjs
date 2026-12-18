@@ -686,7 +686,7 @@ assert.match(donggukSource, /https:\/\/ipsi\.dongguk\.edu\/upload\/file\/2026091
 assert.equal((donggukSource.match(/verifiedAt: "2026-12-17"/g) ?? []).length, 1, "동국대 데이터 검증일");
 assert.match(donggukSource, /const csatShare = practical \? 60 : row\.group === "다" \? 90 : 100/);
 assert.match(donggukSource, /studentRecordWeight: row\.group === "다" \? 10/);
-assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
+assert.ok(donggukSource.includes("2026/2027 탐구 변환표가 달라 직접 비교 기준으로 등록하지 않는다."), "동국대 전년도 기준점은 탐구 변환표 불일치로 비교 보류");
 assert.doesNotMatch(donggukSource, /탐구 변환표 미공개/, "공식 게시된 동국대 탐구 변환표를 미공개로 표시하지 않음");
 assert.match(donggukSource, /탐구 변환표는 2026-12-14 공식 XLSX 원본의 백분위 0~100 전 구간을 반영·대조 완료/);
 assert.match(donggukSource, /inquiryConversionPending: false/);
