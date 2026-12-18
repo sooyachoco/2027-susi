@@ -6303,4 +6303,4 @@ const sogangFormulaTest = loadTsModule(fileURLToPath(new URL("../lib/regular/eng
     schoolViolenceActionLevels:[],
   });
 assert.equal(sogangFormulaTest.totalScore, 504.82, "서강대 모집요강 p.35 A형 산출 예시 504.82점과 일치");
-assert.ok(sogangFormulaTest.appliedComponents.includes("A/B 유형 고득점 환산 선택"), "서강대 A/B형 중 높은 점수 자동 선택");
+assert.ok(sogangFormulaTest.appliedComponents.includes("국어·수학 고득점 가중치 선택"), "서강대 A/B형 중 높은 점수 자동 선택");
