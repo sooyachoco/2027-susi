@@ -338,7 +338,8 @@ assert.match(inhaSource, /INHA_ENGLISH_HUMANITIES = \{ 1:150, 2:148, 3:145, 4:13
 assert.match(inhaSource, /INHA_HISTORY = \{ 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-2, 7:-3, 8:-4, 9:-5 \}/);
 assert.match(inhaSource, /subjectMaximumScores:\{ korean:139, math:139 \}/, "인하대 2027 수능 국어·수학 최고점 139 반영");
 assert.match(inhaSource, /inquiryConversionRequired:true/);
-assert.match(inhaSource, /inquiryConversionPending:true/);
+assert.match(inhaSource, /inquiryConversionPending:false/);
+assert.match(inhaSource, /inquiryConversionSourceUrl:INHA_INQUIRY_CONVERSION_SOURCE/);
 assert.match(inhaSource, /alternateWeighting:row.id === "design-technology"/);
 assert.match(inhaSource, /schoolViolencePenaltyRequired:true/);
 assert.match(inhaSource, /calculationVerified:false/);
