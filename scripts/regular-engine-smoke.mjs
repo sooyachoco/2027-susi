@@ -409,9 +409,9 @@ const yonseiPendingSource = readFileSync(new URL("../lib/regular/data2027-yonsei
 const koreaPendingSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
 const skkuPendingSource = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
 assert.match(yonseiPendingSource, /inquiryConversionPending: false/);
-for (const source of [koreaPendingSource, skkuPendingSource]) {
-  assert.match(source, /inquiryConversionPending: true/);
-}
+assert.match(koreaPendingSource, /inquiryConversionPending: true/);
+assert.match(skkuPendingSource, /inquiryConversionPending: !percentileGroup/);
+assert.match(skkuPendingSource, /inquiryConversionRequired: !percentileGroup/);
 assert.match(skkuPendingSource, /englishConversionPending: true/);
 const sejongViolenceSource = readFileSync(new URL("../lib/regular/data2027-sejong.ts", import.meta.url), "utf8");
 assert.match(sejongViolenceSource, /schoolViolencePenaltyByLevel: sports \|\| creative/);
@@ -4358,7 +4358,8 @@ assert.equal(new Set(skkuRows.map((row) => row[1])).size, 30);
 assert.equal(skkuRows.reduce((sum, row) => sum + Number(row[4]), 0), 1463);
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 615, 나: 673, 다: 175 });
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { a45: 306, a40: 190, n35: 288, n45: 385, d45: 90, d35: 85, aMed: 16, art: 75, sport: 28 });
-assert.match(skkuData, /inquiryConversionRequired: true/);
+assert.match(skkuData, /inquiryConversionRequired: !percentileGroup/);
+assert.match(skkuData, /inquiryConversionPending: !percentileGroup/);
 assert.match(skkuData, /schoolViolencePenaltyRateByLevel: \{ 1:0\.10, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1 \}/);
 assert.match(skkuData, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(skkuData, /schoolViolenceMultipleActionHandlingRequired: true/);
@@ -5624,7 +5625,15 @@ const skkuMappedBundleRows2027 = skkuMappedBundleModule2027.skkuAdmissions2027;
 assert.equal(skkuMappedBundleRows2027.length, 30);
 assert.equal(skkuMappedBundleRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1463);
 assert.deepEqual(["가","나","다"].map((group) => skkuMappedBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [615,673,175]);
-assert.ok(skkuMappedBundleRows2027.every((row) => row.calculationVerified === true && row.benchmarkComparable === false && row.inquiryConversionPending === true));
+assert.ok(skkuMappedBundleRows2027.every((row) => row.calculationVerified === true && row.benchmarkComparable === false));
+assert.ok(skkuMappedBundleRows2027.filter((row) => row.inquiryConversionRequired === true).every((row) => row.inquiryConversionPending === true));
+const skkuMappedNGroupRows2027 = skkuMappedBundleRows2027.filter((row) => row.group === "나");
+assert.ok(skkuMappedNGroupRows2027.length > 0);
+assert.ok(skkuMappedNGroupRows2027.every((row) => row.inquiryConversionRequired === false && row.inquiryConversionPending === false && row.scoreMetric === "백분위" && row.calculationMode === "weighted-average"),
+  "성균관대 나군은 탐구 변환표가 아니라 백분위 직접 반영");
+const skkuMappedAGroups2027 = skkuMappedBundleRows2027.filter((row) => row.group !== "나" && row.inquiryWeight > 0);
+assert.ok(skkuMappedAGroups2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === true),
+  "성균관대 가·다군은 탐구 변환표 발표 대기");
 assert.ok(skkuMappedBundleRows2027.every((row) => row.englishConversionPending === true));
 const skkuMappedA40Bundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-natural-science");
 const skkuMappedGlobalConvergence2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-global-convergence");
@@ -5644,6 +5653,14 @@ const skkuMappedMedicineBundle2027 = skkuMappedBundleRows2027.find((row) => row.
 const skkuMappedArtBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-design");
 const skkuMappedSportBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-sports-science");
 assert.ok(skkuMappedBusinessBundle2027 && skkuMappedMedicineBundle2027 && skkuMappedArtBundle2027 && skkuMappedSportBundle2027);
+const skkuNGroupPending2027 = calculateRegularAdmission(skkuMappedBusinessBundle2027, {
+  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.equal(skkuNGroupPending2027.calculationVerified, false, "성균관대 나군도 영어 환산표 미공개로 최종 판정은 보류");
+assert.ok(!skkuNGroupPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
+  "성균관대 나군 백분위 직접 반영에 탐구 변환표 미등록 사유를 부여하지 않음");
+assert.ok(skkuNGroupPending2027.missingRules.some((rule) => rule.includes("영어 등급 환산표 미등록")));
+
 assert.deepEqual([skkuMappedBusinessBundle2027.koreanWeight, skkuMappedBusinessBundle2027.mathWeight, skkuMappedBusinessBundle2027.englishWeight, skkuMappedBusinessBundle2027.inquiryWeight], [45,30,10,15]);
 assert.equal(skkuMappedBusinessBundle2027.mathChoiceBonusRate["미적분"], 0.03);
 assert.equal(skkuMappedMedicineBundle2027.additionalEligibilityRequired, true);
