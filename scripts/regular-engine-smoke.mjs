@@ -3729,7 +3729,7 @@ assert.ok(ajouRows.some((row) => row[2] === "의학과" && row[7] === "일반전
 assert.ok(!ajouRows.some((row) => row[2] === "국방디지털융합학과"));
 assert.match(ajouData, /ajouInquiry: "https:\/\/www\.iajou\.ac\.kr\/notice\/\?m_type=JEONGSI"/);
 assert.match(ajouData, /inquiryConversionSourceUrl: SOURCES\.ajouInquiry/);
-assert.match(ajouData, /2026-12-14 공식 정시 공지사항에는 2027 탐구 변환표가 없고 2026학년도 표만 확인됨/);
+assert.match(ajouData, /2026-12-18 공식 정시 공지사항을 재확인했으며, 2027 탐구 변환표 공지는 아직 확인되지 않고 2026학년도 표만 확인됨/);
 assert.match(ajouData, /AJOU_ENGLISH = \{ 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 \}/);
 assert.match(ajouData, /AJOU_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 \}/);
 assert.match(ajouData, /AJOU_MEDICINE_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -4\.75, 6: -9\.5, 7: -19, 8: -28\.5, 9: -38 \}/);
