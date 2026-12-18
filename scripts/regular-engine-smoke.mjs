@@ -6546,4 +6546,11 @@ for (const university of pendingInquiryGuardModules2027) {
     pendingProbe.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
     `${university.name}: 탐구 변환표 미확보 사유를 사용자에게 표시`,
   );
+  const pendingRecommendation = recommendationModule.recommendRegular(syntheticProfile, [probeRow])
+    .find((item) => item.admissionId === probeRow.id);
+  assert.ok(pendingRecommendation, `${university.name}: 변환표 미공개 모집단위도 보류 상태로 추천 결과에 표시`);
+  assert.equal(pendingRecommendation.calculationVerified, false, `${university.name}: 추천 결과에 미검증 상태 전달`);
+  assert.equal(pendingRecommendation.hasComparableBenchmark, false, `${university.name}: 미검증 점수로 전년도 기준점 비교 금지`);
+  assert.equal(pendingRecommendation.tier, "판정 보류", `${university.name}: 변환표 미공개 모집단위의 안정·적정·소신 판정 금지`);
+  assert.match(pendingRecommendation.reason, /판정 보류.*탐구 변환표준점수표 미등록/, `${university.name}: 추천 사유에 보류 이유 표시`);
 }
