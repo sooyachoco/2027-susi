@@ -195,6 +195,8 @@ export function isRegularProfileComplete(profile: RegularStudentProfile): boolea
     grade == null || (Number.isInteger(grade) && grade >= 1 && grade <= 9);
   const optionalNumberValid = (value: number | null | undefined, min: number, max: number) =>
     value == null || (Number.isFinite(value) && value >= min && value <= max);
+  const optionalIntegerValid = (value: number | null | undefined, min: number, max: number) =>
+    value == null || (Number.isInteger(value) && value >= min && value <= max);
   const actionLevels = profile.schoolViolenceActionLevels ?? [];
   const violenceInputValid = profile.schoolViolenceStatus !== "조치 있음" ||
     (actionLevels.length > 0 && actionLevels.every((level) => Number.isInteger(level) && level >= 1 && level <= 9) &&
@@ -226,7 +228,7 @@ export function isRegularProfileComplete(profile: RegularStudentProfile): boolea
     (inquiry2Type !== "과탐" || scienceLevelMatchesSubject(profile.inquiry2Subject, profile.inquiry2ScienceLevel)) &&
     (inquiry1Type !== "과탐" || profile.inquiry1ScienceLevel === "I" || profile.inquiry1ScienceLevel === "II") &&
     (inquiry2Type !== "과탐" || profile.inquiry2ScienceLevel === "I" || profile.inquiry2ScienceLevel === "II") &&
-    optionalNumberValid(profile.unexcusedAbsenceDays, 0, 365) &&
+    optionalIntegerValid(profile.unexcusedAbsenceDays, 0, 365) &&
     optionalNumberValid(profile.studentRecordAverageGrade, 1, 9) &&
     violenceInputValid
   );
