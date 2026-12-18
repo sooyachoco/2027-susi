@@ -133,7 +133,11 @@ export const donggukAdmissions2027: RegularAdmission[] = DONGGUK_ROWS.map((row) 
     subjectContributionRoundingDecimals: 3,
     calculationVerified: true,
     sourceUrl: DONGGUK_SOURCE,
-    verifiedAt: "2026-12-17",
+    verifiedAt: "2026-12-18",
+    ...(row.key === "ga-economics" ? { benchmarkYear: 2026, benchmarkCutline70: 686.51, benchmarkTotalScore: 1000, benchmarkScoreComponent: "totalScore" as const, benchmarkSourceUrl: "https://www.adiga.kr/ucp/cls/uni/classUnivAdmssPopup.do?ruCd=0206928&searchSyr=2026&unvCd=0000100", benchmarkComparable: true, benchmarkDepartment: "경제학과" }
+      : row.key === "na-computer-ai" ? { benchmarkYear: 2026, benchmarkCutline70: 693.2, benchmarkTotalScore: 1000, benchmarkScoreComponent: "totalScore" as const, benchmarkSourceUrl: "https://www.adiga.kr/ucp/cls/uni/classUnivAdmssPopup.do?ruCd=0248996&searchSyr=2026&unvCd=0000100", benchmarkComparable: true, benchmarkDepartment: "컴퓨터·AI학부" }
+      : row.key === "na-pharmacy" ? { benchmarkYear: 2026, benchmarkCutline70: 725.04, benchmarkTotalScore: 1000, benchmarkScoreComponent: "totalScore" as const, benchmarkSourceUrl: "https://www.adiga.kr/ucp/cls/uni/classUnivAdmssPopup.do?pagination.currentPage=8&ruCd=X&searchSyr=2026&slcnTypeCd=05&unvCd=0000100", benchmarkComparable: true, benchmarkDepartment: "약학과" }
+      : {}),
     note: row.group === "다"
       ? `2027 일반전형 다군. 수능 ${csatShare}% + 학생부평가 10%. ${natural ? "자연계열" : "인문계열"} 수능 영역별 반영비율 적용. 탐구 변환표는 2026-12-14 공식 XLSX 원본의 백분위 0~100 전 구간을 반영·대조 완료. 학생부 정성평가 점수 미입력으로 최종 판정 보류.`
       : practical
