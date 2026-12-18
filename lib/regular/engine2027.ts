@@ -722,6 +722,7 @@ export function calculateRegularAdmission(
       languageMathContribution +
       (inquiry != null ? inquiry * admission.inquiryWeight / 100 : 0);
     baseScore = weightedSubjects * multiplier;
+    if (admission.languageMathMode === "고득점 우선") appliedComponents.push("국어·수학 고득점 가중치 선택");
 
     if (admission.englishWeight > 0) {
       const english = gradePoints(admission.englishGradeTable, score.englishGrade);
