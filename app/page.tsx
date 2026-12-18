@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RegularProfileForm } from "@/components/RegularProfileForm";
 import { getRegularAdmissions } from "@/lib/regular/repository";
 import { DEFAULT_REGULAR_PROFILE } from "@/lib/regular/types";
@@ -8,9 +8,48 @@ import type { RegularStudentProfile } from "@/lib/regular/types";
 import { isRegularProfileComplete } from "@/lib/regular/recommend";
 import { recommendRegularPortfolio } from "@/lib/regular/portfolio";
 
+const REGULAR_PROFILE_STORAGE_KEY = "regular-admission-profile-2027";
+
 export default function Page() {
   const [profile, setProfile] = useState<RegularStudentProfile>(DEFAULT_REGULAR_PROFILE);
+  const [profileLoaded, setProfileLoaded] = useState(false);
   const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(REGULAR_PROFILE_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as Partial<RegularStudentProfile>;
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          setProfile({ ...DEFAULT_REGULAR_PROFILE, ...parsed });
+        }
+      }
+    } catch {
+      window.localStorage.removeItem(REGULAR_PROFILE_STORAGE_KEY);
+    } finally {
+      setProfileLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!profileLoaded) return;
+    try {
+      window.localStorage.setItem(REGULAR_PROFILE_STORAGE_KEY, JSON.stringify(profile));
+    } catch {
+      // Storage may be disabled or full; the score form remains usable for this session.
+    }
+  }, [profile, profileLoaded]);
+
+  const resetProfile = () => {
+    setStarted(false);
+    setProfile(DEFAULT_REGULAR_PROFILE);
+    try {
+      window.localStorage.removeItem(REGULAR_PROFILE_STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors; the in-memory profile is still reset.
+    }
+  };
+
   const admissions = getRegularAdmissions();
   const complete = isRegularProfileComplete(profile);
   const universityCount = new Set(admissions.map((item) => item.universityId)).size;
@@ -42,9 +81,9 @@ export default function Page() {
       </section>
 
       <section className="section" id="profile">
-        <div className="sectionHead"><div><h2>나의 수능 성적</h2><div className="muted">표준점수·백분위·등급을 입력하면 됩니다.</div></div></div>
+        <div className="sectionHead"><div><h2>나의 수능 성적</h2><div className="muted">표준점수·백분위·등급을 입력하면 됩니다.</div><div className="muted">입력값은 이 브라우저에 자동 저장돼. 공용 기기에서는 사용 후 초기화해줘.</div></div></div>
         <RegularProfileForm profile={profile} onChange={update} />
-        <div style={{marginTop:14,display:"flex",justifyContent:"flex-end"}}><button className="primary" onClick={() => setStarted(true)} disabled={!complete} style={{opacity:complete?1:.45,cursor:complete?"pointer":"not-allowed"}}>정시 지원전략 분석하기 →</button></div>
+        <div style={{marginTop:14,display:"flex",justifyContent:"space-between",gap:10}}><button className="secondary" onClick={resetProfile}>입력값 초기화</button><button className="primary" onClick={() => setStarted(true)} disabled={!complete} style={{opacity:complete?1:.45,cursor:complete?"pointer":"not-allowed"}}>정시 지원전략 분석하기 →</button></div>
         {!complete && <div className="alert" style={{marginTop:12}}>💡 모든 성적 항목과 선택과목을 입력하면 분석할 수 있습니다.</div>}
       </section>
 
