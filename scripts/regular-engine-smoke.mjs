@@ -6138,7 +6138,7 @@ const hanyangEricaConversionBlock2027 = hanyangEricaStatusSource2027.slice(
   hanyangEricaStatusSource2027.indexOf("export const regularAdmissions2027Gyeonggi"),
 );
 assert.ok(hanyangEricaConversionBlock2027.includes('const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice.asp"'), "한양대 ERICA 2027 탐구 변환표 공식 공지 페이지 누락");
-assert.ok(/inquiryConversionPending\\s*:\\s*false/.test(hanyangEricaConversionBlock2027), "한양대 ERICA 탐구 변환표 공개 후 대기 상태 해제 누락");
+assert.ok(/inquiryConversionPending\s*:\s*false/.test(hanyangEricaConversionBlock2027), "한양대 ERICA 탐구 변환표 공개 후 대기 상태 해제 누락");
 assert.ok(hanyangEricaConversionBlock2027.includes("2026-12-15 공개 확인"), "한양대 ERICA 탐구 변환표 공개 확인일 누락");
 assert.ok(hanyangEricaConversionBlock2027.includes("계산 미검증·최종 판정 보류"), "한양대 ERICA 공식 변환표 전산 반영 전 판정 보류 누락");
 
