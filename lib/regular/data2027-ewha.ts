@@ -223,6 +223,7 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     subjectMaximumScores: { korean:139, math:139 },
     ...weights,
     ...(dual ? { alternateWeighting: humanitiesWeights, alternateKoreanHistoryGradePoints: EWHA_HISTORY_HUMANITIES } : {}),
+    ...(nursingDual ? { alternateInquiryTypeBonusRate: { "사탐":0, "과탐":0, "직탐":0 } } : {}),
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
