@@ -183,7 +183,7 @@ const kauAdmissions: RegularAdmission[] = KAU_ROWS.map(([id, department, majorGr
     benchmarkComparable: false,
     note: `2027 정시 일반학생전형 ${group}군 ${recruitmentCount}명. 수능 100%, 표준점수 사용, 탐구 2과목 중 상위 1과목 반영. ${engineering ? "국20·수35·영20·탐25, 과탐 점수 5% 가산 후 상위 1과목 선택." : "국25·수30·영20·탐25 또는 국30·수25·영20·탐25 중 고득점 조합 적용."} 영어 등급별 환산 표준점수 및 한국사 가산점 반영. 학교폭력 조치사항 입력 전 최종 판정 보류.`,
     sourceUrl: KAU_SOURCE,
-    verifiedAt: "2026-12-18",
+    verifiedAt: "2026-11-25",
   };
 });
 
