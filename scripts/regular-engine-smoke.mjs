@@ -1437,9 +1437,12 @@ assert.equal(
   "서울 광진구 소재 세종대학교는 서울권 정시 추천에 포함",
 );
 const filteredPortfolio = portfolioModule.recommendRegularPortfolio(syntheticProfile, [...syntheticAdmissions, ...invalidRecommendationAdmissions]);
-assert.ok(filteredPortfolio, "유효한 기존 모집단위가 있으면 포트폴리오는 계속 생성");
-assert.equal(filteredPortfolio.admissions.some((item) => invalidRecommendationIds.has(item.admissionId)), false,
-  "가·나·다 포트폴리오에서도 지역·모집군·모집인원 조건을 동일하게 적용");
+assert.ok(filteredPortfolio.length > 0, "유효한 기존 모집단위가 있으면 포트폴리오는 계속 생성");
+assert.equal(
+  filteredPortfolio.some((portfolio) => portfolio.recommendations.some((item) => invalidRecommendationIds.has(item.admissionId))),
+  false,
+  "가·나·다 포트폴리오에서도 지역·모집군·모집인원 조건을 동일하게 적용",
+);
 assert.equal(
   placeholderRecommendations.some((item) => item.admissionId === "synthetic-placeholder"),
   false,
