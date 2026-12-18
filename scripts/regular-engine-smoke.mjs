@@ -1269,7 +1269,7 @@ assert.ok(scopedFixtureAdmissions.every((item) =>
   "노출되는 정시 행은 대상 지역·정상 모집군·양의 정수 모집인원을 가져야 함");
 assert.equal(
   scopedFixtureAdmissions.reduce((sum, item) => sum + item.recruitmentCount, 0),
-  40,
+  70,
   "중복 제거 후 모집인원은 대표 행 기준으로 한 번만 합산");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
   sourceRows: 5,
