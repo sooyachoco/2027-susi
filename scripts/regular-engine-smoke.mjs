@@ -6304,3 +6304,36 @@ const sogangFormulaTest = loadTsModule(fileURLToPath(new URL("../lib/regular/eng
   });
 assert.equal(sogangFormulaTest.totalScore, 504.82, "서강대 모집요강 p.35 A형 산출 예시 504.82점과 일치");
 assert.ok(sogangFormulaTest.appliedComponents.includes("국어·수학 고득점 가중치 선택"), "서강대 A/B형 중 높은 점수 자동 선택");
+
+
+// Yonsei 2027 official inquiry conversion table: audit every percentile, not only the pending flag.
+const yonseiModuleAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url)));
+const yonseiRowsAudit2027 = yonseiModuleAudit2027.yonseiAdmissions2027;
+assert.equal(yonseiRowsAudit2027.length, 69, "연세대 서울 2027 정시 일반전형 69개 모집단위");
+const yonseiRowsWithConversion2027 = yonseiRowsAudit2027.filter((row) => row.inquiryConversionRequired);
+assert.ok(yonseiRowsWithConversion2027.length > 0, "연세대 일반 모집단위 탐구 변환 적용");
+assert.ok(yonseiRowsWithConversion2027.every((row) => row.inquiryConversionPending === false), "연세대 공식 2027 탐구 변환표 공개 상태");
+assert.ok(yonseiRowsWithConversion2027.every((row) => row.inquiryConversionSourceUrl === "https://www2.yonsei.ac.kr/entrance/2027/jungsi/docu/2027ksat.pdf"), "연세대 탐구표 공식 원문 URL");
+assert.ok(yonseiRowsWithConversion2027.every((row) => Object.keys(row.inquiryConversionTable ?? {}).length === 101), "연세대 백분위 100~0 변환값 101개");
+const yonseiConversionAudit2027 = yonseiRowsWithConversion2027[0].inquiryConversionTable;
+assert.equal(yonseiConversionAudit2027?.["100"], 69.24, "연세대 백분위 100 변환점수");
+assert.equal(yonseiConversionAudit2027?.["96"], 66.25, "연세대 백분위 96 공식 예시");
+assert.equal(yonseiConversionAudit2027?.["93"], 64.82, "연세대 백분위 93 공식 예시");
+assert.equal(yonseiConversionAudit2027?.["50"], 49.57, "연세대 백분위 50 변환점수");
+assert.equal(yonseiConversionAudit2027?.["0"], 30.53, "연세대 백분위 0 변환점수");
+assert.ok(Array.from({length:101}, (_, index) => yonseiConversionAudit2027?.[String(100-index)]).every((value, index, values) =>
+  typeof value === "number" && Number.isFinite(value) && (index === 0 || value <= values[index-1])
+), "연세대 변환점수 101개 유효성·단조감소 검증");
+
+// Reproduce the official Type I example in the admission office's 2027 score guide (PDF p.1).
+const yonseiOfficialExampleRow2027 = yonseiRowsAudit2027.find((row) => row.id === "yonsei-seoul-가-korean-language");
+assert.ok(yonseiOfficialExampleRow2027, "연세대 유형 I 공식 예시 모집단위 확인");
+const yonseiOfficialExample2027 = calculateRegularAdmission(yonseiOfficialExampleRow2027, {
+  korean:131, math:128, englishGrade:2,
+  inquiry1:0, inquiry1Percentile:93, inquiry1Type:"사탐",
+  inquiry2:0, inquiry2Percentile:96, inquiry2Type:"사탐",
+  koreanHistoryGrade:3,
+  schoolViolenceStatus:"해당 없음",
+  schoolViolenceActionLevels:[],
+});
+assert.ok(Math.abs(yonseiOfficialExample2027.totalScore - 658.4712) < 0.0001, "연세대 공식 유형 I 산출 예시 658.4712점 재현");
