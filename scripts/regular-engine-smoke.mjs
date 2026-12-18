@@ -1195,7 +1195,7 @@ const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryMo
 const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
   Array.from(scopedFixtureAdmissions, (item) => item.id),
-  ["scope-seoul", "scope-medical-check", "scope-gyeonggi", "scope-incheon"],
+  ["scope-seoul", "scope-gyeonggi", "scope-incheon", "scope-medical-check"],
   "정시 Repository는 서울·경기·인천 일반전형을 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
