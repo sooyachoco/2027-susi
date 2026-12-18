@@ -338,7 +338,8 @@ assert.match(inhaSource, /INHA_ENGLISH_HUMANITIES = \{ 1:150, 2:148, 3:145, 4:13
 assert.match(inhaSource, /INHA_HISTORY = \{ 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-2, 7:-3, 8:-4, 9:-5 \}/);
 assert.match(inhaSource, /subjectMaximumScores:\{ korean:139, math:139 \}/, "인하대 2027 수능 국어·수학 최고점 139 반영");
 assert.match(inhaSource, /inquiryConversionRequired:true/);
-assert.match(inhaSource, /inquiryConversionPending:true/);
+assert.match(inhaSource, /inquiryConversionPending:false/);
+assert.match(inhaSource, /inquiryConversionSourceUrl:INHA_INQUIRY_CONVERSION_SOURCE/);
 assert.match(inhaSource, /alternateWeighting:row.id === "design-technology"/);
 assert.match(inhaSource, /schoolViolencePenaltyRequired:true/);
 assert.match(inhaSource, /calculationVerified:false/);
@@ -6120,6 +6121,27 @@ for (const [file, exportName, region] of [
   assert.match(source, new RegExp('region\\s*:\\s*"' + region + '"'), file + " 지역 표기 확인");
   assert.match(source, /sourceUrl|const SOURCE|const INHA_SOURCE|const SUWON_SOURCE|const EULJI_SOURCE|const MYONGJI_SOURCE/, file + " 공식 출처 연결 누락");
 }
+
+
+const inhaConversionStatusSource2027 = readFileSync(new URL("../lib/regular/data2027-inha.ts", import.meta.url), "utf8");
+assert.ok(
+  inhaConversionStatusSource2027.includes('const INHA_INQUIRY_CONVERSION_SOURCE = "https://admission.inha.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=1351&BOARD_SEQ=1&CONTENTS_NO=1&MENU_ID=240&SITE_NO=2"'),
+  "인하대 2027 탐구 변환표 공식 공지 링크 누락",
+);
+assert.ok(!/inquiryConversionPending\s*:\s*true/.test(inhaConversionStatusSource2027), "인하대 2027 탐구 변환표 공개 후 미공개 대기 상태를 유지하면 안 됨");
+assert.ok(inhaConversionStatusSource2027.includes("2026-12-15 공개 확인"), "인하대 2027 탐구 변환표 공개 확인일 표기 누락");
+assert.ok(inhaConversionStatusSource2027.includes("계산 미검증·최종 판정 보류"), "인하대 변환표 값 전산 반영 전 계산 보류 안내 누락");
+
+
+const hanyangEricaStatusSource2027 = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts", import.meta.url), "utf8");
+const hanyangEricaConversionBlock2027 = hanyangEricaStatusSource2027.slice(
+  hanyangEricaStatusSource2027.indexOf("const HANYANG_ERICA_SOURCE"),
+  hanyangEricaStatusSource2027.indexOf("export const regularAdmissions2027Gyeonggi"),
+);
+assert.ok(hanyangEricaConversionBlock2027.includes('const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice.asp"'), "한양대 ERICA 2027 탐구 변환표 공식 공지 페이지 누락");
+assert.ok(/inquiryConversionPending\s*:\s*false/.test(hanyangEricaConversionBlock2027), "한양대 ERICA 탐구 변환표 공개 후 대기 상태 해제 누락");
+assert.ok(hanyangEricaConversionBlock2027.includes("2026-12-15 공개 확인"), "한양대 ERICA 탐구 변환표 공개 확인일 누락");
+assert.ok(hanyangEricaConversionBlock2027.includes("계산 미검증·최종 판정 보류"), "한양대 ERICA 공식 변환표 전산 반영 전 판정 보류 누락");
 
 
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");

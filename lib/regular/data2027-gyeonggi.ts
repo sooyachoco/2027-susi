@@ -331,6 +331,7 @@ const HANYANG_ERICA_ROWS = [
 const HANYANG_ERICA_ENGLISH = { 1: 100, 2: 99, 3: 96, 4: 91, 5: 80, 6: 60, 7: 40, 8: 20, 9: 0 } as const;
 const HANYANG_ERICA_HISTORY = { 1: 10, 2: 9.9, 3: 9.8, 4: 9.7, 5: 9.6, 6: 9.0 } as const;
 const HANYANG_ERICA_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/guide.asp";
+const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice.asp";
 
 const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, department, majorGroup, group, recruitmentCount, field]) => {
   const natural1 = field === "natural1";
@@ -359,7 +360,8 @@ const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, 
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionPending: false,
+    inquiryConversionSourceUrl: HANYANG_ERICA_INQUIRY_SOURCE,
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
     finalScoreMultiplier: 1000,
@@ -370,9 +372,9 @@ const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, 
     calculationVerified: false,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyNote: "학교폭력 조치사항은 총점 1,000점에서 감점: 1호 5점, 2호 10점, 3호 15점, 4·5호 30점, 6·7호 100점, 8호 200점, 9호 300점. 조치사항 입력 전 최종 판정 보류.",
-    note: `2027 정시 일반전형 ${group}군 ${recruitmentCount}명. ${natural1 ? "자연1" : natural2 ? "자연2" : humanities ? "인문" : lions ? "LIONS 전계열" : "상경"} 반영비율 국${weights.koreanWeight}·수${weights.mathWeight}·영${weights.englishWeight}·탐${weights.inquiryWeight}(탐구 2과목). ${natural1 ? "과탐 과목당 변환표준점수 3% 가산" : humanities ? "사탐 과목당 변환표준점수 3% 가산" : "탐구 가산점 없음"}. 영어 등급환산, 한국사 등급별 가산점 반영. 2027 탐구 변환표준점수표 및 국어·수학 표준점수 최고점은 2026-12-18 이후 공지 예정이므로 환산점수 판정 보류.`,
+    note: `2027 정시 일반전형 ${group}군 ${recruitmentCount}명. ${natural1 ? "자연1" : natural2 ? "자연2" : humanities ? "인문" : lions ? "LIONS 전계열" : "상경"} 반영비율 국${weights.koreanWeight}·수${weights.mathWeight}·영${weights.englishWeight}·탐${weights.inquiryWeight}(탐구 2과목). ${natural1 ? "과탐 과목당 변환표준점수 3% 가산" : humanities ? "사탐 과목당 변환표준점수 3% 가산" : "탐구 가산점 없음"}. 영어 등급환산, 한국사 등급별 가산점 반영. 탐구 변환표와 수능 환산점수 계산기 2026-12-15 공개 확인. 공식 변환표 값 및 국어·수학 최고점의 코드 반영·독립 대조 전이므로 계산 미검증·최종 판정 보류.`,
     sourceUrl: HANYANG_ERICA_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-18",
   };
 });
 
