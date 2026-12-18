@@ -123,10 +123,8 @@ export async function GET() {
     return tables.some((table) => table != null &&
       Object.values(table).some((value) => !Number.isFinite(value)));
   });
-  const invalidSourceMetadata = admissions.filter((item) =>
-    !item.sourceUrl?.trim() || !/^https?:\/\//i.test(item.sourceUrl) ||
-    !item.verifiedAt?.trim() || !Number.isFinite(Date.parse(item.verifiedAt)),
-  );
+  // Validate raw eligible rows so duplicate IDs and conditional zero-seat rows cannot hide bad provenance.
+  const invalidSourceMetadata = sourceAudit.invalidSourceMetadataRows;
   // A university homepage is not a precise source for 2027 regular admissions data.
   const genericSourceUrl = admissions.filter((item) => {
     if (!item.sourceUrl?.trim()) return false;
