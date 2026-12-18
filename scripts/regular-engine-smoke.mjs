@@ -728,6 +728,14 @@ assert.equal(donggukMappedRows2027.every((row) => row.calculationVerified === tr
 assert.equal(donggukMappedRows2027.length, 55, "동국대 실제 매핑 모집단위 55개");
 assert.equal(donggukMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1166, "동국대 실제 매핑 모집인원 1,166명");
 const donggukMappedById2027 = (id) => donggukMappedRows2027.find((row) => row.id === id);
+
+for (const id of ["dongguk-seoul-ga-economics", "dongguk-seoul-na-computer-ai", "dongguk-seoul-na-pharmacy"]) {
+  const row = donggukMappedById2027(id);
+  assert.notEqual(row.benchmarkComparable, true, "동국대 2026/2027 영어·탐구 환산표 변경으로 전년도 점수 직접 비교 금지");
+  assert.equal(row.benchmarkCutline70, undefined, "동국대 2026 70%컷을 2027 비교 기준점으로 오등록하지 않음");
+}
+assert.match(donggukSource, /const DONGGUK_ENGLISH = \{ 1:200, 2:199, 3:197, 4:190, 5:180, 6:140, 7:90, 8:20, 9:0 \}/);
+
 const donggukHumanities2027 = donggukMappedById2027("dongguk-seoul-ga-cultural-heritage");
 const donggukNaturalMath2027 = donggukMappedById2027("dongguk-seoul-ga-physics");
 const donggukNaturalScience2027 = donggukMappedById2027("dongguk-seoul-ga-chemistry");
