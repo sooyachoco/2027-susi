@@ -1119,7 +1119,21 @@ const skkuPendingCalculation2027 = calculateRegularAdmission(skkuFreeMajorPendin
 assert.equal(skkuPendingCalculation2027.formulaVerified, true, "성균관대 반영 구조 검토와 실제 점수 산출 가능 여부 분리");
 assert.equal(skkuPendingCalculation2027.calculationVerified, false, "성균관대 미공개 영어·탐구 변환표가 있으면 최종 점수 산출 차단");
 assert.ok(skkuPendingCalculation2027.missingRules.includes("대학별 영어 등급 환산표 미등록"), "성균관대 미공개 영어 변환표 누락 사유 노출");
-assert.ok(skkuPendingCalculation2027.missingRules.includes("탐구 영역 기준점수 미확보"), "성균관대 미공개 탐구 변환표 누락 사유 노출");
+const skkuInquiryOnlyAdmission2027 = {
+  ...skkuFreeMajorPending2027,
+  // Test-only English fixture isolates the separate inquiry-table guard; this value is never written to production data.
+  englishGradeTable: { 1:100, 2:98, 3:94, 4:88, 5:80, 6:70, 7:58, 8:44, 9:28 },
+};
+const skkuInquiryOnlyCalculation2027 = calculateRegularAdmission(skkuInquiryOnlyAdmission2027, {
+  korean: 120, math: 125, englishGrade: 2,
+  inquiry1: 60, inquiry1Percentile: 90, inquiry1Type: "과탐",
+  inquiry2: 58, inquiry2Percentile: 85, inquiry2Type: "과탐",
+  koreanHistoryGrade: 2, mathType: "미적분",
+  schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
+  additionalEligibilityStatus: "충족",
+});
+assert.equal(skkuInquiryOnlyCalculation2027.calculationVerified, false, "성균관대 미공개 탐구 변환표만 남아도 최종 점수 산출 차단");
+assert.ok(skkuInquiryOnlyCalculation2027.missingRules.some((rule) => rule.includes("탐구")), `성균관대 미공개 탐구 변환표 누락 사유 노출: ${JSON.stringify(skkuInquiryOnlyCalculation2027.missingRules)}`);
 
 
 const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
