@@ -409,9 +409,9 @@ const yonseiPendingSource = readFileSync(new URL("../lib/regular/data2027-yonsei
 const koreaPendingSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
 const skkuPendingSource = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
 assert.match(yonseiPendingSource, /inquiryConversionPending: false/);
-for (const source of [koreaPendingSource, skkuPendingSource]) {
-  assert.match(source, /inquiryConversionPending: true/);
-}
+assert.match(koreaPendingSource, /inquiryConversionPending: true/);
+assert.match(skkuPendingSource, /inquiryConversionPending: !percentileGroup/);
+assert.match(skkuPendingSource, /inquiryConversionRequired: !percentileGroup/);
 assert.match(skkuPendingSource, /englishConversionPending: true/);
 const sejongViolenceSource = readFileSync(new URL("../lib/regular/data2027-sejong.ts", import.meta.url), "utf8");
 assert.match(sejongViolenceSource, /schoolViolencePenaltyByLevel: sports \|\| creative/);
