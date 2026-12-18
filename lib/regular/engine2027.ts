@@ -503,7 +503,7 @@ export function calculateRegularAdmission(
       if (englishNormalized != null) normalized += englishNormalized * admission.englishWeight / 100;
     }
     if (admission.alternateWeighting && typeof koreanMax === "number" && typeof mathMax === "number" && inquiryNormalized != null && englishNormalized != null) {
-      let alternateInquiryNormalized = inquiryNormalized;
+      let alternateInquiryNormalized: number | undefined = inquiryNormalized;
       if (admission.alternateInquiryTypeBonusRate) {
         const alternateRate1 = inquiryType1 ? admission.alternateInquiryTypeBonusRate[inquiryType1] : undefined;
         const alternateRate2 = inquiryType2 ? admission.alternateInquiryTypeBonusRate[inquiryType2] : undefined;
