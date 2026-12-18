@@ -1298,6 +1298,17 @@ assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdm
   excludedNonGeneralRegularRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
   uniqueIds: 4,
+  invalidRecruitmentRows: [],
+  zeroRecruitmentRows: [{
+    id: "scope-conditional",
+    universityId: "scope-conditional",
+    universityName: "서울 테스트대",
+    region: "서울",
+    department: "조건부학과",
+    majorGroup: "인문·사회",
+    group: "가",
+    recruitmentCount: 0,
+  }],
   duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
 });
 assert.deepEqual(
