@@ -374,7 +374,7 @@ const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, 
     schoolViolencePenaltyNote: "학교폭력 조치사항은 총점 1,000점에서 감점: 1호 5점, 2호 10점, 3호 15점, 4·5호 30점, 6·7호 100점, 8호 200점, 9호 300점. 조치사항 입력 전 최종 판정 보류.",
     note: `2027 정시 일반전형 ${group}군 ${recruitmentCount}명. ${natural1 ? "자연1" : natural2 ? "자연2" : humanities ? "인문" : lions ? "LIONS 전계열" : "상경"} 반영비율 국${weights.koreanWeight}·수${weights.mathWeight}·영${weights.englishWeight}·탐${weights.inquiryWeight}(탐구 2과목). ${natural1 ? "과탐 과목당 변환표준점수 3% 가산" : humanities ? "사탐 과목당 변환표준점수 3% 가산" : "탐구 가산점 없음"}. 영어 등급환산, 한국사 등급별 가산점 반영. 탐구 변환표와 수능 환산점수 계산기 2026-12-15 공개 확인. 공식 변환표 값 및 국어·수학 최고점의 코드 반영·독립 대조 전이므로 계산 미검증·최종 판정 보류.`,
     sourceUrl: HANYANG_ERICA_SOURCE,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-18",
   };
 });
 
