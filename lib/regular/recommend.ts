@@ -191,18 +191,32 @@ export function isRegularProfileComplete(profile: RegularStudentProfile): boolea
   const inquiry2Type = profile.inquiryType === "혼합" ? profile.inquiry2Type : profile.inquiryType;
   const inquiry1SubjectType = inquirySubjectType(profile.inquiry1Subject);
   const inquiry2SubjectType = inquirySubjectType(profile.inquiry2Subject);
+  const optionalGradeValid = (grade: number | null | undefined) =>
+    grade == null || (Number.isInteger(grade) && grade >= 1 && grade <= 9);
+  const optionalNumberValid = (value: number | null | undefined, min: number, max: number) =>
+    value == null || (Number.isFinite(value) && value >= min && value <= max);
+  const actionLevels = profile.schoolViolenceActionLevels ?? [];
+  const violenceInputValid = profile.schoolViolenceStatus !== "조치 있음" ||
+    (actionLevels.length > 0 && actionLevels.every((level) => Number.isInteger(level) && level >= 1 && level <= 9) &&
+      new Set(actionLevels).size === actionLevels.length);
+
   return Boolean(
     profile.desiredMajor.trim() &&
     profile.koreanChoice !== "미선택" &&
     profile.koreanStandard !== null && Number.isFinite(profile.koreanStandard) && profile.koreanStandard >= 0 && profile.koreanStandard <= 200 &&
     profile.koreanPercentile !== null && Number.isFinite(profile.koreanPercentile) && profile.koreanPercentile >= 0 && profile.koreanPercentile <= 100 &&
+    optionalGradeValid(profile.koreanGrade) &&
     profile.mathStandard !== null && Number.isFinite(profile.mathStandard) && profile.mathStandard >= 0 && profile.mathStandard <= 200 &&
     profile.mathPercentile !== null && Number.isFinite(profile.mathPercentile) && profile.mathPercentile >= 0 && profile.mathPercentile <= 100 &&
+    optionalGradeValid(profile.mathGrade) &&
     profile.inquiry1Subject !== null && profile.inquiry2Subject !== null &&
+    profile.inquiry1Subject !== profile.inquiry2Subject &&
     profile.inquiry1Standard !== null && Number.isFinite(profile.inquiry1Standard) && profile.inquiry1Standard >= 0 && profile.inquiry1Standard <= 100 &&
     profile.inquiry2Standard !== null && Number.isFinite(profile.inquiry2Standard) && profile.inquiry2Standard >= 0 && profile.inquiry2Standard <= 100 &&
     profile.inquiry1Percentile !== null && Number.isFinite(profile.inquiry1Percentile) && profile.inquiry1Percentile >= 0 && profile.inquiry1Percentile <= 100 &&
     profile.inquiry2Percentile !== null && Number.isFinite(profile.inquiry2Percentile) && profile.inquiry2Percentile >= 0 && profile.inquiry2Percentile <= 100 &&
+    optionalGradeValid(profile.inquiry1Grade) &&
+    optionalGradeValid(profile.inquiry2Grade) &&
     profile.englishGrade !== null && Number.isInteger(profile.englishGrade) && profile.englishGrade >= 1 && profile.englishGrade <= 9 &&
     profile.koreanHistoryGrade !== null && Number.isInteger(profile.koreanHistoryGrade) && profile.koreanHistoryGrade >= 1 && profile.koreanHistoryGrade <= 9 &&
     profile.mathChoice !== "미선택" && profile.inquiryType !== "미선택" &&
@@ -211,7 +225,10 @@ export function isRegularProfileComplete(profile: RegularStudentProfile): boolea
     (inquiry1Type !== "과탐" || scienceLevelMatchesSubject(profile.inquiry1Subject, profile.inquiry1ScienceLevel)) &&
     (inquiry2Type !== "과탐" || scienceLevelMatchesSubject(profile.inquiry2Subject, profile.inquiry2ScienceLevel)) &&
     (inquiry1Type !== "과탐" || profile.inquiry1ScienceLevel === "I" || profile.inquiry1ScienceLevel === "II") &&
-    (inquiry2Type !== "과탐" || profile.inquiry2ScienceLevel === "I" || profile.inquiry2ScienceLevel === "II")
+    (inquiry2Type !== "과탐" || profile.inquiry2ScienceLevel === "I" || profile.inquiry2ScienceLevel === "II") &&
+    optionalNumberValid(profile.unexcusedAbsenceDays, 0, 365) &&
+    optionalNumberValid(profile.studentRecordAverageGrade, 1, 9) &&
+    violenceInputValid
   );
 }
 
