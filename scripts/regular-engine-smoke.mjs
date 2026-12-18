@@ -6064,6 +6064,38 @@ for (const token of ["...regularAdmissions2027SeoulExtra","...hansungAdmissions2
   assert.ok(seoulExtraRepositoryCoverageSource2027.includes(token), "서울권 정시 저장소 연결 누락: " + token);
 }
 
+const regionalRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+const requiredRegionalRepositoryExports2027 = [
+  "...regularAdmissions2027Gyeonggi",
+  "...regularAdmissions2027Gachon",
+  "...regularAdmissions2027Incheon",
+  "...inhaAdmissions2027",
+  "...suwonAdmissions2027",
+  "...euljiAdmissions2027",
+  "...dankookJukjeonAdmissions2027",
+  "...myongjiYonginAdmissions2027",
+  "...khuInternationalAdmissions2027",
+];
+for (const token of requiredRegionalRepositoryExports2027) {
+  assert.ok(regionalRepositoryCoverageSource2027.includes(token), "경기·인천 정시 저장소 연결 누락: " + token);
+}
+for (const [file, exportName, region] of [
+  ["data2027-gyeonggi.ts", "regularAdmissions2027Gyeonggi", "경기"],
+  ["data2027-gachon.ts", "regularAdmissions2027Gachon", "경기"],
+  ["data2027-incheon.ts", "regularAdmissions2027Incheon", "인천"],
+  ["data2027-inha.ts", "inhaAdmissions2027", "인천"],
+  ["data2027-suwon.ts", "suwonAdmissions2027", "경기"],
+  ["data2027-eulji.ts", "euljiAdmissions2027", "경기"],
+  ["data2027-dankook.ts", "dankookJukjeonAdmissions2027", "경기"],
+  ["data2027-myongji-yongin.ts", "myongjiYonginAdmissions2027", "경기"],
+  ["data2027-khu-international.ts", "khuInternationalAdmissions2027", "경기"],
+]) {
+  const source = readFileSync(new URL("../lib/regular/" + file, import.meta.url), "utf8");
+  assert.match(source, new RegExp("export const " + exportName), file + " export 누락");
+  assert.match(source, new RegExp('region\\s*:\\s*"' + region + '"'), file + " 지역 표기 확인");
+  assert.match(source, /sourceUrl|const SOURCE|const INHA_SOURCE|const SUWON_SOURCE|const EULJI_SOURCE|const MYONGJI_SOURCE/, file + " 공식 출처 연결 누락");
+}
+
 
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
 assert.match(uos2027StatusSource, /verifiedAt: "2026-12-18"/, "서울시립대 공식 공지 재확인일");
