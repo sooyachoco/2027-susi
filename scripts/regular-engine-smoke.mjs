@@ -6533,4 +6533,17 @@ for (const university of pendingInquiryGuardModules2027) {
   assert.ok(requiredRows.length > 0, `${university.name}: 탐구 변환표 적용 모집단위 존재`);
   assert.ok(requiredRows.every((row) => row.inquiryConversionPending === true), `${university.name}: 2027 공식 변환표 미공개 상태를 명시`);
   assert.ok(requiredRows.every((row) => row.inquiryConversionTable == null && row.inquiryConversionTablesByType == null), `${university.name}: 미공개 상태에서 임의 변환표 미적용`);
+  const probeRow = requiredRows.find((row) => row.calculationVerified === true) ?? requiredRows[0];
+  const pendingProbe = calculateRegularAdmission(probeRow, {
+    ...sampleScore,
+    englishGrade: 2,
+    koreanHistoryGrade: 5,
+    schoolViolenceStatus: "해당 없음",
+    schoolViolenceActionLevels: [],
+  });
+  assert.equal(pendingProbe.calculationVerified, false, `${university.name}: 2027 탐구 변환표 미공개 상태에서 최종 점수 확정 차단`);
+  assert.ok(
+    pendingProbe.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
+    `${university.name}: 탐구 변환표 미확보 사유를 사용자에게 표시`,
+  );
 }
