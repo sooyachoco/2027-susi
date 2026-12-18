@@ -1241,8 +1241,10 @@ const syntheticAdmissions = ["가", "나", "다"].flatMap((group) =>
 );
 const syntheticProfile = {
   desiredMajor: "경영학",
+  koreanChoice: "화법과 작문",
   koreanStandard: 130, koreanPercentile: 90,
   mathStandard: 130, mathPercentile: 90,
+  inquiry1Subject: "생활과 윤리", inquiry2Subject: "사회·문화",
   inquiry1Standard: 60, inquiry2Standard: 60,
   inquiry1Percentile: 90, inquiry2Percentile: 90,
   englishGrade: 2, koreanHistoryGrade: 2,
@@ -1251,6 +1253,12 @@ const syntheticProfile = {
   inquiry1ScienceLevel: "미선택", inquiry2ScienceLevel: "미선택",
   unexcusedAbsenceDays: null,
 };
+assert.equal(recommendationModule.isRegularProfileComplete(syntheticProfile), true, "과목명·유형까지 입력한 기본 프로필은 분석 가능");
+assert.equal(recommendationModule.isRegularProfileComplete({ ...syntheticProfile, inquiry1Subject: null }), false, "탐구 과목명 누락 시 분석 차단");
+assert.equal(recommendationModule.isRegularProfileComplete({ ...syntheticProfile, koreanChoice: "미선택" }), false, "국어 선택과목 누락 시 분석 차단");
+assert.equal(recommendationModule.isRegularProfileComplete({ ...syntheticProfile, inquiryType: "혼합", inquiry1Type: "미선택" }), false, "혼합 탐구 과목별 유형 누락 시 분석 차단");
+assert.equal(recommendationModule.isRegularProfileComplete({ ...syntheticProfile, inquiry1Subject: "물리학Ⅱ", inquiryType: "과탐", inquiry1ScienceLevel: "I" }), false, "과탐Ⅱ 과목을 과탐Ⅰ로 잘못 지정하면 분석 차단");
+assert.equal(recommendationModule.isRegularProfileComplete({ ...syntheticProfile, inquiry1Subject: "물리학Ⅰ", inquiryType: "과탐", inquiry1Type: "과탐", inquiry2Type: "과탐", inquiry1ScienceLevel: "I", inquiry2ScienceLevel: "미선택" }), false, "과탐 선택 수준 누락 시 분석 차단");
 const syntheticRecommendations = recommendationModule.recommendRegular(syntheticProfile, syntheticAdmissions);
 assert.equal(syntheticRecommendations.length, 15);
 const ineligibleAdmission = {
