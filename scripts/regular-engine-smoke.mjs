@@ -5046,7 +5046,7 @@ assert.equal(uosDesign.additionalEligibilityRequired, true);
 assert.equal(uosSculpture.finalScoreMultiplier, 300);
 assert.equal(uosSculpture.additionalEligibilityRequired, true);
 assert.equal(uosMusic.finalScoreMultiplier, 300);
-assert.deepEqual([uosHumanitiesI.englishMaximumScore, uosHumanitiesII.englishMaximumScore, uosNatural.englishMaximumScore, uosSports.englishMaximumScore, uosDesign.englishMaximumScore, uosSculpture.englishMaximumScore, uosMusic.englishMaximumScore], [150,200,100,125,120,120,150], "서울시립대 계열별 영어 환산표 최고점 정규화");
+assert.deepEqual([uosHumanitiesI, uosHumanitiesII, uosNatural, uosSports, uosDesign, uosSculpture, uosMusic].map((row) => row.englishMaximumScore ?? 100), [100,100,100,100,100,100,100], "서울시립대 영어 등급표는 이미 100점 기준으로 정규화되어 이중 축소하지 않음");
 assert.deepEqual([uosSports.inquiryWeight, uosSports.inquirySubjects], [0,1]);
 assert.deepEqual([uosMusic.inquiryWeight, uosMusic.inquirySubjects], [0,1]);
 assert.equal(uosHumanitiesI.calculationMode, "normalized-standard-sum");
@@ -5058,6 +5058,18 @@ assert.deepEqual(JSON.parse(JSON.stringify(uosNatural.englishGradeTable)), {1:10
 assert.deepEqual(JSON.parse(JSON.stringify(uosSports.englishGradeTable)), {1:100,2:96.8,3:89.6,4:80,5:63.2,6:49.6,7:29.6,8:9.6,9:0});
 assert.deepEqual(JSON.parse(JSON.stringify(uosDesign.englishGradeTable)), {1:100,2:97.5,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
 assert.deepEqual(JSON.parse(JSON.stringify(uosSculpture.englishGradeTable)), JSON.parse(JSON.stringify(uosDesign.englishGradeTable)));
+assert.equal(uosDesign.inquiryAggregation, "average", "서울시립대 디자인 탐구는 두 백분위 평균을 반영");
+assert.equal(uosSculpture.inquiryAggregation, "average", "서울시립대 조각 탐구는 두 백분위 평균을 반영");
+const uosDesignOfficialExample = calculateRegularAdmission(uosDesign, {
+  korean:139, englishGrade:2,
+  inquiry1:0, inquiry1Percentile:100,
+  inquiry2:0, inquiry2Percentile:100,
+  koreanHistoryGrade:1,
+  schoolViolenceStatus:"해당 없음",
+  schoolViolenceActionLevels:[],
+  additionalEligibilityStatus:"충족",
+});
+assert.equal(uosDesignOfficialExample.baseScore, 397, "서울시립대 디자인 공식식: 국어 200 + 영어 117 + 탐구 80 = 397점 (영어 2등급, 탐구 백분위 각 100)");
 const uosFinalScorePending = calculateRegularAdmission(uosHumanitiesI, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
