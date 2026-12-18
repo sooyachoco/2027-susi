@@ -347,6 +347,7 @@ export function calculateRegularAdmission(
 
   let baseScore = 0;
   let bonusScore = 0;
+  let alternateNormalizedScore: number | undefined;
   let postMultiplierBonus = 0;
   postMultiplierBonus += inquiryPercentileBonus;
   let schoolViolencePenaltyRate = 0;
@@ -504,8 +505,11 @@ export function calculateRegularAdmission(
         + (normalizeSubjectScore(math, mathMax)) * admission.alternateWeighting.mathWeight
         + englishNormalized * admission.alternateWeighting.englishWeight
         + inquiryNormalized * admission.alternateWeighting.inquiryWeight;
-      normalized = Math.max(normalized, alternate / 100);
-      appliedComponents.push("A/B 유형 고득점 환산 선택");
+      alternateNormalizedScore = alternate / 100;
+      if (!admission.alternateKoreanHistoryGradePoints) {
+        normalized = Math.max(normalized, alternateNormalizedScore);
+        appliedComponents.push("A/B 유형 고득점 환산 선택");
+      }
     }
     if (admission.fixedAreaRankedWeights) {
       const config = admission.fixedAreaRankedWeights;
@@ -648,6 +652,23 @@ export function calculateRegularAdmission(
       const history = gradePoints(admission.koreanHistoryGradePoints, score.koreanHistoryGrade);
       if (!validGrade(score.koreanHistoryGrade)) {
         missingRules.push("한국사 등급 입력 필요");
+      } else if (alternateNormalizedScore != null && admission.alternateKoreanHistoryGradePoints) {
+        const alternateHistory = gradePoints(admission.alternateKoreanHistoryGradePoints, score.koreanHistoryGrade);
+        if (history == null || alternateHistory == null) {
+          missingRules.push("인문·자연 산식별 한국사 등급 환산표 미등록");
+        } else {
+          const historyMultiplier = admission.gradeAdjustmentsAfterFinalMultiplier ? 1 : finalMultiplier;
+          const primaryTotal = normalized * finalMultiplier + history * historyMultiplier;
+          const alternateTotal = alternateNormalizedScore * finalMultiplier + alternateHistory * historyMultiplier;
+          if (alternateTotal > primaryTotal) {
+            baseScore = alternateNormalizedScore;
+            bonusScore += alternateHistory;
+          } else {
+            baseScore = normalized;
+            bonusScore += history;
+          }
+          appliedComponents.push("인문·자연 산식별 한국사 점수 포함 최댓값 선택");
+        }
       } else if (history == null) {
         missingRules.push("대학별 한국사 등급 가산·감점표 미등록");
       } else {
