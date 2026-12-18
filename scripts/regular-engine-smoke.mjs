@@ -981,6 +981,18 @@ assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.
 assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-17"/);
 assert.match(kwangwoonAuditSection, /inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE/);
 assert.match(kwangwoonAuditSection, /inquiryConversionPending: false/);
+const kwangwoonTableMatch = kwangwoonAuditSection.match(/const KWANGWOON_INQUIRY_VALUES = \[([\\s\\S]*?)\] as const;/);
+assert.ok(kwangwoonTableMatch, "광운대 2027 일반학생전형 공식 탐구 변환표 배열 파싱 가능");
+const kwangwoonInquiryValues = JSON.parse(`[${kwangwoonTableMatch[1]}]`);
+assert.equal(kwangwoonInquiryValues.length, 101, "광운대 일반학생전형 탐구 변환표 백분위 0~100 전체 101개");
+assert.ok(kwangwoonInquiryValues.every(Number.isFinite), "광운대 탐구 변환표 모든 값은 유효한 숫자여야 함");
+assert.ok(kwangwoonInquiryValues.every((value, index, values) =>
+  index === 0 || value < values[index - 1]
+), "광운대 탐구 변환표는 백분위 100부터 0까지 엄격히 감소해야 함");
+assert.equal(kwangwoonInquiryValues[0], 69.24, "광운대 탐구 변환표 백분위 100");
+assert.equal(kwangwoonInquiryValues[10], 63.53, "광운대 탐구 변환표 백분위 90");
+assert.equal(kwangwoonInquiryValues[50], 49.57, "광운대 탐구 변환표 백분위 50");
+assert.equal(kwangwoonInquiryValues[100], 30.71, "광운대 탐구 변환표 백분위 0");
 assert.match(kwangwoonAuditSection, /calculationVerified: true/);
 assert.match(seoulExtraSource, /KWANGWOON_ENGLISH = \{ 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 \}/);
 assert.match(seoulExtraSource, /englishMaximumScore: 200/);
