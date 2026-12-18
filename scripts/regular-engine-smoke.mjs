@@ -1401,13 +1401,16 @@ assert.equal(
   "학교폭력 부적격 조치가 있는 전형은 추천 후보에서 제외되어야 한다",
 );
 
+const portfolioPath = fileURLToPath(new URL("../lib/regular/portfolio.ts", import.meta.url));
+const portfolioModule = loadTsModule(portfolioPath, { "./recommend": recommendationModule });
+
 const placeholderAdmissions = [
   ...syntheticAdmissions,
   { ...syntheticAdmissions[0], id: "synthetic-placeholder", universityId: "placeholder-university", universityName: "임시대학", department: "인문계열 대표" },
 ];
 const placeholderRecommendations = recommendationModule.recommendRegular(syntheticProfile, placeholderAdmissions);
 const invalidRecommendationAdmissions = [
-  { ...syntheticAdmissions[0], id: "synthetic-sejong-outside-scope", universityId: "sejong-outside-scope", universityName: "지역범위외대학", region: "세종" },
+  { ...syntheticAdmissions[0], id: "synthetic-sejong-city-outside-scope", universityId: "sejong-city-outside-scope", universityName: "세종시 소재 대학", region: "세종" },
   { ...syntheticAdmissions[0], id: "synthetic-zero-recruitment", universityId: "zero-recruitment", universityName: "모집인원0대학", recruitmentCount: 0 },
   { ...syntheticAdmissions[0], id: "synthetic-negative-recruitment", universityId: "negative-recruitment", universityName: "음수모집인원대학", recruitmentCount: -1 },
   { ...syntheticAdmissions[0], id: "synthetic-fractional-recruitment", universityId: "fractional-recruitment", universityName: "소수모집인원대학", recruitmentCount: 1.5 },
@@ -1417,6 +1420,22 @@ const invalidRecommendationIds = new Set(invalidRecommendationAdmissions.map((it
 const filteredRecommendations = recommendationModule.recommendRegular(syntheticProfile, [...syntheticAdmissions, ...invalidRecommendationAdmissions]);
 assert.equal(filteredRecommendations.some((item) => invalidRecommendationIds.has(item.admissionId)), false,
   "서울·경기·인천 외 지역, 비정상 모집군, 0·음수·소수 모집인원은 추천 후보에서 제외");
+const sejongUniversityAdmission = {
+  ...syntheticAdmissions[0],
+  id: "synthetic-sejong-university-in-seoul",
+  universityId: "sejong-seoul",
+  universityName: "세종대학교",
+  region: "서울",
+};
+const sejongUniversityRecommendations = recommendationModule.recommendRegular(
+  syntheticProfile,
+  [sejongUniversityAdmission],
+);
+assert.equal(
+  sejongUniversityRecommendations.some((item) => item.admissionId === sejongUniversityAdmission.id),
+  true,
+  "서울 광진구 소재 세종대학교는 서울권 정시 추천에 포함",
+);
 const filteredPortfolio = portfolioModule.recommendRegularPortfolio(syntheticProfile, [...syntheticAdmissions, ...invalidRecommendationAdmissions]);
 assert.ok(filteredPortfolio, "유효한 기존 모집단위가 있으면 포트폴리오는 계속 생성");
 assert.equal(filteredPortfolio.admissions.some((item) => invalidRecommendationIds.has(item.admissionId)), false,
@@ -1451,8 +1470,6 @@ assert.equal(
   "the displayed shortlist must contain globally distinct universities",
 );
 
-const portfolioPath = fileURLToPath(new URL("../lib/regular/portfolio.ts", import.meta.url));
-const portfolioModule = loadTsModule(portfolioPath, { "./recommend": recommendationModule });
 const repeatedUniversityPortfolioAdmissions = ["가", "나", "다"].flatMap((group) =>
   Array.from({ length: 6 }, (_, universityIndex) => ({
     id: `portfolio-${group}-${universityIndex}`,
