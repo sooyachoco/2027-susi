@@ -728,6 +728,19 @@ assert.equal(donggukMappedRows2027.every((row) => row.calculationVerified === tr
 assert.equal(donggukMappedRows2027.length, 55, "동국대 실제 매핑 모집단위 55개");
 assert.equal(donggukMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1166, "동국대 실제 매핑 모집인원 1,166명");
 const donggukMappedById2027 = (id) => donggukMappedRows2027.find((row) => row.id === id);
+
+const donggukEconomicsBenchmark2027 = donggukMappedById2027("dongguk-seoul-ga-economics");
+const donggukComputerAiBenchmark2027 = donggukMappedById2027("dongguk-seoul-na-computer-ai");
+const donggukPharmacyBenchmark2027 = donggukMappedById2027("dongguk-seoul-na-pharmacy");
+assert.deepEqual([donggukEconomicsBenchmark2027.benchmarkYear, donggukEconomicsBenchmark2027.benchmarkCutline70, donggukEconomicsBenchmark2027.benchmarkTotalScore, donggukEconomicsBenchmark2027.benchmarkComparable], [2026,686.51,1000,true]);
+assert.deepEqual([donggukComputerAiBenchmark2027.benchmarkYear, donggukComputerAiBenchmark2027.benchmarkCutline70, donggukComputerAiBenchmark2027.benchmarkTotalScore, donggukComputerAiBenchmark2027.benchmarkComparable], [2026,693.2,1000,true]);
+assert.deepEqual([donggukPharmacyBenchmark2027.benchmarkYear, donggukPharmacyBenchmark2027.benchmarkCutline70, donggukPharmacyBenchmark2027.benchmarkTotalScore, donggukPharmacyBenchmark2027.benchmarkComparable], [2026,725.04,1000,true]);
+const donggukEconomicsRecommendation2027 = recommendationModule.recommendRegular({
+  ...syntheticProfile, desiredMajor: "경제학", schoolViolenceStatus: "해당 없음",
+}, [donggukEconomicsBenchmark2027])[0];
+assert.ok(donggukEconomicsRecommendation2027?.hasComparableBenchmark, "동국대 경제학과 2026 70% 기준점 연결");
+assert.ok(Math.abs(donggukEconomicsRecommendation2027.benchmarkGap - (donggukEconomicsRecommendation2027.score - 686.51)) < 0.06, "동국대 경제학과는 1,000점 최종 환산점수로 전년도 70%컷 비교");
+
 const donggukHumanities2027 = donggukMappedById2027("dongguk-seoul-ga-cultural-heritage");
 const donggukNaturalMath2027 = donggukMappedById2027("dongguk-seoul-ga-physics");
 const donggukNaturalScience2027 = donggukMappedById2027("dongguk-seoul-ga-chemistry");
