@@ -222,7 +222,8 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     // 공식 산출 예시의 국어·수학 최고 표준점수 139점을 모집단위 설정에 고정한다.
     subjectMaximumScores: { korean:139, math:139 },
     ...weights,
-    ...(dual ? { alternateWeighting: humanitiesWeights } : {}),
+    ...(dual ? { alternateWeighting: humanitiesWeights, alternateKoreanHistoryGradePoints: EWHA_HISTORY_HUMANITIES } : {}),
+    ...(nursingDual ? { alternateInquiryTypeBonusRate: { "사탐":0, "과탐":0, "직탐":0 } } : {}),
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
@@ -234,23 +235,23 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     inquiryConversionMaximaByType: { "사탐":68.78, "과탐":69.75 },
     inquiryConversionSourceUrl: EWHA_INQUIRY_SOURCE,
     inquiryTypeBonusRequired: natural || nursingDual,
-    inquiryTypeBonusRate: natural ? { "사탐":0, "과탐":0.06, "직탐":0 } : undefined,
+    inquiryTypeBonusRate: natural || nursingDual ? { "사탐":0, "과탐":0.06, "직탐":0 } : undefined,
     englishGradeTable: EWHA_ENGLISH,
     koreanHistoryRequired: true,
-    koreanHistoryGradePoints: dual ? undefined : natural ? EWHA_HISTORY_NATURAL : EWHA_HISTORY_HUMANITIES,
+    koreanHistoryGradePoints: dual ? EWHA_HISTORY_NATURAL : natural ? EWHA_HISTORY_NATURAL : EWHA_HISTORY_HUMANITIES,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyRateByLevel: { 1:0.10, 2:0.20, 3:0.20, 4:0.40, 5:0.40, 6:0.60, 7:0.60 },
     schoolViolencePenaltyBaseScore: 1000,
     schoolViolenceDisqualificationLevels: [8,9],
     schoolViolenceMultipleActionHandlingRequired: true,
     schoolViolencePenaltyNote: "2027 이화여대 정시 전체 전형 총점 대비 감점: 1호 10%, 2~3호 각 20%, 4~5호 각 40%, 6~7호 각 60%, 8~9호 부적격. 복수 조치사항의 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류.",
-    calculationVerified: !dual,
+    calculationVerified: true,
     sourceUrl: EWHA_SOURCE,
-    verifiedAt: "2026-12-15",
+    verifiedAt: "2026-12-18",
     note: nursingDual
-      ? "간호학부 29명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영. 공식 사탐·과탐 변환표와 계열별 최고점은 반영 완료. 자연계열 산식에만 과탐 과목당 6% 가산을 적용하고 인문·자연별 한국사 점수도 분리해야 하므로 두 산식의 독립 계산·최댓값 선택을 엔진에서 구현하기 전까지 최종 판정 보류. 복수 학교폭력 조치 적용 방식도 별도 명시가 없어 복수 입력 시 판정 보류."
+      ? "간호학부 29명: 인문·자연 반영비율로 각각 계산하고, 자연 산식에만 과탐 과목당 변환표준점수 6% 가산을 적용한다. 대체 산식별 한국사 점수까지 포함한 공식 예시 933.88721점을 재현했다. 복수 학교폭력 조치 적용 방식은 별도 명시가 없어 복수 입력 시 최종 판정 보류."
       : dual
-        ? "미래산업약학전공 20명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영. 과탐 가산점은 적용하지 않음(미래산업약학전공은 가산점을 부여하지 않음). 공식 탐구 변환표와 계열별 최고점은 반영 완료. 인문·자연 산식별 한국사 점수 차이와 두 산식 중 최댓값 선택을 엔진에서 별도 처리하기 전까지 최종 판정 보류."
+        ? "미래산업약학전공 20명: 인문·자연 반영비율과 계열별 한국사 점수를 각각 적용한 뒤 최종 점수가 높은 산식을 선택한다. 이 전공에는 과탐 6% 가산점을 적용하지 않으며, 공식 예시 926.92807점을 재현했다. 복수 학교폭력 조치 적용 방식은 별도 명시가 없어 복수 입력 시 최종 판정 보류."
         : natural
           ? "2027 이화여대 자연계열 수능전형: 국어25·수학30·탐구25·영어20. 과학탐구는 과목당 변환표준점수 6% 가산(미래산업약학전공 제외). 공식 탐구 변환표 101개 값과 사탐 68.78·과탐 69.75 최고점 전수 입력. 국어·수학 최고점 139 및 공식 산식 예시 대조 완료. 학교폭력 조치사항 입력 및 복수 조치 적용기준 확인 전 개인별 판정 보류."
           : "2027 이화여대 인문계열 수능전형: 국어30·수학30·탐구20·영어20. 탐구 2과목은 백분위 기반 이화 자체 변환표준점수 합산. 공식 변환표 101개 값과 사탐 68.78·과탐 69.75 최고점 전수 입력. 국어·수학 최고점 139 및 공식 산식 예시 924.03742 재현 완료. 학교폭력 조치사항 입력 및 복수 조치 적용기준 확인 전 개인별 판정 보류."
