@@ -1186,6 +1186,8 @@ const repositoryFixtureRows = [
 repositoryModuleStubs["./data2027"].regularAdmissions2027 = repositoryFixtureRows;
 repositoryModuleStubs["./data2027-korea"].koreaSpecialTrackPolicies2027 = [
   { id:"scope-policy-seoul", region:"서울" },
+  { id:"scope-policy-gyeonggi", region:"경기" },
+  { id:"scope-policy-incheon", region:"인천" },
   { id:"scope-policy-outside", region:"부산" },
 ];
 repositoryModuleStubs["./data2027-hanyang-special"].hanyangSpecialTrackPolicies2027 = [];
@@ -1193,21 +1195,21 @@ const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryMo
 const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
   Array.from(scopedFixtureAdmissions, (item) => item.id),
-  ["scope-seoul", "scope-medical-check"],
-  "정시 Repository는 1단계 서울 일반전형만 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
+  ["scope-seoul", "scope-gyeonggi", "scope-incheon", "scope-medical-check"],
+  "정시 Repository는 서울·경기·인천 일반전형을 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
-  sourceRows: 3,
+  sourceRows: 5,
   excludedNonGeneralRegularRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
-  uniqueIds: 2,
+  uniqueIds: 4,
   duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
 });
 assert.deepEqual(
   Array.from(regularRepositoryModule.getRegularTrackPolicies2027(), (policy) => policy.id),
-  ["scope-policy-seoul"],
-  "특별전형 정책도 1단계 서울 범위만 노출해야 함",
+  ["scope-policy-seoul", "scope-policy-gyeonggi", "scope-policy-incheon"],
+  "특별전형 정책도 서울·경기·인천 범위만 노출해야 함",
 );
 const strategyModule = loadTsModule(strategyPath, { "./engine2027": sandbox.exports });
 const recommendationModule = loadTsModule(recommendationPath, {
@@ -6085,6 +6087,38 @@ assert.deepEqual(
 const seoulExtraRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 for (const token of ["...regularAdmissions2027SeoulExtra","...hansungAdmissions2027","...duksungAdmissions2027"]) {
   assert.ok(seoulExtraRepositoryCoverageSource2027.includes(token), "서울권 정시 저장소 연결 누락: " + token);
+}
+
+const regionalRepositoryCoverageSource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
+const requiredRegionalRepositoryExports2027 = [
+  "...regularAdmissions2027Gyeonggi",
+  "...regularAdmissions2027Gachon",
+  "...regularAdmissions2027Incheon",
+  "...inhaAdmissions2027",
+  "...suwonAdmissions2027",
+  "...euljiAdmissions2027",
+  "...dankookJukjeonAdmissions2027",
+  "...myongjiYonginAdmissions2027",
+  "...khuInternationalAdmissions2027",
+];
+for (const token of requiredRegionalRepositoryExports2027) {
+  assert.ok(regionalRepositoryCoverageSource2027.includes(token), "경기·인천 정시 저장소 연결 누락: " + token);
+}
+for (const [file, exportName, region] of [
+  ["data2027-gyeonggi.ts", "regularAdmissions2027Gyeonggi", "경기"],
+  ["data2027-gachon.ts", "regularAdmissions2027Gachon", "경기"],
+  ["data2027-incheon.ts", "regularAdmissions2027Incheon", "인천"],
+  ["data2027-inha.ts", "inhaAdmissions2027", "인천"],
+  ["data2027-suwon.ts", "suwonAdmissions2027", "경기"],
+  ["data2027-eulji.ts", "euljiAdmissions2027", "경기"],
+  ["data2027-dankook.ts", "dankookJukjeonAdmissions2027", "경기"],
+  ["data2027-myongji-yongin.ts", "myongjiYonginAdmissions2027", "경기"],
+  ["data2027-khu-international.ts", "khuInternationalAdmissions2027", "경기"],
+]) {
+  const source = readFileSync(new URL("../lib/regular/" + file, import.meta.url), "utf8");
+  assert.match(source, new RegExp("export const " + exportName), file + " export 누락");
+  assert.match(source, new RegExp('region\\s*:\\s*"' + region + '"'), file + " 지역 표기 확인");
+  assert.match(source, /sourceUrl|const SOURCE|const INHA_SOURCE|const SUWON_SOURCE|const EULJI_SOURCE|const MYONGJI_SOURCE/, file + " 공식 출처 연결 누락");
 }
 
 
