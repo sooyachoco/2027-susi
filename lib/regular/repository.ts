@@ -126,6 +126,12 @@ export function getRegularAdmissionSourceAudit() {
   );
   const eligibleRows = scopedRows.filter(isGeneralRegularAdmission);
   const sourceRows = eligibleRows.filter(hasConfirmedRecruitmentCount);
+  // Validate raw rows before the recommendation repository removes zero or malformed counts.
+  const invalidRecruitmentRows = eligibleRows.filter((item) =>
+    item.recruitmentCount != null &&
+    (!Number.isInteger(item.recruitmentCount) || item.recruitmentCount < 0),
+  );
+  const zeroRecruitmentRows = eligibleRows.filter((item) => item.recruitmentCount === 0);
   const counts = sourceRows.reduce<Record<string, number>>((result, item) => {
     result[item.id] = (result[item.id] ?? 0) + 1;
     return result;
@@ -135,6 +141,8 @@ export function getRegularAdmissionSourceAudit() {
     excludedNonGeneralRegularRows: scopedRows.length - eligibleRows.length,
     excludedNonPositiveRecruitmentRows: eligibleRows.length - sourceRows.length,
     uniqueIds: Object.keys(counts).length,
+    invalidRecruitmentRows,
+    zeroRecruitmentRows,
     duplicateIds: Object.entries(counts)
       .filter(([, count]) => count > 1)
       .flatMap(([id, count]) => [...new Set(sourceRows.filter((item) => item.id === id).map((item) => item.region))]
