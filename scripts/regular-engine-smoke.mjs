@@ -30,6 +30,7 @@ assert.match(regularRecommendationSource, /additionalEligibilityStatus: profile\
 const profileCompletenessBlock = regularRecommendationSource.match(/export function isRegularProfileComplete\([\s\S]*?\n\}/)?.[0] ?? "";
 assert.ok(profileCompletenessBlock, "정시 성적 입력 완전성 검사 함수 존재");
 assert.match(profileCompletenessBlock, /profile\.inquiry1Subject !== profile\.inquiry2Subject/, "탐구 동일 과목 중복 입력 차단");
+assert.match(profileCompletenessBlock, /inquiry1SubjectType !== "직탐" && inquiry2SubjectType !== "직탐"/, "일반고 정시 프로필에서 직업탐구 유형 차단");
 assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.koreanStandard\)/, "국어 표준점수 정수 입력 검증");
 assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.mathStandard\)/, "수학 표준점수 정수 입력 검증");
 assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.inquiry1Standard\)/, "탐구 1 표준점수 정수 입력 검증");
