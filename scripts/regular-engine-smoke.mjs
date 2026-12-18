@@ -5867,7 +5867,7 @@ for (const token of ["...skkuAdmissions2027","...ewhaAdmissions2027","...hufsAdm
 // The unresolved annual conversion tables remain explicitly pending.
 const seoulCoreMappedModule2027 = loadTsModule(
   fileURLToPath(new URL("../lib/regular/data2027.ts", import.meta.url)),
-  { "./data2027-kookmin": { kookminAdmissions2027: [] }, "./data2027-sogang": { sogangAdmissions2027: [] } },
+  { "./data2027-kookmin": { kookminAdmissions2027: [] }, "./data2027-sogang": { sogangAdmissions2027: sogangAdmissionsRows2027 } },
 );
 const seoulCoreMappedRows2027 = seoulCoreMappedModule2027.regularAdmissions2027;
 const sogangMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.universityId === "sogang-seoul");
