@@ -14,9 +14,9 @@ export async function GET() {
   );
 
   const missingSource = admissions.filter((item) => !item.sourceUrl?.trim());
-  const invalidRecruitmentCount = admissions.filter((item) =>
-    item.recruitmentCount != null && (!Number.isInteger(item.recruitmentCount) || item.recruitmentCount < 0),
-  );
+  // Use raw source rows so malformed values are still visible even when excluded from recommendations.
+  const invalidRecruitmentCount = sourceAudit.invalidRecruitmentRows;
+
   const invalidWeights = admissions.filter((item) => {
     const weights = [item.koreanWeight, item.mathWeight, item.englishWeight, item.inquiryWeight];
     return weights.some((weight) => !Number.isFinite(weight) || weight < 0) ||
@@ -162,7 +162,7 @@ export async function GET() {
     }
   });
   const missingRecruitment = admissions.filter((item) => item.recruitmentCount == null);
-  const zeroRecruitment = admissions.filter((item) => item.recruitmentCount === 0);
+  const zeroRecruitment = sourceAudit.zeroRecruitmentRows;
   const missingEnglishTable = admissions.filter(
     (item) => item.englishWeight > 0 && !item.englishGradeTable && item.englishConversionPending !== true,
   );
