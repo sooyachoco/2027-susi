@@ -5816,6 +5816,25 @@ const sogangPendingProbe2027 = calculateRegularAdmission(sogangMappedBusiness202
 assert.equal(sogangPendingProbe2027.calculationVerified, false, "서강대 2027 탐구 변환표 미발표 상태에서 최종 환산 보류");
 assert.ok(sogangPendingProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "서강대 탐구 변환표 미확보 사유 표시");
 
+// Guard the major Seoul-campus datasets whose 2027 inquiry conversion tables are not yet published.
+// Formula coverage may be checked independently, but no final score may be presented as verified.
+const unpublishedSeoulModules2027 = [
+  ["건국대", "../lib/regular/data2027-konkuk.ts", "konkukAdmissions2027"],
+  ["고려대 서울", "../lib/regular/data2027-korea.ts", "koreaAdmissions2027"],
+  ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
+  ["경희대 국제", "../lib/regular/data2027-khu-international.ts", "khuInternationalAdmissions2027"],
+];
+for (const [label, relativePath, exportName] of unpublishedSeoulModules2027) {
+  const module = loadTsModule(fileURLToPath(new URL(relativePath, import.meta.url)));
+  const rows = module[exportName];
+  assert.ok(Array.isArray(rows) && rows.length > 0, `${label} 2027 일반 정시 데이터 누락`);
+  assert.ok(rows.every((row) => row.calculationVerified === false), `${label} 2027 공식 탐구 변환표 미확보 상태에서 최종 환산 검증 금지`);
+  assert.ok(rows.filter((row) => row.inquiryConversionRequired === true).every((row) => row.inquiryConversionPending === true), `${label} 2027 탐구 변환표 미공개 상태 유지`);
+  const probe = calculateRegularAdmission(rows.find((row) => row.inquiryConversionRequired === true), sampleScore);
+  assert.equal(probe.calculationVerified, false, `${label} 2027 탐구 변환표 미공개 상태에서 최종 점수 판정 보류`);
+  assert.ok(probe.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), `${label} 2027 탐구 변환표 미확보 사유 표시`);
+}
+
 const soongsilMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.universityId === "soongsil-seoul");
 assert.equal(soongsilMappedRows2027.length, 43);
 assert.equal(soongsilMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1168);
