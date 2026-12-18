@@ -1260,6 +1260,17 @@ assert.deepEqual(
   "정시 Repository는 서울·경기·인천 일반전형을 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
+assert.equal(new Set(scopedFixtureAdmissions.map((item) => item.id)).size, scopedFixtureAdmissions.length,
+  "중복 ID는 추천 노출 데이터에 한 번만 포함");
+assert.ok(scopedFixtureAdmissions.every((item) =>
+  ["서울", "경기", "인천"].includes(item.region) &&
+  ["가", "나", "다"].includes(item.group) &&
+  Number.isInteger(item.recruitmentCount) && item.recruitmentCount > 0),
+  "노출되는 정시 행은 대상 지역·정상 모집군·양의 정수 모집인원을 가져야 함");
+assert.equal(
+  scopedFixtureAdmissions.reduce((sum, item) => sum + item.recruitmentCount, 0),
+  40,
+  "중복 제거 후 모집인원은 대표 행 기준으로 한 번만 합산");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
   sourceRows: 5,
   excludedNonGeneralRegularRows: 1,
