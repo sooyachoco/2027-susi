@@ -2,7 +2,7 @@ import type { RegularStudentProfile } from "@/lib/regular/types";
 
 type Props = { profile: RegularStudentProfile; onChange: (patch: Partial<RegularStudentProfile>) => void };
 type MajorGroup = { label: string; options: string[] };
-const INQUIRY_SUBJECTS = ["생활과 윤리","윤리와 사상","한국지리","세계지리","동아시아사","세계사","경제","정치와 법","사회·문화","물리학Ⅰ","화학Ⅰ","생명과학Ⅰ","지구과학Ⅰ","물리학Ⅱ","화학Ⅱ","생명과학Ⅱ","지구과학Ⅱ","성공적인 직업생활","농업 기초 기술","공업 일반","상업 경제","수산·해운 산업 기초","인간 발달"] as const;
+const INQUIRY_SUBJECTS = ["생활과 윤리","윤리와 사상","한국지리","세계지리","동아시아사","세계사","경제","정치와 법","사회·문화","물리학Ⅰ","화학Ⅰ","생명과학Ⅰ","지구과학Ⅰ","물리학Ⅱ","화학Ⅱ","생명과학Ⅱ","지구과학Ⅱ"] as const;
 
 const MAJOR_GROUPS: MajorGroup[] = [
   { label: "인문·어문", options: ["국어국문", "영어영문", "중어중문", "일어일문", "불어·독어", "사학", "철학", "문헌정보", "인문·문화", "기타 인문·어문"] },
@@ -38,9 +38,9 @@ export function RegularProfileForm({ profile, onChange }: Props) {
     {numberField("math-standard", "수학 표준점수", profile.mathStandard, (v) => onChange({ mathStandard: v }), 0, 200, "예: 140")}
     {numberField("math-percentile", "수학 백분위", profile.mathPercentile, (v) => onChange({ mathPercentile: v }), 0, 100, "예: 98")}
     {numberField("math-grade", "수학 등급 (등급 반영 대학만)", profile.mathGrade ?? null, (v) => onChange({ mathGrade: v }), 1, 9, "1~9등급")}
-    <div className="field"><label htmlFor="inq1-subject">탐구 1 과목명</label><select id="inq1-subject" value={profile.inquiry1Subject ?? ""} onChange={(e) => onChange({ inquiry1Subject: (e.target.value || null) as RegularStudentProfile["inquiry1Subject"] })}><option value="">선택하세요</option>{INQUIRY_SUBJECTS.map((subject) => <option key={subject} value={subject}>{subject}</option>)}</select></div>
+    <div className="field"><label htmlFor="inq1-subject">탐구 1 과목명</label><select id="inq1-subject" value={profile.inquiry1Subject ?? ""} onChange={(e) => onChange({ inquiry1Subject: (e.target.value || null) as RegularStudentProfile["inquiry1Subject"] })}><option value="">선택하세요</option>{INQUIRY_SUBJECTS.map((subject) => <option key={subject} value={subject} disabled={subject === profile.inquiry2Subject}>{subject}</option>)}</select></div>
     {numberField("inq1-standard", "탐구 1 표준점수", profile.inquiry1Standard, (v) => onChange({ inquiry1Standard: v }), 0, 100, "예: 65")}
-    <div className="field"><label htmlFor="inq2-subject">탐구 2 과목명</label><select id="inq2-subject" value={profile.inquiry2Subject ?? ""} onChange={(e) => onChange({ inquiry2Subject: (e.target.value || null) as RegularStudentProfile["inquiry2Subject"] })}><option value="">선택하세요</option>{INQUIRY_SUBJECTS.map((subject) => <option key={subject} value={subject}>{subject}</option>)}</select></div>
+    <div className="field"><label htmlFor="inq2-subject">탐구 2 과목명</label><select id="inq2-subject" value={profile.inquiry2Subject ?? ""} onChange={(e) => onChange({ inquiry2Subject: (e.target.value || null) as RegularStudentProfile["inquiry2Subject"] })}><option value="">선택하세요</option>{INQUIRY_SUBJECTS.map((subject) => <option key={subject} value={subject} disabled={subject === profile.inquiry1Subject}>{subject}</option>)}</select></div>
     {numberField("inq2-standard", "탐구 2 표준점수", profile.inquiry2Standard, (v) => onChange({ inquiry2Standard: v }), 0, 100, "예: 64")}
     {numberField("inq1", "탐구 1 백분위", profile.inquiry1Percentile, (v) => onChange({ inquiry1Percentile: v }), 0, 100, "예: 95")}
     {numberField("inq1-grade", "탐구 1 등급 (등급 반영 대학만)", profile.inquiry1Grade ?? null, (v) => onChange({ inquiry1Grade: v }), 1, 9, "1~9등급")}
@@ -51,8 +51,8 @@ export function RegularProfileForm({ profile, onChange }: Props) {
     <div className="field"><label htmlFor="math-choice">수학 선택과목</label><select id="math-choice" value={profile.mathChoice} onChange={(e) => onChange({ mathChoice: e.target.value as RegularStudentProfile["mathChoice"] })}><option value="미선택">선택하세요</option><option value="확통">확률과 통계</option><option value="미적분">미적분</option><option value="기하">기하</option></select></div>
     <div className="field"><label htmlFor="inquiry-type">탐구 선택</label><select id="inquiry-type" value={profile.inquiryType} onChange={(e) => onChange({ inquiryType: e.target.value as RegularStudentProfile["inquiryType"] })}><option value="미선택">선택하세요</option><option value="사탐">사회탐구</option><option value="과탐">과학탐구</option><option value="혼합">혼합 (과목별 선택)</option></select></div>
     {profile.inquiryType === "혼합" && <>
-      <div className="field"><label htmlFor="inquiry1-type">탐구 1 과목 유형</label><select id="inquiry1-type" value={profile.inquiry1Type} onChange={(e) => onChange({ inquiry1Type: e.target.value as RegularStudentProfile["inquiry1Type"] })}><option value="미선택">선택하세요</option><option value="사탐">사회탐구</option><option value="과탐">과학탐구</option><option value="직탐">직업탐구</option></select></div>
-      <div className="field"><label htmlFor="inquiry2-type">탐구 2 과목 유형</label><select id="inquiry2-type" value={profile.inquiry2Type} onChange={(e) => onChange({ inquiry2Type: e.target.value as RegularStudentProfile["inquiry2Type"] })}><option value="미선택">선택하세요</option><option value="사탐">사회탐구</option><option value="과탐">과학탐구</option><option value="직탐">직업탐구</option></select></div>
+      <div className="field"><label htmlFor="inquiry1-type">탐구 1 과목 유형</label><select id="inquiry1-type" value={profile.inquiry1Type} onChange={(e) => onChange({ inquiry1Type: e.target.value as RegularStudentProfile["inquiry1Type"] })}><option value="미선택">선택하세요</option><option value="사탐">사회탐구</option><option value="과탐">과학탐구</option></select></div>
+      <div className="field"><label htmlFor="inquiry2-type">탐구 2 과목 유형</label><select id="inquiry2-type" value={profile.inquiry2Type} onChange={(e) => onChange({ inquiry2Type: e.target.value as RegularStudentProfile["inquiry2Type"] })}><option value="미선택">선택하세요</option><option value="사탐">사회탐구</option><option value="과탐">과학탐구</option></select></div>
     </>}
     {(profile.inquiryType === "과탐" || profile.inquiry1Type === "과탐" || profile.inquiry2Type === "과탐") && <>
       <div className="field"><label htmlFor="inquiry1-science-level">탐구 1 과학 선택</label><select id="inquiry1-science-level" value={profile.inquiry1ScienceLevel} onChange={(e) => onChange({ inquiry1ScienceLevel: e.target.value as RegularStudentProfile["inquiry1ScienceLevel"] })}><option value="미선택">선택하세요</option><option value="I">과탐Ⅰ</option><option value="II">과탐Ⅱ</option></select></div>
