@@ -203,18 +203,18 @@ export function isRegularProfileComplete(profile: RegularStudentProfile): boolea
   return Boolean(
     profile.desiredMajor.trim() &&
     profile.koreanChoice !== "미선택" &&
-    profile.koreanStandard !== null && Number.isFinite(profile.koreanStandard) && profile.koreanStandard >= 0 && profile.koreanStandard <= 200 &&
-    profile.koreanPercentile !== null && Number.isFinite(profile.koreanPercentile) && profile.koreanPercentile >= 0 && profile.koreanPercentile <= 100 &&
+    profile.koreanStandard !== null && Number.isInteger(profile.koreanStandard) && profile.koreanStandard >= 0 && profile.koreanStandard <= 200 &&
+    profile.koreanPercentile !== null && Number.isInteger(profile.koreanPercentile) && profile.koreanPercentile >= 0 && profile.koreanPercentile <= 100 &&
     optionalGradeValid(profile.koreanGrade) &&
-    profile.mathStandard !== null && Number.isFinite(profile.mathStandard) && profile.mathStandard >= 0 && profile.mathStandard <= 200 &&
-    profile.mathPercentile !== null && Number.isFinite(profile.mathPercentile) && profile.mathPercentile >= 0 && profile.mathPercentile <= 100 &&
+    profile.mathStandard !== null && Number.isInteger(profile.mathStandard) && profile.mathStandard >= 0 && profile.mathStandard <= 200 &&
+    profile.mathPercentile !== null && Number.isInteger(profile.mathPercentile) && profile.mathPercentile >= 0 && profile.mathPercentile <= 100 &&
     optionalGradeValid(profile.mathGrade) &&
     profile.inquiry1Subject !== null && profile.inquiry2Subject !== null &&
     profile.inquiry1Subject !== profile.inquiry2Subject &&
-    profile.inquiry1Standard !== null && Number.isFinite(profile.inquiry1Standard) && profile.inquiry1Standard >= 0 && profile.inquiry1Standard <= 100 &&
-    profile.inquiry2Standard !== null && Number.isFinite(profile.inquiry2Standard) && profile.inquiry2Standard >= 0 && profile.inquiry2Standard <= 100 &&
-    profile.inquiry1Percentile !== null && Number.isFinite(profile.inquiry1Percentile) && profile.inquiry1Percentile >= 0 && profile.inquiry1Percentile <= 100 &&
-    profile.inquiry2Percentile !== null && Number.isFinite(profile.inquiry2Percentile) && profile.inquiry2Percentile >= 0 && profile.inquiry2Percentile <= 100 &&
+    profile.inquiry1Standard !== null && Number.isInteger(profile.inquiry1Standard) && profile.inquiry1Standard >= 0 && profile.inquiry1Standard <= 100 &&
+    profile.inquiry2Standard !== null && Number.isInteger(profile.inquiry2Standard) && profile.inquiry2Standard >= 0 && profile.inquiry2Standard <= 100 &&
+    profile.inquiry1Percentile !== null && Number.isInteger(profile.inquiry1Percentile) && profile.inquiry1Percentile >= 0 && profile.inquiry1Percentile <= 100 &&
+    profile.inquiry2Percentile !== null && Number.isInteger(profile.inquiry2Percentile) && profile.inquiry2Percentile >= 0 && profile.inquiry2Percentile <= 100 &&
     optionalGradeValid(profile.inquiry1Grade) &&
     optionalGradeValid(profile.inquiry2Grade) &&
     profile.englishGrade !== null && Number.isInteger(profile.englishGrade) && profile.englishGrade >= 1 && profile.englishGrade <= 9 &&
