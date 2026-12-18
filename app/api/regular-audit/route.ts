@@ -1,6 +1,6 @@
 import { getRegularAdmissions, getRegularAdmissionSourceAudit } from "@/lib/regular/repository";
 
-const TARGET_REGIONS = ["서울"] as const;
+const TARGET_REGIONS = ["서울", "경기", "인천"] as const;
 const GROUPS = ["가", "나", "다"] as const;
 
 export async function GET() {
@@ -353,7 +353,7 @@ export async function GET() {
 
   return Response.json({
     generatedAt: new Date().toISOString(),
-    scope: "2027 일반고 정시 / 서울 1단계",
+    scope: "2027 일반고 정시 / 서울·경기·인천",
     totals: {
       admissions: admissions.length,
       sourceRows: sourceAudit.sourceRows,
