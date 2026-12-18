@@ -30,6 +30,15 @@ assert.match(regularRecommendationSource, /additionalEligibilityStatus: profile\
 const profileCompletenessBlock = regularRecommendationSource.match(/export function isRegularProfileComplete\([\s\S]*?\n\}/)?.[0] ?? "";
 assert.ok(profileCompletenessBlock, "정시 성적 입력 완전성 검사 함수 존재");
 assert.match(profileCompletenessBlock, /profile\.inquiry1Subject !== profile\.inquiry2Subject/, "탐구 동일 과목 중복 입력 차단");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.koreanStandard\)/, "국어 표준점수 정수 입력 검증");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.mathStandard\)/, "수학 표준점수 정수 입력 검증");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.inquiry1Standard\)/, "탐구 1 표준점수 정수 입력 검증");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.inquiry2Standard\)/, "탐구 2 표준점수 정수 입력 검증");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.koreanPercentile\)/, "국어 백분위 정수 입력 검증");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.mathPercentile\)/, "수학 백분위 정수 입력 검증");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.inquiry1Percentile\)/, "탐구 1 백분위 정수 입력 검증");
+assert.match(profileCompletenessBlock, /Number\.isInteger\(profile\.inquiry2Percentile\)/, "탐구 2 백분위 정수 입력 검증");
+
 assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.koreanGrade\)/, "국어 선택 등급 범위 검증");
 assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.mathGrade\)/, "수학 선택 등급 범위 검증");
 assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.inquiry1Grade\)/, "탐구 1 선택 등급 범위 검증");
