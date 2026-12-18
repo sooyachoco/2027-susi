@@ -4545,6 +4545,7 @@ const admissionDataFiles = [
   "../lib/regular/data2027-sookmyung.ts",
   "../lib/regular/data2027-snue.ts",
   "../lib/regular/data2027-seokyeong.ts",
+  "../lib/regular/data2027-sogang.ts",
   "../lib/regular/data2027-samyuk.ts",
   "../lib/regular/data2027-hufs.ts",
   "../lib/regular/data2027-seoul-batch.ts",
