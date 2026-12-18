@@ -1071,6 +1071,7 @@ assert.match(repositorySource, /invalidRecruitmentRows/);
 assert.match(repositorySource, /zeroRecruitmentRows/);
 assert.match(regularAuditSource, /sourceAudit\.invalidRecruitmentRows/);
 assert.match(regularAuditSource, /sourceAudit\.zeroRecruitmentRows/);
+assert.match(regularAuditSource, /sourceAudit\.invalidSourceMetadataRows/, "감사 API는 중복 제거 전 원시 행의 출처 메타데이터 오류를 표시");
 assert.match(repositorySource, /getRegularAdmissionSourceAudit/);
 assert.match(repositorySource, /sourceRows\.length/);
 assert.match(repositorySource, /duplicateIds: Object\.entries\(counts\)/);
@@ -1329,7 +1330,10 @@ assert.equal(
   scopedFixtureAdmissions.reduce((sum, item) => sum + item.recruitmentCount, 0),
   70,
   "중복 제거 후 모집인원은 대표 행 기준으로 한 번만 합산");
-assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
+const { invalidSourceMetadataRows, ...sourceAuditFixture } = JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit()));
+assert.ok(invalidSourceMetadataRows.length > 0, "원시 일반전형 모집단위의 출처 URL·검증일 누락을 중복 제거 전 검출");
+assert.ok(invalidSourceMetadataRows.some((item) => item.id === "scope-seoul"), "중복 ID 원시 행의 출처 메타데이터 오류도 검출");
+assert.deepEqual(sourceAuditFixture, {
   sourceRows: 5,
   excludedNonGeneralRegularRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
