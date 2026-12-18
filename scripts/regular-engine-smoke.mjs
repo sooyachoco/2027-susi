@@ -843,6 +843,10 @@ const sangmyungRowsMatch = seoulExtraSource.match(/const SANGMYUNG_ROWS = (\[[\s
 const sungshinRowsMatch = seoulExtraSource.match(/const SUNGSHIN_ROWS = (\[[\s\S]*?\]) as const;/);
 const dongdukRowsMatch = seoulExtraSource.match(/const DONGDUK_ROWS = (\[[\s\S]*?\]) as const;/);
 const myongjiRowsMatch = seoulExtraSource.match(/const MYONGJI_ROWS = (\[[\s\S]*?\]) as const;/);
+const regularHomeSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+assert.match(regularHomeSource, /regular-admission-profile-2027/, "수능 성적 입력값 브라우저 자동 저장 키");
+assert.match(regularHomeSource, /localStorage\.setItem\(REGULAR_PROFILE_STORAGE_KEY, JSON\.stringify\(profile\)\)/, "수능 성적 입력값 자동 저장");
+assert.match(regularHomeSource, /localStorage\.removeItem\(REGULAR_PROFILE_STORAGE_KEY\)/, "수능 성적 입력값 초기화");
 const sogangSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
 const sogangAdmissionsRows2027Match = sogangSource.match(/const SOGANG_ROWS = (\[[\s\S]*?\]) as const;/);
 assert.ok(sogangAdmissionsRows2027Match);
