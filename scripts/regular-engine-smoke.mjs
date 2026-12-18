@@ -6122,6 +6122,16 @@ for (const [file, exportName, region] of [
 }
 
 
+const inhaConversionStatusSource2027 = readFileSync(new URL("../lib/regular/data2027-inha.ts", import.meta.url), "utf8");
+assert.ok(
+  inhaConversionStatusSource2027.includes('const INHA_INQUIRY_CONVERSION_SOURCE = "https://admission.inha.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=1351&BOARD_SEQ=1&CONTENTS_NO=1&MENU_ID=240&SITE_NO=2"'),
+  "인하대 2027 탐구 변환표 공식 공지 링크 누락",
+);
+assert.ok(!/inquiryConversionPending\\s*:\\s*true/.test(inhaConversionStatusSource2027), "인하대 2027 탐구 변환표 공개 후 미공개 대기 상태를 유지하면 안 됨");
+assert.ok(inhaConversionStatusSource2027.includes("2026-12-15 공개 확인"), "인하대 2027 탐구 변환표 공개 확인일 표기 누락");
+assert.ok(inhaConversionStatusSource2027.includes("계산 미검증·최종 판정 보류"), "인하대 변환표 값 전산 반영 전 계산 보류 안내 누락");
+
+
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
 assert.match(uos2027StatusSource, /verifiedAt: "2026-12-18"/, "서울시립대 공식 공지 재확인일");
 assert.match(uos2027StatusSource, /inquiryConversionPending: inquiryRequired && !design && !sculpture/);
