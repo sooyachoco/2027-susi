@@ -139,6 +139,16 @@ const sookmyungNatural2027 = sookmyungMappedRows2027.find((row) => row.id === "s
 assert.equal(sookmyungHumanities2027.inquiryConversionTable["100"], 69.23);
 assert.equal(sookmyungHumanities2027.inquiryConversionTable["0"], 30.52);
 assert.equal(sookmyungNatural2027.inquiryConversionTable["50"], 49.57);
+const sookmyungInquiryValues = Array.from({ length: 101 }, (_, index) =>
+  sookmyungHumanities2027.inquiryConversionTable[String(100 - index)]
+);
+assert.equal(sookmyungInquiryValues.length, 101, "숙명여대 탐구 변환표는 백분위 100~0의 101개 구간이어야 함");
+assert.ok(sookmyungInquiryValues.every(Number.isFinite), "숙명여대 탐구 변환표는 모든 백분위 구간에 유효한 숫자가 있어야 함");
+assert.ok(sookmyungInquiryValues.every((value, index, values) =>
+  index === 0 || value < values[index - 1]
+), "숙명여대 탐구 변환표는 백분위가 낮아질수록 변환점수가 엄격히 감소해야 함");
+assert.equal(sookmyungHumanities2027.inquiryConversionTable["99"], 68.44, "숙명여대 탐구 변환표 백분위 99 검산");
+assert.equal(sookmyungHumanities2027.inquiryConversionTable["1"], 32.47, "숙명여대 탐구 변환표 백분위 1 검산");
 assert.equal(sookmyungMappedRows2027.find((row) => row.id === "sookmyung-seoul-ga-piano").inquiryConversionRequired, false);
 const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
