@@ -12,6 +12,9 @@ const regularAuditSource = readFileSync(new URL("../app/api/regular-audit/route.
 const regularAuditPageSource = readFileSync(new URL("../app/regular-audit/page.tsx", import.meta.url), "utf8");
 const regularRecommendationSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
 const regularProfileFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
+assert.doesNotMatch(regularProfileFormSource, /성공적인 직업생활|농업 기초 기술|공업 일반|상업 경제|수산·해운 산업 기초|인간 발달|직업탐구/, "일반고 정시 입력 화면에서 직업탐구 과목 제외");
+assert.match(regularProfileFormSource, /disabled=\{subject === profile\.inquiry2Subject\}/, "탐구 1에서 탐구 2와 중복 과목 선택 방지");
+assert.match(regularProfileFormSource, /disabled=\{subject === profile\.inquiry1Subject\}/, "탐구 2에서 탐구 1과 중복 과목 선택 방지");
 const regularMainPageSource = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 const cutlineFunctionSource = regularRecommendationSource.match(/function getCutline\([\s\S]*?\n\}/)?.[0] ?? "";
 assert.match(cutlineFunctionSource, /benchmarkCutline70 \?\? admission\.expectedCutline70 \?\? admission\.expectedCutline/);
