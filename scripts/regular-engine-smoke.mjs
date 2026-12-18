@@ -1680,8 +1680,15 @@ for (const row of catholicSeonguiRows2027) {
   assert.equal(row.englishBonusRequired, true, row.department + " 영어 등급별 감점 규칙을 엔진에 명시");
   assert.equal(row.englishGradeTable[1], 0);
   assert.equal(row.englishGradeTable[2], -0.1);
-  assert.equal(row.calculationVerified, false, row.department + " 탐구 변환표 미확정 상태 유지");
-  assert.equal(row.inquiryConversionPending, true, row.department + " 탐구 변환표 미확정 상태 유지");
+  assert.equal(row.calculationVerified, false, row.department + " 한국사 상세 감점표 미확정 상태 유지");
+  assert.equal(row.inquiryConversionPending, false, row.department + " 공식 탐구 변환표 발표 상태");
+  assert.equal(Object.keys(row.inquiryConversionTablesByType?.["사탐"] ?? {}).length, 101, row.department + " 사탐·과탐 통합 변환표 101개 구간");
+  assert.equal(Object.keys(row.inquiryConversionTablesByType?.["과탐"] ?? {}).length, 101, row.department + " 과탐 변환표 101개 구간");
+  assert.equal(row.inquiryConversionTablesByType["사탐"]["100"], 69.24);
+  assert.equal(row.inquiryConversionTablesByType["과탐"]["100"], 69.24);
+  assert.equal(row.inquiryConversionTablesByType["사탐"]["50"], 49.57);
+  assert.equal(row.inquiryConversionTablesByType["과탐"]["0"], 30.53);
+  assert.equal(row.inquiryConversionSourceUrl, "https://ipsi.catholic.ac.kr/detail.do?board_seq=39249&menuurl=fpotGuatDnhsqjCnl16KOw%3D%3D");
   const formulaFixture = {
     ...row,
     inquiryConversionRequired: false,
@@ -5270,7 +5277,10 @@ assert.match(catholicSeonguiSource, /id: "catholic-seongui-medicine-ga"[\s\S]*?g
 assert.match(catholicSeonguiSource, /koreanWeight: 30/);
 assert.match(catholicSeonguiSource, /mathWeight: 40/);
 assert.match(catholicSeonguiSource, /inquiryWeight: 30/);
-assert.match(catholicSeonguiSource, /inquiryConversionPending: true/);
+assert.match(catholicSeonguiSource, /inquiryConversionPending: false/);
+assert.match(catholicSeonguiSource, /CATHOLIC_INQUIRY_CONVERSION: Record<string, number>/);
+assert.match(catholicSeonguiSource, /"100": 69.24/);
+assert.match(catholicSeonguiSource, /"0": 30.53/);
 assert.match(catholicSeonguiSource, /interviewEvaluationRequired: true/);
 assert.match(catholicSeonguiSource, /과목당 3% 가산/);
 const catholicRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
