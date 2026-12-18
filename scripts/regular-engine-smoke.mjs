@@ -92,6 +92,17 @@ assert.match(regularAuditPageSource, /requiresStudentRecordEvaluation/);
 assert.match(regularAuditPageSource, /recruitmentByEvaluation\.studentRecord/);
 assert.match(regularAuditPageSource, /학생부 별도 산출 점수 입력 필요/);
 
+// Every issue key emitted by the audit API must have a visible label in the audit UI.
+// This guards against silently hidden quality findings when new checks are added.
+const auditIssueCountsBlock = regularAuditSource.match(/issueCounts: \{([\s\S]*?)\n    \},\n    issues:/)?.[1] ?? "";
+const auditLabelBlock = regularAuditPageSource.match(/const LABELS: Record<string, string> = \{([\s\S]*?)\n\};/)?.[1] ?? "";
+assert.ok(auditIssueCountsBlock, "감사 API issueCounts 블록 확인");
+assert.ok(auditLabelBlock, "감사 UI LABELS 블록 확인");
+const auditIssueKeys = [...auditIssueCountsBlock.matchAll(/^\s{6}([A-Za-z]\w*):/gm)].map((match) => match[1]);
+const auditLabelKeys = new Set([...auditLabelBlock.matchAll(/^\s{2}([A-Za-z]\w*):/gm)].map((match) => match[1]));
+assert.ok(auditIssueKeys.length > 0, "감사 API 이슈 키 존재");
+assert.deepEqual(auditIssueKeys.filter((key) => !auditLabelKeys.has(key)), [], "감사 API의 모든 이슈가 UI에 표시 가능한 라벨을 가짐");
+
 const dankookSource = readFileSync(new URL("../lib/regular/data2027-dankook.ts", import.meta.url), "utf8");
 const dankookLegacyRowsText = dankookSource.slice(dankookSource.indexOf("const ROWS = ["), dankookSource.indexOf("] as const;"));
 const dankookLegacyRows = [...dankookLegacyRowsText.matchAll(/\[\s*"[^"]+",\s*"[^"]+",\s*"([가나다])",\s*(\d+),\s*"[^"]+"\s*\]/g)];
