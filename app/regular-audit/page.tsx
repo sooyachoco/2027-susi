@@ -38,6 +38,8 @@ const LABELS: Record<string, string> = {
   missingComparableBenchmark: "비교 가능한 전년도 기준점 누락",
   requiresStudentRecordEvaluation: "학생부 별도 산출 점수 입력 필요",
   untrackedSchoolViolencePolicy: "학교폭력 반영 규칙 검토 상태 미기록",
+  invalidSchoolViolencePenaltyCaps: "학교폭력 감점 상한 값 오류",
+  invalidSchoolViolencePenaltyRates: "학교폭력 호수별 감점 비율 오류",
   missingMethodNotes: "전형 설명 누락",
   duplicateIds: "중복 데이터 ID",
   integrityErrors: "데이터 무결성 오류",
