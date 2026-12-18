@@ -5645,6 +5645,10 @@ const ewhaMappedPharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.
 const ewhaMappedFuturePharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-future-pharmacy");
 const ewhaMappedNursingBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-nursing-dual");
 const ewhaMappedHumanitiesBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities");
+
+const ewhaMappedEducationBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-education");
+assert.ok(ewhaMappedEducationBundle2027);
+assert.deepEqual([ewhaMappedEducationBundle2027.benchmarkYear, ewhaMappedEducationBundle2027.benchmarkCutline70, ewhaMappedEducationBundle2027.benchmarkTotalScore, ewhaMappedEducationBundle2027.benchmarkScoreComponent, ewhaMappedEducationBundle2027.benchmarkComparable], [2026,920.82,1000,"baseScore",true]);
 const ewhaMappedNaturalBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-na-integrated-natural");
 assert.ok(ewhaMappedPharmacyBundle2027 && ewhaMappedFuturePharmacyBundle2027 && ewhaMappedNursingBundle2027 && ewhaMappedHumanitiesBundle2027 && ewhaMappedNaturalBundle2027);
 assert.deepEqual([ewhaMappedPharmacyBundle2027.koreanWeight, ewhaMappedPharmacyBundle2027.mathWeight, ewhaMappedPharmacyBundle2027.englishWeight, ewhaMappedPharmacyBundle2027.inquiryWeight], [25,30,20,25]);
@@ -5691,6 +5695,17 @@ const ewhaHumanitiesExpected2027 = ((139/139*30 + 100/139*30 + (50.1/68.78)*20 +
 assert.ok(Math.abs(ewhaFuturePharmacyHumanitiesWins2027.totalScore - ewhaHumanitiesExpected2027) < 0.00001, "이화여대 미래산업약학은 인문 산식이 더 높을 때 인문 한국사 점수 포함 선택");
 assert.equal(ewhaFuturePharmacyHumanitiesWins2027.calculationVerified, true);
 
+
+const ewhaEducationBenchmarkProfile2027 = {
+  ...syntheticProfile,
+  desiredMajor: "교육학",
+  schoolViolenceStatus: "해당 없음",
+  schoolViolenceActionLevels: [],
+};
+const ewhaEducationRecommendation2027 = recommendationModule.recommendRegular(ewhaEducationBenchmarkProfile2027, [ewhaMappedEducationBundle2027])[0];
+assert.ok(ewhaEducationRecommendation2027?.hasComparableBenchmark, "이화여대 교육학과 2026 70% 기준점 연결");
+assert.ok(Math.abs(ewhaEducationRecommendation2027.benchmarkGap - (ewhaEducationRecommendation2027.score - 10 - 920.82)) < 0.06, "가산점 제외 1,000점 기본 환산점수로 전년도 70%컷 비교");
+assert.ok(ewhaEducationRecommendation2027.reason.includes("가산점 제외 기준"), "비교 기준점의 점수 구성요소를 사용자에게 표시");
 const ewhaMultipleViolencePending2027 = calculateRegularAdmission(ewhaMappedHumanitiesBundle2027, {
   ...ewhaOfficialExampleScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2],
 });
