@@ -25,7 +25,11 @@ export default function Page() {
         }
       }
     } catch {
-      window.localStorage.removeItem(REGULAR_PROFILE_STORAGE_KEY);
+      try {
+        window.localStorage.removeItem(REGULAR_PROFILE_STORAGE_KEY);
+      } catch {
+        // Ignore storage access errors; the default profile remains available.
+      }
     } finally {
       setProfileLoaded(true);
     }
