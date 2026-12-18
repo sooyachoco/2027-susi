@@ -4,7 +4,8 @@ import type { RegularAdmission } from "./types";
 // 일반학생전형 52개 유효 모집단위: 가군 648명, 나군 408명.
 // 2026.12.11. 입학처 공개 원본 PDF(4쪽)에서 백분위 0~100 통합변환점수 101개를 전수 대조해 반영 (2026-12-14).
 const SOURCE = "https://admission.sookmyung.ac.kr/upload/BBS0021/20260917112125PB7VLW.PDF";
-const INQUIRY_CONVERSION_SOURCE = "https://admission.sookmyung.ac.kr/admission/html/regular/noticeView.asp?p_board_idx=54906";
+const INQUIRY_CONVERSION_NOTICE_SOURCE = "https://admission.sookmyung.ac.kr/admission/html/regular/noticeView.asp?p_board_idx=54906";
+const INQUIRY_CONVERSION_SOURCE = "https://admission.sookmyung.ac.kr/upload/BBS0004/20261211151826001.pdf";
 const INQUIRY_CONVERSION: Record<string, number> = {
   100: 69.23,
   99: 68.44,
