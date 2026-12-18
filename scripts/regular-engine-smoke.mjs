@@ -6286,3 +6286,20 @@ assert.match(sogangSource2027, /모집인원 숫자는 현재 확보한 전사 �
 const sogangRepositorySource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(sogangRepositorySource2027, /import \{ sogangAdmissions2027 \} from "\.\/data2027-sogang"/);
 assert.match(sogangRepositorySource2027, /\.\.\.sogangAdmissions2027/);
+
+const sogangFormulaTestRow2027 = {
+  ...sogangRows2027[0],
+  inquiryConversionPending: false,
+  inquiryConversionTable: { "93":64.3, "98":67.4 },
+};
+const sogangFormulaTest = loadTsModule(fileURLToPath(new URL("../lib/regular/engine2027.ts", import.meta.url)))
+  .calculateRegularAdmission(sogangFormulaTestRow2027, {
+    korean:128, math:135, englishGrade:2,
+    inquiry1:0, inquiry1Percentile:93,
+    inquiry2:0, inquiry2Percentile:98,
+    koreanHistoryGrade:3,
+    schoolViolenceStatus:"해당 없음",
+    schoolViolenceActionLevels:[],
+  });
+assert.equal(sogangFormulaTest.totalScore, 504.82, "서강대 모집요강 p.35 A형 산출 예시 504.82점과 일치");
+assert.ok(sogangFormulaTest.appliedComponents.includes("A/B 유형 고득점 환산 선택"), "서강대 A/B형 중 높은 점수 자동 선택");
