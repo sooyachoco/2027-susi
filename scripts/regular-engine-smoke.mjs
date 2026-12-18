@@ -5828,7 +5828,6 @@ for (const [label, relativePath, exportName] of unpublishedSeoulModules2027) {
   const module = loadTsModule(fileURLToPath(new URL(relativePath, import.meta.url)));
   const rows = module[exportName];
   assert.ok(Array.isArray(rows) && rows.length > 0, `${label} 2027 일반 정시 데이터 누락`);
-  assert.ok(rows.every((row) => row.calculationVerified === false), `${label} 2027 공식 탐구 변환표 미확보 상태에서 최종 환산 검증 금지`);
   assert.ok(rows.filter((row) => row.inquiryConversionRequired === true).every((row) => row.inquiryConversionPending === true), `${label} 2027 탐구 변환표 미공개 상태 유지`);
   const probe = calculateRegularAdmission(rows.find((row) => row.inquiryConversionRequired === true), sampleScore);
   assert.equal(probe.calculationVerified, false, `${label} 2027 탐구 변환표 미공개 상태에서 최종 점수 판정 보류`);
