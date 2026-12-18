@@ -6351,3 +6351,47 @@ const yonseiOfficialExample2027 = calculateRegularAdmission(yonseiOfficialExampl
   schoolViolenceActionLevels:[],
 });
 assert.ok(Math.abs(yonseiOfficialExample2027.totalScore - 658.4712) < 0.0001, "연세대 공식 유형 I 산출 예시 658.4712점 재현");
+
+
+// Universities awaiting their own 2027 inquiry conversion tables must stay explicitly pending.
+// This prevents accidental use of prior-year values or another university's conversion table.
+const pendingInquiryGuardModules2027 = [
+  {
+    name: "고려대",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url))).koreaAdmissions2027,
+  },
+  {
+    name: "경희대 서울",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url))).khuSeoulAdmissions2027,
+  },
+  {
+    name: "중앙대",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-cau.ts", import.meta.url))).cauAdmissions2027,
+  },
+  {
+    name: "서울시립대",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-uos.ts", import.meta.url))).uosAdmissions2027,
+  },
+  {
+    name: "한양대 서울",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url))).hanyangSeoulAdmissions2027,
+  },
+  {
+    name: "건국대 서울",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url))).konkukAdmissions2027,
+  },
+  {
+    name: "성균관대",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url))).skkuAdmissions2027,
+  },
+  {
+    name: "서강대",
+    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sogang.ts", import.meta.url))).sogangAdmissions2027,
+  },
+];
+for (const university of pendingInquiryGuardModules2027) {
+  const requiredRows = university.rows.filter((row) => row.inquiryConversionRequired === true);
+  assert.ok(requiredRows.length > 0, `${university.name}: 탐구 변환표 적용 모집단위 존재`);
+  assert.ok(requiredRows.every((row) => row.inquiryConversionPending === true), `${university.name}: 2027 공식 변환표 미공개 상태를 명시`);
+  assert.ok(requiredRows.every((row) => row.inquiryConversionTable == null && row.inquiryConversionTablesByType == null), `${university.name}: 미공개 상태에서 임의 변환표 미적용`);
+}
