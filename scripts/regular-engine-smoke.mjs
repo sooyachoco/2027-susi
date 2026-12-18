@@ -595,13 +595,13 @@ assert.ok(ewhaSource.includes('alternateInquiryTypeBonusRate: { "사탐":0, "과
 assert.match(ewhaSource, /const humanitiesWeights = \{ koreanWeight:30, mathWeight:30, englishWeight:20, inquiryWeight:20 \}/);
 assert.match(ewhaSource, /const naturalWeights = \{ koreanWeight:25, mathWeight:30, englishWeight:20, inquiryWeight:25 \}/);
 assert.match(ewhaSource, /subjectMaximumScores: \{ korean:139, math:139 \}/, "이화여대 국어·수학 공식 최고 표준점수 139점 명시");
-assert.match(ewhaSource, /\.\.\.\(dual \? \{ alternateWeighting: humanitiesWeights \} : \{\}\)/);
+assert.ok(ewhaSource.includes("alternateWeighting: humanitiesWeights, alternateKoreanHistoryGradePoints: EWHA_HISTORY_HUMANITIES"));
 assert.match(ewhaSource, /inquirySubjects: 2/);
 assert.match(ewhaSource, /inquiryAggregation: "sum"/);
 assert.match(ewhaSource, /const EWHA_HISTORY_NATURAL = \{ 1:10, 2:10, 3:10, 4:10, 5:9\.8, 6:9\.6, 7:9\.4, 8:9\.2, 9:8\.5 \}/);
-assert.match(ewhaSource, /nursingDual\s*\?\s*"간호학부 29명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영/);
-assert.match(ewhaSource, /dual\s*\?\s*"미래산업약학전공 20명: 인문·자연 두 반영비율로 각각 산출해 높은 점수를 반영/);
-assert.match(ewhaSource, /미래산업약학전공은 가산점을 부여하지 않음/);
+assert.ok(ewhaSource.includes("간호학부 29명: 인문·자연 반영비율로 각각 계산"));
+assert.ok(ewhaSource.includes("미래산업약학전공 20명: 인문·자연 반영비율과 계열별 한국사 점수를 각각 적용"));
+assert.ok(ewhaSource.includes("이 전공에는 과탐 6% 가산점을 적용하지 않으며"));
 assert.match(ewhaSource, /간호학부/);
 assert.match(ewhaSource, /계열별 통합선발\(인문계열\)/);
 assert.match(ewhaSource, /계열별 통합선발\(자연계열\)/);
