@@ -331,7 +331,8 @@ const HANYANG_ERICA_ROWS = [
 const HANYANG_ERICA_ENGLISH = { 1: 100, 2: 99, 3: 96, 4: 91, 5: 80, 6: 60, 7: 40, 8: 20, 9: 0 } as const;
 const HANYANG_ERICA_HISTORY = { 1: 10, 2: 9.9, 3: 9.8, 4: 9.7, 5: 9.6, 6: 9.0 } as const;
 const HANYANG_ERICA_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/guide.asp";
-const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2849";
+const HANYANG_ERICA_INQUIRY_NOTICE_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2849";
+const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/upload/BBS0004/20261210200402SYH8Q8.PDF";
 
 const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, department, majorGroup, group, recruitmentCount, field]) => {
   const natural1 = field === "natural1";
