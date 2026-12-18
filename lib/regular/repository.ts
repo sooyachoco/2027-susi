@@ -132,6 +132,11 @@ export function getRegularAdmissionSourceAudit() {
     (!Number.isInteger(item.recruitmentCount) || item.recruitmentCount < 0),
   );
   const zeroRecruitmentRows = eligibleRows.filter((item) => item.recruitmentCount === 0);
+  // Audit source metadata on raw eligible rows, before duplicate-ID removal and zero-seat filtering.
+  const invalidSourceMetadataRows = eligibleRows.filter((item) =>
+    !item.sourceUrl?.trim() || !/^https?:\\/\\//i.test(item.sourceUrl) ||
+    !item.verifiedAt?.trim() || !Number.isFinite(Date.parse(item.verifiedAt)),
+  );
   const counts = sourceRows.reduce<Record<string, number>>((result, item) => {
     result[item.id] = (result[item.id] ?? 0) + 1;
     return result;
@@ -142,6 +147,7 @@ export function getRegularAdmissionSourceAudit() {
     excludedNonPositiveRecruitmentRows: eligibleRows.length - sourceRows.length,
     uniqueIds: Object.keys(counts).length,
     invalidRecruitmentRows,
+    invalidSourceMetadataRows,
     zeroRecruitmentRows,
     duplicateIds: Object.entries(counts)
       .filter(([, count]) => count > 1)
