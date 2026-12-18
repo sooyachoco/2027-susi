@@ -105,6 +105,14 @@ export async function GET() {
       Math.abs(weights.reduce((sum, weight) => sum + weight, 0) - 100) > 0.1,
     );
   });
+  const invalidSubjectContributionRounding = admissions.filter((item) =>
+    item.subjectContributionRoundingDecimals != null && (
+      !Number.isInteger(item.subjectContributionRoundingDecimals) ||
+      item.subjectContributionRoundingDecimals < 0 ||
+      item.subjectContributionRoundingDecimals > 6 ||
+      (item.calculationMode ?? "weighted-average") !== "normalized-standard-sum"
+    ),
+  );
   const invalidMultipliers = admissions.filter((item) =>
     [item.subjectScoreMultiplier, item.finalScoreMultiplier].some((value) =>
       value != null && (!Number.isFinite(value) || value <= 0),
@@ -389,6 +397,7 @@ export async function GET() {
       invalidWeights: invalidWeights.length,
       invalidWeightTotals: invalidWeightTotals.length,
       invalidMultipliers: invalidMultipliers.length,
+      invalidSubjectContributionRounding: invalidSubjectContributionRounding.length,
       invalidConversionTables: invalidConversionTables.length,
       invalidSourceMetadata: invalidSourceMetadata.length,
       genericSourceUrl: genericSourceUrl.length,
@@ -420,6 +429,7 @@ export async function GET() {
       invalidWeights: summarize(invalidWeights),
       invalidWeightTotals: summarize(invalidWeightTotals),
       invalidMultipliers: summarize(invalidMultipliers),
+      invalidSubjectContributionRounding: summarize(invalidSubjectContributionRounding),
       invalidConversionTables: summarize(invalidConversionTables),
       invalidSourceMetadata: summarize(invalidSourceMetadata),
       genericSourceUrl: genericSourceUrl.map((item) => ({ ...summarize([item])[0], sourceUrl: item.sourceUrl })),
