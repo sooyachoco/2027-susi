@@ -5706,6 +5706,16 @@ const ewhaEducationRecommendation2027 = recommendationModule.recommendRegular(ew
 assert.ok(ewhaEducationRecommendation2027?.hasComparableBenchmark, "이화여대 교육학과 2026 70% 기준점 연결");
 assert.ok(Math.abs(ewhaEducationRecommendation2027.benchmarkGap - (ewhaEducationRecommendation2027.score - 10 - 920.82)) < 0.06, "가산점 제외 1,000점 기본 환산점수로 전년도 70%컷 비교");
 assert.ok(ewhaEducationRecommendation2027.reason.includes("가산점 제외 기준"), "비교 기준점의 점수 구성요소를 사용자에게 표시");
+
+const ewhaEducationViolenceRecommendation2027 = recommendationModule.recommendRegular({
+  ...ewhaEducationBenchmarkProfile2027,
+  schoolViolenceStatus: "조치 있음",
+  schoolViolenceActionLevels: [1],
+}, [ewhaMappedEducationBundle2027])[0];
+assert.equal(ewhaEducationViolenceRecommendation2027.hasComparableBenchmark, false, "학교폭력 감점 적용 시 가산점 제외 기준과 직접 비교하지 않음");
+assert.equal(ewhaEducationViolenceRecommendation2027.benchmarkGap, null);
+assert.ok(ewhaEducationViolenceRecommendation2027.reason.includes("학교폭력 감점 적용으로 전년도 기본점수 기준과 직접 비교 불가"));
+
 const ewhaMultipleViolencePending2027 = calculateRegularAdmission(ewhaMappedHumanitiesBundle2027, {
   ...ewhaOfficialExampleScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2],
 });
