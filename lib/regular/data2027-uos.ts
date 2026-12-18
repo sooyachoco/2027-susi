@@ -146,7 +146,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     subjectMetrics: { korean: "표준점수", math: "표준점수", inquiry: design || sculpture ? "백분위" : "표준점수" },
     ...weights,
     inquirySubjects: inquiryRequired ? 2 : 1,
-    inquiryAggregation: design || sculpture ? "sum" : "sum",
+    inquiryAggregation: design || sculpture ? "mean" : "sum",
     calculationMode: "normalized-standard-sum",
     subjectMaximumScores: { ...(weights.koreanWeight > 0 ? { korean: 139 } : {}), ...(weights.mathWeight > 0 ? { math: 139 } : {}) },
     finalScoreMultiplier: multiplier,
@@ -157,7 +157,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     inquiryTypeBonusRate: inquiryBonus,
     inquiryBonusRequiresSameType: typeI ? "사탐" : natural ? "과탐" : undefined,
     englishGradeTable: englishTable,
-    englishMaximumScore: typeI || music ? 150 : typeII ? 200 : natural ? 100 : sports ? 125 : 120,
+    // All official English tables below are already normalized to a 100-point scale.
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: UOS_HISTORY,
     studentRecordWeight,
