@@ -981,7 +981,7 @@ assert.match(kwangwoonAuditSection, /https:\/\/iphak\.kw\.ac\.kr\/mojib\/mojib\.
 assert.match(kwangwoonAuditSection, /verifiedAt: "2026-12-17"/);
 assert.match(kwangwoonAuditSection, /inquiryConversionSourceUrl: KWANGWOON_INQUIRY_SOURCE/);
 assert.match(kwangwoonAuditSection, /inquiryConversionPending: false/);
-const kwangwoonTableMatch = kwangwoonAuditSection.match(/const KWANGWOON_INQUIRY_VALUES = \[([\\s\\S]*?)\] as const;/);
+const kwangwoonTableMatch = kwangwoonAuditSection.match(/const KWANGWOON_INQUIRY_VALUES = \[([\s\S]*?)\] as const;/);
 assert.ok(kwangwoonTableMatch, "광운대 2027 일반학생전형 공식 탐구 변환표 배열 파싱 가능");
 const kwangwoonInquiryValues = JSON.parse(`[${kwangwoonTableMatch[1]}]`);
 assert.equal(kwangwoonInquiryValues.length, 101, "광운대 일반학생전형 탐구 변환표 백분위 0~100 전체 101개");
