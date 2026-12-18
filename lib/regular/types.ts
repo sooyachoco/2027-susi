@@ -195,6 +195,8 @@ export type RegularAdmission = {
   benchmarkCutline70?: number;
   benchmarkCutline95?: number;
   benchmarkTotalScore?: number;
+  /** Which score component the official prior-year cutoff represents. Base score excludes additive grade/eligibility points. */
+  benchmarkScoreComponent?: "baseScore" | "totalScore";
   /** Official source page for the prior-year result table used as a comparable benchmark. */
   benchmarkSourceUrl?: string;
   /** True only when benchmark and current calculation use the same official scoring scale. */
