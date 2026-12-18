@@ -5046,6 +5046,7 @@ assert.equal(uosDesign.additionalEligibilityRequired, true);
 assert.equal(uosSculpture.finalScoreMultiplier, 300);
 assert.equal(uosSculpture.additionalEligibilityRequired, true);
 assert.equal(uosMusic.finalScoreMultiplier, 300);
+assert.deepEqual([uosHumanitiesI.englishMaximumScore, uosHumanitiesII.englishMaximumScore, uosNatural.englishMaximumScore, uosSports.englishMaximumScore, uosDesign.englishMaximumScore, uosSculpture.englishMaximumScore, uosMusic.englishMaximumScore], [150,200,100,125,120,120,150], "서울시립대 계열별 영어 환산표 최고점 정규화");
 assert.deepEqual([uosSports.inquiryWeight, uosSports.inquirySubjects], [0,1]);
 assert.deepEqual([uosMusic.inquiryWeight, uosMusic.inquirySubjects], [0,1]);
 assert.equal(uosHumanitiesI.calculationMode, "normalized-standard-sum");
