@@ -4,7 +4,6 @@ import type { RegularAdmission } from "./types";
 // 2026-12-18 공식 입학처 공지사항 목록 재확인: 2027 탐구 변환표 미게시, 계산 보류 유지.
 // 공식 모집요강 p.16~17의 모집단위·군·모집인원 표에서 국제캠퍼스 모집단위를 분리.
 const KHU_INTERNATIONAL_SOURCE = "https://iphak.khu.ac.kr/detail.do?board_seq=19434";
-const KHU_INQUIRY_STATUS_SOURCE = "https://iphak.khu.ac.kr/submenu.do?menuurl=rOjsbGuR5i0fqsax24xcPQ%3D%3D";
 const KHU_ENGLISH = { 1:0, 2:0, 3:-2, 4:-4, 5:-8, 6:-12, 7:-18, 8:-24, 9:-30 } as const;
 const KHU_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-4, 7:-8, 8:-14, 9:-20 } as const;
 const KHU_INTERNATIONAL_ROWS = [
