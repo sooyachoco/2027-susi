@@ -27,6 +27,17 @@ assert.match(regularRecommendationSource, /keywords: \["체육", "스포츠", "�
 assert.match(regularRecommendationSource, /keywords: \["공연", "연극", "영화", "연기", "뮤지컬"\], groups: \["예체능·공연"\]/);
 assert.match(regularRecommendationSource, /schoolViolenceStatus: profile\.schoolViolenceStatus \?\? "미확인"/);
 assert.match(regularRecommendationSource, /additionalEligibilityStatus: profile\.additionalEligibilityStatus \?\? "미확인"/);
+const profileCompletenessBlock = regularRecommendationSource.match(/export function isRegularProfileComplete\([\s\S]*?\n\}/)?.[0] ?? "";
+assert.ok(profileCompletenessBlock, "정시 성적 입력 완전성 검사 함수 존재");
+assert.match(profileCompletenessBlock, /profile\.inquiry1Subject !== profile\.inquiry2Subject/, "탐구 동일 과목 중복 입력 차단");
+assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.koreanGrade\)/, "국어 선택 등급 범위 검증");
+assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.mathGrade\)/, "수학 선택 등급 범위 검증");
+assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.inquiry1Grade\)/, "탐구 1 선택 등급 범위 검증");
+assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.inquiry2Grade\)/, "탐구 2 선택 등급 범위 검증");
+assert.match(profileCompletenessBlock, /optionalNumberValid\(profile\.unexcusedAbsenceDays, 0, 365\)/, "미인정 결석 일수 범위 검증");
+assert.match(profileCompletenessBlock, /optionalNumberValid\(profile\.studentRecordAverageGrade, 1, 9\)/, "학생부 평균등급 범위 검증");
+assert.match(profileCompletenessBlock, /new Set\(actionLevels\)\.size === actionLevels\.length/, "학교폭력 조치 호수 중복 입력 차단");
+
 assert.match(engineSource, /schoolViolenceStatus !== "해당 없음"/);
 assert.match(engineSource, /englishBonusRequired/);
 assert.match(engineSource, /additionalEligibilityStatus !== "충족"/);
