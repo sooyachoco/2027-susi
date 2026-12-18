@@ -1,10 +1,115 @@
 import type { RegularAdmission } from "./types";
 
-// 가톨릭대학교 성의교정 2027 정시: 간호대학·의과대학 공식 모집단위별 안내 원문 재대조 (2026-12-08).
-// 간호학과 나군 32명, 의예과 가군 37명. 영역별 반영비율과 영어 감점표는 공식 페이지에서 확인.
-// 탐구 변환표준점수와 한국사 4~9등급 처리 상세표는 현재 페이지에 완전한 값이 없어 계산 검증을 보류한다.
+// 가톨릭대학교 성의교정 2027 정시: 2026-12-16 입학처 탐구 변환표 공지 반영.
+// 간호학과 나군 32명, 의예과 가군 37명. 탐구 표는 사탐·과탐 통합 101개 백분위 구간.
+// 한국사 상세 감점표는 별도 재확인이 필요하므로 최종 계산 검증은 계속 보류한다.
 const CATHOLIC_NURSING_SOURCE = "https://songeui.catholic.ac.kr/nursing/admission/regular.do";
 const CATHOLIC_MEDICINE_SOURCE = "https://songeui.catholic.ac.kr/medicine/admission/regular.do";
+const CATHOLIC_INQUIRY_SOURCE = "https://ipsi.catholic.ac.kr/detail.do?board_seq=39249&menuurl=fpotGuatDnhsqjCnl16KOw%3D%3D";
+
+const CATHOLIC_INQUIRY_CONVERSION: Record<string, number> = {
+  "100": 69.24,
+  "99": 68.44,
+  "98": 67.43,
+  "97": 66.78,
+  "96": 66.25,
+  "95": 65.72,
+  "94": 65.27,
+  "93": 64.82,
+  "92": 64.35,
+  "91": 63.9,
+  "90": 63.53,
+  "89": 63.13,
+  "88": 62.76,
+  "87": 62.44,
+  "86": 62.13,
+  "85": 61.82,
+  "84": 61.5,
+  "83": 61.18,
+  "82": 60.85,
+  "81": 60.57,
+  "80": 60.27,
+  "79": 59.97,
+  "78": 59.68,
+  "77": 59.39,
+  "76": 59.12,
+  "75": 58.82,
+  "74": 58.52,
+  "73": 58.18,
+  "72": 57.81,
+  "71": 57.45,
+  "70": 57.1,
+  "69": 56.75,
+  "68": 56.43,
+  "67": 56.08,
+  "66": 55.73,
+  "65": 55.37,
+  "64": 55.01,
+  "63": 54.66,
+  "62": 54.28,
+  "61": 53.9,
+  "60": 53.53,
+  "59": 53.13,
+  "58": 52.74,
+  "57": 52.3,
+  "56": 51.89,
+  "55": 51.48,
+  "54": 51.07,
+  "53": 50.69,
+  "52": 50.32,
+  "51": 49.92,
+  "50": 49.57,
+  "49": 49.16,
+  "48": 48.8,
+  "47": 48.44,
+  "46": 48.09,
+  "45": 47.76,
+  "44": 47.4,
+  "43": 47.04,
+  "42": 46.68,
+  "41": 46.31,
+  "40": 45.94,
+  "39": 45.57,
+  "38": 45.25,
+  "37": 44.94,
+  "36": 44.62,
+  "35": 44.3,
+  "34": 43.98,
+  "33": 43.65,
+  "32": 43.34,
+  "31": 43.05,
+  "30": 42.76,
+  "29": 42.47,
+  "28": 42.19,
+  "27": 41.89,
+  "26": 41.56,
+  "25": 41.25,
+  "24": 40.94,
+  "23": 40.65,
+  "22": 40.37,
+  "21": 40.11,
+  "20": 39.83,
+  "19": 39.56,
+  "18": 39.31,
+  "17": 39.05,
+  "16": 38.8,
+  "15": 38.55,
+  "14": 38.27,
+  "13": 37.98,
+  "12": 37.7,
+  "11": 37.41,
+  "10": 37.09,
+  "9": 36.79,
+  "8": 36.45,
+  "7": 36.1,
+  "6": 35.72,
+  "5": 35.29,
+  "4": 34.84,
+  "3": 34.2,
+  "2": 33.5,
+  "1": 32.47,
+  "0": 30.53,
+};
 
 // 엔진은 등급표 값을 10배하여 최종 가감점으로 반영한다.
 // 아래 영어 점수는 공식 등급별 감점(-1, -3, -5, -7, -9, -12, -15, -20)을 그대로 표현한다.
@@ -31,11 +136,17 @@ const common = {
   englishGradeTable: CATHOLIC_ENGLISH_DEDUCTIONS,
   englishBonusRequired: true,
   inquiryConversionRequired: true,
-  inquiryConversionPending: true,
+  inquiryConversionPending: false,
+  inquiryConversionTable: CATHOLIC_INQUIRY_CONVERSION,
+  inquiryConversionTablesByType: {
+    "사탐": CATHOLIC_INQUIRY_CONVERSION,
+    "과탐": CATHOLIC_INQUIRY_CONVERSION,
+  },
+  inquiryConversionSourceUrl: CATHOLIC_INQUIRY_SOURCE,
   koreanHistoryRequired: true,
   calculationVerified: false,
   benchmarkComparable: false,
-  verifiedAt: "2026-12-08",
+  verifiedAt: "2026-12-18",
 };
 
 export const catholicSeonguiAdmissions2027: RegularAdmission[] = [
@@ -47,7 +158,7 @@ export const catholicSeonguiAdmissions2027: RegularAdmission[] = [
     group: "나",
     recruitmentCount: 32,
     sourceUrl: CATHOLIC_NURSING_SOURCE,
-    note: "2027 정시 수능(일반전형Ⅰ) 나군 32명. 수능 100%. 국어 표준점수 30%, 수학 표준점수 40%, 탐구 2과목 자체 변환표준점수 합계 30%, 영어·한국사 등급별 감점. 탐구 변환표준점수 및 한국사 상세 감점표 확인 전 계산 판정 보류.",
+    note: "2027 정시 수능(일반전형Ⅰ) 나군 32명. 수능 100%. 국어 표준점수 30%, 수학 표준점수 40%, 탐구 2과목 사탐·과탐 통합 변환표준점수 합계 30%, 영어·한국사 등급별 감점. 탐구 변환표는 2026-12-16 공식 공지 반영. 한국사 상세 감점표 재확인 전 최종 계산 판정 보류.",
   },
   {
     ...common,
@@ -62,7 +173,7 @@ export const catholicSeonguiAdmissions2027: RegularAdmission[] = [
     inquiryTypeBonusRate: { 사탐: 0, 과탐: 0.03, 직탐: 0 },
     interviewEvaluationRequired: true,
     interviewEvaluationNote: "의예과 전형총점 중 인·적성 면접 5% 반영. 면접평가 점수 입력 전 최종점수 및 합격판정 보류.",
-    note: "2027 정시 수능(일반전형 의예과) 가군 37명. 수능 95% + 인·적성 면접 5%. 국어 표준점수 30%, 수학 표준점수 40%, 탐구 2과목 자체 변환표준점수 합계 30%, 과탐 선택자는 과목당 3% 가산. 영어·한국사 등급별 감점. 탐구 변환표준점수 및 한국사 상세 감점표 확인 전 계산 판정 보류.",
+    note: "2027 정시 수능(일반전형 의예과) 가군 37명. 수능 95% + 인·적성 면접 5%. 국어 표준점수 30%, 수학 표준점수 40%, 탐구 2과목 사탐·과탐 통합 변환표준점수 합계 30%, 과탐 선택자는 과목당 3% 가산. 영어·한국사 등급별 감점. 탐구 변표는 2026-12-16 공식 공지 반영. 한국사 상세 감점표와 면접 점수 미입력으로 최종 계산 판정 보류.",
   },
 ];
 
@@ -73,7 +184,7 @@ if (
   catholicSeonguiAdmissions2027.find((row) => row.department === "간호학과")?.recruitmentCount !== 32 ||
   catholicSeonguiAdmissions2027.find((row) => row.department === "의예과")?.group !== "가" ||
   catholicSeonguiAdmissions2027.find((row) => row.department === "의예과")?.recruitmentCount !== 37 ||
-  catholicSeonguiAdmissions2027.some((row) => row.inquiryConversionPending !== true || row.calculationVerified !== false)
+  catholicSeonguiAdmissions2027.some((row) => row.inquiryConversionPending !== false || row.calculationVerified !== false || Object.keys(row.inquiryConversionTablesByType?.["사탐"] ?? {}).length !== 101 || Object.keys(row.inquiryConversionTablesByType?.["과탐"] ?? {}).length !== 101 || row.inquiryConversionSourceUrl !== CATHOLIC_INQUIRY_SOURCE)
 ) {
   throw new Error("가톨릭대 성의교정 2027 정시 모집단위·군·인원·미확정 환산표 상태 검증 실패");
 }
