@@ -3,8 +3,8 @@ import type { RegularAdmission } from "./types";
 // 2027학년도 인하대학교 정시모집요강 p.9~10, p.41~42, p.47 대조.
 // 일반전형 41개 모집단위(가 415·나 537·다 211 = 1,163명)와
 // 실기/실적 8개 모집단위(나 12·다 93 = 105명)를 분리 등록한다.
-// 탐구 자체변환표준점수표는 수능 성적 발표 후 공개되므로 pending으로 둔다.
-// 국어·수학 2027 수능 최고 표준점수 139점 반영. 탐구 백분위 기반 자체변환표준점수표 미공개로 최종 판정 보류.
+// 탐구 변환표 공지는 2026-12-15 공개 확인. 전체 점수표 전산 반영·독립 대조 전까지 계산은 미검증으로 유지한다.
+// 국어·수학 2027 수능 최고 표준점수 139점 반영.
 const INHA_SOURCE = "https://admission.inha.ac.kr/cms/FR_CON/index.do?MENU_ID=120";
 const INHA_INQUIRY_CONVERSION_SOURCE = "https://admission.inha.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=1351&BOARD_SEQ=1&CONTENTS_NO=1&MENU_ID=240&SITE_NO=2";
 const INHA_ENGLISH_NATURAL = { 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 } as const;
