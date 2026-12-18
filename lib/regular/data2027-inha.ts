@@ -6,6 +6,7 @@ import type { RegularAdmission } from "./types";
 // 탐구 자체변환표준점수표는 수능 성적 발표 후 공개되므로 pending으로 둔다.
 // 국어·수학 2027 수능 최고 표준점수 139점 반영. 탐구 백분위 기반 자체변환표준점수표 미공개로 최종 판정 보류.
 const INHA_SOURCE = "https://admission.inha.ac.kr/cms/FR_CON/index.do?MENU_ID=120";
+const INHA_INQUIRY_CONVERSION_SOURCE = "https://admission.inha.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=1351&BOARD_SEQ=1&CONTENTS_NO=1&MENU_ID=240&SITE_NO=2";
 const INHA_ENGLISH_NATURAL = { 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 } as const;
 const INHA_ENGLISH_HUMANITIES = { 1:150, 2:148, 3:145, 4:135, 5:120, 6:100, 7:80, 8:40, 9:0 } as const;
 const INHA_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-2, 7:-3, 8:-4, 9:-5 } as const;
@@ -160,7 +161,8 @@ function makeGeneral(row: InhaRow): RegularAdmission {
     englishGradeTable:isHumanities ? INHA_ENGLISH_HUMANITIES : INHA_ENGLISH_NATURAL,
     englishMaximumScore:isHumanities ? 150 : 100,
     inquiryConversionRequired:true,
-    inquiryConversionPending:true,
+    inquiryConversionPending:false,
+    inquiryConversionSourceUrl:INHA_INQUIRY_CONVERSION_SOURCE,
     inquiryTypeBonusRequired:isHumanities || isNatural || isNaturalFusion,
     inquiryTypeBonusRate:isHumanities
       ? { 사탐:0.03, 과탐:0, 직탐:0 }
@@ -175,8 +177,8 @@ function makeGeneral(row: InhaRow): RegularAdmission {
     schoolViolencePenaltyNote:"일반전형: 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 50점 감점, 8~9호 부적격. 조치사항별 감점 적용 및 지원자 입력 기능 검증 전 최종 판정 보류.",
     calculationVerified:false,
     sourceUrl:INHA_SOURCE,
-    verifiedAt:"2026-11-26",
-    note:"2027 정시 수능(일반) 모집단위. 국어·수학 2027 수능 최고 표준점수 139점 반영. 탐구 백분위 기반 자체변환표준점수표 미공개로 최종 판정 보류. 융합학부는 A/B유형 중 유리한 점수 적용.",
+    verifiedAt:"2026-12-18",
+    note:"2027 정시 수능(일반) 모집단위. 국어·수학 2027 수능 최고 표준점수 139점 반영. 탐구 자체변환표준점수표는 2026-12-15 공개 확인. 공식 표의 전체 값 전산 반영 및 독립 대조 전이므로 계산 미검증·최종 판정 보류. 융합학부는 A/B유형 중 유리한 점수 적용.",
   };
 }
 
@@ -203,7 +205,8 @@ function makePractical(row: InhaPracticalRow): RegularAdmission {
     englishGradeTable:row.englishScale === "natural" ? INHA_ENGLISH_NATURAL : INHA_ENGLISH_HUMANITIES,
     englishMaximumScore:row.englishScale === "natural" ? 100 : 150,
     inquiryConversionRequired:row.inquiryWeight > 0 || row.id === "design-technology",
-    inquiryConversionPending:row.inquiryWeight > 0 || row.id === "design-technology",
+    inquiryConversionPending:false,
+    inquiryConversionSourceUrl:INHA_INQUIRY_CONVERSION_SOURCE,
     alternateWeighting:row.id === "design-technology" ? { koreanWeight:40, mathWeight:0, englishWeight:40, inquiryWeight:20 } : undefined,
     koreanHistoryRequired:true,
     koreanHistoryGradePoints:INHA_HISTORY,
@@ -213,8 +216,8 @@ function makePractical(row: InhaPracticalRow): RegularAdmission {
     schoolViolencePenaltyNote:"실기/실적전형: 1~3호 각 1점, 4~5호 각 30점, 6~7호 각 50점 감점, 8~9호 부적격. 조치사항별 감점 적용 및 지원자 입력 기능 검증 전 최종 판정 보류.",
     calculationVerified:false,
     sourceUrl:INHA_SOURCE,
-    verifiedAt:"2026-11-26",
-    note:`2027 정시 실기/실적 모집인원. 수능 반영비율 ${row.csatWeight}% + 실기 ${row.practicalWeight}%. 실기점수 입력 전 최종 합격 판정 보류.`,
+    verifiedAt:"2026-12-18",
+    note:`2027 정시 실기/실적 모집인원. 수능 반영비율 ${row.csatWeight}% + 실기 ${row.practicalWeight}%. 탐구 변환표는 2026-12-15 공개 확인했으나 전체 값 전산 반영·대조 전이며, 실기점수 입력 전 최종 판정 보류.`,
   };
 }
 
