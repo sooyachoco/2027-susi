@@ -1406,6 +1406,21 @@ const placeholderAdmissions = [
   { ...syntheticAdmissions[0], id: "synthetic-placeholder", universityId: "placeholder-university", universityName: "임시대학", department: "인문계열 대표" },
 ];
 const placeholderRecommendations = recommendationModule.recommendRegular(syntheticProfile, placeholderAdmissions);
+const invalidRecommendationAdmissions = [
+  { ...syntheticAdmissions[0], id: "synthetic-sejong-outside-scope", universityId: "sejong-outside-scope", universityName: "지역범위외대학", region: "세종" },
+  { ...syntheticAdmissions[0], id: "synthetic-zero-recruitment", universityId: "zero-recruitment", universityName: "모집인원0대학", recruitmentCount: 0 },
+  { ...syntheticAdmissions[0], id: "synthetic-negative-recruitment", universityId: "negative-recruitment", universityName: "음수모집인원대학", recruitmentCount: -1 },
+  { ...syntheticAdmissions[0], id: "synthetic-fractional-recruitment", universityId: "fractional-recruitment", universityName: "소수모집인원대학", recruitmentCount: 1.5 },
+  { ...syntheticAdmissions[0], id: "synthetic-invalid-group", universityId: "invalid-group", universityName: "잘못된모집군대학", group: "라" },
+];
+const invalidRecommendationIds = new Set(invalidRecommendationAdmissions.map((item) => item.id));
+const filteredRecommendations = recommendationModule.recommendRegular(syntheticProfile, [...syntheticAdmissions, ...invalidRecommendationAdmissions]);
+assert.equal(filteredRecommendations.some((item) => invalidRecommendationIds.has(item.admissionId)), false,
+  "서울·경기·인천 외 지역, 비정상 모집군, 0·음수·소수 모집인원은 추천 후보에서 제외");
+const filteredPortfolio = portfolioModule.recommendRegularPortfolio(syntheticProfile, [...syntheticAdmissions, ...invalidRecommendationAdmissions]);
+assert.ok(filteredPortfolio, "유효한 기존 모집단위가 있으면 포트폴리오는 계속 생성");
+assert.equal(filteredPortfolio.admissions.some((item) => invalidRecommendationIds.has(item.admissionId)), false,
+  "가·나·다 포트폴리오에서도 지역·모집군·모집인원 조건을 동일하게 적용");
 assert.equal(
   placeholderRecommendations.some((item) => item.admissionId === "synthetic-placeholder"),
   false,
