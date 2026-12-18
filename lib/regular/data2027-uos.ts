@@ -157,6 +157,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     inquiryTypeBonusRate: inquiryBonus,
     inquiryBonusRequiresSameType: typeI ? "사탐" : natural ? "과탐" : undefined,
     englishGradeTable: englishTable,
+    englishMaximumScore: typeI || music ? 150 : typeII ? 200 : natural ? 100 : sports ? 125 : 120,
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: UOS_HISTORY,
     studentRecordWeight,
