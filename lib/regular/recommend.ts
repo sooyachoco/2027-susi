@@ -142,20 +142,52 @@ function meetsAdditionalEligibility(admission: RegularAdmission, profile: Regula
   return admission.additionalEligibilityRequired !== true || profile.additionalEligibilityStatus !== "미충족";
 }
 
+const SCIENCE_INQUIRY_SUBJECTS = new Set<RegularStudentProfile["inquiry1Subject"]>([
+  "물리학Ⅰ", "화학Ⅰ", "생명과학Ⅰ", "지구과학Ⅰ",
+  "물리학Ⅱ", "화학Ⅱ", "생명과학Ⅱ", "지구과학Ⅱ",
+]);
+const VOCATIONAL_INQUIRY_SUBJECTS = new Set<RegularStudentProfile["inquiry1Subject"]>([
+  "성공적인 직업생활", "농업 기초 기술", "공업 일반", "상업 경제", "수산·해운 산업 기초", "인간 발달",
+]);
+
+function inquirySubjectType(subject: RegularStudentProfile["inquiry1Subject"]): "사탐" | "과탐" | "직탐" | undefined {
+  if (!subject) return undefined;
+  if (SCIENCE_INQUIRY_SUBJECTS.has(subject)) return "과탐";
+  if (VOCATIONAL_INQUIRY_SUBJECTS.has(subject)) return "직탐";
+  return "사탐";
+}
+
+function scienceLevelMatchesSubject(subject: RegularStudentProfile["inquiry1Subject"], level: RegularStudentProfile["inquiry1ScienceLevel"]): boolean {
+  if (!subject || !SCIENCE_INQUIRY_SUBJECTS.has(subject)) return true;
+  return subject.endsWith("Ⅱ") ? level === "II" : level === "I";
+}
+
 export function isRegularProfileComplete(profile: RegularStudentProfile): boolean {
+  const inquiry1Type = profile.inquiryType === "혼합" ? profile.inquiry1Type : profile.inquiryType;
+  const inquiry2Type = profile.inquiryType === "혼합" ? profile.inquiry2Type : profile.inquiryType;
+  const inquiry1SubjectType = inquirySubjectType(profile.inquiry1Subject);
+  const inquiry2SubjectType = inquirySubjectType(profile.inquiry2Subject);
   return Boolean(
     profile.desiredMajor.trim() &&
-    profile.koreanStandard !== null && profile.koreanStandard >= 0 && profile.koreanStandard <= 200 &&
-    profile.koreanPercentile !== null && profile.koreanPercentile >= 0 && profile.koreanPercentile <= 100 &&
-    profile.mathStandard !== null && profile.mathStandard >= 0 && profile.mathStandard <= 200 &&
-    profile.mathPercentile !== null && profile.mathPercentile >= 0 && profile.mathPercentile <= 100 &&
-    profile.inquiry1Standard !== null && profile.inquiry1Standard >= 0 && profile.inquiry1Standard <= 100 &&
-    profile.inquiry2Standard !== null && profile.inquiry2Standard >= 0 && profile.inquiry2Standard <= 100 &&
-    profile.inquiry1Percentile !== null && profile.inquiry1Percentile >= 0 && profile.inquiry1Percentile <= 100 &&
-    profile.inquiry2Percentile !== null && profile.inquiry2Percentile >= 0 && profile.inquiry2Percentile <= 100 &&
-    profile.englishGrade !== null && profile.englishGrade >= 1 && profile.englishGrade <= 9 &&
-    profile.koreanHistoryGrade !== null && profile.koreanHistoryGrade >= 1 && profile.koreanHistoryGrade <= 9 &&
-    profile.mathChoice !== "미선택" && profile.inquiryType !== "미선택",
+    profile.koreanChoice !== "미선택" &&
+    profile.koreanStandard !== null && Number.isFinite(profile.koreanStandard) && profile.koreanStandard >= 0 && profile.koreanStandard <= 200 &&
+    profile.koreanPercentile !== null && Number.isFinite(profile.koreanPercentile) && profile.koreanPercentile >= 0 && profile.koreanPercentile <= 100 &&
+    profile.mathStandard !== null && Number.isFinite(profile.mathStandard) && profile.mathStandard >= 0 && profile.mathStandard <= 200 &&
+    profile.mathPercentile !== null && Number.isFinite(profile.mathPercentile) && profile.mathPercentile >= 0 && profile.mathPercentile <= 100 &&
+    profile.inquiry1Subject !== null && profile.inquiry2Subject !== null &&
+    profile.inquiry1Standard !== null && Number.isFinite(profile.inquiry1Standard) && profile.inquiry1Standard >= 0 && profile.inquiry1Standard <= 100 &&
+    profile.inquiry2Standard !== null && Number.isFinite(profile.inquiry2Standard) && profile.inquiry2Standard >= 0 && profile.inquiry2Standard <= 100 &&
+    profile.inquiry1Percentile !== null && Number.isFinite(profile.inquiry1Percentile) && profile.inquiry1Percentile >= 0 && profile.inquiry1Percentile <= 100 &&
+    profile.inquiry2Percentile !== null && Number.isFinite(profile.inquiry2Percentile) && profile.inquiry2Percentile >= 0 && profile.inquiry2Percentile <= 100 &&
+    profile.englishGrade !== null && Number.isInteger(profile.englishGrade) && profile.englishGrade >= 1 && profile.englishGrade <= 9 &&
+    profile.koreanHistoryGrade !== null && Number.isInteger(profile.koreanHistoryGrade) && profile.koreanHistoryGrade >= 1 && profile.koreanHistoryGrade <= 9 &&
+    profile.mathChoice !== "미선택" && profile.inquiryType !== "미선택" &&
+    inquiry1Type !== "미선택" && inquiry2Type !== "미선택" &&
+    inquiry1SubjectType === inquiry1Type && inquiry2SubjectType === inquiry2Type &&
+    (inquiry1Type !== "과탐" || scienceLevelMatchesSubject(profile.inquiry1Subject, profile.inquiry1ScienceLevel)) &&
+    (inquiry2Type !== "과탐" || scienceLevelMatchesSubject(profile.inquiry2Subject, profile.inquiry2ScienceLevel)) &&
+    (inquiry1Type !== "과탐" || profile.inquiry1ScienceLevel === "I" || profile.inquiry1ScienceLevel === "II") &&
+    (inquiry2Type !== "과탐" || profile.inquiry2ScienceLevel === "I" || profile.inquiry2ScienceLevel === "II")
   );
 }
 
