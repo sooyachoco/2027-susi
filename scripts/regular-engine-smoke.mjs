@@ -6275,7 +6275,21 @@ const sogangModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data
 const sogangRows2027 = sogangModule2027.sogangAdmissions2027;
 assert.equal(sogangRows2027.length, 23, "서강대 2027 정시 일반전형 모집단위 23개(조건부 미선발 행 제외)");
 assert.ok(sogangRows2027.every((row) => row.universityId === "sogang-seoul" && row.region === "서울" && row.group !== "가"), "서강대 서울 나·다군 일반전형만 등록");
-assert.ok(sogangRows2027.every((row) => row.recruitmentCount == null), "서강대 모집인원 전사 자료 군별 합계 불일치로 숫자 임의 입력 금지");
+assert.equal(sogangRows2027.reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 623, "서강대 일반전형 정원 내외 총 623명");
+assert.equal(sogangRows2027.filter((row) => row.group === "나").reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 513, "서강대 나군 513명");
+assert.equal(sogangRows2027.filter((row) => row.group === "다").reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), 110, "서강대 다군 110명");
+assert.equal(sogangRows2027.find((row) => row.department === "시스템반도체공학과")?.recruitmentCount, 10, "서강대 정원외 계약학과 시스템반도체공학과 10명");
+assert.deepEqual(
+  Object.fromEntries(sogangRows2027.map((row) => [row.department, row.recruitmentCount])),
+  {
+    "인문학부":37,"영문학부":27,"유럽문화학과":18,"중국문화학과":13,"사회과학부":22,"경제학과":57,
+    "경영학부":90,"글로벌한국학부":7,"지식융합미디어학부":28,"수학과":17,"물리학과":16,"화학과":17,
+    "생명과학과":16,"전자공학과":24,"화공생명공학과":33,"기계공학과":25,"반도체공학과":14,
+    "컴퓨터공학과":32,"인공지능학과":10,"시스템반도체공학과":10,
+    "인문학기반자유전공학부":49,"SCIENCE기반자유전공학부":25,"AI기반자유전공학부":36,
+  },
+  "서강대 2027 정시 모집단위별 인원 공식 재대조"
+);
 assert.ok(sogangRows2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === true), "서강대 2027 탐구 변환표 미공개 상태 표시");
 assert.ok(sogangRows2027.every((row) => row.calculationMode === "weighted-sum-with-additive-bonuses" && row.languageMathMode === "고득점 우선"), "서강대 A/B 가중치 중 고득점 산식 적용");
 assert.ok(sogangRows2027.every((row) => row.koreanWeight === 110 && row.mathWeight === 130 && row.inquiryWeight === 60 && row.inquirySubjects === 2 && row.inquiryAggregation === "sum"), "서강대 A/B 국어·수학·탐구 가중치와 탐구 2과목 합산");
@@ -6283,7 +6297,7 @@ assert.ok(sogangRows2027.every((row) => row.englishGradeTable?.[1] === 100 && ro
 assert.ok(sogangRows2027.every((row) => row.schoolViolencePenaltyByLevel?.[1] === 100 && row.schoolViolenceDisqualificationLevels?.length === 8 && row.schoolViolenceMultipleActionHandlingRequired === true), "서강대 학교폭력 1호 감점·2~9호 과락 및 복수조치 보류");
 assert.ok(sogangRows2027.every((row) => row.calculationVerified === false), "서강대 탐구 변환표 공개 전 최종 환산 검증 보류");
 assert.match(sogangSource2027, /2027학년도 정시모집요강/);
-assert.match(sogangSource2027, /모집인원 숫자는 현재 확보한 전사 자료 간 군별 합계 불일치/);
+assert.match(sogangSource2027, /모집단위\/군\/인원은 2027 정시모집요강/);
 const sogangRepositorySource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(sogangRepositorySource2027, /import \{ sogangAdmissions2027 \} from "\.\/data2027-sogang"/);
 assert.match(sogangRepositorySource2027, /\.\.\.sogangAdmissions2027/);
