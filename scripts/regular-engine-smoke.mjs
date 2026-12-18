@@ -44,6 +44,7 @@ assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.mathGrade\)
 assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.inquiry1Grade\)/, "탐구 1 선택 등급 범위 검증");
 assert.match(profileCompletenessBlock, /optionalGradeValid\(profile\.inquiry2Grade\)/, "탐구 2 선택 등급 범위 검증");
 assert.match(profileCompletenessBlock, /optionalNumberValid\(profile\.unexcusedAbsenceDays, 0, 365\)/, "미인정 결석 일수 범위 검증");
+assert.match(profileCompletenessBlock, /optionalIntegerValid\(profile\.unexcusedAbsenceDays, 0, 365\)/, "미인정 결석 일수 정수 검증");
 assert.match(profileCompletenessBlock, /optionalNumberValid\(profile\.studentRecordAverageGrade, 1, 9\)/, "학생부 평균등급 범위 검증");
 assert.match(profileCompletenessBlock, /new Set\(actionLevels\)\.size === actionLevels\.length/, "학교폭력 조치 호수 중복 입력 차단");
 
