@@ -5878,9 +5878,9 @@ assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === false 
 const sogangMappedBusiness2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-business");
 const sogangMappedNatural2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-computer-science");
 assert.ok(sogangMappedBusiness2027 && sogangMappedNatural2027);
-assert.deepEqual([sogangMappedBusiness2027.koreanWeight, sogangMappedBusiness2027.mathWeight, sogangMappedBusiness2027.englishWeight, sogangMappedBusiness2027.inquiryWeight], [110,130,100,60]);
+assert.deepEqual([sogangMappedBusiness2027.koreanWeight, sogangMappedBusiness2027.mathWeight, sogangMappedBusiness2027.englishWeight, sogangMappedBusiness2027.inquiryWeight], [110,130,0,60]);
 assert.equal(sogangMappedBusiness2027.languageMathMode, "고득점 우선");
-assert.equal(sogangMappedBusiness2027.schoolViolenceUseMostSevereOnly, true);
+assert.equal(sogangMappedBusiness2027.schoolViolenceMultipleActionHandlingRequired, true);
 assert.equal(Array.from(sogangMappedBusiness2027.schoolViolenceDisqualificationLevels).join(","), "2,3,4,5,6,7,8,9");
 assert.equal(sogangMappedNatural2027.inquiryConversionPending, true);
 const sogangPendingProbe2027 = calculateRegularAdmission(sogangMappedBusiness2027, sampleScore);
