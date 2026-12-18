@@ -5058,8 +5058,8 @@ assert.deepEqual(JSON.parse(JSON.stringify(uosNatural.englishGradeTable)), {1:10
 assert.deepEqual(JSON.parse(JSON.stringify(uosSports.englishGradeTable)), {1:100,2:96.8,3:89.6,4:80,5:63.2,6:49.6,7:29.6,8:9.6,9:0});
 assert.deepEqual(JSON.parse(JSON.stringify(uosDesign.englishGradeTable)), {1:100,2:97.5,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
 assert.deepEqual(JSON.parse(JSON.stringify(uosSculpture.englishGradeTable)), JSON.parse(JSON.stringify(uosDesign.englishGradeTable)));
-assert.equal(uosDesign.inquiryAggregation, "average", "서울시립대 디자인 탐구는 두 백분위 평균을 반영");
-assert.equal(uosSculpture.inquiryAggregation, "average", "서울시립대 조각 탐구는 두 백분위 평균을 반영");
+assert.equal(uosDesign.inquiryAggregation, "mean", "서울시립대 디자인 탐구는 두 백분위 평균을 반영");
+assert.equal(uosSculpture.inquiryAggregation, "mean", "서울시립대 조각 탐구는 두 백분위 평균을 반영");
 const uosDesignOfficialExample = calculateRegularAdmission(uosDesign, {
   korean:139, englishGrade:2,
   inquiry1:0, inquiry1Percentile:100,
