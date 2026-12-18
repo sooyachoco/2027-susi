@@ -1,5 +1,6 @@
 import type { RegularAdmission } from "./types";
 import { kookminAdmissions2027 } from "./data2027-kookmin";
+import { sogangAdmissions2027 } from "./data2027-sogang";
 
 const SOONGSIL_SOURCE = "https://admission.ssu.ac.kr/upload/SSU%282%29_26101911225.pdf";
 
