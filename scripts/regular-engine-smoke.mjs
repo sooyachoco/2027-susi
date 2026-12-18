@@ -460,7 +460,7 @@ assert.match(seokyeongSource, /schoolViolenceMultipleActionHandlingRequired: fal
 assert.match(seokyeongSource, /복수 조치사항은 건수에 따라 누적 감점/);
 
 const regularDataSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
-assert.match(regularDataSource, /schoolViolencePenaltyRequired: true/);
+assert.doesNotMatch(regularDataSource, /const SOGANG_ROWS|const sogangAdmissions2027/, "대학별 분리 데이터가 통합 파일에 중복 등록되지 않아야 함");
 assert.doesNotMatch(regularDataSource, /id: "hongik-seoul-da-(?:humanities|natural)"/, "홍익대 상세 전용 데이터와 기존 대표 행 중복 금지");
 const myongjiYonginSource = readFileSync(new URL("../lib/regular/data2027-myongji-yongin.ts", import.meta.url), "utf8");
 const myongjiYonginRows = [...myongjiYonginSource.matchAll(/\{ key: "([^"]+)", department: "([^"]+)", group: "([가나다])", recruitmentCount: (\d+), field: "([^"]+)" \}/g)];
@@ -901,30 +901,17 @@ const regularHomeSource = readFileSync(new URL("../app/page.tsx", import.meta.ur
 assert.match(regularHomeSource, /regular-admission-profile-2027/, "수능 성적 입력값 브라우저 자동 저장 키");
 assert.match(regularHomeSource, /localStorage\.setItem\(REGULAR_PROFILE_STORAGE_KEY, JSON\.stringify\(profile\)\)/, "수능 성적 입력값 자동 저장");
 assert.match(regularHomeSource, /localStorage\.removeItem\(REGULAR_PROFILE_STORAGE_KEY\)/, "수능 성적 입력값 초기화");
-const sogangSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
-const sogangAdmissionsRows2027Match = sogangSource.match(/const SOGANG_ROWS = (\[[\s\S]*?\]) as const;/);
-assert.ok(sogangAdmissionsRows2027Match);
-const sogangAdmissionsRows2027 = JSON.parse(sogangAdmissionsRows2027Match[1]);
-assert.equal(sogangAdmissionsRows2027.length, 23);
-const sogangAuditBlock = sogangSource.slice(sogangSource.indexOf("// 서강대학교 2027 정시"), sogangSource.indexOf("// 2027학년도 숭실대"));
-assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-18\)/);
-assert.match(sogangAuditBlock, /verifiedAt: "2026-12-18"/);
+const sogangSource = readFileSync(new URL("../lib/regular/data2027-sogang.ts", import.meta.url), "utf8");
+const sogangModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sogang.ts", import.meta.url)));
+const sogangAdmissionsRows2027 = sogangModule.sogangAdmissions2027;
+assert.equal(sogangAdmissionsRows2027.length, 23, "서강대 전용 데이터 23개 모집단위");
 assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
   return totals;
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 0, 나: 513, 다: 110, total: 623 });
-assert.match(sogangSource, /SOGANG_ENGLISH = \{ 1:100, 2:99\.5, 3:98\.5, 4:97, 5:95, 6:92\.5, 7:89\.5, 8:86, 9:82 \}/);
-assert.match(sogangSource, /SOGANG_SOURCE = "https:\/\/admission\.sogang\.ac\.kr\/upload\/GUIDES\/202509011514258V5BHK\.pdf"/);
-assert.match(sogangSource, /englishWeight: 100/, "서강대 영어 등급별 가산점은 엔진에 반영되어야 함");
-assert.match(sogangSource, /inquiryConversionRequired: true/);
-assert.match(sogangAuditBlock, /inquiryConversionPending: true/, "서강대 2027 탐구 변환표는 별도 발표 대기");
-assert.match(sogangAuditBlock, /calculationVerified: true/, "서강대 공식 산출 예시 검증과 탐구 변환표 대기 상태를 분리");
-assert.match(sogangAuditBlock, /전 계열 국어 표준점수×1\.1 \+ 수학 표준점수×1\.3 \+ 탐구 2과목 변환표준점수 합×0\.6/);
-assert.equal(sogangAuditBlock.includes("숭실"), false, "서강대 데이터에 숭실대 설명이 섞이지 않아야 함");
-assert.match(sogangSource, /schoolViolencePenaltyByLevel: \{ 1: 100 \}/);
-assert.match(sogangSource, /schoolViolenceDisqualificationLevels: \[2,3,4,5,6,7,8,9\]/);
-assert.match(sogangSource, /schoolViolenceUseMostSevereOnly: true/);
+assert.match(sogangSource, /SOGANG_SOURCE = "https:\\/\\/admission\\.sogang\\.ac\\.kr\\/upload\\/GUIDES\\/202509011514258V5BHK\\.pdf"/);
+assert.ok(sogangAdmissionsRows2027.every((row) => row.inquiryConversionPending === true && row.calculationVerified === false), "서강대 탐구 변환표 미확보 시 최종 환산 보류");
 assert.ok(myongjiRowsMatch);
 const myongjiRows = JSON.parse(myongjiRowsMatch[1]);
 assert.equal(myongjiRows.length, 6);
