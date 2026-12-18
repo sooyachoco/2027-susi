@@ -673,7 +673,7 @@ assert.match(konkukSource, /schoolViolencePenaltyRateByLevel: \{ 1:0, 2:0\.02, 3
 assert.match(konkukSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(konkukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(konkukSource, /calculationVerified: true/);
-assert.match(konkukSource, /verifiedAt: "2026-12-09"/);
+assert.match(konkukSource, /verifiedAt: "2026-12-18"/);
 assert.equal(konkukSource.includes("대표"), false);
 assert.match(konkukSource, /const KONKUK_SOURCE = "https:\/\/www\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1204956\/artclView\.do"/);
 const donggukRowsMatch = donggukSource.match(/const DONGGUK_ROWS = (\[[\s\S]*?\]) as const;/);
@@ -849,8 +849,8 @@ assert.ok(sogangAdmissionsRows2027Match);
 const sogangAdmissionsRows2027 = JSON.parse(sogangAdmissionsRows2027Match[1]);
 assert.equal(sogangAdmissionsRows2027.length, 23);
 const sogangAuditBlock = sogangSource.slice(sogangSource.indexOf("// 서강대학교 2027 정시"), sogangSource.indexOf("// 2027학년도 숭실대"));
-assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-17\)/);
-assert.match(sogangAuditBlock, /verifiedAt: "2026-12-17"/);
+assert.match(sogangAuditBlock, /최종 모집요강 및 탐구 변환표 게시 여부 재확인 \(2026-12-18\)/);
+assert.match(sogangAuditBlock, /verifiedAt: "2026-12-18"/);
 assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
@@ -4320,7 +4320,7 @@ assert.match(skkuData, /additionalEligibilityRequired: additionalEligibility/);
 assert.match(skkuData, /practicalEvaluationRequired: hasPractical/);
 assert.match(skkuData, /학교폭력 조치사항: 1호 100점 감점, 2~9호는 전형 총점 0점 처리/);
 assert.match(skkuData, /calculationVerified: true/);
-assert.match(skkuData, /verifiedAt: "2026-12-09"/);
+assert.match(skkuData, /verifiedAt: "2026-12-18"/);
 assert.ok(skkuData.includes('const SKKU_SOURCE = "https://grad.skku.edu/upload/guide/202611300952065AMGA7.pdf";'));
 assert.match(skkuData, /mathInquiryMode: groupA40 \? "고득점 우선" : undefined/);
 assert.match(skkuData, /koreanWeight: 15, mathWeight: 40, englishWeight: 15, inquiryWeight: 30/);
@@ -5447,6 +5447,7 @@ for (const row of konkukPracticalRowsForAudit2027) {
     `건국대 실기 모집단위의 실질 수능 영역 비율은 100%여야 함: ${row.id}=${effective}`);
 }
 assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified === true), true);
+assert.ok(konkukMappedBundleRows2027.every((row) => row.verifiedAt === "2026-12-18"), "건국대 공식 모집인원·변환표 상태 재확인일");
 assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === true), true);
 const konkukNaturalPending2027 = calculateRegularAdmission(konkukMappedNaturalBundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
