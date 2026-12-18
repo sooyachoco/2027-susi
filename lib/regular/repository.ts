@@ -102,6 +102,21 @@ function isGeneralRegularAdmission(item: RegularAdmission) {
   return item.generalRegularAdmission !== false;
 }
 
+function hasInvalidSourceMetadata(row: RegularAdmission) {
+  const sourceUrl = row.sourceUrl?.trim();
+  let validHttpUrl = false;
+  if (sourceUrl) {
+    try {
+      const parsedUrl = new URL(sourceUrl);
+      validHttpUrl = parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:";
+    } catch {
+      validHttpUrl = false;
+    }
+  }
+  const verifiedAt = row.verifiedAt?.trim();
+  return !validHttpUrl || !verifiedAt || !Number.isFinite(Date.parse(verifiedAt));
+}
+
 export function getRegularAdmissions(): RegularAdmission[] {
   const seen = new Set<string>();
   return ALL_REGULAR_ADMISSIONS_2027.filter((item) => {
@@ -133,10 +148,7 @@ export function getRegularAdmissionSourceAudit() {
   );
   const zeroRecruitmentRows = eligibleRows.filter((item) => item.recruitmentCount === 0);
   // Audit source metadata on raw eligible rows, before duplicate-ID removal and zero-seat filtering.
-  const invalidSourceMetadataRows = eligibleRows.filter((item) =>
-    !item.sourceUrl?.trim() || !/^https?:\\/\\//i.test(item.sourceUrl) ||
-    !item.verifiedAt?.trim() || !Number.isFinite(Date.parse(item.verifiedAt)),
-  );
+  const invalidSourceMetadataRows = eligibleRows.filter(hasInvalidSourceMetadata);
   const counts = sourceRows.reduce<Record<string, number>>((result, item) => {
     result[item.id] = (result[item.id] ?? 0) + 1;
     return result;
