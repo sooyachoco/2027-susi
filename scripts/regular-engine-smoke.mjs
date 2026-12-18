@@ -1077,6 +1077,9 @@ const portfolioSource = readFileSync(new URL("../lib/regular/portfolio.ts", impo
 assert.match(portfolioSource, /comparableUniversitiesByGroup\.every\(\(count\) => count >= 3\)/);
 assert.match(regularAuditSource, /mode === "weighted-sum-with-additive-bonuses"\) return false/);
 assert.match(regularAuditSource, /invalidBenchmarkMetadata/);
+assert.match(regularAuditSource, /invalidSubjectContributionRounding/);
+assert.match(regularAuditSource, /subjectContributionRoundingDecimals > 6/);
+assert.match(regularAuditPageSource, /invalidSubjectContributionRounding: "과목별 반올림 규칙 오류"/);
 assert.match(regularAuditSource, /genericSourceUrl/);
 assert.match(regularAuditPageSource, /genericSourceUrl/);
 assert.match(regularAuditSource, /nonUniversitySourceDomain/);
