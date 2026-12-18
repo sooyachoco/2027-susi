@@ -127,6 +127,8 @@ export type RegularAdmission = {
   englishGradeTable?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
   /** Official Korean-history additive points on the final 100-point pre-scale. */
   koreanHistoryGradePoints?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
+  /** Korean-history grade points for the alternate official formula when a department selects the higher humanities/natural score. */
+  alternateKoreanHistoryGradePoints?: Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>>;
   languageMathMode?: "고득점 우선";
   /** Select exactly one higher normalized score from Korean and Math, then apply their combined weight. */
   languageMathBestSubjectOnly?: boolean;
