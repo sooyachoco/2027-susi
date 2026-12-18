@@ -224,6 +224,7 @@ export const ewhaAdmissions2027: RegularAdmission[] = EWHA_ROWS.map((row) => {
     ...weights,
     ...(dual ? { alternateWeighting: humanitiesWeights, alternateKoreanHistoryGradePoints: EWHA_HISTORY_HUMANITIES } : {}),
     ...(nursingDual ? { alternateInquiryTypeBonusRate: { "사탐":0, "과탐":0, "직탐":0 } } : {}),
+    ...(row.key === "na-education" ? { benchmarkYear: 2026, benchmarkCutline70: 920.82, benchmarkTotalScore: 1000, benchmarkScoreComponent: "baseScore" as const, benchmarkSourceUrl: "https://www.adiga.kr/ucp/cls/uni/classUnivAdmssPopup.do?ruCd=0016111&searchSyr=2026&unvCd=0000163", benchmarkComparable: true, benchmarkDepartment: "교육학과" } : {}),
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
