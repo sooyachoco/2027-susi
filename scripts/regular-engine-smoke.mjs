@@ -1186,6 +1186,8 @@ const repositoryFixtureRows = [
 repositoryModuleStubs["./data2027"].regularAdmissions2027 = repositoryFixtureRows;
 repositoryModuleStubs["./data2027-korea"].koreaSpecialTrackPolicies2027 = [
   { id:"scope-policy-seoul", region:"서울" },
+  { id:"scope-policy-gyeonggi", region:"경기" },
+  { id:"scope-policy-incheon", region:"인천" },
   { id:"scope-policy-outside", region:"부산" },
 ];
 repositoryModuleStubs["./data2027-hanyang-special"].hanyangSpecialTrackPolicies2027 = [];
@@ -1193,21 +1195,21 @@ const regularRepositoryModule = loadTsModule(regularRepositoryPath, repositoryMo
 const scopedFixtureAdmissions = regularRepositoryModule.getRegularAdmissions();
 assert.deepEqual(
   Array.from(scopedFixtureAdmissions, (item) => item.id),
-  ["scope-seoul", "scope-medical-check"],
-  "정시 Repository는 1단계 서울 일반전형만 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
+  ["scope-seoul", "scope-medical-check", "scope-gyeonggi", "scope-incheon"],
+  "정시 Repository는 서울·경기·인천 일반전형을 노출하고 신학·0명·비일반전형·중복·타지역 행을 제외하되 일반전형의 신체검사 등 별도 통과 요건은 유지해야 함",
 );
 assert.equal(regularRepositoryModule.findRegularAdmission("scope-seoul").department, "컴퓨터공학과");
 assert.deepEqual(JSON.parse(JSON.stringify(regularRepositoryModule.getRegularAdmissionSourceAudit())), {
-  sourceRows: 3,
+  sourceRows: 5,
   excludedNonGeneralRegularRows: 1,
   excludedNonPositiveRecruitmentRows: 1,
-  uniqueIds: 2,
+  uniqueIds: 4,
   duplicateIds: [{ id: "scope-seoul", count: 2, region: "서울" }],
 });
 assert.deepEqual(
   Array.from(regularRepositoryModule.getRegularTrackPolicies2027(), (policy) => policy.id),
-  ["scope-policy-seoul"],
-  "특별전형 정책도 1단계 서울 범위만 노출해야 함",
+  ["scope-policy-seoul", "scope-policy-gyeonggi", "scope-policy-incheon"],
+  "특별전형 정책도 서울·경기·인천 범위만 노출해야 함",
 );
 const strategyModule = loadTsModule(strategyPath, { "./engine2027": sandbox.exports });
 const recommendationModule = loadTsModule(recommendationPath, {
