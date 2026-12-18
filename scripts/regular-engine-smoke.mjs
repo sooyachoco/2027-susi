@@ -3729,7 +3729,7 @@ assert.ok(ajouRows.some((row) => row[2] === "의학과" && row[7] === "일반전
 assert.ok(!ajouRows.some((row) => row[2] === "국방디지털융합학과"));
 assert.match(ajouData, /ajouInquiry: "https:\/\/www\.iajou\.ac\.kr\/notice\/\?m_type=JEONGSI"/);
 assert.match(ajouData, /inquiryConversionSourceUrl: SOURCES\.ajouInquiry/);
-assert.match(ajouData, /2026-12-14 공식 정시 공지사항에는 2027 탐구 변환표가 없고 2026학년도 표만 확인됨/);
+assert.match(ajouData, /2026-12-18 공식 정시 공지사항을 재확인했으며, 2027 탐구 변환표 공지는 아직 확인되지 않고 2026학년도 표만 확인됨/);
 assert.match(ajouData, /AJOU_ENGLISH = \{ 1: 100, 2: 98, 3: 96, 4: 84, 5: 60, 6: 40, 7: 20, 8: 10, 9: 0 \}/);
 assert.match(ajouData, /AJOU_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -5, 6: -10, 7: -20, 8: -30, 9: -40 \}/);
 assert.match(ajouData, /AJOU_MEDICINE_HISTORY = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -4\.75, 6: -9\.5, 7: -19, 8: -28\.5, 9: -38 \}/);
@@ -6146,10 +6146,21 @@ const hanyangEricaConversionBlock2027 = hanyangEricaStatusSource2027.slice(
   hanyangEricaStatusSource2027.indexOf("const HANYANG_ERICA_SOURCE"),
   hanyangEricaStatusSource2027.indexOf("export const regularAdmissions2027Gyeonggi"),
 );
-assert.ok(hanyangEricaConversionBlock2027.includes('const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice.asp"'), "한양대 ERICA 2027 탐구 변환표 공식 공지 페이지 누락");
+assert.ok(hanyangEricaConversionBlock2027.includes('const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2849"'), "한양대 ERICA 2027 탐구 변환표 공식 공지 페이지 누락");
 assert.ok(/inquiryConversionPending\s*:\s*false/.test(hanyangEricaConversionBlock2027), "한양대 ERICA 탐구 변환표 공개 후 대기 상태 해제 누락");
 assert.ok(hanyangEricaConversionBlock2027.includes("2026-12-15 공개 확인"), "한양대 ERICA 탐구 변환표 공개 확인일 누락");
 assert.ok(hanyangEricaConversionBlock2027.includes("계산 미검증·최종 판정 보류"), "한양대 ERICA 공식 변환표 전산 반영 전 판정 보류 누락");
+
+const ajouStatusSource2027 = readFileSync(new URL("../lib/regular/data2027-gyeonggi.ts", import.meta.url), "utf8");
+const ajouStatusBlock2027 = ajouStatusSource2027.slice(
+  ajouStatusSource2027.indexOf("const AJOU_BASE"),
+  ajouStatusSource2027.indexOf("type AjouRow"),
+);
+assert.ok(ajouStatusBlock2027.includes('inquiryConversionPending: true'), "아주대 2027 탐구 변환표 미공개 상태 유지");
+assert.ok(ajouStatusBlock2027.includes('verifiedAt: "2026-12-18"'), "아주대 정시 공지 재확인일 갱신");
+assert.ok(ajouStatusSource2027.includes("2026-12-18 공식 정시 공지사항을 재확인"), "아주대 2027 변환표 미공개 근거 갱신");
+assert.ok(ajouStatusSource2027.includes('ajouInquiry: "https://www.iajou.ac.kr/notice/?m_type=JEONGSI"'), "아주대 공식 정시 공지목록 출처 유지");
+
 
 
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
