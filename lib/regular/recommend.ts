@@ -213,6 +213,7 @@ export function isRegularProfileComplete(profile: RegularStudentProfile): boolea
     optionalGradeValid(profile.mathGrade) &&
     profile.inquiry1Subject !== null && profile.inquiry2Subject !== null &&
     profile.inquiry1Subject !== profile.inquiry2Subject &&
+    inquiry1SubjectType !== "직탐" && inquiry2SubjectType !== "직탐" &&
     profile.inquiry1Standard !== null && Number.isInteger(profile.inquiry1Standard) && profile.inquiry1Standard >= 0 && profile.inquiry1Standard <= 100 &&
     profile.inquiry2Standard !== null && Number.isInteger(profile.inquiry2Standard) && profile.inquiry2Standard >= 0 && profile.inquiry2Standard <= 100 &&
     profile.inquiry1Percentile !== null && Number.isInteger(profile.inquiry1Percentile) && profile.inquiry1Percentile >= 0 && profile.inquiry1Percentile <= 100 &&
