@@ -79,8 +79,18 @@ function toEngineScore(profile: RegularStudentProfile): RegularStudentScore {
 function getBenchmarkComparisonScale(admission: RegularAdmission): number | undefined {
   // Raw weighted sums do not share the normalized 0–1 scoring scale used by the tier thresholds.
   if (admission.calculationMode === "weighted-sum-with-additive-bonuses") return undefined;
-  const scale = admission.finalScoreCap ?? admission.finalScoreMultiplier;
+  // Some official prior-year result tables publish the 1,000-point CSAT subtotal before additive grade points.
+  const scale = admission.benchmarkScoreComponent === "baseScore"
+    ? admission.finalScoreMultiplier
+    : admission.finalScoreCap ?? admission.finalScoreMultiplier;
   return typeof scale === "number" && Number.isFinite(scale) && scale > 1 ? scale : undefined;
+}
+
+function getBenchmarkComparisonScore(
+  admission: RegularAdmission,
+  result: ReturnType<typeof calculateRegularAdmission>,
+): number {
+  return admission.benchmarkScoreComponent === "baseScore" ? result.baseScore : result.totalScore;
 }
 
 function getCutline(admission: RegularAdmission): number | undefined {
@@ -125,7 +135,8 @@ function getBenchmarkGapLabel(admission: RegularAdmission, gap: number): string 
   const label = admission.benchmarkYear && admission.benchmarkCutline70 != null
     ? `${admission.benchmarkYear}학년도 최종등록자 70%컷`
     : "기준점";
-  return `${label} 대비 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}`;
+  const component = admission.benchmarkScoreComponent === "baseScore" ? " (가산점 제외 기준)" : "";
+  return `${label}${component} 대비 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}`;
 }
 function isExcludedMajor(admission: RegularAdmission): boolean {
   const text = `${admission.universityName} ${admission.department} ${admission.majorGroup}`.replace(/\s+/g, "");
@@ -288,7 +299,8 @@ export function recommendRegular(profile: RegularStudentProfile, admissions: Reg
     const result = calculateRegularAdmission(admission, toEngineScore(profile));
     const fit = majorFit(profile.desiredMajor, admission);
     const reference = result.calculationVerified ? getCutline(admission) : undefined;
-    const gap = reference == null ? null : result.totalScore - reference;
+    const comparisonScore = getBenchmarkComparisonScore(admission, result);
+    const gap = reference == null ? null : comparisonScore - reference;
     const score = Math.round(result.totalScore * 10) / 10;
     const tier = gap == null ? ("판정 보류" as const) : classifyRegularGap(gap);
     return { admission, result, score, fit, reference, gap, tier };
@@ -325,7 +337,7 @@ export function recommendRegular(profile: RegularStudentProfile, admissions: Reg
     score,
     recruitmentCount: admission.recruitmentCount,
     tier,
-    reason: `${admission.group}군 · ${admission.department} · 대학별 반영식 참고지수 ${result.totalScore.toFixed(1)}점 · 전공 적합도 ${fit > 0 ? "높음" : "보통"}${reference != null ? ` · ${getBenchmarkGapLabel(admission, result.totalScore - reference)}` : ` · ${getBenchmarkHoldLabel(admission, result)}`}`,
+    reason: `${admission.group}군 · ${admission.department} · 대학별 반영식 참고지수 ${result.totalScore.toFixed(1)}점 · 전공 적합도 ${fit > 0 ? "높음" : "보통"}${reference != null ? ` · ${getBenchmarkGapLabel(admission, getBenchmarkComparisonScore(admission, result) - reference)}` : ` · ${getBenchmarkHoldLabel(admission, result)}`}`,
     formulaVerified: result.formulaVerified,
     calculationVerified: result.calculationVerified,
     hasComparableBenchmark: reference != null,
@@ -347,7 +359,8 @@ export function recommendRegularPortfolio(profile: RegularStudentProfile, admiss
     const result = calculateRegularAdmission(admission, toEngineScore(profile));
     const fit = majorFit(profile.desiredMajor, admission);
     const reference = result.calculationVerified ? getCutline(admission) : undefined;
-    const gap = reference == null ? null : result.totalScore - reference;
+    const comparisonScore = getBenchmarkComparisonScore(admission, result);
+    const gap = reference == null ? null : comparisonScore - reference;
     const score = Math.round(result.totalScore * 10) / 10;
     const tier = gap == null ? ("판정 보류" as const) : classifyRegularGap(gap);
     return { admission, result, score, fit, reference, gap, tier };
@@ -393,7 +406,7 @@ export function recommendRegularPortfolio(profile: RegularStudentProfile, admiss
     score,
     recruitmentCount: admission.recruitmentCount,
     tier,
-    reason: `${admission.group}군 · ${admission.department} · ${admission.scoreMetric} 환산 ${result.totalScore.toFixed(1)}점 · 전공 적합도 ${fit > 0 ? "높음" : "보통"}${reference != null ? ` · ${getBenchmarkGapLabel(admission, result.totalScore - reference)}` : ` · ${getBenchmarkHoldLabel(admission, result)}`}`,
+    reason: `${admission.group}군 · ${admission.department} · ${admission.scoreMetric} 환산 ${result.totalScore.toFixed(1)}점 · 전공 적합도 ${fit > 0 ? "높음" : "보통"}${reference != null ? ` · ${getBenchmarkGapLabel(admission, getBenchmarkComparisonScore(admission, result) - reference)}` : ` · ${getBenchmarkHoldLabel(admission, result)}`}`,
     formulaVerified: result.formulaVerified,
     calculationVerified: result.calculationVerified,
     hasComparableBenchmark: reference != null,
