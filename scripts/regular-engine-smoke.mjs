@@ -5867,14 +5867,14 @@ for (const token of ["...skkuAdmissions2027","...ewhaAdmissions2027","...hufsAdm
 // The unresolved annual conversion tables remain explicitly pending.
 const seoulCoreMappedModule2027 = loadTsModule(
   fileURLToPath(new URL("../lib/regular/data2027.ts", import.meta.url)),
-  { "./data2027-kookmin": { kookminAdmissions2027: [] } },
+  { "./data2027-kookmin": { kookminAdmissions2027: [] }, "./data2027-sogang": { sogangAdmissions2027: [] } },
 );
 const seoulCoreMappedRows2027 = seoulCoreMappedModule2027.regularAdmissions2027;
 const sogangMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.universityId === "sogang-seoul");
 assert.equal(sogangMappedRows2027.length, 23);
 assert.equal(sogangMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 623);
 assert.deepEqual(["가","나","다"].map((group) => sogangMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [0,513,110]);
-assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === true && row.inquiryConversionPending === true));
+assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true), "서강대 탐구 변환표 미공개 상태에서는 최종 환산 보류");
 const sogangMappedBusiness2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-business");
 const sogangMappedNatural2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-na-computer");
 assert.ok(sogangMappedBusiness2027 && sogangMappedNatural2027);
