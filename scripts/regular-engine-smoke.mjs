@@ -4067,15 +4067,15 @@ const koreaDesignResult = calculateRegularAdmission({
   calculationVerified: true,
 }, {
   korean: 140,
-  englishGrade: 1,
+  englishGrade: 2,
   inquiry1: 70,
   inquiry1Percentile: 90,
   inquiry2: 60,
   inquiry2Percentile: 80,
-  koreanHistoryGrade: 1,
+  koreanHistoryGrade: 5,
 });
 assert.equal(koreaDesignResult.calculationVerified, true, "고려대 디자인조형학부는 수학 성적 없이 환산 가능");
-assert.ok(Math.abs(koreaDesignResult.totalScore - ((140 + (70 + 60) * 0.8) * 700 / 360)) < 0.000001, "고려대 디자인조형학부 공식 수능 70% 환산식");
+assert.ok(Math.abs(koreaDesignResult.totalScore - (((140 + (70 + 60) * 0.8) * 700 / 360) - 2.1 - 0.14)) < 0.000001, "고려대 디자인조형학부 수능 70% 환산 후 영어·한국사 감점(각 70% 반영)");
 // 서울대·연세대 실제 매핑 결과까지 검증: 모집인원·계열별 가중치·평가요소·미확정 보호.
 const snuMappedModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-snu.ts", import.meta.url)));
 const snuMappedRows2027 = snuMappedModule2027.snuAdmissions2027;
