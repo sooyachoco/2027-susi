@@ -1100,6 +1100,28 @@ const sandbox = { exports: {}, require };
 vm.runInNewContext(compiled, sandbox, { filename: "engine2027.cjs" });
 const { calculateRegularAdmission } = sandbox.exports;
 
+const skkuMappedRows2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url))).skkuAdmissions2027;
+const skkuFreeMajorPending2027 = skkuMappedRows2027.find((row) => row.id === "skku-seoul-가-free-major");
+assert.ok(skkuFreeMajorPending2027, "성균관대 가군 자유전공계열 회귀검증 행 존재");
+assert.equal(skkuFreeMajorPending2027.calculationVerified, true, "성균관대 공식 반영 구조 검토 상태 유지");
+assert.equal(skkuFreeMajorPending2027.englishConversionPending, true, "성균관대 2027 영어 변환표 발표 대기 유지");
+assert.equal(skkuFreeMajorPending2027.inquiryConversionPending, true, "성균관대 가군 탐구 변환표 발표 대기 유지");
+assert.equal(skkuFreeMajorPending2027.englishGradeTable, undefined, "성균관대 2027 영어 변환점수 임의 입력 금지");
+assert.equal(skkuFreeMajorPending2027.inquiryConversionTable, undefined, "성균관대 2027 탐구 변환점수 임의 입력 금지");
+const skkuPendingCalculation2027 = calculateRegularAdmission(skkuFreeMajorPending2027, {
+  korean: 120, math: 125, englishGrade: 2,
+  inquiry1: 60, inquiry1Percentile: 90, inquiry1Type: "과탐",
+  inquiry2: 58, inquiry2Percentile: 85, inquiry2Type: "과탐",
+  koreanHistoryGrade: 2, mathType: "미적분",
+  schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
+  additionalEligibilityStatus: "충족",
+});
+assert.equal(skkuPendingCalculation2027.formulaVerified, true, "성균관대 반영 구조 검토와 실제 점수 산출 가능 여부 분리");
+assert.equal(skkuPendingCalculation2027.calculationVerified, false, "성균관대 미공개 영어·탐구 변환표가 있으면 최종 점수 산출 차단");
+assert.ok(skkuPendingCalculation2027.missingRules.includes("대학별 영어 등급 환산표 미등록"), "성균관대 미공개 영어 변환표 누락 사유 노출");
+assert.ok(skkuPendingCalculation2027.missingRules.includes("탐구 영역 기준점수 미확보"), "성균관대 미공개 탐구 변환표 누락 사유 노출");
+
+
 const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
   ewhaMappedFormulaRows2027.find((row) => row.id === "ewha-seoul-na-integrated-humanities"),
   {
