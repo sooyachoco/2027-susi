@@ -403,6 +403,24 @@ assert.match(hufsSource, /2026-12-15 대학 발표 인용 기사로 서울 모�
 assert.match(hufsSource, /inquiryConversionPending: false/);
 assert.match(hufsSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 
+// Officially published 2027 inquiry conversion tables must never regress to "pending".
+// Verify both the 101 percentile entries and the official source metadata for Seoul campuses.
+const ewhaPublishedRows2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-ewha.ts", import.meta.url))).ewhaAdmissions2027;
+assert.equal(ewhaPublishedRows2027.length, 22, "이화여대 서울 2027 정시 일반 모집단위");
+assert.ok(ewhaPublishedRows2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === false), "이화여대 공개된 탐구 변환표 대기 상태 금지");
+assert.ok(ewhaPublishedRows2027.every((row) => row.inquiryConversionSourceUrl === "https://admission.ewha.ac.kr/upload/BBS0004/20261214161257P769KT.PDF"), "이화여대 공식 탐구 변환표 출처 연결");
+assert.ok(ewhaPublishedRows2027.every((row) => Object.keys(row.inquiryConversionTablesByType?.["사탐"] ?? {}).length === 101 && Object.keys(row.inquiryConversionTablesByType?.["과탐"] ?? {}).length === 101), "이화여대 사탐·과탐 변환표 백분위 100~0 전 구간");
+assert.equal(ewhaPublishedRows2027[0].inquiryConversionTablesByType["사탐"]["100"], 68.78);
+assert.equal(ewhaPublishedRows2027[0].inquiryConversionTablesByType["과탐"]["100"], 69.75);
+
+const donggukPublishedRows2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-dongguk.ts", import.meta.url))).donggukAdmissions2027;
+assert.equal(donggukPublishedRows2027.length, 55, "동국대 서울 2027 정시 일반 모집단위");
+assert.ok(donggukPublishedRows2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === false), "동국대 공개된 탐구 변환표 대기 상태 금지");
+assert.ok(donggukPublishedRows2027.every((row) => Object.keys(row.inquiryConversionTablesByType?.["사탐"] ?? {}).length === 101 && Object.keys(row.inquiryConversionTablesByType?.["직탐"] ?? {}).length === 101), "동국대 사탐·과탐·직탐 변환표 백분위 100~0 전 구간");
+assert.ok(donggukPublishedRows2027.every((row) => row.inquiryConversionSourceUrl?.includes("20261214160352NZJM2M.XLSX")), "동국대 공식 탐구 변환표 XLSX 출처 연결");
+assert.equal(donggukPublishedRows2027[0].inquiryConversionTablesByType["사탐"]["100"], 69.24);
+assert.equal(donggukPublishedRows2027[0].inquiryConversionTablesByType["직탐"]["100"], 69.17);
+
 assert.match(regularAuditSource, /englishConversionPending !== true/);
 assert.match(regularAuditSource, /inquiryConversionPending !== true/);
 const yonseiPendingSource = readFileSync(new URL("../lib/regular/data2027-yonsei.ts", import.meta.url), "utf8");
