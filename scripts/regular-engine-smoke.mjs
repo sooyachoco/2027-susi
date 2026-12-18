@@ -165,6 +165,9 @@ const sookmyungRepositorySource = readFileSync(new URL("../lib/regular/repositor
 assert.ok(sookmyungRepositorySource.includes("...sookmyungAdmissions2027"), "숙명여대 정시 데이터가 전체 정시 데이터에 포함되어야 함");
 
 const soongsilSource = readFileSync(new URL("../lib/regular/data2027.ts", import.meta.url), "utf8");
+assert.ok(!soongsilSource.includes("const SOGANG_ROWS"), "서강대 정시 데이터는 전용 파일에서만 관리해 중복 등록 방지");
+assert.ok(!soongsilSource.includes("const sogangAdmissions2027"), "통합 데이터 파일에 구형 서강대 모집단위 데이터가 남지 않아야 함");
+
 const soongsilTableMatch = soongsilSource.match(/const SOONGSIL_INQUIRY_CONVERSION: Record<string, number> = Object\.fromEntries\((\[[\s\S]*?\])\);/);
 assert.ok(soongsilTableMatch, "숭실대 2027 일반전형 탐구 변환표 배열 파싱 가능");
 const soongsilPairs = JSON.parse(soongsilTableMatch[1]);
