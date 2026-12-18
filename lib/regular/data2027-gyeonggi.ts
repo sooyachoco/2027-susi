@@ -35,7 +35,7 @@ const AJOU_BASE = {
   englishGradeTable: AJOU_ENGLISH,
   calculationVerified: false,
   sourceUrl: SOURCES.ajou,
-  verifiedAt: "2026-12-14",
+  verifiedAt: "2026-12-18",
 };
 type AjouRow = {
   id: string;
@@ -110,7 +110,7 @@ const ajouAdmissions: RegularAdmission[] = AJOU_ROWS.map((row) => {
     inquiryTypeBonusRate: scienceMath ? { 사탐: 0, 과탐: 0.03, 직탐: 0 } : undefined,
     interviewEvaluationRequired: natural2,
     interviewEvaluationNote: natural2 ? "의학과 일반전형1은 수능 95% + 면접 5% 일괄합산. 면접 점수 입력 전 최종 합격판정 보류." : undefined,
-    note: `2027 아주대 ${row.admissionType} 기준. ${row.department} ${row.group}군 ${row.recruitmentCount}명. ${natural2 ? "자연2 국20·수40·영10·탐30, 수능 95% + 면접 5%. 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : natural ? "자연1 국20·수35·영15·탐30, 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : humanitiesBusiness ? "인문1 국25·수40·영15·탐20." : "인문2 국35·수25·영15·탐25."} 국어·수학 표준점수, 탐구 백분위 기반 자체변환점수 2과목, 영어 등급환산, 한국사 5등급부터 감점. 2026-12-14 공식 정시 공지사항에는 2027 탐구 변환표가 없고 2026학년도 표만 확인됨. 2027 변환표 및 해당 수능 최고점 확정 전이므로 계산 판정 보류.`,
+    note: `2027 아주대 ${row.admissionType} 기준. ${row.department} ${row.group}군 ${row.recruitmentCount}명. ${natural2 ? "자연2 국20·수40·영10·탐30, 수능 95% + 면접 5%. 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : natural ? "자연1 국20·수35·영15·탐30, 미적분·기하 수학 표준점수 3% 및 과탐 탐구변환점수 3% 가산." : humanitiesBusiness ? "인문1 국25·수40·영15·탐20." : "인문2 국35·수25·영15·탐25."} 국어·수학 표준점수, 탐구 백분위 기반 자체변환점수 2과목, 영어 등급환산, 한국사 5등급부터 감점. 2026-12-18 공식 정시 공지사항을 재확인했으며, 2027 탐구 변환표 공지는 아직 확인되지 않고 2026학년도 표만 확인됨. 전년도 표를 대체 사용하지 않고 2027 변환표 및 해당 수능 최고점 확정 전까지 계산 판정 보류.`,
   };
 });
 
