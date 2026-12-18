@@ -88,7 +88,7 @@ export default function Page() {
         <div className="sectionHead"><div><h2>나의 수능 성적</h2><div className="muted">표준점수·백분위·등급을 입력하면 됩니다.</div><div className="muted">입력값은 이 브라우저에 자동 저장돼. 공용 기기에서는 사용 후 초기화해줘.</div></div></div>
         <RegularProfileForm profile={profile} onChange={update} />
         <div style={{marginTop:14,display:"flex",justifyContent:"space-between",gap:10}}><button className="secondary" onClick={resetProfile}>입력값 초기화</button><button className="primary" onClick={() => setStarted(true)} disabled={!complete} style={{opacity:complete?1:.45,cursor:complete?"pointer":"not-allowed"}}>정시 지원전략 분석하기 →</button></div>
-        {!complete && <div className="alert" style={{marginTop:12}}>💡 모든 성적 항목과 선택과목을 입력하면 분석할 수 있습니다.</div>}
+        {!complete && <div className="alert" style={{marginTop:12}}>💡 국어·수학 선택과목, 탐구 과목명·유형을 모두 선택해줘. 과탐은 각 과목의 Ⅰ·Ⅱ까지 맞게 지정해야 분석할 수 있어.</div>}
       </section>
 
       {started && portfolio && <section className="section" id="results">
