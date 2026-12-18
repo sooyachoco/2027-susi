@@ -5635,8 +5635,8 @@ const ewhaMappedBundleRows2027 = ewhaMappedBundleModule2027.ewhaAdmissions2027;
 assert.equal(ewhaMappedBundleRows2027.length, 22);
 assert.equal(ewhaMappedBundleRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 815);
 assert.deepEqual(["가","나","다"].map((group) => ewhaMappedBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [126,587,102]);
-assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === true).length, 20);
-assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === false).length, 2);
+assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === true).length, 22);
+assert.equal(ewhaMappedBundleRows2027.filter((row) => row.calculationVerified === false).length, 0);
 assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionPending === false));
 assert.ok(ewhaMappedBundleRows2027.every((row) => row.inquiryConversionSourceUrl === "https://admission.ewha.ac.kr/upload/BBS0004/20261214161257P769KT.PDF"), "이화여대 공식 2027 탐구 변환표 원본 PDF 연결");
 const ewhaMappedPharmacyBundle2027 = ewhaMappedBundleRows2027.find((row) => row.id === "ewha-seoul-ga-pharmacy");
@@ -5647,8 +5647,8 @@ const ewhaMappedNaturalBundle2027 = ewhaMappedBundleRows2027.find((row) => row.i
 assert.ok(ewhaMappedPharmacyBundle2027 && ewhaMappedFuturePharmacyBundle2027 && ewhaMappedNursingBundle2027 && ewhaMappedHumanitiesBundle2027 && ewhaMappedNaturalBundle2027);
 assert.deepEqual([ewhaMappedPharmacyBundle2027.koreanWeight, ewhaMappedPharmacyBundle2027.mathWeight, ewhaMappedPharmacyBundle2027.englishWeight, ewhaMappedPharmacyBundle2027.inquiryWeight], [25,30,20,25]);
 assert.equal(ewhaMappedPharmacyBundle2027.inquiryTypeBonusRate["과탐"], 0.06);
-assert.deepEqual([ewhaMappedFuturePharmacyBundle2027.koreanWeight, ewhaMappedFuturePharmacyBundle2027.alternateWeighting.koreanWeight, ewhaMappedFuturePharmacyBundle2027.inquiryTypeBonusRequired], [25,30,false]);
-assert.deepEqual([ewhaMappedNursingBundle2027.koreanWeight, ewhaMappedNursingBundle2027.alternateWeighting.koreanWeight, ewhaMappedNursingBundle2027.inquiryTypeBonusRequired], [25,30,true]);
+assert.deepEqual([ewhaMappedFuturePharmacyBundle2027.koreanWeight, ewhaMappedFuturePharmacyBundle2027.alternateWeighting.koreanWeight, ewhaMappedFuturePharmacyBundle2027.inquiryTypeBonusRequired, ewhaMappedFuturePharmacyBundle2027.koreanHistoryGradePoints[5], ewhaMappedFuturePharmacyBundle2027.alternateKoreanHistoryGradePoints[5]], [25,30,false,9.8,9.6]);
+assert.deepEqual([ewhaMappedNursingBundle2027.koreanWeight, ewhaMappedNursingBundle2027.alternateWeighting.koreanWeight, ewhaMappedNursingBundle2027.inquiryTypeBonusRequired, ewhaMappedNursingBundle2027.inquiryTypeBonusRate["과탐"], ewhaMappedNursingBundle2027.alternateInquiryTypeBonusRate["과탐"]], [25,30,true,0.06,0]);
 assert.equal(Array.from(ewhaMappedNursingBundle2027.schoolViolenceDisqualificationLevels).join(","), "8,9");
 assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]).length, 101);
 assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]).length, 101);
@@ -5672,6 +5672,23 @@ const ewhaNaturalOfficialExample2027 = calculateRegularAdmission(ewhaMappedNatur
 });
 assert.ok(Math.abs(ewhaNaturalOfficialExample2027.totalScore - 939.92848) < 0.00001, "이화여대 자연계 과탐 6% 가산 공식 예시 939.92848 재현");
 assert.equal(ewhaNaturalOfficialExample2027.calculationVerified, true);
+
+const ewhaFuturePharmacyOfficialExample2027 = calculateRegularAdmission(ewhaMappedFuturePharmacyBundle2027, ewhaOfficialExampleScore2027);
+assert.ok(Math.abs(ewhaFuturePharmacyOfficialExample2027.totalScore - 926.92807) < 0.00001, "이화여대 미래산업약학 인문·자연 중 높은 점수 공식 예시 926.92807 재현");
+assert.equal(ewhaFuturePharmacyOfficialExample2027.calculationVerified, true);
+assert.ok(ewhaFuturePharmacyOfficialExample2027.appliedComponents.includes("인문·자연 산식별 한국사 점수 포함 최댓값 선택"));
+
+const ewhaNursingOfficialExample2027 = calculateRegularAdmission(ewhaMappedNursingBundle2027, ewhaOfficialExampleScore2027);
+assert.ok(Math.abs(ewhaNursingOfficialExample2027.totalScore - 933.88721) < 0.00001, "이화여대 간호학부 자연계열 과탐 6% 가산·인문/자연 최고점 공식 예시 933.88721 재현");
+assert.equal(ewhaNursingOfficialExample2027.calculationVerified, true);
+
+const ewhaFuturePharmacyHumanitiesWins2027 = calculateRegularAdmission(ewhaMappedFuturePharmacyBundle2027, {
+  ...ewhaOfficialExampleScore2027, korean:139, math:100, inquiry1Percentile:50, inquiry2Percentile:50, inquiry1Type:"사탐", inquiry2Type:"사탐", englishGrade:9, koreanHistoryGrade:9,
+});
+const ewhaHumanitiesExpected2027 = ((139/139*30 + 100/139*30 + (50.1/68.78)*20 + 0.68*20)/100)*1000 + 8.5;
+assert.ok(Math.abs(ewhaFuturePharmacyHumanitiesWins2027.totalScore - ewhaHumanitiesExpected2027) < 0.00001, "이화여대 미래산업약학은 인문 산식이 더 높을 때 인문 한국사 점수 포함 선택");
+assert.equal(ewhaFuturePharmacyHumanitiesWins2027.calculationVerified, true);
+
 const ewhaMultipleViolencePending2027 = calculateRegularAdmission(ewhaMappedHumanitiesBundle2027, {
   ...ewhaOfficialExampleScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,2],
 });
