@@ -695,7 +695,7 @@ assert.match(donggukSource, /const DONGGUK_INQUIRY_CONVERSION_SOCIAL_SCIENCE/);
 assert.match(donggukSource, /const DONGGUK_INQUIRY_CONVERSION_VOCATIONAL/);
 assert.match(donggukSource, /inquiryConversionSourceUrl: "https:\/\/ipsi\.dongguk\.edu\/common\/downLoad\.asp\?strFileName=/);
 assert.match(donggukSource, /2026-12-14/);
-assert.match(donggukSource, /2026-12-14 동국대 입학처가 2027 탐구 변환표 XLSX를 공식 게시/);
+assert.ok(donggukSource.includes("2026/2027 탐구 변환표가 달라 직접 비교 기준으로 등록하지 않는다."), "동국대 전년도 기준점은 탐구 변환표 불일치로 비교 보류");
 assert.deepEqual(donggukRows.reduce((totals, row) => {
   totals[row.group] += row.recruitmentCount;
   totals.total += row.recruitmentCount;
@@ -731,7 +731,7 @@ const donggukMappedById2027 = (id) => donggukMappedRows2027.find((row) => row.id
 
 for (const id of ["dongguk-seoul-ga-economics", "dongguk-seoul-na-computer-ai", "dongguk-seoul-na-pharmacy"]) {
   const row = donggukMappedById2027(id);
-  assert.notEqual(row.benchmarkComparable, true, "동국대 2026/2027 영어·탐구 환산표 변경으로 전년도 점수 직접 비교 금지");
+  assert.notEqual(row.benchmarkComparable, true, "동국대 2026/2027 탐구 변환표 차이로 전년도 점수 직접 비교 금지");
   assert.equal(row.benchmarkCutline70, undefined, "동국대 2026 70%컷을 2027 비교 기준점으로 오등록하지 않음");
 }
 assert.match(donggukSource, /const DONGGUK_ENGLISH = \{ 1:200, 2:199, 3:197, 4:190, 5:180, 6:140, 7:90, 8:20, 9:0 \}/);
