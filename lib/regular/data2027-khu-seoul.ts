@@ -1,6 +1,7 @@
 import type { RegularAdmission } from "./types";
+import { KHU_INQUIRY_CONVERSION_2027, KHU_INQUIRY_CONVERSION_SOURCE_2027 } from "./data2027-khu-inquiry";
 
-// 2027학년도 경희대학교 서울캠퍼스 정시 일반전형 모집단위. 2026-12-18 공식 정시 공지목록 재확인: 2027 모집요강·특성화고교 기준학과 안내 이후 탐구 변환표 공지는 확인되지 않음.
+// 2027학년도 경희대학교 서울캠퍼스 정시 일반전형 모집단위. 2026-12-18 입학처가 공개한 전체계열 탐구 변환표를 2026-12-19 전 구간 대조해 반영.
 // 모집인원은 2027 정시 신입생 모집요강 p.16~17 기준(수시 이월 전).
 // 수능위주 일반 890명 + 실기위주 일반 167명 = 1,057명.
 // 학교폭력 조치사항과 탐구 변환표 등 미확정 입력이 있어 최종 환산은 보류한다.
@@ -335,7 +336,9 @@ export const khuSeoulAdmissions2027: RegularAdmission[] = KHU_SEOUL_ROWS.map((ro
     finalScoreMultiplier: 1,
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionTable: KHU_INQUIRY_CONVERSION_2027,
+    inquiryConversionSourceUrl: KHU_INQUIRY_CONVERSION_SOURCE_2027,
+    inquiryConversionPending: false,
     inquiryTypeBonusRequired: natural,
     inquiryTypeBonusPerSubject: natural ? { "과탐":4 } : undefined,
     englishGradeTable: KHU_ENGLISH,
@@ -355,14 +358,14 @@ export const khuSeoulAdmissions2027: RegularAdmission[] = KHU_SEOUL_ROWS.map((ro
       : undefined,
     calculationVerified: false,
     sourceUrl: KHU_SEOUL_SOURCE,
-    verifiedAt: "2026-12-18",
+    verifiedAt: "2026-12-19",
     note: practical
-      ? "2027 경희대 서울캠퍼스 실기위주 일반전형. 2026-12-18 입학처 정시 공지 목록에서 2027 탐구 변환표 미게시 확인. 탐구 변환표·실기평가 및 학교폭력 조치 반영 미확인으로 최종 판정 보류."
+      ? "2027 경희대 서울캠퍼스 실기위주 일반전형. 2026-12-18 입학처 공개 2027 탐구 변환표를 반영했으나 실기평가 및 학교폭력 조치 반영 미확인으로 최종 판정 보류."
       : natural
-        ? "2027 경희대 서울캠퍼스 자연계열: 국어25·수학40·탐구35, 과탐 가산점 미적용. 2026-12-18 입학처 정시 공지 목록에서 2027 탐구 백분위변환표준점수 미게시 확인, 최종 환산 보류."
+        ? "2027 경희대 서울캠퍼스 자연계열: 국어25·수학40·탐구35, 과탐 가산점 미적용. 2026-12-18 공개된 2027 전체계열 탐구 변환표(백분위 100~0, 101개)를 반영. 과탐 과목별 4점 가산 규칙은 별도 적용하며 학교폭력 조치사항 입력 전 최종 판정 보류."
         : humanities
-          ? "2027 경희대 서울캠퍼스 인문계열: 국어40·수학25·탐구35. 탐구 백분위변환표준점수는 수능 성적 발표 후 공지 예정으로 최종 환산 보류."
-          : "2027 경희대 서울캠퍼스 사회계열: 국어35·수학35·탐구30. 탐구 백분위변환표준점수는 수능 성적 발표 후 공지 예정으로 최종 환산 보류."
+          ? "2027 경희대 서울캠퍼스 인문계열: 국어40·수학25·탐구35. 2026-12-18 공개된 2027 전체계열 탐구 변환표(백분위 100~0, 101개)를 반영. 학교폭력 조치사항 입력 전 최종 판정 보류."
+          : "2027 경희대 서울캠퍼스 사회계열: 국어35·수학35·탐구30. 2026-12-18 공개된 2027 전체계열 탐구 변환표(백분위 100~0, 101개)를 반영. 학교폭력 조치사항 입력 전 최종 판정 보류."
   };
 });
 
