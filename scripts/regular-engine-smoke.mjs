@@ -547,7 +547,8 @@ assert.equal(khuSeoulRows.filter((row) => row.field !== "arts-practical").reduce
 assert.equal(khuSeoulRows.some((row) => row.key === "ga-hospitality-management" && row.recruitmentCount === 44), true);
 assert.equal(khuSeoulRows.some((row) => row.key === "ga-autonomous" && row.recruitmentCount === 66), true);
 assert.match(khuSeoulSource, /inquirySubjects: \(arts \? 1 : 2\) as 1 \| 2/);
-assert.match(khuSeoulSource, /inquiryConversionPending: true/);
+assert.match(khuSeoulSource, /inquiryConversionPending: false/);
+assert.match(khuSeoulSource, /inquiryConversionTable: KHU_INQUIRY_CONVERSION_2027/);
 assert.match(khuSeoulSource, /schoolViolencePenaltyRequired: true/);
 assert.match(khuSeoulSource, /schoolViolencePenaltyRateByLevel: \{ 1:0\.01, 2:0\.01, 3:0\.01, 4:0\.05, 5:0\.05, 6:0\.20, 7:0\.20, 8:0\.40 \}/);
 assert.match(khuSeoulSource, /schoolViolencePenaltyBaseScore: practical \? 1000 : 600/);
