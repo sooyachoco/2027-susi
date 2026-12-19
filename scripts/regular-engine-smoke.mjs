@@ -6269,7 +6269,9 @@ assert.equal(duksungFreeMajorPending2027.calculationVerified, false, "덕성여�
 assert.ok(duksungFreeMajorPending2027.missingRules.some((rule) => rule.includes("학생부 반영 점수 미입력")));
 assert.equal(duksungMappedPharmacy2027.schoolViolencePenaltyByLevel[7], 400);
 
-const khuSeoulAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)));
+const khuInquiryTableModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-inquiry.ts", import.meta.url)));
+const khuInquiryModuleStubs2027 = { "./data2027-khu-inquiry": khuInquiryTableModule2027 };
+const khuSeoulAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)), khuInquiryModuleStubs2027);
 const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
 assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
 assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
@@ -6281,7 +6283,7 @@ const khuInquiryValues2027 = Array.from({length:101}, (_, index) => khuSeoulAudi
 assert.ok(khuInquiryValues2027.every((value, index) => typeof value === "number" && Number.isFinite(value) && (index === 0 || value <= khuInquiryValues2027[index-1])), "경희대 탐구 변환표 101개 유효성·단조감소 검증");
 assert.equal(khuSeoulAuditRows2027.find((row) => row.majorGroup === "자연·공학")?.inquiryTypeBonusPerSubject?.["과탐"], 4, "경희대 자연계열 과탐 과목당 4점 가산");
 
-const khuInternationalAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-international.ts", import.meta.url)));
+const khuInternationalAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-international.ts", import.meta.url)), khuInquiryModuleStubs2027);
 const khuInternationalAuditRows2027 = khuInternationalAuditModule2027.khuInternationalAdmissions2027;
 assert.equal(khuInternationalAuditRows2027.length, 49, "경희대 국제 2027 일반 정시 모집단위 49개");
 assert.ok(khuInternationalAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "경희대 국제 탐구표 반영 및 별도 미검증 항목으로 최종 판정 보류");
