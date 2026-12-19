@@ -6007,6 +6007,11 @@ assert.ok(sogangPendingProbe2027.missingRules.some((rule) => rule.includes("탐�
 
 // Guard the major Seoul-campus datasets whose 2027 inquiry conversion tables are not yet published.
 // Formula coverage may be checked independently, but no final score may be presented as verified.
+const konkukSourceStatus2027 = readFileSync(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url), "utf8");
+assert.match(konkukSourceStatus2027, /KONKUK_INQUIRY_NOTICE_SOURCE = "https:\/\/admission\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1215090\/artclView\.do\?layout=unknown"/, "건국대 2027 탐구 변환표 공식 공지 경로 기록");
+assert.match(konkukSourceStatus2027, /verifiedAt: "2026-12-19"/, "건국대 탐구표 게시 사실 재확인일");
+assert.match(konkukSourceStatus2027, /첨부 원문 미확보/, "건국대 첨부 원문 미확보 상태 표시");
+
 const unpublishedSeoulModules2027 = [
   ["건국대", "../lib/regular/data2027-konkuk.ts", "konkukAdmissions2027"],
   ["고려대 서울", "../lib/regular/data2027-korea.ts", "koreaAdmissions2027"],
