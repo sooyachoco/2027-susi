@@ -6551,10 +6551,6 @@ const pendingInquiryGuardModules2027 = [
     rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url))).hanyangSeoulAdmissions2027,
   },
   {
-    name: "건국대 서울",
-    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url))).konkukAdmissions2027,
-  },
-  {
     name: "성균관대",
     rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url))).skkuAdmissions2027,
   },
