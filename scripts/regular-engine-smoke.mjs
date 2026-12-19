@@ -5645,7 +5645,13 @@ const konkukMappedFreeBundle2027 = konkukMappedBundleRows2027.find((row) => row.
 const konkukMappedPracticalBundle2027 = konkukMappedBundleRows2027.find((row) => row.id === "konkuk-seoul-ga-modern-art");
 assert.ok(konkukMappedNaturalBundle2027 && konkukMappedFreeBundle2027 && konkukMappedPracticalBundle2027);
 assert.deepEqual([konkukMappedNaturalBundle2027.koreanWeight, konkukMappedNaturalBundle2027.mathWeight, konkukMappedNaturalBundle2027.englishWeight, konkukMappedNaturalBundle2027.inquiryWeight, konkukMappedNaturalBundle2027.finalScoreMultiplier], [30,40,10,20,1000]);
-assert.equal(konkukMappedNaturalBundle2027.inquiryConversionPending, true);
+assert.equal(konkukMappedNaturalBundle2027.inquiryConversionPending, false);
+assert.equal(Object.keys(konkukMappedNaturalBundle2027.inquiryConversionTable).length, 101, "건국대 탐구통합 변환표 백분위 100~0 전 구간 101개");
+assert.equal(konkukMappedNaturalBundle2027.inquiryConversionTable["100"], 69.23);
+assert.equal(konkukMappedNaturalBundle2027.inquiryConversionTable["93"], 64.81);
+assert.equal(konkukMappedNaturalBundle2027.inquiryConversionTable["0"], 30.52);
+assert.equal(konkukMappedNaturalBundle2027.subjectMaximumScores.inquiry, 69.23);
+assert.ok(Array.from({length:100}, (_,i) => konkukMappedNaturalBundle2027.inquiryConversionTable[String(100-i)] >= konkukMappedNaturalBundle2027.inquiryConversionTable[String(99-i)]).every(Boolean), "건국대 탐구통합 변환표 단조 감소");
 assert.equal(konkukMappedFreeBundle2027.languageMathMode, "고득점 우선");
 assert.ok(konkukMappedFreeBundle2027.alternateWeighting);
 assert.deepEqual([konkukMappedPracticalBundle2027.koreanWeight, konkukMappedPracticalBundle2027.englishWeight, konkukMappedPracticalBundle2027.finalScoreMultiplier, konkukMappedPracticalBundle2027.practicalEvaluationRequired], [45,25,600,true]);
@@ -5672,13 +5678,14 @@ for (const row of konkukPracticalRowsForAudit2027) {
 }
 assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified === true), true);
 assert.ok(konkukMappedBundleRows2027.every((row) => row.verifiedAt === "2026-12-19"), "건국대 공식 모집인원·변환표 상태 재확인일");
-assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === true), true);
+assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === false), true);
+assert.ok(konkukMappedBundleRows2027.every((row) => row.inquiryConversionTable === konkukMappedNaturalBundle2027.inquiryConversionTable), "건국대 전 모집단위 공통 탐구통합 표 연결");
 const konkukNaturalPending2027 = calculateRegularAdmission(konkukMappedNaturalBundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(konkukNaturalPending2027.formulaVerified, true);
-assert.equal(konkukNaturalPending2027.calculationVerified, false, "건국대 탐구 변환표 공지는 확인했으나 첨부 원문 미확보로 최종 환산 보류");
-assert.ok(konkukNaturalPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.equal(konkukNaturalPending2027.calculationVerified, false, "탐구 변환표는 확보했으나 기타 미확인 항목으로 최종 환산 보류");
+assert.ok(!konkukNaturalPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "건국대 탐구 변환표 미등록 사유 해소");
 
 const kookminMappedBundleRows2027 = kookminRowsForFormula;
 assert.equal(kookminMappedBundleRows2027.length, 62, "국민대 실제 매핑 모집단위 62개");
@@ -6013,7 +6020,8 @@ assert.ok(sogangPendingProbe2027.missingRules.some((rule) => rule.includes("탐�
 const konkukSourceStatus2027 = readFileSync(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url), "utf8");
 assert.match(konkukSourceStatus2027, /KONKUK_INQUIRY_NOTICE_SOURCE = "https:\/\/admission\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1215090\/artclView\.do\?layout=unknown"/, "건국대 2027 탐구 변환표 공식 공지 경로 기록");
 assert.match(konkukSourceStatus2027, /verifiedAt: "2026-12-19"/, "건국대 탐구표 게시 사실 재확인일");
-assert.match(konkukSourceStatus2027, /첨부 원문 미확보/, "건국대 첨부 원문 미확보 상태 표시");
+assert.match(konkukSourceStatus2027, /KONKUK_INQUIRY_CONVERSION_2027/, "건국대 공식 탐구통합 변환표 연결");
+assert.match(konkukSourceStatus2027, /inquiryConversionPending: false/, "건국대 탐구 변환표 확보 상태 표시");
 
 const unpublishedSeoulModules2027 = [
   ["건국대", "../lib/regular/data2027-konkuk.ts", "konkukAdmissions2027"],
