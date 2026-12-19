@@ -6023,8 +6023,14 @@ assert.match(konkukSourceStatus2027, /verifiedAt: "2026-12-19"/, "건국대 탐�
 assert.match(konkukSourceStatus2027, /KONKUK_INQUIRY_CONVERSION_2027/, "건국대 공식 탐구통합 변환표 연결");
 assert.match(konkukSourceStatus2027, /inquiryConversionPending: false/, "건국대 탐구 변환표 확보 상태 표시");
 
+const konkukRowsWithOfficialTable2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-konkuk.ts", import.meta.url))).konkukAdmissions2027;
+assert.equal(konkukRowsWithOfficialTable2027.length, 54, "건국대 2027 일반전형 모집단위 수");
+assert.ok(konkukRowsWithOfficialTable2027.every((row) => row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "건국대 전 모집단위 공식 탐구통합 변환표 연결");
+const konkukCalculationProbe2027 = calculateRegularAdmission(konkukRowsWithOfficialTable2027.find((row) => row.inquiryWeight > 0), sampleScore);
+assert.equal(konkukCalculationProbe2027.calculationVerified, false, "건국대 기타 미확인 요소에 따른 최종 점수 판정 보류");
+assert.ok(!konkukCalculationProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "건국대 탐구 변환표 미등록 사유 해소");
+
 const unpublishedSeoulModules2027 = [
-  ["건국대", "../lib/regular/data2027-konkuk.ts", "konkukAdmissions2027"],
   ["고려대 서울", "../lib/regular/data2027-korea.ts", "koreaAdmissions2027"],
   ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
 ];
