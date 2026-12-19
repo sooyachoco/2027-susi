@@ -2029,7 +2029,9 @@ assert.ok(Math.abs(seokyeongViolence.totalScore - 765) < 0.000001, "서경대 �
 assert.equal(seokyeongViolence.calculationVerified, true, "서경대 복수 학교폭력 조치 누적 감점 검증");
 
 
-const khuSeoulModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)));
+const khuInquiryTableModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-inquiry.ts", import.meta.url)));
+const khuInquiryModuleStubs2027 = { "./data2027-khu-inquiry": khuInquiryTableModule2027 };
+const khuSeoulModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)), khuInquiryModuleStubs2027);
 const khuSeoulStandard = khuSeoulModule.khuSeoulAdmissions2027.find((row) => row.id === "khu-seoul-ga-autonomous");
 const khuSeoulPractical = khuSeoulModule.khuSeoulAdmissions2027.find((row) => row.id === "khu-seoul-ga-composition");
 assert.ok(khuSeoulStandard && khuSeoulPractical);
@@ -6269,8 +6271,6 @@ assert.equal(duksungFreeMajorPending2027.calculationVerified, false, "덕성여�
 assert.ok(duksungFreeMajorPending2027.missingRules.some((rule) => rule.includes("학생부 반영 점수 미입력")));
 assert.equal(duksungMappedPharmacy2027.schoolViolencePenaltyByLevel[7], 400);
 
-const khuInquiryTableModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-inquiry.ts", import.meta.url)));
-const khuInquiryModuleStubs2027 = { "./data2027-khu-inquiry": khuInquiryTableModule2027 };
 const khuSeoulAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-seoul.ts", import.meta.url)), khuInquiryModuleStubs2027);
 const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
 assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
