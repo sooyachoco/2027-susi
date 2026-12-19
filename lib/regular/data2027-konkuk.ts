@@ -1,9 +1,22 @@
 import type { RegularAdmission } from "./types";
 
 // 건국대학교 서울캠퍼스 2027 정시 최종 모집요강 p.9~10, p.22~23 및 12/15 대학 공식 모집인원 발표 재대조 (2026-12-19).
-// 12/18 탐구 변환표 공지 게시를 확인했으나 첨부 원문을 직접 확보하지 못해 수치 반영은 보류. 기존 산식·실기 입력은 별도 검증.
+// 2026-12-19 확보한 건국대 공식 2027 탐구 변환표 PDF 1~3쪽에서 탐구통합(사회탐구/과학탐구) 열의 백분위 100~0 전 구간을 전사 대조했다. 직업탐구 열은 일반고 일반전형에 연결하지 않는다.
 const KONKUK_INQUIRY_NOTICE_SOURCE = "https://admission.konkuk.ac.kr/bbs/admission/6282/1215090/artclView.do?layout=unknown";
 const KONKUK_SOURCE = "https://www.konkuk.ac.kr/bbs/admission/6282/1204956/artclView.do";
+const KONKUK_INQUIRY_CONVERSION_2027: Record<string, number> = Object.fromEntries([
+  [100,69.23],[99,68.44],[98,67.43],[97,66.78],[96,66.24],[95,65.72],[94,65.26],[93,64.81],[92,64.35],[91,63.89],
+  [90,63.52],[89,63.13],[88,62.76],[87,62.43],[86,62.13],[85,61.81],[84,61.49],[83,61.18],[82,60.85],[81,60.56],
+  [80,60.27],[79,59.97],[78,59.68],[77,59.39],[76,59.11],[75,58.82],[74,58.51],[73,58.17],[72,57.8],[71,57.45],
+  [70,57.09],[69,56.75],[68,56.42],[67,56.07],[66,55.72],[65,55.37],[64,55],[63,54.66],[62,54.27],[61,53.89],
+  [60,53.53],[59,53.13],[58,52.74],[57,52.29],[56,51.89],[55,51.48],[54,51.07],[53,50.69],[52,50.31],[51,49.92],
+  [50,49.57],[49,49.15],[48,48.8],[47,48.44],[46,48.09],[45,47.75],[44,47.4],[43,47.04],[42,46.68],[41,46.3],
+  [40,45.94],[39,45.57],[38,45.24],[37,44.93],[36,44.61],[35,44.3],[34,43.97],[33,43.64],[32,43.33],[31,43.04],
+  [30,42.76],[29,42.47],[28,42.19],[27,41.88],[26,41.55],[25,41.24],[24,40.93],[23,40.65],[22,40.36],[21,40.1],
+  [20,39.83],[19,39.56],[18,39.31],[17,39.05],[16,38.8],[15,38.55],[14,38.26],[13,37.98],[12,37.7],[11,37.4],
+  [10,37.09],[9,36.78],[8,36.45],[7,36.1],[6,35.71],[5,35.29],[4,34.84],[3,34.19],[2,33.5],[1,32.47],
+  [0,30.52]
+]);
 const KONKUK_ENGLISH = { 1:200, 2:197, 3:194, 4:190, 5:185, 6:180, 7:170, 8:160, 9:150 } as const;
 const KONKUK_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:-1, 6:-1.75, 7:-3, 8:-4.25, 9:-5 } as const;
 const KONKUK_ROWS = [
@@ -413,12 +426,13 @@ export const konkukAdmissions2027: RegularAdmission[] = KONKUK_ROWS.map((row) =>
     inquirySubjects: 2,
     inquiryAggregation: "sum",
     calculationMode: "normalized-standard-sum",
-    subjectMaximumScores: { korean:200, math:200, inquiry:200 },
+    subjectMaximumScores: { korean:200, math:200, inquiry:69.23 },
     finalScoreMultiplier: csatShare * 10,
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: true,
     inquiryConversionSourceUrl: KONKUK_INQUIRY_NOTICE_SOURCE,
-    inquiryConversionPending: true,
+    inquiryConversionTable: KONKUK_INQUIRY_CONVERSION_2027,
+    inquiryConversionPending: false,
     languageMathMode: free ? "고득점 우선" : undefined,
     alternateWeighting: free ? { koreanWeight:30, mathWeight:40, englishWeight:10, inquiryWeight:20 } : undefined,
     topAreaWeights: arts ? { areas:["math","inquiry"], count:1, weight:30 } : undefined,
@@ -439,8 +453,8 @@ export const konkukAdmissions2027: RegularAdmission[] = KONKUK_ROWS.map((row) =>
     note: practical
       ? "2027 KU일반학생 예체능: 수능60%+실기40%, 국어45%·영어25%·수학/탐구 중 반영점수가 높은 영역30%. 실기점수 미입력 및 2027 탐구 변환표 첨부 원문 미확보로 판정 보류."
       : free
-        ? "2027 KU자유전공학부: 언어중심 A(국어40·수학30)와 수리중심 B(국어30·수학40) 중 높은 점수 반영, 영어10·탐구20. 2026-12-18 입학처 변환표 공지 게시를 확인했으나 첨부 원문 미확보로 최종 환산 보류."
-        : `2027 KU일반학생 ${row.group}군. ${humanities ? "언어중심 A 국어40·수학30·영어10·탐구20" : "수리중심 B 국어30·수학40·영어10·탐구20"}. 2026-12-18 입학처 변환표 공지 게시를 확인했으나 첨부 원문 미확보로 최종 환산 보류.`
+        ? "2027 KU자유전공학부: 언어중심 A(국어40·수학30)와 수리중심 B(국어30·수학40) 중 높은 점수 반영, 영어10·탐구20. 2026-12-18 입학처 공지의 공식 탐구통합 변환표(백분위 100~0, 101개)를 반영."
+        : `2027 KU일반학생 ${row.group}군. ${humanities ? "언어중심 A 국어40·수학30·영어10·탐구20" : "수리중심 B 국어30·수학40·영어10·탐구20"}. 2026-12-18 입학처 공지의 공식 탐구통합 변환표(백분위 100~0, 101개)를 반영.`
   };
 });
 
