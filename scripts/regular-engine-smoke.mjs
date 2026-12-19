@@ -745,7 +745,7 @@ assert.match(konkukSource, /schoolViolencePenaltyRateByLevel: \{ 1:0, 2:0\.02, 3
 assert.match(konkukSource, /schoolViolencePenaltyBaseScore: 1000/);
 assert.match(konkukSource, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(konkukSource, /calculationVerified: true/);
-assert.match(konkukSource, /verifiedAt: "2026-12-18"/);
+assert.match(konkukSource, /verifiedAt: "2026-12-19"/);
 assert.equal(konkukSource.includes("대표"), false);
 assert.match(konkukSource, /const KONKUK_SOURCE = "https:\/\/www\.konkuk\.ac\.kr\/bbs\/admission\/6282\/1204956\/artclView\.do"/);
 const donggukRowsMatch = donggukSource.match(/const DONGGUK_ROWS = (\[[\s\S]*?\]) as const;/);
