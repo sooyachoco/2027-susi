@@ -5671,13 +5671,13 @@ for (const row of konkukPracticalRowsForAudit2027) {
     `건국대 실기 모집단위의 실질 수능 영역 비율은 100%여야 함: ${row.id}=${effective}`);
 }
 assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified === true), true);
-assert.ok(konkukMappedBundleRows2027.every((row) => row.verifiedAt === "2026-12-18"), "건국대 공식 모집인원·변환표 상태 재확인일");
+assert.ok(konkukMappedBundleRows2027.every((row) => row.verifiedAt === "2026-12-19"), "건국대 공식 모집인원·변환표 상태 재확인일");
 assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === true), true);
 const konkukNaturalPending2027 = calculateRegularAdmission(konkukMappedNaturalBundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(konkukNaturalPending2027.formulaVerified, true);
-assert.equal(konkukNaturalPending2027.calculationVerified, false, "건국대 탐구 변환표 공개 전 최종 환산 보류");
+assert.equal(konkukNaturalPending2027.calculationVerified, false, "건국대 탐구 변환표 공지는 확인했으나 첨부 원문 미확보로 최종 환산 보류");
 assert.ok(konkukNaturalPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 
 const kookminMappedBundleRows2027 = kookminRowsForFormula;
