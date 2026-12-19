@@ -6011,7 +6011,6 @@ const unpublishedSeoulModules2027 = [
   ["건국대", "../lib/regular/data2027-konkuk.ts", "konkukAdmissions2027"],
   ["고려대 서울", "../lib/regular/data2027-korea.ts", "koreaAdmissions2027"],
   ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
-  ["경희대 국제", "../lib/regular/data2027-khu-international.ts", "khuInternationalAdmissions2027"],
 ];
 for (const [label, relativePath, exportName] of unpublishedSeoulModules2027) {
   const module = loadTsModule(fileURLToPath(new URL(relativePath, import.meta.url)));
@@ -6268,9 +6267,18 @@ const khuSeoulAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regul
 const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
 assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
 assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
-assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true), "경희대 2027 탐구 변환표 미게시 상태에서 최종 환산 보류");
-assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-18"), "경희대 2027 공식 입학처 공지 목록 재확인일");
-assert.ok(khuSeoulAuditRows2027.every((row) => row.note.includes("탐구")), "경희대 탐구 변환표 미게시 사유 기록");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false), "경희대 탐구 변환표 공개 후에도 학교폭력·실기 등 미검증 요소가 있어 최종 판정 보류");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-19"), "경희대 2027 공식 변환표 전수 대조일");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.inquiryConversionSourceUrl?.includes("iphak.khu.ac.kr/file/download.do") && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "경희대 서울 전 모집단위에 공식 탐구 변환표 101개 연결");
+assert.deepEqual([khuSeoulAuditRows2027[0].inquiryConversionTable?.["100"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["99"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["93"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["58"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["0"]], [69.24,68.44,64.82,52.75,30.53], "경희대 공식 PDF 주요 구간 값");
+const khuInternationalAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-international.ts", import.meta.url)));
+const khuInternationalAuditRows2027 = khuInternationalAuditModule2027.khuInternationalAdmissions2027;
+assert.equal(khuInternationalAuditRows2027.length, 49, "경희대 국제 2027 일반 정시 모집단위 49개");
+assert.ok(khuInternationalAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "경희대 국제 탐구표 반영 및 별도 미검증 항목으로 최종 판정 보류");
+assert.ok(khuInternationalAuditRows2027.every((row) => row.verifiedAt === "2026-12-19"), "경희대 국제캠퍼스 공식 변환표 전수 대조일");
+const khuInquiryProbe2027 = calculateRegularAdmission(khuSeoulAuditRows2027.find((row) => row.inquiryConversionRequired), sampleScore);
+assert.ok(!khuInquiryProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "경희대 공식 탐구 변환표 연결 후 미등록 오류 제거");
+assert.equal(khuInquiryProbe2027.calculationVerified, false, "경희대 탐구표 공개만으로 학교폭력 등 미검증 요소를 통과 처리하지 않음");
 
 const seoulBatchMappedModuleForWeightAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url)));
 const practicalWeightAuditRows2027 = [
