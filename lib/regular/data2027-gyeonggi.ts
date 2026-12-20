@@ -35,7 +35,7 @@ const AJOU_BASE = {
   englishGradeTable: AJOU_ENGLISH,
   calculationVerified: false,
   sourceUrl: SOURCES.ajou,
-  verifiedAt: "2026-12-18",
+  verifiedAt: "2026-12-20",
 };
 type AjouRow = {
   id: string;
@@ -328,6 +328,22 @@ const HANYANG_ERICA_ROWS = [
   ["lions-free-major-na","LIONS자율전공학부(전계열)","자유전공","나",94,"lions"],
 ] as const;
 
+// 한양대학교 ERICA 2027 정시 일반전형(특성화고교졸업자 특별전형 제외) 공식 탐구 변환표.
+// 입학처 제공 원본 PDF의 사회·과학탐구 100~0 백분위 101개 값을 전수 반영.
+const HANYANG_ERICA_INQUIRY_CONVERSION: Record<number, number> = Object.fromEntries([
+  [100,69.24],[99,68.44],[98,67.43],[97,66.78],[96,66.25],[95,65.72],[94,65.27],[93,64.82],[92,64.35],[91,63.90],
+  [90,63.53],[89,63.13],[88,62.76],[87,62.44],[86,62.13],[85,61.82],[84,61.50],[83,61.18],[82,60.85],[81,60.57],
+  [80,60.27],[79,59.97],[78,59.68],[77,59.39],[76,59.12],[75,58.82],[74,58.52],[73,58.18],[72,57.81],[71,57.45],
+  [70,57.10],[69,56.75],[68,56.43],[67,56.08],[66,55.73],[65,55.37],[64,55.01],[63,54.66],[62,54.28],[61,53.90],
+  [60,53.53],[59,53.13],[58,52.74],[57,52.30],[56,51.89],[55,51.48],[54,51.07],[53,50.69],[52,50.32],[51,49.92],
+  [50,49.57],[49,49.16],[48,48.80],[47,48.44],[46,48.09],[45,47.76],[44,47.40],[43,47.04],[42,46.68],[41,46.31],
+  [40,45.94],[39,45.57],[38,45.25],[37,44.94],[36,44.62],[35,44.30],[34,43.98],[33,43.65],[32,43.34],[31,43.05],
+  [30,42.76],[29,42.47],[28,42.19],[27,41.89],[26,41.56],[25,41.25],[24,40.94],[23,40.65],[22,40.37],[21,40.11],
+  [20,39.83],[19,39.56],[18,39.31],[17,39.05],[16,38.80],[15,38.55],[14,38.27],[13,37.98],[12,37.70],[11,37.41],
+  [10,37.09],[9,36.79],[8,36.45],[7,36.10],[6,35.72],[5,35.29],[4,34.84],[3,34.20],[2,33.50],[1,32.47],
+  [0,30.53],
+]);
+
 const HANYANG_ERICA_ENGLISH = { 1: 100, 2: 99, 3: 96, 4: 91, 5: 80, 6: 60, 7: 40, 8: 20, 9: 0 } as const;
 const HANYANG_ERICA_HISTORY = { 1: 10, 2: 9.9, 3: 9.8, 4: 9.7, 5: 9.6, 6: 9.0 } as const;
 const HANYANG_ERICA_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/guide.asp";
@@ -362,7 +378,7 @@ const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, 
     inquiryAggregation: "sum",
     inquiryConversionRequired: true,
     inquiryConversionPending: false,
-    inquiryConversionSourceUrl: HANYANG_ERICA_INQUIRY_SOURCE,
+    inquiryConversionSourceUrl: HANYANG_ERICA_INQUIRY_NOTICE_SOURCE,
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
     finalScoreMultiplier: 1000,
@@ -373,7 +389,7 @@ const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, 
     calculationVerified: false,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyNote: "학교폭력 조치사항은 총점 1,000점에서 감점: 1호 5점, 2호 10점, 3호 15점, 4·5호 30점, 6·7호 100점, 8호 200점, 9호 300점. 조치사항 입력 전 최종 판정 보류.",
-    note: `2027 정시 일반전형 ${group}군 ${recruitmentCount}명. ${natural1 ? "자연1" : natural2 ? "자연2" : humanities ? "인문" : lions ? "LIONS 전계열" : "상경"} 반영비율 국${weights.koreanWeight}·수${weights.mathWeight}·영${weights.englishWeight}·탐${weights.inquiryWeight}(탐구 2과목). ${natural1 ? "과탐 과목당 변환표준점수 3% 가산" : humanities ? "사탐 과목당 변환표준점수 3% 가산" : "탐구 가산점 없음"}. 영어 등급환산, 한국사 등급별 가산점 반영. 탐구 변환표와 수능 환산점수 계산기 2026-12-15 공개 확인. 공식 변환표 값 및 국어·수학 최고점의 코드 반영·독립 대조 전이므로 계산 미검증·최종 판정 보류.`,
+    note: `2027 정시 일반전형 ${group}군 ${recruitmentCount}명. ${natural1 ? "자연1" : natural2 ? "자연2" : humanities ? "인문" : lions ? "LIONS 전계열" : "상경"} 반영비율 국${weights.koreanWeight}·수${weights.mathWeight}·영${weights.englishWeight}·탐${weights.inquiryWeight}(탐구 2과목). ${natural1 ? "과탐 과목당 변환표준점수 3% 가산" : humanities ? "사탐 과목당 변환표준점수 3% 가산" : "탐구 가산점 없음"}. 사회·과학탐구 2027 공식 변환표(백분위 100~0, 101개 값) 원문 대조 완료. 영어 등급환산, 한국사 등급별 가산점 반영. 국어·수학 최고점 및 전체 환산식 독립 검증이 남아 최종 점수·판정은 보류.`,
     sourceUrl: HANYANG_ERICA_SOURCE,
     verifiedAt: "2026-12-18",
   };
