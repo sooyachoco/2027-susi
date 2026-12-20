@@ -35,7 +35,7 @@ const AJOU_BASE = {
   englishGradeTable: AJOU_ENGLISH,
   calculationVerified: false,
   sourceUrl: SOURCES.ajou,
-  verifiedAt: "2026-12-20",
+  verifiedAt: "2026-12-18",
 };
 type AjouRow = {
   id: string;
