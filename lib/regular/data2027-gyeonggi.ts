@@ -394,7 +394,7 @@ const hanyangEricaAdmissions: RegularAdmission[] = HANYANG_ERICA_ROWS.map(([id, 
     calculationVerified: false,
     schoolViolencePenaltyRequired: true,
     schoolViolencePenaltyNote: "학교폭력 조치사항은 총점 1,000점에서 감점: 1호 5점, 2호 10점, 3호 15점, 4·5호 30점, 6·7호 100점, 8호 200점, 9호 300점. 조치사항 입력 전 최종 판정 보류.",
-    note: `2027 정시 일반전형 ${group}군 ${recruitmentCount}명. ${natural1 ? "자연1" : natural2 ? "자연2" : humanities ? "인문" : lions ? "LIONS 전계열" : "상경"} 반영비율 국${weights.koreanWeight}·수${weights.mathWeight}·영${weights.englishWeight}·탐${weights.inquiryWeight}(탐구 2과목). ${natural1 ? "과탐 과목당 변환표준점수 3% 가산" : humanities ? "사탐 과목당 변환표준점수 3% 가산" : "탐구 가산점 없음"}. 사회·과학탐구 2027 공식 변환표(백분위 100~0, 101개 값) 원문 대조 완료. 영어 등급환산, 한국사 등급별 가산점 반영. 국어·수학 최고점 및 전체 환산식 독립 검증이 남아 최종 점수·판정은 보류.`,
+    note: `2027 정시 일반전형 ${group}군 ${recruitmentCount}명. ${natural1 ? "자연1" : natural2 ? "자연2" : humanities ? "인문" : lions ? "LIONS 전계열" : "상경"} 반영비율 국${weights.koreanWeight}·수${weights.mathWeight}·영${weights.englishWeight}·탐${weights.inquiryWeight}(탐구 2과목). ${natural1 ? "과탐 과목당 변환표준점수 3% 가산" : humanities ? "사탐 과목당 변환표준점수 3% 가산" : "탐구 가산점 없음"}. 사회·과학탐구 2027 공식 변환표(백분위 100~0, 101개 값) 원문 대조 완료. 영어 등급환산, 한국사 등급별 가산점 반영. 국어·수학 최고점 및 전체 환산식 독립 검증이 남아 계산 미검증·최종 판정 보류(최종 점수 산출 및 안정·적정·소신 추천 차단).`,
     sourceUrl: HANYANG_ERICA_SOURCE,
     verifiedAt: "2026-12-18",
   };
