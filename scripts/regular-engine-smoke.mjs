@@ -1063,6 +1063,11 @@ assert.equal(ericaRows.some((row) => row[0] === "business-na" && row[4] === 40),
 assert.equal(ericaRows.some((row) => row[0] === "lions-free-major-na" && row[4] === 94), true);
 assert.match(gyeonggiSource, /HANYANG_ERICA_ENGLISH = \{ 1: 100, 2: 99, 3: 96, 4: 91, 5: 80, 6: 60, 7: 40, 8: 20, 9: 0 \}/);
 assert.match(gyeonggiSource, /HANYANG_ERICA_HISTORY = \{ 1: 10, 2: 9\.9, 3: 9\.8, 4: 9\.7, 5: 9\.6, 6: 9\.0 \}/);
+assert.match(gyeonggiSource, /HANYANG_ERICA_INQUIRY_CONVERSION: Record<number, number>/);
+assert.match(gyeonggiSource, /\[100,69\.24\]/);
+assert.match(gyeonggiSource, /\[0,30\.53\]/);
+assert.match(gyeonggiSource, /inquiryConversionTable: HANYANG_ERICA_INQUIRY_CONVERSION/);
+assert.match(gyeonggiSource, /subjectMaximumScores: \{ inquiry: 138\.48 \}/);
 assert.match(gyeonggiSource, /inquiryConversionRequired: true/);
 assert.match(gyeonggiSource, /calculationVerified: false/);
 assert.match(gyeonggiSource, /학교폭력 조치사항은 총점 1,000점에서 감점/);
