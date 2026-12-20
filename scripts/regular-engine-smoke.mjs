@@ -6396,7 +6396,7 @@ for (const [file, exportName, region] of [
 ]) {
   const source = readFileSync(new URL("../lib/regular/" + file, import.meta.url), "utf8");
   assert.match(source, new RegExp("export const " + exportName), file + " export 누락");
-  assert.ok(source.includes(`region: "${region}"`), file + " 지역 표기 확인");
+  assert.ok(source.includes(`region: "${region}"`) || source.includes(`region:"${region}"`), file + " 지역 표기 확인");
   assert.match(source, /sourceUrl|const SOURCE|const INHA_SOURCE|const SUWON_SOURCE|const EULJI_SOURCE|const MYONGJI_SOURCE/, file + " 공식 출처 연결 누락");
 }
 
