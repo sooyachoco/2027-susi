@@ -5521,7 +5521,7 @@ assert.match(sangmyungFormulaBlock, /자연계열은 미적분·기하 수학 10
 
 assert.match(seoulExtraSource, /mathChoiceBonusRate: natural && !info \? \{ "미적분":0[0,30.71]03, "기하":0[0,30.71]03, "확률과통계":0 \}/, "광운대 확통 선택 시 수학 가산율 0을 명시");
 const regularRepositorySource = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
-assert.match(regularRepositorySource, /replace\(\/[0,30.71]s\+\/g, ""\)/, "신학대학 제외 판정은 공백 정규화 후 수행");
+assert.ok(regularRepositorySource.includes('.replace(/\\s+/g, "")'), "신학대학 제외 판정은 공백 정규화 후 수행");
 assert.doesNotMatch(regularRepositorySource, /data2027-kwangwoon|data2027-sangmyung/, "기존 서울권 정시 데이터와 중복 모듈을 추가 연결하지 않음");
 
 
