@@ -348,6 +348,7 @@ const HANYANG_ERICA_ENGLISH = { 1: 100, 2: 99, 3: 96, 4: 91, 5: 80, 6: 60, 7: 40
 const HANYANG_ERICA_HISTORY = { 1: 10, 2: 9.9, 3: 9.8, 4: 9.7, 5: 9.6, 6: 9.0 } as const;
 // 탐구 변환표: 2026-12-15 공식 공개 확인. 표 값은 원문 대조 완료, 최종 환산식은 별도 검증 중.
 const HANYANG_ERICA_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/guide.asp";
+// 탐구 변환표: 2026-12-15 공식 공개 확인. 표 값은 원문 대조 완료, 최종 환산식은 별도 검증 중.
 const HANYANG_ERICA_INQUIRY_NOTICE_SOURCE = "https://goerica.hanyang.ac.kr/admission/html/regular/notice_view.asp?idx=2849";
 const HANYANG_ERICA_INQUIRY_SOURCE = "https://goerica.hanyang.ac.kr/upload/BBS0004/20261210200402SYH8Q8.PDF";
 
