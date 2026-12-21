@@ -6358,7 +6358,7 @@ const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
 assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
 assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false), "경희대 탐구 변환표 공개 후에도 학교폭력·실기 등 미검증 요소가 있어 최종 판정 보류");
-assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-19"), "경희대 2027 공식 변환표 전수 대조일");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-21"), "경희대 2027 공식 변환표 전수 대조일");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.inquiryConversionSourceUrl?.includes("iphak.khu.ac.kr/file/download.do") && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "경희대 서울 전 모집단위에 공식 탐구 변환표 101개 연결");
 assert.deepEqual([khuSeoulAuditRows2027[0].inquiryConversionTable?.["100"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["99"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["93"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["58"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["0"]], [69.24,68.44,64.82,52.75,30.53], "경희대 공식 PDF 주요 구간 값");
 const khuInquiryValues2027 = Array.from({length:101}, (_, index) => khuSeoulAuditRows2027[0].inquiryConversionTable?.[String(100-index)]);
@@ -6369,7 +6369,7 @@ const khuInternationalAuditModule2027 = loadTsModule(fileURLToPath(new URL("../l
 const khuInternationalAuditRows2027 = khuInternationalAuditModule2027.khuInternationalAdmissions2027;
 assert.equal(khuInternationalAuditRows2027.length, 49, "경희대 국제 2027 일반 정시 모집단위 49개");
 assert.ok(khuInternationalAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "경희대 국제 탐구표 반영 및 별도 미검증 항목으로 최종 판정 보류");
-assert.ok(khuInternationalAuditRows2027.every((row) => row.verifiedAt === "2026-12-19"), "경희대 국제캠퍼스 공식 변환표 전수 대조일");
+assert.ok(khuInternationalAuditRows2027.every((row) => row.verifiedAt === "2026-12-21"), "경희대 국제캠퍼스 공식 변환표 전수 대조일");
 assert.equal(khuInternationalAuditRows2027.find((row) => row.key === undefined && row.department === "자유전공학부")?.inquiryTypeBonusRequired, false, "경희대 국제 자유전공학부 과탐 가산점 제외");
 const khuInquiryProbe2027 = calculateRegularAdmission(khuSeoulAuditRows2027.find((row) => row.inquiryConversionRequired), sampleScore);
 assert.ok(!khuInquiryProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "경희대 공식 탐구 변환표 연결 후 미등록 오류 제거");
