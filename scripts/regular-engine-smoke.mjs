@@ -6053,6 +6053,10 @@ for (const [label, relativePath, exportName] of unpublishedSeoulModules2027) {
   assert.ok(rows.every((row) => !row.inquiryConversionTable && !row.inquiryConversionTablesByType), `${label} 공식 미공개 탐구 변환표 임의 데이터 입력 금지`);
   const probe = calculateRegularAdmission(rows[0], sampleScore);
   assert.equal(probe.calculationVerified, false, `${label} 2027 탐구 변환표 미공개 상태에서 최종 점수 판정 보류`);
+  if (rows[0].calculationVerified === true) {
+    assert.equal(probe.formulaVerified, true, `${label} 공식 산식 검토 상태와 지원자 점수 계산 가능 상태를 분리`);
+    assert.equal(probe.calculationVerified, false, `${label} 산식 검토가 끝나도 탐구표 미확보 시 최종 계산은 차단`);
+  }
   assert.ok(probe.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), `${label} 2027 탐구 변환표 미확보 사유 표시`);
 }
 
