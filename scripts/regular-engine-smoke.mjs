@@ -6037,14 +6037,21 @@ assert.ok(!konkukCalculationProbe2027.missingRules.some((rule) => rule.includes(
 
 const unpublishedSeoulModules2027 = [
   ["고려대 서울", "../lib/regular/data2027-korea.ts", "koreaAdmissions2027"],
+  ["서울시립대", "../lib/regular/data2027-uos.ts", "uosAdmissions2027"],
   ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
+  ["한양대 서울", "../lib/regular/data2027-hanyang.ts", "hanyangSeoulAdmissions2027"],
+  ["중앙대 서울", "../lib/regular/data2027-cau.ts", "cauAdmissions2027"],
+  ["서강대", "../lib/regular/data2027-sogang.ts", "sogangAdmissions2027"],
 ];
 for (const [label, relativePath, exportName] of unpublishedSeoulModules2027) {
   const module = loadTsModule(fileURLToPath(new URL(relativePath, import.meta.url)));
-  const rows = module[exportName];
-  assert.ok(Array.isArray(rows) && rows.length > 0, `${label} 2027 일반 정시 데이터 누락`);
-  assert.ok(rows.filter((row) => row.inquiryConversionRequired === true).every((row) => row.inquiryConversionPending === true), `${label} 2027 탐구 변환표 미공개 상태 유지`);
-  const probe = calculateRegularAdmission(rows.find((row) => row.inquiryConversionRequired === true), sampleScore);
+  const allRows = module[exportName];
+  assert.ok(Array.isArray(allRows) && allRows.length > 0, `${label} 2027 일반 정시 데이터 누락`);
+  const rows = allRows.filter((row) => row.region === "서울" && row.inquiryConversionRequired === true);
+  assert.ok(rows.length > 0, `${label} 서울캠퍼스 탐구 변환표 적용 모집단위 누락`);
+  assert.ok(rows.every((row) => row.inquiryConversionPending === true), `${label} 2027 탐구 변환표 미공개 상태 유지`);
+  assert.ok(rows.every((row) => !row.inquiryConversionTable && !row.inquiryConversionTablesByType), `${label} 공식 미공개 탐구 변환표 임의 데이터 입력 금지`);
+  const probe = calculateRegularAdmission(rows[0], sampleScore);
   assert.equal(probe.calculationVerified, false, `${label} 2027 탐구 변환표 미공개 상태에서 최종 점수 판정 보류`);
   assert.ok(probe.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), `${label} 2027 탐구 변환표 미확보 사유 표시`);
 }
