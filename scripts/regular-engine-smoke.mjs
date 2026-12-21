@@ -6479,7 +6479,7 @@ assert.ok(sogangRows2027.every((row) => row.koreanWeight === 110 && row.mathWeig
 assert.ok(sogangRows2027.every((row) => row.englishGradeTable?.[1] === 100 && row.englishGradeTable?.[9] === 82 && row.koreanHistoryGradePoints?.[1] === 10 && row.koreanHistoryGradePoints?.[9] === 7.5), "서강대 영어·한국사 등급별 가산점");
 assert.ok(sogangRows2027.every((row) => row.schoolViolencePenaltyByLevel?.[1] === 100 && row.schoolViolenceDisqualificationLevels?.length === 8 && row.schoolViolenceMultipleActionHandlingRequired === true), "서강대 학교폭력 1호 감점·2~9호 과락 및 복수조치 보류");
 assert.ok(sogangRows2027.every((row) => row.calculationVerified === false), "서강대 탐구 변환표 공개 전 최종 환산 검증 보류");
-assert.match(sogangSource2027, /2027학년도 정시모집요강/);
+assert.match(sogangSource2027, /2027학년도 정시모집요강/);\nassert.match(sogangSource2027, /https:\\/\\/admission3\\.sogang\\.ac\\.kr\\/upload\\/GUIDES\\/20261127091537FVYX5F\\.pdf/, "서강대 2027 공식 정시 모집요강 PDF 출처 연결");
 assert.match(sogangSource2027, /모집단위\/군\/인원은 2027 정시모집요강/);
 const sogangRepositorySource2027 = readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8");
 assert.match(sogangRepositorySource2027, /import \{ sogangAdmissions2027 \} from "[0,30.71]\/data2027-sogang"/);
