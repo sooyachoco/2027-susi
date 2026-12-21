@@ -4510,9 +4510,9 @@ const uosRows = [...uosRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)
 assert.equal(uosRows.length, 45);
 assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
-assert.match(uosData, /서울시립대학교 2027 정시 최종 모집요강 p[0,30.71]14~18, p[0,30.71]43 공식 원문 재대조 \(2026-12-09\)/);
-assert.match(uosData, /verifiedAt: "2026-12-18"/);
-assert.match(uosData, /UOS_SOURCE = "https:\/\/file[0,30.71]uos[0,30.71]ac[0,30.71]kr\/upload\/admission\/2027/);
+assert.match(uosData, /서울시립대학교 2027 정시 모집요강 및 사용자 제공 성적 반영방법 안내문 p\.1~4 대조 \(2026-12-21\)/);
+assert.match(uosData, /verifiedAt: "2026-12-21"/);
+assert.match(uosData, /UOS_SOURCE = "https:\/\/admission\.uos\.ac\.kr\/admissionNew\/noticeBoard\/view\.do/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
 assert.match(uosData, /calculationVerified: true/);
 const uosBenchmarksBlock = uosData.match(/const UOS_BENCHMARKS_2026:[\s\S]*?= \{([\s\S]*?)\n\};/)?.[1] ?? "";
