@@ -5219,8 +5219,8 @@ assert.deepEqual([uosHumanitiesII.koreanWeight, uosHumanitiesII.mathWeight, uosH
 assert.deepEqual([uosNatural.koreanWeight, uosNatural.mathWeight, uosNatural.englishWeight, uosNatural.inquiryWeight], [30,40,10,20]);
 assert.equal(uosHumanitiesI.inquiryBonusRequiresSameType, "사탐");
 assert.equal(uosNatural.inquiryBonusRequiresSameType, "과탐");
-assert.equal(uosHumanitiesI.inquiryConversionPending, true, "서울시립대 인문계열 탐구 변환표 발표 대기 상태");
-assert.equal(uosNatural.inquiryConversionPending, true, "서울시립대 자연계열 탐구 변환표 발표 대기 상태");
+assert.equal(uosHumanitiesI.inquiryConversionPending, false, "서울시립대 인문계열 공식 탐구 변환표 반영 완료");
+assert.equal(uosNatural.inquiryConversionPending, false, "서울시립대 자연계열 공식 탐구 변환표 반영 완료");
 assert.equal(uosDesign.inquiryConversionPending, false, "서울시립대 디자인계열은 탐구 변환표 미적용");
 assert.equal(uosSports.finalScoreMultiplier, 500);
 assert.equal(uosSports.studentRecordWeight, 20);
@@ -5259,7 +5259,15 @@ const uosFinalScorePending = calculateRegularAdmission(uosHumanitiesI, {
 assert.equal(uosFinalScorePending.calculationVerified, false, "서울시립대 공식식 검증과 입력자료 미확보에 따른 최종 산출 보류는 분리");
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 수학 표준점수 최고점 미확보")));
-assert.ok(uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.equal(Object.keys(uosHumanitiesI.inquiryConversionTablesByType["사탐"]).length, 101, "서울시립대 사탐 변환표 백분위 0~100 전체 등록");
+assert.equal(Object.keys(uosNatural.inquiryConversionTablesByType["과탐"]).length, 101, "서울시립대 과탐 변환표 백분위 0~100 전체 등록");
+assert.deepEqual([uosHumanitiesI.inquiryConversionTablesByType["사탐"]["100"], uosHumanitiesI.inquiryConversionTablesByType["사탐"]["50"], uosHumanitiesI.inquiryConversionTablesByType["사탐"]["0"]], [68.78,49.67,0]);
+assert.deepEqual([uosNatural.inquiryConversionTablesByType["과탐"]["100"], uosNatural.inquiryConversionTablesByType["과탐"]["50"], uosNatural.inquiryConversionTablesByType["과탐"]["0"]], [69.75,48.59,0]);
+assert.deepEqual([uosHumanitiesI.inquiryConversionMaximaByType["사탐"], uosNatural.inquiryConversionMaximaByType["과탐"]], [68.78,69.75]);
+const uosConvertedCalculation = calculateRegularAdmission(uosHumanitiesI, { ...sampleScore, inquiry1Type:"사탐", inquiry2Type:"사탐", schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[] });
+assert.ok(uosConvertedCalculation.appliedComponents.includes("탐구 과목별 변환표준점수 최고점 정규화"), "서울시립대 과목별 최고점 기준 탐구 정규화 적용");
+assert.ok(!uosConvertedCalculation.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "서울시립대 공식 변환표 반영으로 탐구 미등록 보류 제거");
 assert.deepEqual(JSON.parse(JSON.stringify(uosHumanitiesI.englishGradeTable)), {1:100,2:97.33333333333333,3:90,4:80,5:63.33333333333333,6:50,7:30,8:10,9:0});
 assert.equal(uosSports.schoolViolenceMultipleActionHandlingRequired, false);
 const uosComparableBenchmarkIds = new Set([
