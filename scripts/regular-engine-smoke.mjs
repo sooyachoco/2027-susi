@@ -6190,7 +6190,7 @@ assert.ok(kwangwoonMappedRows2027.every((row) => row.calculationVerified === tru
 assert.ok(kwangwoonMappedRows2027.every((row) => row.inquiryConversionTable?.["100"] === 69.24 && row.inquiryConversionTable?.["99"] === 68.44 && row.inquiryConversionTable?.["80"] === 60.27 && row.inquiryConversionTable?.["0"] === 30.71 && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "광운대 일반학생전형 사탐·과탐 변환표 101개 공식값");
 assert.ok(kwangwoonMappedRows2027.every((row) => row.schoolViolenceMultipleActionHandlingRequired === false && row.schoolViolencePenaltyByLevel[1] === 3 && row.schoolViolencePenaltyByLevel[4] === 30 && row.schoolViolencePenaltyByLevel[6] === 50 && row.schoolViolenceDisqualificationLevels.includes(8)), "광운대 일반학생전형 학교폭력 누적 감점·결격 기준");
 assert.ok(kwangwoonMappedRows2027.every((row) => row.schoolViolencePenaltyNote.includes("일반학생전형")), "광운대 학교폭력 안내는 일반학생전형으로 범위 한정");
-assert.ok(kwangwoonMappedRows2027.every((row) => row.verifiedAt === "2026-12-17" && row.inquiryConversionSourceUrl === "https://iphak.kw.ac.kr/help/notice_view.php?bn=45044"), "광운대 공식 탐구 변환표 공지 및 원문 대조 기록");
+assert.ok(kwangwoonMappedRows2027.every((row) => row.verifiedAt === "2026-12-21" && row.inquiryConversionSourceUrl === "https://iphak.kw.ac.kr/help/notice_view.php?bn=45044"), "광운대 공식 탐구 변환표 공지 및 원문 대조 기록");
 const kwangwoonMappedHumanities2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-na-korean");
 const kwangwoonMappedNatural2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-autonomous-natural");
 const kwangwoonMappedSports2027 = kwangwoonMappedRows2027.find((row) => row.id === "kwangwoon-seoul-da-sports");
