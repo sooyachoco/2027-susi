@@ -110,7 +110,7 @@ export default function RegularAuditPage() {
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
             <input aria-label="대학명 검색" placeholder="대학명 검색" value={universityQuery} onChange={(event) => setUniversityQuery(event.target.value)} style={{ flex: "1 1 220px", minWidth: 0 }} />
             <select aria-label="지역 필터" value={universityRegion} onChange={(event) => setUniversityRegion(event.target.value)}>
-              <option value="전체">서울·경기·인천 전체</option><option value="서울">서울</option><option value="경기">경기</option><option value="인천">인천</option>
+              <option value="전체">서울·경기·인천 전체</option><option value="서울">서울</option><option value="경기">경기</option><option value="인천">인천</option><option value="서울·경기">서울·경기 통합</option>
             </select>
           </div>
           <div style={{ display: "grid", gap: 10 }}>
