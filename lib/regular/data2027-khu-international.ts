@@ -4,7 +4,7 @@ import { KHU_INQUIRY_CONVERSION_2027, KHU_INQUIRY_CONVERSION_SOURCE_2027 } from 
 // 2027학년도 경희대학교 국제캠퍼스 정시 일반 모집단위.
 // 2026-12-18 입학처가 공개한 전체계열 탐구 변환표를 2026-12-19 전 구간 대조해 서울캠퍼스와 공통 반영.
 // 공식 모집요강 p.16~17의 모집단위·군·모집인원 표에서 국제캠퍼스 모집단위를 분리.
-const KHU_INTERNATIONAL_SOURCE = "https://iphak.khu.ac.kr/detail.do?board_seq=19434";
+const KHU_INTERNATIONAL_SOURCE = "https://iphak.khu.ac.kr/detail.do?board_seq=19895";
 const KHU_ENGLISH = { 1:0, 2:0, 3:-2, 4:-4, 5:-8, 6:-12, 7:-18, 8:-24, 9:-30 } as const;
 const KHU_HISTORY = { 1:0, 2:0, 3:0, 4:0, 5:-2, 6:-4, 7:-8, 8:-14, 9:-20 } as const;
 const KHU_INTERNATIONAL_ROWS = [
@@ -400,7 +400,7 @@ export const khuInternationalAdmissions2027: RegularAdmission[] = KHU_INTERNATIO
     practicalEvaluationNote: practical ? "실기평가 점수 미입력(실기위주 일반전형). 전형별 실기 배점 확인 전 판정 보류." : undefined,
     calculationVerified: false,
     sourceUrl: KHU_INTERNATIONAL_SOURCE,
-    verifiedAt: "2026-12-19",
+    verifiedAt: "2026-12-21",
     note: natural
       ? "2027 경희대 국제캠퍼스 자연계열: 국어25·수학40·탐구35, 수능 반영 총점 600점. 과탐 응시자는 변환표준점수 과목당 4점 가산(자유전공학부 제외). 2026-12-18 공개된 2027 전체계열 탐구 변환표(백분위 100~0, 101개)를 반영. 과탐 과목별 4점 가산 규칙은 별도 적용하며 학교폭력 조치사항 입력 전 최종 판정 보류."
       : humanities
