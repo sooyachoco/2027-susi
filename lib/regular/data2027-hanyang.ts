@@ -113,6 +113,9 @@ export const hanyangSeoulAdmissions2027: RegularAdmission[] = HANYANG_ROWS.map((
             : sportsScience
               ? "스포츠산업과학부(스포츠사이언스전공): 수능 70%+실기 30%. 실기점수 미입력."
               : undefined;
+  const scaledHistoryTable = Object.fromEntries(
+    Object.entries(historyTable).map(([grade, points]) => [grade, points * finalMultiplier / 1000]),
+  ) as Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number>;
   return {
     id: `hanyang-seoul-${row.group}-${row.id}`,
     universityId: "hanyang-seoul",
@@ -130,12 +133,12 @@ export const hanyangSeoulAdmissions2027: RegularAdmission[] = HANYANG_ROWS.map((
     calculationMode: "normalized-standard-sum",
     subjectMaximumScores: { korean: 139, math: 139 },
     finalScoreMultiplier: finalMultiplier,
-    gradeAdjustmentsAfterFinalMultiplier: false,
+    gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: inquiryRequired,
     inquiryConversionPending: inquiryRequired,
     englishGradeTable: englishTable,
     koreanHistoryRequired: true,
-    koreanHistoryGradePoints: historyTable,
+    koreanHistoryGradePoints: scaledHistoryTable,
     studentRecordWeight: standard ? 10 : 0,
     curriculumEvaluationRequired: standard,
     schoolViolencePenaltyRequired: true,
