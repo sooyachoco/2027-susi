@@ -1,10 +1,10 @@
 import type { RegularAdmission } from "./types";
 
-// 서강대학교 2027학년도 정시모집요강(공식 PDF) p.8, p.11~12, p.34~35 대조.\n// 공식 원문 PDF: https://admission.sogang.ac.kr/upload/GUIDES/202509011514258V5BHK.pdf
+// 서강대학교 2027학년도 정시모집요강(공식 PDF) p.8, p.11~12, p.34~35 대조.\n// 공식 원문 PDF: https://admission3.sogang.ac.kr/upload/GUIDES/20261127091537FVYX5F.pdf
 // 일반 수능전형만 등록한다. 정원외 농어촌·기초생활·장애인·특성화고 전형은 이 프로젝트 범위에서 제외.
 // 모집단위/군/인원은 2027 정시모집요강 및 2026-12-18 모집인원 재대조 기사(입학처 요강 원문 기반)로 검증.
 // 탐구 변환표는 수능성적 발표 후 별도 공지 예정으로, 공개 전 점수 계산은 보류한다.
-const SOGANG_SOURCE = "https://admission.sogang.ac.kr/upload/GUIDES/202509011514258V5BHK.pdf";
+const SOGANG_SOURCE = "https://admission3.sogang.ac.kr/upload/GUIDES/20261127091537FVYX5F.pdf";
 const SOGANG_ENGLISH = { 1:100, 2:99.5, 3:98.5, 4:97, 5:95, 6:92.5, 7:89.5, 8:86, 9:82 } as const;
 const SOGANG_HISTORY = { 1:10, 2:10, 3:10, 4:10, 5:9.5, 6:9, 7:8.5, 8:8, 9:7.5 } as const;
 
