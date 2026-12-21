@@ -4545,6 +4545,13 @@ const skkuRows = [...skkuRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]
 assert.equal(skkuRows.length, 30);
 assert.equal(new Set(skkuRows.map((row) => row[1])).size, 30);
 assert.equal(skkuRows.reduce((sum, row) => sum + Number(row[4]), 0), 1463);
+assert.match(skkuData, /"free-major": "서울·경기"/, "성균관대 자유전공계열은 서울·수원 통합 모집으로 분류");
+assert.match(skkuData, /"natural-science": "경기"/, "성균관대 자연과학계열은 수원 자연과학캠퍼스");
+assert.match(skkuData, /"engineering": "경기"/, "성균관대 공학계열은 수원 자연과학캠퍼스");
+assert.match(skkuData, /"pharmacy": "경기"/, "성균관대 약학과는 수원 자연과학캠퍼스");
+assert.match(skkuData, /"clothing": "서울"/, "성균관대 의상학과는 서울 인문사회과학캠퍼스");
+assert.match(skkuData, /"video": "서울"/, "성균관대 영상학과는 서울 인문사회과학캠퍼스");
+
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 615, 나: 673, 다: 175 });
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { a45: 306, a40: 190, n35: 288, n45: 385, d45: 90, d35: 85, aMed: 16, art: 75, sport: 28 });
 assert.match(skkuData, /inquiryConversionRequired: !percentileGroup/);
