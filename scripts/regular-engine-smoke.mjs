@@ -6631,6 +6631,42 @@ assert.ok(
   "6개 서울 주요 대학 한국사 필수 모집단위의 등급 1~9 환산표 누락 방지",
 );
 
+// Korea University 2027: English and Korean-history deductions are applied after the 1,000-point normalization.
+// Compare the official post-multiplier setting with a deliberately incorrect pre-multiplier variant.
+const koreaRowsForGradeOrder2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url))).koreaAdmissions2027;
+const koreaBusinessGradeOrderRow2027 = koreaRowsForGradeOrder2027.find((row) => row.id === "korea-seoul-ga-business");
+assert.ok(koreaBusinessGradeOrderRow2027, "고려대 경영학과 일반전형 산식 검증 행 확인");
+const koreaGradeOrderScore2027 = {
+  korean: 130, math: 125,
+  inquiry1: 0, inquiry1Percentile: 96,
+  inquiry2: 0, inquiry2Percentile: 99,
+  englishGrade: 2, koreanHistoryGrade: 5,
+  schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
+};
+const koreaGradeOrderRowReady2027 = {
+  ...koreaBusinessGradeOrderRow2027,
+  inquiryConversionPending: false,
+  inquiryConversionTable: { "96": 64, "99": 67 },
+};
+const koreaGradeOrderCorrect2027 = calculateRegularAdmission(
+  { ...koreaGradeOrderRowReady2027, gradeAdjustmentsAfterFinalMultiplier: true },
+  koreaGradeOrderScore2027,
+);
+const koreaGradeOrderIncorrect2027 = calculateRegularAdmission(
+  { ...koreaGradeOrderRowReady2027, gradeAdjustmentsAfterFinalMultiplier: false },
+  koreaGradeOrderScore2027,
+);
+const koreaGradeOrderMultiplier2027 = koreaBusinessGradeOrderRow2027.finalScoreMultiplier;
+assert.equal(koreaGradeOrderMultiplier2027, 1000 / 560, "고려대 인문계열 560점 기준 1,000점 환산 배율");
+assert.ok(Math.abs(koreaGradeOrderCorrect2027.bonus - (-3 - 0.2 * 10)) < 1e-9,
+  "고려대 영어 2등급 -3점과 한국사 5등급 -2점은 환산 후 별도 차감");
+assert.ok(Math.abs(
+  (koreaGradeOrderCorrect2027.totalScore - koreaGradeOrderIncorrect2027.totalScore)
+  - ((3 + 2) * (koreaGradeOrderMultiplier2027 - 1))
+) < 1e-8, "고려대 영어·한국사 감점은 1,000점 환산 이후 적용되어야 함");
+assert.ok(Math.abs(koreaGradeOrderCorrect2027.baseScore - koreaGradeOrderIncorrect2027.baseScore) < 1e-9,
+  "고려대 등급 감점 적용 순서 변경은 수능 기본점수에 영향 없음");
+
 // Central University 2027 official p.56: add 5% to each eligible inquiry conversion score,
 // sum both adjusted subjects, add English/history points, then apply the 90% CSAT share.
 const cauNaturalFormulaRow2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-cau.ts", import.meta.url)))
