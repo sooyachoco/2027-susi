@@ -6090,7 +6090,6 @@ assert.ok(!konkukCalculationProbe2027.missingRules.some((rule) => rule.includes(
 
 const unpublishedSeoulModules2027 = [
   ["고려대 서울", "../lib/regular/data2027-korea.ts", "koreaAdmissions2027"],
-  ["서울시립대", "../lib/regular/data2027-uos.ts", "uosAdmissions2027"],
   ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
   ["한양대 서울", "../lib/regular/data2027-hanyang.ts", "hanyangSeoulAdmissions2027"],
   ["중앙대 서울", "../lib/regular/data2027-cau.ts", "cauAdmissions2027"],
@@ -6499,7 +6498,7 @@ assert.ok(ajouStatusSource2027.includes('ajouInquiry: "https://www.iajou.ac.kr/n
 
 
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
-assert.match(uos2027StatusSource, /verifiedAt: "2026-12-18"/, "서울시립대 공식 공지 재확인일");
+assert.match(uos2027StatusSource, /verifiedAt: "2026-12-21"/, "서울시립대 공식 공지 재확인일");
 assert.match(uos2027StatusSource, /inquiryConversionPending: inquiryRequired && !design && !sculpture/);
 const cau2027StatusSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
 assert.match(cau2027StatusSource, /서울캠퍼스, 2026-12-18/);
