@@ -6,6 +6,20 @@ const SKKU_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -1, 6: -2, 7: -5, 8: -10, 9: -
 const SKKU_SCHOOL_VIOLENCE = "학교폭력 조치사항: 1호 100점 감점, 2~9호는 전형 총점 0점 처리. 지원자별 조치사항 입력 전 최종 판정 보류.";
 
 // 2027 성균관대 정시 수능위주 일반전형. 학생부위주 사범계열·정원외 특별전형은 제외.
+// 공식 모집요강 p.65~66의 캠퍼스별 학과 안내 기준: 서울·수원·통합 모집을 구분한다.
+const SKKU_REGION_BY_ID: Record<string, string> = {
+  "free-major": "서울·경기",
+  "social-science": "서울", "humanities": "서울", "business": "서울",
+  "global-leader": "서울", "global-economics": "서울", "global-business": "서울",
+  "clothing": "서울", "video": "서울", "global-convergence": "서울",
+  "oriental-painting": "서울", "western-painting": "서울", "design": "서울",
+  "natural-science": "경기", "electronic-electrical": "경기", "engineering": "경기",
+  "computer-science": "경기", "semiconductor-system": "경기", "intelligent-software": "경기",
+  "battery": "경기", "global-biomedical": "경기", "semiconductor-convergence": "경기",
+  "energy": "경기", "quantum-information": "경기", "bio-pharma-regulatory": "경기",
+  "artificial-intelligence": "경기", "pharmacy": "경기", "medicine": "경기",
+  "construction-environment": "경기", "sports-science": "경기",
+};
 const SKKU_ROWS = [
   { id: "free-major", department: "자유전공계열", majorGroup: "자율전공", recruitmentCount: 110, kind: "a45", group: "가" },
   { id: "social-science", department: "사회과학계열", majorGroup: "인문·사회", recruitmentCount: 196, kind: "a45", group: "가" },
@@ -83,7 +97,7 @@ export const skkuAdmissions2027: RegularAdmission[] = SKKU_ROWS.map((row) => {
     id: `skku-seoul-${row.group}-${row.id}`,
     universityId: "skku-seoul",
     universityName: "성균관대학교",
-    region: "서울",
+    region: SKKU_REGION_BY_ID[row.id],
     department: row.department,
     majorGroup: row.majorGroup,
     group: row.group,
