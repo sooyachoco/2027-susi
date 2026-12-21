@@ -41,7 +41,7 @@ import { dankookJukjeonAdmissions2027 } from "./data2027-dankook";
 import { knsuAdmissions2027, gangseoAdmissions2027 } from "./data2027-seoul-batch";
 import type { RegularAdmission } from "./types";
 
-const TARGET_REGIONS = new Set(["서울", "경기", "인천"]);
+const TARGET_REGIONS = new Set(["서울", "경기", "인천", "서울·경기"]);
 
 const ALL_REGULAR_ADMISSIONS_2027: RegularAdmission[] = [
   ...regularAdmissions2027,
