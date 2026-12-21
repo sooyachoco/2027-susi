@@ -4469,6 +4469,32 @@ assert.equal(hanyangFinalScorePending.calculationVerified, false,
 assert.ok(hanyangFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
   "한양대 2027 공식 탐구 변환표 미등록 사유를 명시");
 
+const hanyangHistoryScoreBase2027 = {
+  ...sampleScore,
+  englishGrade: 2,
+  schoolViolenceStatus: "해당 없음",
+  schoolViolenceActionLevels: [],
+};
+for (const [label, row, upperGrade, lowerGrade, expectedDeduction] of [
+  ["자연계", hanyangNatural2027, 4, 5, -0.09],
+  ["인문계", hanyangHumanities2027, 3, 4, -0.09],
+  ["스포츠사이언스", hanyangSportsScience2027, 8, 9, -0.07],
+  ["성악", hanyangVocal2027, 8, 9, -0.02],
+  ["작곡", hanyangComposition2027, 8, 9, -0.03],
+  ["연극영화", hanyangDrama2027, 8, 9, -0.055],
+]) {
+  const upper = calculateRegularAdmission(row, { ...hanyangHistoryScoreBase2027, koreanHistoryGrade: upperGrade });
+  const lower = calculateRegularAdmission(row, { ...hanyangHistoryScoreBase2027, koreanHistoryGrade: lowerGrade });
+  assert.ok(Math.abs((lower.bonus - upper.bonus) - expectedDeduction) < 1e-9,
+    `한양대 ${label} 한국사 1등급 하락 감점은 1,000점 기준 0.1점에 수능 반영비율을 적용`);
+  assert.ok(Math.abs((lower.totalScore - upper.totalScore) - expectedDeduction) < 1e-9,
+    `한양대 ${label} 한국사 감점의 최종 점수 반영 순서`);
+}
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.gradeAdjustmentsAfterFinalMultiplier === false),
+  "한양대 한국사 감점은 1,000점 수능 기준에서 먼저 적용한 뒤 모집단위별 수능 반영비율로 환산");
+
+
+
 
 // 2027 서울시립대 정시 일반전형: 모집단위별 가·나군 인원 및 예체능 별도요소 검증
 const uosData = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
