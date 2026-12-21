@@ -936,7 +936,7 @@ assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   totals.total += row.recruitmentCount;
   return totals;
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 0, 나: 513, 다: 110, total: 623 });
-assert.ok(sogangSource.includes('SOGANG_SOURCE = "https://admission.sogang.ac.kr/upload/GUIDES/202509011514258V5BHK.pdf"'), "서강대 공식 모집요강 출처");
+assert.ok(sogangSource.includes('SOGANG_SOURCE = "https://admission3.sogang.ac.kr/upload/GUIDES/20261127091537FVYX5F.pdf"'), "서강대 2027 정시 공식 모집요강 출처");
 assert.ok(sogangAdmissionsRows2027.every((row) => row.inquiryConversionPending === true && row.calculationVerified === false), "서강대 탐구 변환표 미확보 시 최종 환산 보류");
 assert.ok(myongjiRowsMatch);
 const myongjiRows = JSON.parse(myongjiRowsMatch[1]);
