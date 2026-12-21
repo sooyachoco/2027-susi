@@ -1,6 +1,6 @@
 import { getRegularAdmissions, getRegularAdmissionSourceAudit } from "@/lib/regular/repository";
 
-const TARGET_REGIONS = ["서울", "경기", "인천"] as const;
+const TARGET_REGIONS = ["서울", "경기", "인천", "서울·경기"] as const;
 const GROUPS = ["가", "나", "다"] as const;
 
 export async function GET() {
