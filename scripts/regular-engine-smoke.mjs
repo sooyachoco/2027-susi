@@ -1038,6 +1038,8 @@ assert.equal(kwangwoonInquiryValues[0], 69.24, "광운대 탐구 변환표 백�
 assert.equal(kwangwoonInquiryValues[10], 63.53, "광운대 탐구 변환표 백분위 90");
 assert.equal(kwangwoonInquiryValues[50], 49.57, "광운대 탐구 변환표 백분위 50");
 assert.equal(kwangwoonInquiryValues[100], 30.71, "광운대 탐구 변환표 백분위 0");
+const kwangwoonOfficialPdfValues = [69.24,68.44,67.43,66.78,66.25,65.72,65.27,64.82,64.35,63.90,63.53,63.13,62.76,62.44,62.13,61.82,61.50,61.18,60.85,60.57,60.27,59.97,59.68,59.39,59.12,58.82,58.52,58.18,57.81,57.45,57.10,56.75,56.43,56.08,55.73,55.37,55.01,54.66,54.28,53.90,53.53,53.13,52.75,52.30,51.90,51.48,51.07,50.69,50.31,49.93,49.57,49.16,48.80,48.44,48.09,47.76,47.40,47.04,46.68,46.31,45.94,45.57,45.25,44.94,44.62,44.30,43.98,43.65,43.34,43.05,42.76,42.47,42.19,41.89,41.56,41.25,40.94,40.65,40.37,40.11,39.83,39.56,39.31,39.05,38.80,38.55,38.27,37.98,37.70,37.41,37.09,36.79,36.45,36.10,35.72,35.29,34.84,34.20,33.50,32.41,30.71];
+assert.deepEqual(kwangwoonInquiryValues, kwangwoonOfficialPdfValues, "광운대 사용자 제공 2027 공식 PDF 일반학생전형 101개 값 전수 일치");
 assert.match(kwangwoonAuditSection, /calculationVerified: true/);
 assert.match(seoulExtraSource, /KWANGWOON_ENGLISH = \{ 1:200, 2:198, 3:195, 4:190, 5:182, 6:170, 7:158, 8:146, 9:0 \}/);
 assert.match(seoulExtraSource, /englishMaximumScore: 200/);
