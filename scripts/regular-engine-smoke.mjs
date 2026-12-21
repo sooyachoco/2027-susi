@@ -5190,7 +5190,7 @@ assert.deepEqual(uosSourceRows2027.reduce((totals, row) => { totals[row.group] +
 assert.deepEqual(uosSourceRows2027.reduce((totals, row) => { totals[row.kind] = (totals[row.kind] ?? 0) + 1; return totals; }, {}), {
   humanities1:6, humanities2:8, natural:24, sports:1, design:2, sculpture:1, music:3,
 }, "서울시립대 계열별 모집단위 분류");
-assert.match(uosDataSource, /https:\/\/file[0,30.71]uos[0,30.71]ac[0,30.71]kr\/upload\/admission\/2027/);
+assert.match(uosDataSource, /https:\/\/admission\.uos\.ac\.kr\/admissionNew\/noticeBoard\/view\.do\?list_id=OB1/);
 assert.match(uosDataSource, /UOS_ENGLISH_I = \{ 1: 100, 2: 97[0,30.71]33333333333333, 3: 90, 4: 80, 5: 63[0,30.71]33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
 assert.match(uosDataSource, /UOS_ENGLISH_II = \{ 1: 100, 2: 97, 3: 92, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
 assert.match(uosDataSource, /UOS_ENGLISH_NATURAL = \{ 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 \}/);
