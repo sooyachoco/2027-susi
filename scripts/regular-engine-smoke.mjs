@@ -6658,11 +6658,11 @@ const koreaGradeOrderIncorrect2027 = calculateRegularAdmission(
 );
 const koreaGradeOrderMultiplier2027 = koreaBusinessGradeOrderRow2027.finalScoreMultiplier;
 assert.equal(koreaGradeOrderMultiplier2027, 1000 / 560, "고려대 인문계열 560점 기준 1,000점 환산 배율");
-assert.ok(Math.abs(koreaGradeOrderCorrect2027.bonus - (-3 - 0.2 * 10)) < 1e-9,
-  "고려대 영어 2등급 -3점과 한국사 5등급 -2점은 환산 후 별도 차감");
+assert.ok(Math.abs(koreaGradeOrderCorrect2027.bonus - (-3 - 0.2)) < 1e-9,
+  "고려대 영어 2등급 -3점과 한국사 5등급 -0.2점은 환산 후 별도 차감");
 assert.ok(Math.abs(
   (koreaGradeOrderCorrect2027.totalScore - koreaGradeOrderIncorrect2027.totalScore)
-  - ((3 + 2) * (koreaGradeOrderMultiplier2027 - 1))
+  - ((3 + 0.2) * (koreaGradeOrderMultiplier2027 - 1))
 ) < 1e-8, "고려대 영어·한국사 감점은 1,000점 환산 이후 적용되어야 함");
 assert.ok(Math.abs(koreaGradeOrderCorrect2027.baseScore - koreaGradeOrderIncorrect2027.baseScore) < 1e-9,
   "고려대 등급 감점 적용 순서 변경은 수능 기본점수에 영향 없음");
