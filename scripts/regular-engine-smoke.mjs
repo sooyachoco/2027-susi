@@ -6630,3 +6630,29 @@ assert.ok(
       Number.isFinite(row.koreanHistoryGradePoints[grade])))),
   "6개 서울 주요 대학 한국사 필수 모집단위의 등급 1~9 환산표 누락 방지",
 );
+
+// Central University 2027 official p.56: add 5% to each eligible inquiry conversion score,
+// sum both adjusted subjects, add English/history points, then apply the 90% CSAT share.
+const cauNaturalFormulaRow2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-cau.ts", import.meta.url)))
+  .cauAdmissions2027.find((row) => row.id === "cau-seoul-physics");
+assert.ok(cauNaturalFormulaRow2027, "중앙대 서울 자연계열 공식 산식 테스트 모집단위");
+const cauNaturalFormulaProbe2027 = calculateRegularAdmission({
+  ...cauNaturalFormulaRow2027,
+  inquiryConversionPending: false,
+  inquiryConversionTable: { "96":64, "99":67 },
+  studentRecordWeight: 0,
+  attendanceScoreByAbsenceDays: undefined,
+  schoolViolencePenaltyRequired: false,
+}, {
+  ...sampleScore,
+  inquiry1Percentile: 96,
+  inquiry2Percentile: 99,
+  inquiry1Type: "과탐", inquiry2Type: "과탐", inquiryType: "과탐",
+  englishGrade: 2, koreanHistoryGrade: 5,
+  schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
+});
+const cauNaturalExpected2027 = ((134*0.30 + 136*0.35 + ((64*1.05)+(67*1.05))*0.35)*5 + 98 + 9.6)*0.9;
+assert.ok(Math.abs(cauNaturalFormulaProbe2027.totalScore - cauNaturalExpected2027) < 1e-8,
+  "중앙대 탐구 과목별 5% 가산→2과목 합산→영어·한국사 가산→수능 90% 순서");
+assert.ok(cauNaturalFormulaProbe2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
+  "중앙대 과탐 과목별 가산 적용 기록");
