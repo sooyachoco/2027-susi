@@ -4490,8 +4490,8 @@ for (const [label, row, upperGrade, lowerGrade, expectedDeduction] of [
   assert.ok(Math.abs((lower.totalScore - upper.totalScore) - expectedDeduction) < 1e-9,
     `한양대 ${label} 한국사 감점의 최종 점수 반영 순서`);
 }
-assert.ok(hanyangMappedAdmissions2027.every((row) => row.gradeAdjustmentsAfterFinalMultiplier === false),
-  "한양대 한국사 감점은 1,000점 수능 기준에서 먼저 적용한 뒤 모집단위별 수능 반영비율로 환산");
+assert.ok(hanyangMappedAdmissions2027.every((row) => row.gradeAdjustmentsAfterFinalMultiplier === true),
+  "한양대 한국사 감점표는 모집단위별 수능 반영비율을 적용해 최종 점수 기준으로 저장");
 
 
 
