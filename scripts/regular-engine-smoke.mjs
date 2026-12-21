@@ -1111,6 +1111,13 @@ const skkuMappedRows2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/da
 const skkuFreeMajorPending2027 = skkuMappedRows2027.find((row) => row.id === "skku-seoul-가-free-major");
 assert.ok(skkuFreeMajorPending2027, "성균관대 가군 자유전공계열 회귀검증 행 존재");
 assert.equal(skkuFreeMajorPending2027.calculationVerified, true, "성균관대 공식 반영 구조 검토 상태 유지");
+assert.equal(skkuFreeMajorPending2027.region, "서울·경기", "성균관대 자유전공계열은 서울·수원 통합 캠퍼스");
+assert.equal(skkuMappedRows2027.filter((row) => row.region === "서울").length, 12, "성균관대 서울 캠퍼스 모집단위 12개");
+assert.equal(skkuMappedRows2027.filter((row) => row.region === "서울").reduce((sum, row) => sum + row.recruitmentCount, 0), 653, "성균관대 서울 캠퍼스 모집인원 653명");
+assert.equal(skkuMappedRows2027.filter((row) => row.region === "경기").length, 17, "성균관대 수원 캠퍼스 모집단위 17개");
+assert.equal(skkuMappedRows2027.filter((row) => row.region === "경기").reduce((sum, row) => sum + row.recruitmentCount, 0), 700, "성균관대 수원 캠퍼스 모집인원 700명");
+assert.equal(skkuMappedRows2027.filter((row) => row.region === "서울·경기").reduce((sum, row) => sum + row.recruitmentCount, 0), 110, "성균관대 통합 캠퍼스 모집인원 110명");
+
 assert.equal(skkuFreeMajorPending2027.englishConversionPending, true, "성균관대 2027 영어 변환표 발표 대기 유지");
 assert.equal(skkuFreeMajorPending2027.inquiryConversionPending, true, "성균관대 가군 탐구 변환표 발표 대기 유지");
 assert.equal(skkuFreeMajorPending2027.englishGradeTable, undefined, "성균관대 2027 영어 변환점수 임의 입력 금지");
@@ -4551,6 +4558,11 @@ assert.match(skkuData, /"engineering": "경기"/, "성균관대 공학계열은 
 assert.match(skkuData, /"pharmacy": "경기"/, "성균관대 약학과는 수원 자연과학캠퍼스");
 assert.match(skkuData, /"clothing": "서울"/, "성균관대 의상학과는 서울 인문사회과학캠퍼스");
 assert.match(skkuData, /"video": "서울"/, "성균관대 영상학과는 서울 인문사회과학캠퍼스");
+const skkuRegionMapBlock = skkuData.match(/const SKKU_REGION_BY_ID: Record<string, string> = \{([\s\S]*?)\n\};/)?.[1] ?? "";
+const skkuRegionIds = [...skkuRegionMapBlock.matchAll(/"([^"]+)": "(?:서울|경기|서울·경기)"/g)].map((match) => match[1]);
+assert.equal(new Set(skkuRegionIds).size, 30, "성균관대 캠퍼스 지역 매핑 ID 30개 모두 고유");
+assert.deepEqual(skkuRows.map((row) => row[1]).filter((id) => !skkuRegionIds.includes(id)), [], "성균관대 모든 모집단위에 캠퍼스 지역 매핑 존재");
+
 
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[6]] = (totals[row[6]] ?? 0) + Number(row[4]); return totals; }, {}), { 가: 615, 나: 673, 다: 175 });
 assert.deepEqual(skkuRows.reduce((totals, row) => { totals[row[5]] = (totals[row[5]] ?? 0) + Number(row[4]); return totals; }, {}), { a45: 306, a40: 190, n35: 288, n45: 385, d45: 90, d35: 85, aMed: 16, art: 75, sport: 28 });
