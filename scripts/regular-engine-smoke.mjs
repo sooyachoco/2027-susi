@@ -5738,6 +5738,14 @@ assert.equal(konkukMappedBundleRows2027.every((row) => row.calculationVerified =
 assert.ok(konkukMappedBundleRows2027.every((row) => row.verifiedAt === "2026-12-19"), "건국대 공식 모집인원·변환표 상태 재확인일");
 assert.equal(konkukMappedBundleRows2027.every((row) => row.inquiryConversionPending === false), true);
 assert.ok(konkukMappedBundleRows2027.every((row) => row.inquiryConversionTable === konkukMappedNaturalBundle2027.inquiryConversionTable), "건국대 전 모집단위 공통 탐구통합 표 연결");
+assert.equal(Object.keys(konkukMappedNaturalBundle2027.inquiryConversionTable ?? {}).length, 101, "건국대 공식 탐구통합 변환표 백분위 100~0 전수 확인");
+assert.deepEqual(
+  [konkukMappedNaturalBundle2027.inquiryConversionTable?.["100"], konkukMappedNaturalBundle2027.inquiryConversionTable?.["99"], konkukMappedNaturalBundle2027.inquiryConversionTable?.["96"], konkukMappedNaturalBundle2027.inquiryConversionTable?.["0"]],
+  [69.23,68.44,66.24,30.52],
+  "건국대 공식 변환표 주요 구간 값",
+);
+const konkukInquiryValues2027 = Array.from({length:101}, (_, index) => konkukMappedNaturalBundle2027.inquiryConversionTable?.[String(100-index)]);
+assert.ok(konkukInquiryValues2027.every((value, index) => typeof value === "number" && Number.isFinite(value) && (index === 0 || value <= konkukInquiryValues2027[index-1])), "건국대 변환표 101개 유효성·단조감소 검증");
 const konkukNaturalPending2027 = calculateRegularAdmission(konkukMappedNaturalBundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
@@ -5949,6 +5957,10 @@ assert.deepEqual([ewhaMappedNursingBundle2027.koreanWeight, ewhaMappedNursingBun
 assert.equal(Array.from(ewhaMappedNursingBundle2027.schoolViolenceDisqualificationLevels).join(","), "8,9");
 assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]).length, 101);
 assert.equal(Object.keys(ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]).length, 101);
+for (const inquiryType of ["사탐", "과탐"]) {
+  const values = Array.from({length:101}, (_, index) => ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType[inquiryType][String(100-index)]);
+  assert.ok(values.every((value, index) => typeof value === "number" && Number.isFinite(value) && (index === 0 || value <= values[index-1])), `이화여대 ${inquiryType} 변환표 101개 유효성·단조감소 검증`);
+}
 assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["86"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["사탐"]["0"]], [68.78,61.90,30.33]);
 assert.deepEqual([ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["100"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["92"], ewhaMappedHumanitiesBundle2027.inquiryConversionTablesByType["과탐"]["0"]], [69.75,64.72,30.75]);
 assert.equal(ewhaMappedHumanitiesBundle2027.inquiryConversionMaximaByType["사탐"], 68.78);
