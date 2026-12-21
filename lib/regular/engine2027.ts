@@ -938,6 +938,10 @@ export function calculateRegularAdmission(
     }
   }
 
+  if (admission.englishConversionPending === true) {
+    missingRules.push("대학별 2027 영어 환산표 공식 발표 대기");
+  }
+
   if (admission.studentRecordScoreRequired) {
     const averageGrade = score.studentRecordAverageGrade;
     const gradePoints = averageGrade == null ? undefined : koreaStudentRecordGradePoints(averageGrade);
