@@ -327,7 +327,7 @@ export function getKoreaSpecialTrackCandidates(
 export function recommendRegular(profile: RegularStudentProfile, admissions: RegularAdmission[]): RegularRecommendation[] {
   if (!isRegularProfileComplete(profile)) return [];
 
-  const eligibleAdmissions = admissions.filter((admission) => ["서울", "경기", "인천"].includes(admission.region) && ["가", "나", "다"].includes(admission.group) && typeof admission.recruitmentCount === "number" && Number.isInteger(admission.recruitmentCount) && admission.recruitmentCount > 0 && !isExcludedMajor(admission) && !isPlaceholderDepartment(admission) && meetsAdditionalEligibility(admission, profile));
+  const eligibleAdmissions = admissions.filter((admission) => ["서울", "경기", "인천", "서울·경기"].includes(admission.region) && ["가", "나", "다"].includes(admission.group) && typeof admission.recruitmentCount === "number" && Number.isInteger(admission.recruitmentCount) && admission.recruitmentCount > 0 && !isExcludedMajor(admission) && !isPlaceholderDepartment(admission) && meetsAdditionalEligibility(admission, profile));
   const scored: ScoredAdmission[] = eligibleAdmissions.map((admission) => {
     const result = calculateRegularAdmission(admission, toEngineScore(profile));
     const fit = majorFit(profile.desiredMajor, admission);
@@ -387,7 +387,7 @@ export function recommendRegular(profile: RegularStudentProfile, admissions: Reg
 export function recommendRegularPortfolio(profile: RegularStudentProfile, admissions: RegularAdmission[]): RegularPortfolioRecommendation | null {
   if (!isRegularProfileComplete(profile)) return null;
 
-  const eligible = admissions.filter((admission) => ["서울", "경기", "인천"].includes(admission.region) && ["가", "나", "다"].includes(admission.group) && typeof admission.recruitmentCount === "number" && Number.isInteger(admission.recruitmentCount) && admission.recruitmentCount > 0 && !isExcludedMajor(admission) && !isPlaceholderDepartment(admission) && meetsAdditionalEligibility(admission, profile));
+  const eligible = admissions.filter((admission) => ["서울", "경기", "인천", "서울·경기"].includes(admission.region) && ["가", "나", "다"].includes(admission.group) && typeof admission.recruitmentCount === "number" && Number.isInteger(admission.recruitmentCount) && admission.recruitmentCount > 0 && !isExcludedMajor(admission) && !isPlaceholderDepartment(admission) && meetsAdditionalEligibility(admission, profile));
   const scored: ScoredAdmission[] = eligible.map((admission) => {
     const result = calculateRegularAdmission(admission, toEngineScore(profile));
     const fit = majorFit(profile.desiredMajor, admission);
