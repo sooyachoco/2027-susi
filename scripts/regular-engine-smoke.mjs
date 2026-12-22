@@ -261,7 +261,7 @@ const myongjiAuditSection = extraSeoulSource.slice(extraSeoulSource.indexOf("// 
 assert.match(myongjiAuditSection, /p[0,30.71]16, p[0,30.71]44~47과 정시 입학처 공지 목록을 2026-12-17 재확인/);
 assert.match(myongjiAuditSection, /6개 모집단위 428명: 가군 150명, 나군 196명, 다군 82명/);
 assert.match(myongjiAuditSection, /https:\/\/iphak[0,30.71]mju[0,30.71]ac[0,30.71]kr\/pages\/\?b=B_1_1&bn=30405/);
-assert.match(myongjiSection, /verifiedAt: "2026-12-17"/);
+assert.match(myongjiSection, /verifiedAt: "2026-12-22"/);
 assert.match(myongjiSection, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(extraSeoulSource, /const MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
 assert.match(myongjiSection, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0[0,30.71]10, "직탐":0 \}/);
@@ -4164,11 +4164,11 @@ assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0[0,3
 assert.match(koreaData, /KOREA_HISTORY_70 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0[0,30.71]14/);
 assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practical \? KOREA_ENGLISH_70 : KOREA_ENGLISH/);
 assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
-assert.match(koreaData, /2026-12-18 입학처 정시 공지목록 재확인 시 2027 탐구 변환점수표 미게시/);
+assert.match(koreaData, /2026-12-22 입학처 정시 공지목록 재확인 시 2027 탐구 변환점수표 미게시/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
 assert.match(koreaData, /verifiedAt: "2026-12-17"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
-assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.verifiedAt === "2026-12-18"), "고려대 서울 2027 정시 공식 공지 재확인일");
+assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.verifiedAt === "2026-12-22"), "고려대 서울 2027 정시 공식 공지 재확인일");
 const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
 const koreaSmartMobilityRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-smart-mobility");
 assert.ok(koreaDesignRow && koreaSmartMobilityRow);
