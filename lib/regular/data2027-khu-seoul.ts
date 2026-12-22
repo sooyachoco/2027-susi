@@ -358,7 +358,7 @@ export const khuSeoulAdmissions2027: RegularAdmission[] = KHU_SEOUL_ROWS.map((ro
       : undefined,
     calculationVerified: false,
     sourceUrl: KHU_SEOUL_SOURCE,
-    verifiedAt: "2026-12-21",
+    verifiedAt: "2026-12-22",
     note: practical
       ? "2027 경희대 서울캠퍼스 실기위주 일반전형. 2026-12-18 입학처 공개 2027 탐구 변환표를 반영했으나 실기평가 및 학교폭력 조치 반영 미확인으로 최종 판정 보류."
       : natural
