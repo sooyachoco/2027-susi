@@ -261,7 +261,7 @@ const myongjiAuditSection = extraSeoulSource.slice(extraSeoulSource.indexOf("// 
 assert.match(myongjiAuditSection, /p[0,30.71]16, p[0,30.71]44~47과 정시 입학처 공지 목록을 2026-12-17 재확인/);
 assert.match(myongjiAuditSection, /6개 모집단위 428명: 가군 150명, 나군 196명, 다군 82명/);
 assert.match(myongjiAuditSection, /https:\/\/iphak[0,30.71]mju[0,30.71]ac[0,30.71]kr\/pages\/\?b=B_1_1&bn=30405/);
-assert.match(myongjiSection, /verifiedAt: "2026-12-22"/);
+assert.match(myongjiSection, /verifiedAt: "2026-12-17"/);
 assert.match(myongjiSection, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(extraSeoulSource, /const MYONGJI_ENGLISH = \{ 1:100, 2:98, 3:96, 4:90, 5:80, 6:60, 7:40, 8:20, 9:0 \}/);
 assert.match(myongjiSection, /inquiryTypeBonusRate: natural \? \{ "사탐":0, "과탐":0[0,30.71]10, "직탐":0 \}/);
