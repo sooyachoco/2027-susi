@@ -1,7 +1,7 @@
 import type { RegularAdmission } from "./types";
 
 // 성균관대학교 2027 정시 최종 공식 모집요강(2026-11-30 게시본) 및 정시 공지목록 재확인 (2026-12-18).
-const SKKU_SOURCE = "https://grad.skku.edu/upload/guide/202611300952065AMGA7.pdf";
+const SKKU_SOURCE = "https://admission.skku.edu/common/download.php?fname=%5B%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80%ED%95%99%EA%B5%90%5D+2027%ED%95%99%EB%85%84%EB%8F%84+%EC%A0%95%EC%8B%9C+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf&fpath=guide%2F2026121116164282B5CR.pdf";
 const SKKU_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -1, 6: -2, 7: -5, 8: -10, 9: -20 } as const;
 const SKKU_SCHOOL_VIOLENCE = "학교폭력 조치사항: 1호 100점 감점, 2~9호는 전형 총점 0점 처리. 지원자별 조치사항 입력 전 최종 판정 보류.";
 
@@ -46,7 +46,7 @@ const SKKU_ROWS = [
   { id: "pharmacy", department: "약학과", majorGroup: "의약학", recruitmentCount: 30, kind: "a40", group: "가" },
   { id: "medicine", department: "의예과", majorGroup: "의약학", recruitmentCount: 16, kind: "aMed", group: "가" },
   { id: "construction-environment", department: "건설환경공학부", majorGroup: "자연·공학", recruitmentCount: 20, kind: "d45", group: "다" },
-  { id: "global-convergence", department: "글로벌융합학부", majorGroup: "융합", recruitmentCount: 10, kind: "a40", group: "가" },
+  { id: "global-convergence", department: "글로벌AI융합학부", majorGroup: "융합", recruitmentCount: 10, kind: "a40", group: "가" },
   { id: "oriental-painting", department: "미술학과(동양화)", majorGroup: "예술·미술", recruitmentCount: 18, kind: "art", group: "가" },
   { id: "western-painting", department: "미술학과(서양화)", majorGroup: "예술·미술", recruitmentCount: 19, kind: "art", group: "가" },
   { id: "design", department: "디자인학과", majorGroup: "예술·디자인", recruitmentCount: 38, kind: "art", group: "가" },
@@ -144,7 +144,7 @@ export const skkuAdmissions2027: RegularAdmission[] = SKKU_ROWS.map((row) => {
     benchmarkComparable: false,
     note: `${SKKU_REGION_BY_ID[row.id] === "서울·경기" ? "서울·수원 통합 캠퍼스 모집. " : SKKU_REGION_BY_ID[row.id] === "서울" ? "서울 인문사회과학캠퍼스 모집. " : "경기 수원 자연과학캠퍼스 모집. "}2027 성균관대 정시 수능위주 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${groupA45 ? "가군 유형1: 국·수 우수영역 순 45/35, 탐구10, 영어10." : groupA40 ? "가군 유형2: 국어15, 수학·탐구 우수영역 순 40/30, 영어15." : medicine ? "가군 의예과: 국30·수30·탐20·영20, 인·적성 면접 P/F." : groupN45 ? "나군 유형1: 국·수 백분위 우수영역 순 45/30, 탐구15, 영어10." : groupN35 ? "나군 유형2: 국·수 백분위 우수영역 순 35/30, 탐구15, 영어20." : groupD45 ? "다군 유형1: 국·수 우수영역 순 45/35, 탐구 상위1과목10, 영어10." : groupD35 ? "다군 유형2: 국·수 우수영역 순 35/30, 탐구 상위1과목25, 영어10." : art ? "예체능 미술·디자인: 수능60%+실기40%." : "예체능 스포츠과학: 수능70%+실기30%."} 과탐 선택자 지정 모집단위 최대5%, 미적분 선택자 지정 모집단위 최대3% 가산. ${percentileGroup ? "나군 탐구는 백분위 직접 반영(변환표 불필요)." : "가·다군 탐구 변환표 미등록."} 영어 자체 변환점수 미등록, 한국사 감점 및 학교폭력 조치사항·면접·실기 확인 전 최종 판정 보류.`,
     sourceUrl: SKKU_SOURCE,
-    verifiedAt: "2026-12-18",
+    verifiedAt: "2026-12-22",
   };
 });
 
