@@ -6514,7 +6514,7 @@ assert.ok(ajouStatusSource2027.includes('ajouInquiry: "https://www.iajou.ac.kr/n
 
 
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
-assert.match(uos2027StatusSource, /verifiedAt: "2026-12-22"/, "서울시립대 공식 모집인원·반영식 재대조일");
+assert.match(uos2027StatusSource, /verifiedAt: "2026-12-23"/, "서울시립대 공식 정시 수능 반영방법·탐구 변환표 공지 재확인일");
 assert.match(uos2027StatusSource, /inquiryConversionPending: false/, "서울시립대 공식 탐구 변환표 반영 상태");
 assert.match(uos2027StatusSource, /inquiryConversionTablesByType: UOS_INQUIRY_TABLES/, "서울시립대 과목 유형별 공식 탐구 변환표 연결");
 const cau2027StatusSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
