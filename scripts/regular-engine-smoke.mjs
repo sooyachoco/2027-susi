@@ -4513,7 +4513,7 @@ assert.equal(uosRows.length, 45);
 assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
 assert.match(uosData, /서울시립대학교 2027 정시 모집요강 및 사용자 제공 성적 반영방법 안내문 p\.1~4 대조 \(2026-12-21\)/);
-assert.match(uosData, /verifiedAt: "2026-12-21"/);
+assert.match(uosData, /verifiedAt: "2026-12-22"/);
 assert.match(uosData, /UOS_SOURCE = "https:\/\/admission\.uos\.ac\.kr\/admissionNew\/noticeBoard\/view\.do/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
 assert.match(uosData, /calculationVerified: true/);
@@ -6371,8 +6371,10 @@ const khuSeoulAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regul
 const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
 assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
 assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
+assert.deepEqual(khuSeoulAuditRows2027.reduce((totals, row) => { totals[row.group] += row.recruitmentCount; return totals; }, { 가:0, 나:0 }), { 가:845, 나:212 }, "경희대 서울 모집군별 일반 정시 인원");
+assert.deepEqual(khuSeoulAuditRows2027.reduce((totals, row) => { totals[row.field] = (totals[row.field] ?? 0) + row.recruitmentCount; return totals; }, {}), { social:467, humanities:107, natural:316, "arts-practical":167 }, "경희대 서울 수능위주·실기위주 모집유형 인원");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false), "경희대 탐구 변환표 공개 후에도 학교폭력·실기 등 미검증 요소가 있어 최종 판정 보류");
-assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-21"), "경희대 2027 공식 변환표 전수 대조일");
+assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-22"), "경희대 서울 2027 공식 모집단위·인원 재대조일");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.inquiryConversionSourceUrl?.includes("iphak.khu.ac.kr/file/download.do") && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "경희대 서울 전 모집단위에 공식 탐구 변환표 101개 연결");
 assert.deepEqual([khuSeoulAuditRows2027[0].inquiryConversionTable?.["100"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["99"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["93"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["58"], khuSeoulAuditRows2027[0].inquiryConversionTable?.["0"]], [69.24,68.44,64.82,52.75,30.53], "경희대 공식 PDF 주요 구간 값");
 const khuInquiryValues2027 = Array.from({length:101}, (_, index) => khuSeoulAuditRows2027[0].inquiryConversionTable?.[String(100-index)]);
@@ -6512,7 +6514,7 @@ assert.ok(ajouStatusSource2027.includes('ajouInquiry: "https://www.iajou.ac.kr/n
 
 
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
-assert.match(uos2027StatusSource, /verifiedAt: "2026-12-21"/, "서울시립대 공식 공지 재확인일");
+assert.match(uos2027StatusSource, /verifiedAt: "2026-12-22"/, "서울시립대 공식 모집인원·반영식 재대조일");
 assert.match(uos2027StatusSource, /inquiryConversionPending: false/, "서울시립대 공식 탐구 변환표 반영 상태");
 assert.match(uos2027StatusSource, /inquiryConversionTablesByType: UOS_INQUIRY_TABLES/, "서울시립대 과목 유형별 공식 탐구 변환표 연결");
 const cau2027StatusSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
