@@ -6372,7 +6372,7 @@ const khuSeoulAuditRows2027 = khuSeoulAuditModule2027.khuSeoulAdmissions2027;
 assert.equal(khuSeoulAuditRows2027.length, 42, "경희대 서울 2027 일반 정시 모집단위 42개");
 assert.equal(khuSeoulAuditRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1057, "경희대 서울 2027 일반 정시 모집인원 1,057명");
 assert.deepEqual(khuSeoulAuditRows2027.reduce((totals, row) => { totals[row.group] += row.recruitmentCount; return totals; }, { 가:0, 나:0 }), { 가:845, 나:212 }, "경희대 서울 모집군별 일반 정시 인원");
-assert.deepEqual(khuSeoulAuditRows2027.reduce((totals, row) => { totals[row.field] = (totals[row.field] ?? 0) + row.recruitmentCount; return totals; }, {}), { social:467, humanities:107, natural:316, "arts-practical":167 }, "경희대 서울 수능위주·실기위주 모집유형 인원");
+assert.deepEqual(khuSeoulAuditRows2027.reduce((totals, row) => { const type = row.practicalEvaluationRequired ? "arts-practical" : row.majorGroup === "사회·상경" ? "social" : row.majorGroup === "인문·어문" ? "humanities" : row.majorGroup === "자연·공학" ? "natural" : "unclassified"; totals[type] = (totals[type] ?? 0) + row.recruitmentCount; return totals; }, {}), { social:467, humanities:107, natural:316, "arts-practical":167 }, "경희대 서울 수능위주·실기위주 모집유형 인원");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false), "경희대 탐구 변환표 공개 후에도 학교폭력·실기 등 미검증 요소가 있어 최종 판정 보류");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.verifiedAt === "2026-12-22"), "경희대 서울 2027 공식 모집단위·인원 재대조일");
 assert.ok(khuSeoulAuditRows2027.every((row) => row.inquiryConversionSourceUrl?.includes("iphak.khu.ac.kr/file/download.do") && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "경희대 서울 전 모집단위에 공식 탐구 변환표 101개 연결");
