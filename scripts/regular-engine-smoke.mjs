@@ -4385,7 +4385,7 @@ assert.match(hanyangData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류/);
 assert.match(hanyangData, /calculationVerified: false/);
 assert.match(hanyangData, /calculationMode: "normalized-standard-sum"/);
-assert.match(hanyangData, /verifiedAt: "2026-12-21"/);
+assert.match(hanyangData, /verifiedAt: "2026-12-22"/);
 assert.match(hanyangData, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "한양대 2027 탐구 변환표 공지 전에는 2026 최고점 69.44를 재사용하지 않음");
 const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
@@ -4469,7 +4469,7 @@ assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified ===
   "한양대 공식 수능 환산식은 검증하되 당해 연도 최고점·탐구 변환표·학생부·실기 입력 전 최종 계산은 보류");
 assert.ok(hanyangMappedAdmissions2027.every((row) => row.inquiryConversionPending === row.inquiryConversionRequired),
   "한양대 2027 탐구 변환표 미공개 모집단위는 pending으로 집계");
-assert.match(hanyangData, /verifiedAt: "2026-12-21"/);
+assert.match(hanyangData, /verifiedAt: "2026-12-22"/);
 const hanyangFinalScorePending = calculateRegularAdmission(hanyangNatural2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
