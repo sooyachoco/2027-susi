@@ -4166,7 +4166,7 @@ assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practica
 assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
 assert.match(koreaData, /2026-12-22 입학처 정시 공지목록 재확인 시 2027 탐구 변환점수표 미게시/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
-assert.match(koreaData, /verifiedAt: "2026-12-17"/);
+assert.match(koreaData, /verifiedAt: "2026-12-22"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
 assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.verifiedAt === "2026-12-22"), "고려대 서울 2027 정시 공식 공지 재확인일");
 const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
