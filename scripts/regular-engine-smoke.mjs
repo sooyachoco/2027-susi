@@ -4579,11 +4579,11 @@ assert.match(skkuData, /additionalEligibilityRequired: additionalEligibility/);
 assert.match(skkuData, /practicalEvaluationRequired: hasPractical/);
 assert.match(skkuData, /학교폭력 조치사항: 1호 100점 감점, 2~9호는 전형 총점 0점 처리/);
 assert.match(skkuData, /calculationVerified: true/);
-assert.match(skkuData, /verifiedAt: "2026-12-18"/);
-assert.ok(skkuData.includes('const SKKU_SOURCE = "https://grad.skku.edu/upload/guide/202611300952065AMGA7.pdf";'));
+assert.match(skkuData, /verifiedAt: "2026-12-22"/);
+assert.ok(skkuData.includes('const SKKU_SOURCE = "https://admission.skku.edu/common/download.php?fname=%5B%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80%ED%95%99%EA%B5%90%5D+2027%ED%95%99%EB%85%84%EB%8F%84+%EC%A0%95%EC%8B%9C+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf&fpath=guide%2F2026121116164282B5CR.pdf";'));
 assert.match(skkuData, /mathInquiryMode: groupA40 \? "고득점 우선" : undefined/);
 assert.match(skkuData, /koreanWeight: 15, mathWeight: 40, englishWeight: 15, inquiryWeight: 30/);
-assert.match(skkuData, /department: "글로벌융합학부"/);
+assert.match(skkuData, /department: "글로벌AI융합학부"/);
 assert.match(skkuData, /const scienceBonus = \[[^\]]*\][0,30.71]includes\(row[0,30.71]id\);/);
 
 
@@ -5889,7 +5889,7 @@ const skkuMappedA40Bundle2027 = skkuMappedBundleRows2027.find((row) => row.id ==
 const skkuMappedGlobalConvergence2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-global-convergence");
 assert.ok(skkuMappedA40Bundle2027 && skkuMappedGlobalConvergence2027);
 assert.deepEqual([skkuMappedA40Bundle2027.koreanWeight, skkuMappedA40Bundle2027.mathWeight, skkuMappedA40Bundle2027.englishWeight, skkuMappedA40Bundle2027.inquiryWeight, skkuMappedA40Bundle2027.mathInquiryMode, skkuMappedA40Bundle2027.languageMathMode], [15,40,15,30,"고득점 우선",undefined]);
-assert.equal(skkuMappedGlobalConvergence2027.department, "글로벌융합학부");
+assert.equal(skkuMappedGlobalConvergence2027.department, "글로벌AI융합학부");
 assert.equal(skkuMappedGlobalConvergence2027.inquiryTypeBonusRequired, false);
 const skkuA40ActualPending2027 = calculateRegularAdmission(skkuMappedA40Bundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
