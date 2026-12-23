@@ -1,12 +1,13 @@
 import type { RegularAdmission } from "./types";
 
-const UOS_SOURCE = "https://admission.uos.ac.kr/admissionNew/noticeBoard/view.do?list_id=OB1&menuid=2002004001000000000&seq=1322";
+const UOS_SOURCE = "https://admission.uos.ac.kr/admissionNew/noticeBoard/list.do?list_id=OB1&menuid=2002004001000000000";
+const UOS_INQUIRY_CONVERSION_SOURCE = "https://admission.uos.ac.kr/admissionNew/noticeBoard/view.do?list_id=OB1&menuid=2002004001000000000&seq=1322";
 const UOS_ENGLISH_I = { 1: 100, 2: 97.33333333333333, 3: 90, 4: 80, 5: 63.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_II = { 1: 100, 2: 97, 3: 92, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_NATURAL = { 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_DESIGN = { 1: 100, 2: 97.5, 3: 90, 4: 80, 5: 63.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_SPORTS = { 1: 100, 2: 96.8, 3: 89.6, 4: 80, 5: 63.2, 6: 49.6, 7: 29.6, 8: 9.6, 9: 0 } as const;
-// Official 2027 UOS inquiry conversion table, admission-office notice posted 2026-12-21, attached PDF p.3 (percentiles 100..0).
+// 2027 UOS inquiry conversion values transcribed from the 2026-12-21 admission-office notice attachment (p.3; percentiles 100..0). Official notice source is recorded below; direct revalidation against the 2026-12-23 score-calculation program remains pending.
 const UOS_INQUIRY_TABLES = {
   "사탐": Object.fromEntries("68.78,67.40,66.46,65.82,65.29,64.81,64.35,63.95,63.50,63.05,62.70,62.29,61.97,61.66,61.36,61.07,60.76,60.43,60.12,59.86,59.59,59.32,59.05,58.79,58.53,58.26,57.98,57.67,57.33,56.99,56.66,56.34,56.03,55.71,55.40,55.07,54.71,54.38,54.07,53.73,53.42,53.05,52.70,52.35,51.97,51.54,51.09,50.71,50.31,49.98,49.67,49.23,48.88,48.53,48.18,47.84,47.46,47.08,46.68,46.29,45.92,45.54,45.21,44.88,44.52,44.18,43.85,43.49,43.17,42.88,42.59,42.29,42.00,41.69,41.32,40.97,40.61,40.27,39.93,39.65,39.37,39.08,38.82,38.54,38.27,37.99,37.69,37.38,37.08,36.77,36.42,36.10,35.71,35.30,34.89,34.45,34.01,33.47,32.71,31.61,0".split(",").map((n,i)=>[String(100-i),Number(n)])),
   "과탐": Object.fromEntries("69.75,68.48,67.34,66.68,66.16,65.59,65.15,64.65,64.18,63.72,63.33,62.96,62.55,62.20,61.90,61.57,61.24,60.94,60.60,60.29,59.98,59.64,59.32,59.03,58.74,58.42,58.07,57.73,57.32,56.95,56.58,56.21,55.87,55.49,55.11,54.74,54.36,54.02,53.56,53.13,52.72,52.29,51.86,51.32,50.89,50.50,50.14,49.78,49.42,48.97,48.59,48.20,47.86,47.49,47.14,46.82,46.51,46.17,45.85,45.52,45.15,44.79,44.48,44.22,43.94,43.65,43.35,43.05,42.76,42.48,42.20,41.93,41.66,41.38,41.09,40.82,40.59,40.37,40.15,39.91,39.66,39.40,39.17,38.93,38.72,38.51,38.24,37.98,37.74,37.47,37.19,36.92,36.64,36.36,36.02,35.62,35.16,34.41,33.79,32.87,0".split(",").map((n,i)=>[String(100-i),Number(n)])),
@@ -15,12 +16,12 @@ const UOS_INQUIRY_TABLES = {
 const UOS_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -2, 6: -4, 7: -6, 8: -8, 9: -10 } as const;
 const UOS_SCHOOL_VIOLENCE = "2027 정시 모든 전형: 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치사항은 중복 감점하되 최대 30점까지 적용. 사안의 중대성에 따라 입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어 위원회 심의 확인 필요.";
 
-// 서울시립대학교 2027 정시 모집요강 및 2026-12-21 입학처 공식 성적 반영방법·탐구 변환표 안내문(p.1~4) 재확인 (2026-12-23).
+// 서울시립대학교 2027 정시 모집요강 및 입학처 공지 확인 (2026-12-23). 12/21 탐구 변환표 안내문과 12/23 수능·학생부 점수 산출 프로그램 공지 게시를 확인했으나, 프로그램 파일과의 실제 점수 대조는 미완료.
 // 수록 45개 모집단위 785명: 가군 219명, 나군 566명. 2027 수능 국어·수학 표준점수 최고점 139점을 반영하고, 인문·자연 탐구 변환표준점수는 p.3의 과목 유형별 공식표 및 유형별 최고점으로 계산.
 // 학교폭력 1~3호 각 1점, 4~5호 각 10점, 6~7호 각 20점, 8~9호 각 30점 감점. 복수 조치는 중복 감점하되 최대 30점 상한 적용; 위원회 별도 심의 가능.
 // 2026학년도 대입정보포털 최종등록자 70% 환산점수.
 // 2026·2027 인문계열Ⅰ의 영역별 반영비율, 영어 환산점수, 사탐 2과목 가산, 한국사 감점 및 총점(1,000점)이 일치하는 모집단위만 등록.
-// 2027 탐구 변환표준점수표는 확보되어 반영했으며, 별도 실기·면접·학생부 입력이 필요한 모집단위는 해당 입력 전 최종 판정을 보류한다.
+// 12/21 공지의 탐구 변환표 값은 데이터에 반영되어 있으나, 12/23 산출 프로그램과의 교차검증 전까지 계산식 검증 완료로 표시하지 않는다. 별도 실기·면접·학생부 입력이 필요한 모집단위는 해당 입력 전 최종 판정을 보류한다.
 const UOS_BENCHMARKS_2026: Record<string, Pick<RegularAdmission,
   "benchmarkYear" | "benchmarkCutline70" | "benchmarkTotalScore" | "benchmarkSourceUrl" | "benchmarkComparable" | "benchmarkDepartment"
 >> = {
@@ -159,7 +160,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: inquiryRequired && !design && !sculpture,
     inquiryConversionPending: false,
-    ...(inquiryRequired && !design && !sculpture ? { inquiryConversionTablesByType: UOS_INQUIRY_TABLES, inquiryConversionMaximaByType: { 사탐: 68.78, 과탐: 69.75, 직탐: 69.17 }, inquiryConversionSourceUrl: "사용자 제공 서울시립대 2027 성적 반영방법 안내문 p.3" } : {}),
+    ...(inquiryRequired && !design && !sculpture ? { inquiryConversionTablesByType: UOS_INQUIRY_TABLES, inquiryConversionMaximaByType: { 사탐: 68.78, 과탐: 69.75, 직탐: 69.17 }, inquiryConversionSourceUrl: UOS_INQUIRY_CONVERSION_SOURCE } : {}),
     inquiryTypeBonusRequired: Boolean(inquiryBonus),
     inquiryTypeBonusRate: inquiryBonus,
     inquiryBonusRequiresSameType: typeI ? "사탐" : natural ? "과탐" : undefined,
@@ -179,7 +180,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     practicalEvaluationNote: practicalNote,
     additionalEligibilityRequired: interview,
     additionalEligibilityNote: design ? "디자인학과 2단계 면접 10점 필수. 면접 미응시 시 불합격." : sculpture ? "조각학과 2단계 면접 20점 필수. 면접 미응시 시 불합격." : undefined,
-    calculationVerified: true,
+    calculationVerified: false,
     ...(UOS_BENCHMARKS_2026[row.id] ?? {}),
     benchmarkComparable: UOS_BENCHMARKS_2026[row.id]?.benchmarkComparable ?? false,
     note: `2027 서울시립대 정시 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${typeI ? "인문계열Ⅰ 국35·수35·영15·탐15, 사탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : typeII ? "인문계열Ⅱ 국35·수25·영20·탐20." : natural ? "자연계열 국30·수40·영10·탐20, 과탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : sports ? "스포츠과학과 수능 50%+학생부20%+실기30%." : design ? "디자인학과 수능40%+실기50%+면접10%." : sculpture ? "조각학과 수능30%+실기50%+면접20%." : "음악학과 수능30%+실기60%+학생부10%."} 국어·수학 표준점수는 2027 수능 확정 최고점 139점 대비 비율, 인문·자연 탐구 변환표준점수는 2027 공식표를 과목 유형별로 적용. 영어 등급 및 한국사 감점 반영. 학교폭력 조치사항 입력 및 위원회 심의 여부 확인, 학생부·실기·면접 자료 미입력으로 최종 판정 보류.`,
