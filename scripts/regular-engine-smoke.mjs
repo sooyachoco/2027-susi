@@ -6782,6 +6782,14 @@ assert.ok(
   "6개 서울 주요 대학 한국사 필수 모집단위의 등급 1~9 환산표 누락 방지",
 );
 
+// Korea University 2027: official conversion-score/calculation notice is posted, but the attached workbook is not yet independently cross-checked.
+const koreaSource2027 = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
+const koreaRowsForSource2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url))).koreaAdmissions2027;
+assert.ok(koreaSource2027.includes('BBS_SEQ=1829'), "고려대 2027 공식 변환점수·점수산출 안내 출처 연결");
+assert.ok(koreaSource2027.includes("첨부 원본 대조 전까지 탐구 변환표 입력은 보류"), "고려대 첨부 엑셀 교차검증 전 보류 상태 기록");
+assert.equal(koreaRowsForSource2027.length, 64, "고려대 서울 일반전형 64개 모집단위 유지");
+assert.ok(koreaRowsForSource2027.every((row) => row.inquiryConversionPending === true), "고려대 공식 변환표 원본 교차검증 전 탐구 계산 차단 유지");
+
 // Korea University 2027: English and Korean-history deductions are applied after the 1,000-point normalization.
 // Compare the official post-multiplier setting with a deliberately incorrect pre-multiplier variant.
 const koreaRowsForGradeOrder2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url))).koreaAdmissions2027;
