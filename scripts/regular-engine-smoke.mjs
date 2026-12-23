@@ -4512,11 +4512,11 @@ const uosRows = [...uosRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)
 assert.equal(uosRows.length, 45);
 assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
-assert.match(uosData, /서울시립대학교 2027 정시 모집요강 및 2026-12-21 입학처 공식 성적 반영방법·탐구 변환표 안내문\(p\.1~4\) 재확인 \(2026-12-23\)/);
+assert.match(uosData, /서울시립대학교 2027 정시 모집요강 및 입학처 공지 확인 \\(2026-12-23\\)/);
 assert.match(uosData, /verifiedAt: "2026-12-23"/);
-assert.match(uosData, /UOS_SOURCE = "https:\/\/admission\.uos\.ac\.kr\/admissionNew\/noticeBoard\/view\.do/);
+assert.match(uosData, /UOS_SOURCE = "https:\\/\\/admission\\.uos\\.ac\\.kr\\/admissionNew\\/noticeBoard\\/list\\.do/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
-assert.match(uosData, /calculationVerified: true/);
+assert.match(uosData, /calculationVerified: false/);
 const uosBenchmarksBlock = uosData.match(/const UOS_BENCHMARKS_2026:[\s\S]*?= \{([\s\S]*?)\n\};/)?.[1] ?? "";
 for (const [id, cutoff, ruCd] of [
   ["economics", "908.33", "0018541"],
@@ -4545,7 +4545,7 @@ assert.match(uosData, /schoolViolenceMultipleActionHandlingRequired: false/);
 assert.match(uosData, /schoolViolenceCommitteeReviewRequired: true/);
 assert.match(uosData, /복수 조치사항은 중복 감점하되 최대 30점까지 적용/);
 assert.match(uosData, /입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어/);
-assert.match(uosData, /calculationVerified: true/);
+assert.match(uosData, /calculationVerified: false/);
 
 // 2027 성균관대 정시 수능위주 일반전형: 모집단위별 가·나·다군 정원 검증
 const skkuData = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
