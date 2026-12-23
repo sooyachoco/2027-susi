@@ -6400,7 +6400,7 @@ const khuArtsLowOnlyProbe2027 = calculateRegularAdmission(khuArtsRow2027, {
 });
 assert.ok(Math.abs(khuArtsBestProbe2027.baseScore-khuArtsBestProbeSwapped2027.baseScore)<1e-9, "경희대 예체능은 탐구 입력 순서와 무관하게 높은 백분위 1과목 선택");
 assert.ok(khuArtsBestProbe2027.baseScore>khuArtsLowOnlyProbe2027.baseScore, "경희대 예체능은 높은 탐구 백분위 95를 선택");
-const khuSocialRow2027 = khuSeoulAuditRows2027.find((row) => row.field === "social");
+const khuSocialRow2027 = khuSeoulAuditRows2027.find((row) => row.majorGroup === "사회·상경" && row.practicalEvaluationRequired !== true);
 const khuOfficialWorkbookProbe2027 = calculateRegularAdmission(khuSocialRow2027, {
   ...sampleScore, korean:123, math:125, inquiry1Percentile:93, inquiry2Percentile:99,
   inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐", englishGrade:2, koreanHistoryGrade:2,
