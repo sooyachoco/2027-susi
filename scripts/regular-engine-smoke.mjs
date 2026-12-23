@@ -6422,7 +6422,7 @@ const khuNaturalFormulaProbe2027 = calculateRegularAdmission(khuNaturalRow2027, 
   inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐", englishGrade:2, koreanHistoryGrade:2,
   schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[]
 });
-assert.ok(Math.abs(khuNaturalFormulaProbe2027.baseScore - 389.5125) < 1e-9, "경희대 자연계열 국어25·수학40·탐구35 및 과탐 과목당 4점 가산 환산식 검산");
+assert.ok(Math.abs(khuNaturalFormulaProbe2027.baseScore - 389.5125) < 1e-9, `경희대 자연계열 환산식 검산: actual=${khuNaturalFormulaProbe2027.baseScore}, inquiry=${khuNaturalFormulaProbe2027.inquiryScore}, applied=${khuNaturalFormulaProbe2027.appliedComponents?.join("|")}`);
 
 // KHU Seoul: the verified CSAT formula is finalizable only when every personal condition is resolved.
 const khuNoActionReadyScore2027 = {
