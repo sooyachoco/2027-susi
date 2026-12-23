@@ -6408,6 +6408,22 @@ const khuOfficialWorkbookProbe2027 = calculateRegularAdmission(khuSocialRow2027,
 });
 assert.ok(Math.abs(khuOfficialWorkbookProbe2027.baseScore - 379.425) < 1e-9, "경희대 공식 엑셀 사회계열 예시 환산점수 379.425 일치");
 
+const khuHumanitiesRow2027 = khuSeoulAuditRows2027.find((row) => row.majorGroup === "인문·어문" && row.practicalEvaluationRequired !== true);
+const khuNaturalRow2027 = khuSeoulAuditRows2027.find((row) => row.majorGroup === "자연·공학" && row.practicalEvaluationRequired !== true);
+assert.ok(khuHumanitiesRow2027 && khuNaturalRow2027, "경희대 인문·자연 대표 모집단위 확인");
+const khuHumanitiesFormulaProbe2027 = calculateRegularAdmission(khuHumanitiesRow2027, {
+  ...sampleScore, korean:123, math:125, inquiry1Percentile:93, inquiry2Percentile:98,
+  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐", englishGrade:2, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[]
+});
+assert.ok(Math.abs(khuHumanitiesFormulaProbe2027.baseScore - 380.2125) < 1e-9, "경희대 인문계열 국어40·수학25·탐구35 환산식 검산");
+const khuNaturalFormulaProbe2027 = calculateRegularAdmission(khuNaturalRow2027, {
+  ...sampleScore, korean:123, math:125, inquiry1Percentile:93, inquiry2Percentile:98,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐", englishGrade:2, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[]
+});
+assert.ok(Math.abs(khuNaturalFormulaProbe2027.baseScore - 389.5125) < 1e-9, "경희대 자연계열 국어25·수학40·탐구35 및 과탐 과목당 4점 가산 환산식 검산");
+
 // KHU Seoul: the verified CSAT formula is finalizable only when every personal condition is resolved.
 const khuNoActionReadyScore2027 = {
   ...sampleScore,
