@@ -2,12 +2,14 @@ import type { RegularAdmission } from "./types";
 
 const UOS_SOURCE = "https://admission.uos.ac.kr/admissionNew/noticeBoard/list.do?list_id=OB1&menuid=2002004001000000000";
 const UOS_INQUIRY_CONVERSION_SOURCE = "https://admission.uos.ac.kr/admissionNew/noticeBoard/view.do?list_id=OB1&menuid=2002004001000000000&seq=1322";
+const UOS_SCORE_CALCULATOR_SOURCE = "https://admission.uos.ac.kr/admissionNew/noticeBoard/view.do?list_id=OB1&menuid=2002004001000000000&seq=1324&sort=1";
+const UOS_SCORE_CALCULATOR_URL = "https://ipsi1.uwayapply.com/aWk4JkxKXkpwVFRUSm8mZW9MZUo3ZlRm";
 const UOS_ENGLISH_I = { 1: 100, 2: 97.33333333333333, 3: 90, 4: 80, 5: 63.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_II = { 1: 100, 2: 97, 3: 92, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_NATURAL = { 1: 100, 2: 97, 3: 90, 4: 80, 5: 65, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_DESIGN = { 1: 100, 2: 97.5, 3: 90, 4: 80, 5: 63.33333333333333, 6: 50, 7: 30, 8: 10, 9: 0 } as const;
 const UOS_ENGLISH_SPORTS = { 1: 100, 2: 96.8, 3: 89.6, 4: 80, 5: 63.2, 6: 49.6, 7: 29.6, 8: 9.6, 9: 0 } as const;
-// 2027 UOS inquiry conversion values transcribed from the 2026-12-21 admission-office notice attachment (p.3; percentiles 100..0). Official notice source is recorded below; direct revalidation against the 2026-12-23 score-calculation program remains pending.
+// 2027 UOS inquiry conversion values transcribed from the 2026-12-21 admission-office notice attachment (p.3; percentiles 100..0). The university published its score-calculation program on 2026-12-23; direct comparison against that program remains pending.
 const UOS_INQUIRY_TABLES = {
   "사탐": Object.fromEntries("68.78,67.40,66.46,65.82,65.29,64.81,64.35,63.95,63.50,63.05,62.70,62.29,61.97,61.66,61.36,61.07,60.76,60.43,60.12,59.86,59.59,59.32,59.05,58.79,58.53,58.26,57.98,57.67,57.33,56.99,56.66,56.34,56.03,55.71,55.40,55.07,54.71,54.38,54.07,53.73,53.42,53.05,52.70,52.35,51.97,51.54,51.09,50.71,50.31,49.98,49.67,49.23,48.88,48.53,48.18,47.84,47.46,47.08,46.68,46.29,45.92,45.54,45.21,44.88,44.52,44.18,43.85,43.49,43.17,42.88,42.59,42.29,42.00,41.69,41.32,40.97,40.61,40.27,39.93,39.65,39.37,39.08,38.82,38.54,38.27,37.99,37.69,37.38,37.08,36.77,36.42,36.10,35.71,35.30,34.89,34.45,34.01,33.47,32.71,31.61,0".split(",").map((n,i)=>[String(100-i),Number(n)])),
   "과탐": Object.fromEntries("69.75,68.48,67.34,66.68,66.16,65.59,65.15,64.65,64.18,63.72,63.33,62.96,62.55,62.20,61.90,61.57,61.24,60.94,60.60,60.29,59.98,59.64,59.32,59.03,58.74,58.42,58.07,57.73,57.32,56.95,56.58,56.21,55.87,55.49,55.11,54.74,54.36,54.02,53.56,53.13,52.72,52.29,51.86,51.32,50.89,50.50,50.14,49.78,49.42,48.97,48.59,48.20,47.86,47.49,47.14,46.82,46.51,46.17,45.85,45.52,45.15,44.79,44.48,44.22,43.94,43.65,43.35,43.05,42.76,42.48,42.20,41.93,41.66,41.38,41.09,40.82,40.59,40.37,40.15,39.91,39.66,39.40,39.17,38.93,38.72,38.51,38.24,37.98,37.74,37.47,37.19,36.92,36.64,36.36,36.02,35.62,35.16,34.41,33.79,32.87,0".split(",").map((n,i)=>[String(100-i),Number(n)])),
@@ -185,6 +187,7 @@ export const uosAdmissions2027: RegularAdmission[] = UOS_ROWS.map((row) => {
     benchmarkComparable: UOS_BENCHMARKS_2026[row.id]?.benchmarkComparable ?? false,
     note: `2027 서울시립대 정시 일반전형 ${row.group}군 ${row.recruitmentCount}명. ${typeI ? "인문계열Ⅰ 국35·수35·영15·탐15, 사탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : typeII ? "인문계열Ⅱ 국35·수25·영20·탐20." : natural ? "자연계열 국30·수40·영10·탐20, 과탐 2과목 모두 선택 시 탐구 산출점수 3% 가산." : sports ? "스포츠과학과 수능 50%+학생부20%+실기30%." : design ? "디자인학과 수능40%+실기50%+면접10%." : sculpture ? "조각학과 수능30%+실기50%+면접20%." : "음악학과 수능30%+실기60%+학생부10%."} 국어·수학 표준점수는 2027 수능 확정 최고점 139점 대비 비율, 인문·자연 탐구 변환표준점수는 2027 공식표를 과목 유형별로 적용. 영어 등급 및 한국사 감점 반영. 학교폭력 조치사항 입력 및 위원회 심의 여부 확인, 학생부·실기·면접 자료 미입력으로 최종 판정 보류.`,
     sourceUrl: UOS_SOURCE,
+    scoreCalculatorSourceUrl: UOS_SCORE_CALCULATOR_URL,
     verifiedAt: "2026-12-23",
   };
 });
