@@ -5280,7 +5280,7 @@ const uosComparableBenchmarkIds = new Set([
 for (const row of uosMappedAdmissions2027) {
   assert.equal(row.schoolViolenceMultipleActionHandlingRequired, false, `서울시립대 복수 학교폭력 조치 누적 감점 상한 적용: ${row.id}`);
   assert.equal(row.schoolViolenceCommitteeReviewRequired, true, `서울시립대 위원회 심의 확인: ${row.id}`);
-  assert.equal(row.calculationVerified, true, `서울시립대 공식 환산식 검증: ${row.id}`);
+  assert.equal(row.calculationVerified, false, `서울시립대 12/23 공식 점수 산출 프로그램과의 교차검증 전까지 계산식 검증 보류: ${row.id}`);
   assert.equal(row.benchmarkComparable, uosComparableBenchmarkIds.has(row.id),
     `서울시립대 전년도 비교 가능 범위 확인: ${row.id}`);
   if (uosComparableBenchmarkIds.has(row.id)) {
@@ -6595,7 +6595,9 @@ assert.ok(ajouStatusSource2027.includes('ajouInquiry: "https://www.iajou.ac.kr/n
 
 
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
-assert.match(uos2027StatusSource, /verifiedAt: "2026-12-23"/, "서울시립대 공식 정시 수능 반영방법·탐구 변환표 공지 재확인일");
+assert.match(uos2027StatusSource, /verifiedAt: "2026-12-23"/, "서울시립대 공식 정시 공지 재확인일");
+assert.match(uos2027StatusSource, /UOS_INQUIRY_CONVERSION_SOURCE/, "서울시립대 탐구 변환표 공식 공지 출처 연결");
+assert.match(uos2027StatusSource, /12\/23 산출 프로그램과의 교차검증 전까지 계산식 검증 완료로 표시하지 않는다/, "서울시립대 점수 산출 프로그램 교차검증 보류 상태 기록");
 assert.match(uos2027StatusSource, /inquiryConversionPending: false/, "서울시립대 공식 탐구 변환표 반영 상태");
 assert.match(uos2027StatusSource, /inquiryConversionTablesByType: UOS_INQUIRY_TABLES/, "서울시립대 과목 유형별 공식 탐구 변환표 연결");
 const cau2027StatusSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
