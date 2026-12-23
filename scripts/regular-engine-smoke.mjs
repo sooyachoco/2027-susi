@@ -4512,7 +4512,7 @@ const uosRows = [...uosRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)
 assert.equal(uosRows.length, 45);
 assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
-assert.match(uosData, /서울시립대학교 2027 정시 모집요강 및 입학처 공지 확인 \\(2026-12-23\\)/);
+assert.match(uosData, /서울시립대학교 2027 정시 모집요강 및 입학처 공지 확인 \(2026-12-23\)/);
 assert.match(uosData, /verifiedAt: "2026-12-23"/);
 assert.match(uosData, /UOS_SOURCE = "https:\\/\\/admission\\.uos\\.ac\\.kr\\/admissionNew\\/noticeBoard\\/list\\.do/);
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
