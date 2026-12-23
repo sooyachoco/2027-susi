@@ -4514,7 +4514,7 @@ assert.equal(new Set(uosRows.map((row) => row[1])).size, 45);
 assert.equal(uosRows.reduce((sum, row) => sum + Number(row[4]), 0), 785);
 assert.match(uosData, /서울시립대학교 2027 정시 모집요강 및 입학처 공지 확인 \(2026-12-23\)/);
 assert.match(uosData, /verifiedAt: "2026-12-23"/);
-assert.match(uosData, /UOS_SOURCE = "https:\\/\\/admission\\.uos\\.ac\\.kr\\/admissionNew\\/noticeBoard\\/list\\.do/);
+assert.ok(uosData.includes('const UOS_SOURCE = "https://admission.uos.ac.kr/admissionNew/noticeBoard/list.do'), "서울시립대 공식 공지 목록 URL 연결");
 assert.match(uosData, /inquiryConversionRequired: inquiryRequired && !design && !sculpture/);
 assert.match(uosData, /calculationVerified: false/);
 const uosBenchmarksBlock = uosData.match(/const UOS_BENCHMARKS_2026:[\s\S]*?= \{([\s\S]*?)\n\};/)?.[1] ?? "";
