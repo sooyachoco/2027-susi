@@ -6135,8 +6135,12 @@ const konkukCalculationProbe2027 = calculateRegularAdmission(konkukRowsWithOffic
 assert.equal(konkukCalculationProbe2027.calculationVerified, false, "건국대 기타 미확인 요소에 따른 최종 점수 판정 보류");
 assert.ok(!konkukCalculationProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "건국대 탐구 변환표 미등록 사유 해소");
 
+const koreaPublishedInquiryRows2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url))).koreaAdmissions2027.filter((row) => row.region === "서울" && row.inquiryConversionRequired === true);
+assert.ok(koreaPublishedInquiryRows2027.length > 0, "고려대 서울 탐구 변환표 적용 모집단위 누락");
+assert.ok(koreaPublishedInquiryRows2027.every((row) => row.inquiryConversionPending === false), "고려대 서울 2027 공식 탐구 변환표 확보 상태 표시");
+assert.ok(koreaPublishedInquiryRows2027.every((row) => Object.values(row.inquiryConversionTablesByType ?? {}).some((table) => Object.keys(table).length === 101)), "고려대 서울 공식 탐구 변환표 101개 백분위 연결");
+
 const unpublishedSeoulModules2027 = [
-  ["고려대 서울", "../lib/regular/data2027-korea.ts", "koreaAdmissions2027"],
   ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
   ["한양대 서울", "../lib/regular/data2027-hanyang.ts", "hanyangSeoulAdmissions2027"],
   ["중앙대 서울", "../lib/regular/data2027-cau.ts", "cauAdmissions2027"],
