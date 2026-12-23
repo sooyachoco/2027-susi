@@ -274,10 +274,17 @@ export function calculateRegularAdmission(
         appliedComponents.push("탐구 백분위 기준 과목별 가산점");
       }
     } else {
+      const flat1 = type1 ? admission.inquiryTypeBonusPerSubject?.[type1] : undefined;
+      const flat2 = type2 ? admission.inquiryTypeBonusPerSubject?.[type2] : undefined;
       let rate1 = type1 ? admission.inquiryTypeBonusRate?.[type1] : undefined;
       let rate2 = (admission.inquirySubjects === 2 || admission.inquiryAggregation === "best") && type2
         ? admission.inquiryTypeBonusRate?.[type2]
         : undefined;
+      // A fixed per-subject bonus is a complete bonus rule by itself. When no
+      // percentage rate is configured, apply a neutral 0% rate instead of
+      // treating the inquiry score as uncalculable.
+      if (flat1 != null && rate1 == null) rate1 = 0;
+      if (flat2 != null && rate2 == null) rate2 = 0;
       if (admission.scienceInquiryBonusRatesByCount) {
         if (!type1 || !type2) {
           rate1 = undefined;
@@ -291,8 +298,6 @@ export function calculateRegularAdmission(
           rate2 = type2 === "과탐" ? scienceRate : 0;
         }
       }
-      const flat1 = type1 ? admission.inquiryTypeBonusPerSubject?.[type1] ?? 0 : undefined;
-      const flat2 = type2 ? admission.inquiryTypeBonusPerSubject?.[type2] ?? 0 : undefined;
       const effectiveRate1 = !sameTypeKnown ? undefined : sameTypeMatched ? rate1 : 0;
       const effectiveRate2 = !sameTypeKnown ? undefined : sameTypeMatched ? rate2 : 0;
       const valid1 = typeof effectiveRate1 === "number";
