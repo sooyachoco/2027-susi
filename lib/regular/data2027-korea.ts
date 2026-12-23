@@ -117,7 +117,7 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     calculationMode: "weighted-sum-with-additive-bonuses",
     subjectScoreMultiplier: 1,
     finalScoreMultiplier: multiplier,
-    gradeAdjustmentsAfterFinalMultiplier: true,
+    gradeAdjustmentsAfterFinalMultiplier: !(practical || cyber),
     inquiryConversionRequired: true,
     inquiryConversionPending: false,
     inquiryConversionTablesByType: { 사탐: KOREA_INQUIRY_TABLE, 과탐: KOREA_INQUIRY_TABLE },
