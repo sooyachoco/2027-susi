@@ -6408,6 +6408,43 @@ const khuOfficialWorkbookProbe2027 = calculateRegularAdmission(khuSocialRow2027,
 });
 assert.ok(Math.abs(khuOfficialWorkbookProbe2027.baseScore - 379.425) < 1e-9, "경희대 공식 엑셀 사회계열 예시 환산점수 379.425 일치");
 
+// KHU Seoul: the verified CSAT formula is finalizable only when every personal condition is resolved.
+const khuNoActionReadyScore2027 = {
+  ...sampleScore,
+  korean:123, math:125, inquiry1Percentile:93, inquiry2Percentile:98,
+  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐",
+  englishGrade:2, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+};
+const khuNoActionReadyProbe2027 = calculateRegularAdmission(khuSocialRow2027, khuNoActionReadyScore2027);
+assert.equal(khuNoActionReadyProbe2027.formulaVerified, true, "경희대 사회계열 공식 환산식 검증 상태");
+assert.equal(khuNoActionReadyProbe2027.calculationVerified, true, "경희대 사회계열 필수 입력 완료 시 최종 환산 가능");
+assert.deepEqual(khuNoActionReadyProbe2027.missingRules, [], "경희대 사회계열 필수 조건 충족 시 미확정 규칙 없음");
+
+const khuViolenceUnknownProbe2027 = calculateRegularAdmission(khuSocialRow2027, {
+  ...khuNoActionReadyScore2027, schoolViolenceStatus:"미확인", schoolViolenceActionLevels:[],
+});
+assert.equal(khuViolenceUnknownProbe2027.calculationVerified, false, "경희대 학교폭력 해당 여부 미확인 시 최종 환산 차단");
+assert.ok(khuViolenceUnknownProbe2027.missingRules.some((rule) => rule.includes("학교폭력 조치사항 해당 여부 입력 필요")));
+
+const khuViolenceMultipleProbe2027 = calculateRegularAdmission(khuSocialRow2027, {
+  ...khuNoActionReadyScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[1,4],
+});
+assert.equal(khuViolenceMultipleProbe2027.calculationVerified, false, "경희대 복수 학교폭력 조치 기준 미확정 시 최종 환산 차단");
+assert.ok(khuViolenceMultipleProbe2027.missingRules.some((rule) => rule.includes("복수 학교폭력 조치")));
+
+const khuViolenceDisqualificationProbe2027 = calculateRegularAdmission(khuSocialRow2027, {
+  ...khuNoActionReadyScore2027, schoolViolenceStatus:"조치 있음", schoolViolenceActionLevels:[9],
+});
+assert.equal(khuViolenceDisqualificationProbe2027.disqualified, true, "경희대 학교폭력 9호 지원 결격");
+assert.equal(khuViolenceDisqualificationProbe2027.calculationVerified, false, "경희대 학교폭력 9호 결격 시 최종 환산 불가");
+
+const khuArtsNoPracticalProbe2027 = calculateRegularAdmission(khuArtsRow2027, khuNoActionReadyScore2027);
+assert.equal(khuArtsNoPracticalProbe2027.formulaVerified, true, "경희대 예체능 수능 산식 검증 상태");
+assert.equal(khuArtsNoPracticalProbe2027.calculationVerified, false, "경희대 실기점수 미입력 시 예체능 최종 환산 차단");
+assert.ok(khuArtsNoPracticalProbe2027.missingRules.some((rule) => rule.includes("실기평가")));
+
+
 
 const khuInternationalAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-international.ts", import.meta.url)), khuInquiryModuleStubs2027);
 const khuInternationalAuditRows2027 = khuInternationalAuditModule2027.khuInternationalAdmissions2027;
