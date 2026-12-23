@@ -4168,6 +4168,7 @@ assert.ok(koreaData.includes("2026-12-22 입학처 공식 점수산출 엑셀 �
 assert.ok(koreaData.includes("KOREA_SCORE_FILE_SOURCE"), "고려대 공식 점수산출 엑셀 원본 URL 연결");
 assert.match(koreaData, /inquiryConversionPending: false/);
 assert.match(koreaData, /inquiryConversionTablesByType: \{ 사탐: KOREA_INQUIRY_TABLE, 과탐: KOREA_INQUIRY_TABLE \}/);
+assert.match(koreaData, /scienceBonusEligible = natural \|\| medicine \|\| cyber \|\| row\.id === "home-economics-education" \|\| row\.id === "nursing"/);
 assert.match(koreaData, /"100": 69\.23/);
 assert.match(koreaData, /"0": 31\.64/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
@@ -4199,7 +4200,9 @@ assert.equal(koreaGeneralPending.formulaVerified, true);
 assert.equal(koreaGeneralPending.calculationVerified, true, "고려대 공식 탐구 변환표 연결 후 개인 성적 입력이 완비된 경우 계산 검증");
 assert.ok(!koreaGeneralPending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 const koreaNaturalRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-life-science");
-assert.ok(koreaNaturalRow, "고려대 자연계열 공식 산식 검증 행 확인");
+const koreaNursingRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-nursing");
+assert.ok(koreaNaturalRow && koreaNursingRow, "고려대 자연계열 및 가정교육·간호 공식 산식 검증 행 확인");
+assert.equal(koreaNursingRow.inquiryTypeBonusRate?.과탐, 0.03, "고려대 가정교육·간호 과탐 3% 가산 적용");
 const koreaWorkbookSample = {
   ...sampleScore, korean: 139, math: 135, mathType: "기하",
   inquiry1Percentile: 83, inquiry2Percentile: 96,
@@ -4209,8 +4212,10 @@ const koreaWorkbookSample = {
 };
 const koreaWorkbookNaturalResult = calculateRegularAdmission(koreaNaturalRow, koreaWorkbookSample);
 assert.ok(Math.abs(koreaWorkbookNaturalResult.totalScore - 672.3791) < 0.0001, "고려대 공식 엑셀 자연계열 예시 672.3791점 재현");
+const koreaWorkbookNursingResult = calculateRegularAdmission(koreaNursingRow, koreaWorkbookSample);
+assert.ok(Math.abs(koreaWorkbookNursingResult.totalScore - 673.7751) < 0.0001, "고려대 공식 엑셀 가정교육·간호 계열 예시 673.7751점 재현");
 const koreaWorkbookHumanitiesResult = calculateRegularAdmission(koreaHumanitiesRow, koreaWorkbookSample);
-assert.ok(Math.abs(koreaWorkbookHumanitiesResult.totalScore - 673.7751) < 0.0001, "고려대 공식 엑셀 인문계열 예시 673.7751점 재현");
+assert.ok(Math.abs(koreaWorkbookHumanitiesResult.totalScore - 668.3143) < 0.0001, "고려대 공식 엑셀 인문계열 예시 668.3143점 재현");
 
 const koreaCurriculumRow = koreaDataModule.koreaCurriculumAdmissions2027.find((row) => row.id === "korea-seoul-ga-curriculum-business");
 assert.ok(koreaCurriculumRow);
