@@ -6442,7 +6442,7 @@ assert.equal(khuViolenceDisqualificationProbe2027.calculationVerified, false, "�
 const khuArtsNoPracticalProbe2027 = calculateRegularAdmission(khuArtsRow2027, khuNoActionReadyScore2027);
 assert.equal(khuArtsNoPracticalProbe2027.formulaVerified, true, "경희대 예체능 수능 산식 검증 상태");
 assert.equal(khuArtsNoPracticalProbe2027.calculationVerified, false, "경희대 실기점수 미입력 시 예체능 최종 환산 차단");
-assert.ok(khuArtsNoPracticalProbe2027.missingRules.some((rule) => rule.includes("실기평가")));
+assert.ok(khuArtsNoPracticalProbe2027.missingRules.includes(khuArtsRow2027.practicalEvaluationNote), "경희대 예체능은 해당 모집단위의 공식 실기 유의사항을 미입력 규칙으로 반환");
 
 
 
