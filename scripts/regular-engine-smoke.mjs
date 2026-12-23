@@ -6402,7 +6402,7 @@ assert.ok(Math.abs(khuArtsBestProbe2027.baseScore-khuArtsBestProbeSwapped2027.ba
 assert.ok(khuArtsBestProbe2027.baseScore>khuArtsLowOnlyProbe2027.baseScore, "경희대 예체능은 높은 탐구 백분위 95를 선택");
 const khuSocialRow2027 = khuSeoulAuditRows2027.find((row) => row.majorGroup === "사회·상경" && row.practicalEvaluationRequired !== true);
 const khuOfficialWorkbookProbe2027 = calculateRegularAdmission(khuSocialRow2027, {
-  ...sampleScore, korean:123, math:125, inquiry1Percentile:93, inquiry2Percentile:99,
+  ...sampleScore, korean:123, math:125, inquiry1Percentile:93, inquiry2Percentile:98,
   inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐", englishGrade:2, koreanHistoryGrade:2,
   schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[]
 });
