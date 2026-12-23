@@ -6599,6 +6599,9 @@ assert.ok(ajouStatusSource2027.includes('ajouInquiry: "https://www.iajou.ac.kr/n
 const uos2027StatusSource = readFileSync(new URL("../lib/regular/data2027-uos.ts", import.meta.url), "utf8");
 assert.match(uos2027StatusSource, /verifiedAt: "2026-12-23"/, "서울시립대 공식 정시 공지 재확인일");
 assert.match(uos2027StatusSource, /UOS_INQUIRY_CONVERSION_SOURCE/, "서울시립대 탐구 변환표 공식 공지 출처 연결");
+assert.match(uos2027StatusSource, /seq=1324/, "서울시립대 12/23 공식 수능·학생부 점수 산출 프로그램 공지 출처 연결");
+assert.match(uos2027StatusSource, /scoreCalculatorSourceUrl: UOS_SCORE_CALCULATOR_URL/, "서울시립대 공식 점수 산출 프로그램 URL을 데이터에 보존");
+assert.match(uos2027StatusSource, /calculationVerified: false/, "서울시립대 산출 프로그램 직접 대조 전 계산식 미검증 상태 유지");
 assert.match(uos2027StatusSource, /12\/23 산출 프로그램과의 교차검증 전까지 계산식 검증 완료로 표시하지 않는다/, "서울시립대 점수 산출 프로그램 교차검증 보류 상태 기록");
 assert.match(uos2027StatusSource, /inquiryConversionPending: false/, "서울시립대 공식 탐구 변환표 반영 상태");
 assert.match(uos2027StatusSource, /inquiryConversionTablesByType: UOS_INQUIRY_TABLES/, "서울시립대 과목 유형별 공식 탐구 변환표 연결");
