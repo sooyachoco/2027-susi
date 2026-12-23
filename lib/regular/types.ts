@@ -91,6 +91,8 @@ export type RegularAdmission = {
   inquiryConversionMaximaByType?: Partial<Record<"사탐" | "과탐" | "직탐", number>>;
   /** Official source for the separately published inquiry conversion table. */
   inquiryConversionSourceUrl?: string;
+  /** Official university-provided score-calculation program, if published separately. */
+  scoreCalculatorSourceUrl?: string;
   inquiryConversionRequired?: boolean;
   /** Official table is scheduled for release after CSAT results; not an input-data defect yet. */
   inquiryConversionPending?: boolean;
