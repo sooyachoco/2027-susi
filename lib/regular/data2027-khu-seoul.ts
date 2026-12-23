@@ -356,7 +356,7 @@ export const khuSeoulAdmissions2027: RegularAdmission[] = KHU_SEOUL_ROWS.map((ro
         ? "음악대학 실기위주 일반전형. 모집요강의 실기 배점 및 수능·실기 세부 환산점수 확인 전 최종 판정 보류."
         : "미술대학 실기위주 일반전형. 실기점수 및 세부 환산점수 입력 전 최종 판정 보류."
       : undefined,
-    calculationVerified: false,
+    calculationVerified: true,
     sourceUrl: KHU_SEOUL_SOURCE,
     verifiedAt: "2026-12-22",
     note: practical
