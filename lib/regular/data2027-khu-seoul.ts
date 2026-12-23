@@ -330,7 +330,7 @@ export const khuSeoulAdmissions2027: RegularAdmission[] = KHU_SEOUL_ROWS.map((ro
     scoreMetric: "표준점수",
     ...weights,
     inquirySubjects: (arts ? 1 : 2) as 1 | 2,
-    inquiryAggregation: "sum",
+    inquiryAggregation: arts ? "best" : "sum",
     calculationMode: "weighted-sum-with-additive-bonuses",
     subjectScoreMultiplier: 3,
     finalScoreMultiplier: 1,
