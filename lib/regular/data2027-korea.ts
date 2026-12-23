@@ -98,7 +98,8 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
       ? { koreanWeight: 100, mathWeight: 0, inquiryWeight: 80 }
       : { koreanWeight: 100, mathWeight: 100, inquiryWeight: 80 };
   const multiplier = cyber ? 800 / 640 : practical ? 700 / (design ? 360 : 560) : natural || medicine ? 1000 / 640 : 1000 / 560;
-  const scienceBonus = natural || medicine || cyber ? { 사탐: 0, 과탐: 0.03, 직탐: 0 } : undefined;
+  const scienceBonusEligible = natural || medicine || cyber || row.id === "home-economics-education" || row.id === "nursing";
+  const scienceBonus = scienceBonusEligible ? { 사탐: 0, 과탐: 0.03, 직탐: 0 } : undefined;
   return {
     id: `korea-seoul-ga-${row.id}`,
     universityId: "korea-seoul",
@@ -136,7 +137,7 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     additionalEligibilityNote: medicine ? "의학과: 적성·인성 면접 필수(별도 배점 없음). 면접 미응시 또는 부적격 시 최종 판정 불가." : cyber ? "사이버국방학과: 수능 80%+군면접 등 기타 20%. 연령·임관 결격사유, 수능최저, 신원조회·인성검사·신체검사·체력검정 확인 필요. 기타 20% 점수 산출 엔진 미지원으로 최종 환산 보류." : contract ? "계약학과(반도체공학과·차세대통신학과·스마트모빌리티학부): 산학협력 계약 및 별도 지원자격·장학·취업연계 조건 확인 필요." : undefined,
     calculationVerified: !cyber,
     benchmarkComparable: false,
-    note: `2027 고려대 서울캠퍼스 정시 일반전형 가군 ${row.recruitmentCount}명. ${natural || medicine || cyber ? "자연·의학 계열: 국어 표준점수+수학 표준점수×1.2+탐구 변환점수 합, 1,000점 환산. 과탐 응시 과목별 변환점수 3% 가산." : design ? "예능계열: 국어 표준점수+탐구 변환점수 합, 1,000점 환산 후 수능 70% 반영." : "인문·체능·가정교육·간호: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.8, 1,000점 환산."} 영어·한국사 등급별 감점은 환산총점에서 차감. 2026-12-22 공식 엑셀 원본의 101개 백분위 변환표(0~100), 사탐·과탐 공통 변환점수, 과탐 과목별 3% 가산, 영어·한국사 감점 및 모집단위별 산식과 교차검증 완료. 실기·면접·학교폭력 입력 미지원으로 최종 판정은 해당 항목 입력 전 보류.`,
+    note: `2027 고려대 서울캠퍼스 정시 일반전형 가군 ${row.recruitmentCount}명. ${natural || medicine || cyber ? "자연·의학 계열: 국어 표준점수+수학 표준점수×1.2+탐구 변환점수 합, 1,000점 환산. 과탐 응시 과목별 변환점수 3% 가산." : row.id === "home-economics-education" || row.id === "nursing" ? "가정교육·간호 계열: 국어+수학+탐구 변환점수×0.8, 1,000점 환산. 과탐 응시 과목별 변환점수 3% 가산." : design ? "예능계열: 국어 표준점수+탐구 변환점수 합, 1,000점 환산 후 수능 70% 반영." : "인문·체능·가정교육·간호: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.8, 1,000점 환산."} 영어·한국사 등급별 감점은 환산총점에서 차감. 2026-12-22 공식 엑셀 원본의 101개 백분위 변환표(0~100), 사탐·과탐 공통 변환점수, 과탐 과목별 3% 가산, 영어·한국사 감점 및 모집단위별 산식과 교차검증 완료. 실기·면접·학교폭력 입력 미지원으로 최종 판정은 해당 항목 입력 전 보류.`,
     sourceUrl: KOREA_SOURCE,
     verifiedAt: "2026-12-23",
   };
