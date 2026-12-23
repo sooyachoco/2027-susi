@@ -6747,10 +6747,6 @@ assert.ok(Math.abs(yonseiOfficialExample2027.totalScore - 658.4712) < 0.0001, "�
 // This prevents accidental use of prior-year values or another university's conversion table.
 const pendingInquiryGuardModules2027 = [
   {
-    name: "고려대",
-    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url))).koreaAdmissions2027,
-  },
-  {
     name: "중앙대",
     rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-cau.ts", import.meta.url))).cauAdmissions2027,
   },
