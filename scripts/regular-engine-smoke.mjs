@@ -4248,6 +4248,8 @@ const koreaDesignResult = calculateRegularAdmission({
   inquiry2: 60,
   inquiry2Percentile: 80,
   koreanHistoryGrade: 5,
+  schoolViolenceStatus: "해당 없음",
+  schoolViolenceActionLevels: [],
 });
 assert.equal(koreaDesignResult.calculationVerified, true, "고려대 디자인조형학부는 수학 성적 없이 환산 가능");
 assert.ok(Math.abs(koreaDesignResult.totalScore - (((140 + (70 + 60) * 0.8) * 700 / 360) - 2.1 - 0.14)) < 0.000001, "고려대 디자인조형학부 수능 70% 환산 후 영어·한국사 감점(각 70% 반영)");
