@@ -6380,6 +6380,25 @@ assert.deepEqual([khuSeoulAuditRows2027[0].inquiryConversionTable?.["100"], khuS
 const khuInquiryValues2027 = Array.from({length:101}, (_, index) => khuSeoulAuditRows2027[0].inquiryConversionTable?.[String(100-index)]);
 assert.ok(khuInquiryValues2027.every((value, index) => typeof value === "number" && Number.isFinite(value) && (index === 0 || value <= khuInquiryValues2027[index-1])), "경희대 탐구 변환표 101개 유효성·단조감소 검증");
 assert.equal(khuSeoulAuditRows2027.find((row) => row.majorGroup === "자연·공학")?.inquiryTypeBonusPerSubject?.["과탐"], 4, "경희대 자연계열 과탐 과목당 4점 가산");
+const khuArtsRow2027 = khuSeoulAuditRows2027.find((row) => row.practicalEvaluationRequired);
+const khuTaekwondoRow2027 = khuSeoulAuditRows2027.find((row) => row.department === "태권도학과");
+assert.ok(khuArtsRow2027 && khuTaekwondoRow2027, "경희대 실기·태권도 모집단위 확인");
+assert.equal(khuArtsRow2027.inquiryAggregation, "best", "경희대 예술체육은 두 탐구 중 백분위 우수 1과목 반영");
+assert.equal(khuTaekwondoRow2027.inquiryAggregation, "best", "경희대 태권도는 두 탐구 중 백분위 우수 1과목 반영");
+const khuArtsBestProbe2027 = calculateRegularAdmission(khuArtsRow2027, {
+  ...sampleScore, korean:123, math:125, inquiry1Percentile:80, inquiry2Percentile:95,
+  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐", englishGrade:2, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[]
+});
+assert.ok(Math.abs(khuArtsBestProbe2027.baseScore - ((123*0.6 + 125*0 + 65.72*0.4)/100*3)) < 1e-9, "경희대 예체능은 백분위 95 단일 탐구 변환값만 반영");
+const khuSocialRow2027 = khuSeoulAuditRows2027.find((row) => row.field === "social");
+const khuOfficialWorkbookProbe2027 = calculateRegularAdmission(khuSocialRow2027, {
+  ...sampleScore, korean:123, math:125, inquiry1Percentile:93, inquiry2Percentile:99,
+  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐", englishGrade:2, koreanHistoryGrade:2,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[]
+});
+assert.ok(Math.abs(khuOfficialWorkbookProbe2027.baseScore - 379.425) < 1e-9, "경희대 공식 엑셀 사회계열 예시 환산점수 379.425 일치");
+
 
 const khuInternationalAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-khu-international.ts", import.meta.url)), khuInquiryModuleStubs2027);
 const khuInternationalAuditRows2027 = khuInternationalAuditModule2027.khuInternationalAdmissions2027;
