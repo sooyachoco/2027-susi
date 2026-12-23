@@ -466,7 +466,7 @@ const yonseiPendingSource = readFileSync(new URL("../lib/regular/data2027-yonsei
 const koreaPendingSource = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
 const skkuPendingSource = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
 assert.match(yonseiPendingSource, /inquiryConversionPending: false/);
-assert.match(koreaPendingSource, /inquiryConversionPending: true/);
+assert.match(koreaPendingSource, /inquiryConversionPending: false/);
 assert.match(skkuPendingSource, /inquiryConversionPending: !percentileGroup/);
 assert.match(skkuPendingSource, /inquiryConversionRequired: !percentileGroup/);
 assert.match(skkuPendingSource, /englishConversionPending: true/);
@@ -4164,13 +4164,20 @@ assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0[0,3
 assert.match(koreaData, /KOREA_HISTORY_70 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0[0,30.71]14/);
 assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practical \? KOREA_ENGLISH_70 : KOREA_ENGLISH/);
 assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
-assert.ok(koreaData.includes("2026-12-22 공식 변환점수·점수산출 안내 재확인"), "고려대 공식 변환점수·점수산출 안내 게시 상태 반영");
-assert.ok(koreaData.includes("첨부 엑셀 원본의 변환표·계산기 교차검증은 별도 완료 전까지 보류"), "고려대 첨부 엑셀 교차검증 전 탐구 변환표 입력 보류");
-assert.match(koreaData, /inquiryConversionPending: true/);
+assert.ok(koreaData.includes("2026-12-22 입학처 공식 점수산출 엑셀 원본 대조 완료"), "고려대 공식 점수산출 엑셀 원본 대조 완료 상태");
+assert.ok(koreaData.includes("KOREA_SCORE_FILE_SOURCE"), "고려대 공식 점수산출 엑셀 원본 URL 연결");
+assert.match(koreaData, /inquiryConversionPending: false/);
+assert.match(koreaData, /inquiryConversionTablesByType: \{ 사탐: KOREA_INQUIRY_TABLE, 과탐: KOREA_INQUIRY_TABLE \}/);
+assert.match(koreaData, /"100": 69\.23/);
+assert.match(koreaData, /"0": 31\.64/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
-assert.match(koreaData, /verifiedAt: "2026-12-22"/);
+assert.match(koreaData, /verifiedAt: "2026-12-23"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
-assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.verifiedAt === "2026-12-22"), "고려대 서울 2027 정시 공식 공지 재확인일");
+assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.verifiedAt === "2026-12-23"), "고려대 서울 2027 정시 공식 점수산출 엑셀 대조일");
+assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => row.inquiryConversionPending === false), "고려대 일반전형 공식 탐구 변환표 연결 완료");
+assert.ok(koreaDataModule.koreaAdmissions2027.every((row) => Object.keys(row.inquiryConversionTablesByType?.["사탐"] ?? {}).length === 101 && Object.keys(row.inquiryConversionTablesByType?.["과탐"] ?? {}).length === 101), "고려대 사탐·과탐 변환표 백분위 0~100 전 구간");
+assert.equal(koreaDataModule.koreaAdmissions2027[0].inquiryConversionTablesByType["사탐"]["83"], 61.18);
+assert.equal(koreaDataModule.koreaAdmissions2027[0].inquiryConversionTablesByType["과탐"]["96"], 66.24);
 const koreaDesignRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-design-arts");
 const koreaSmartMobilityRow = koreaDataModule.koreaAdmissions2027.find((row) => row.id === "korea-seoul-ga-smart-mobility");
 assert.ok(koreaDesignRow && koreaSmartMobilityRow);
@@ -4189,8 +4196,8 @@ const koreaGeneralPending = calculateRegularAdmission(koreaHumanitiesRow, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(koreaGeneralPending.formulaVerified, true);
-assert.equal(koreaGeneralPending.calculationVerified, false, "고려대 탐구 변환표 미공개 상태에서는 최종 점수 계산 보류");
-assert.ok(koreaGeneralPending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
+assert.equal(koreaGeneralPending.calculationVerified, true, "고려대 공식 탐구 변환표 연결 후 개인 성적 입력이 완비된 경우 계산 검증");
+assert.ok(!koreaGeneralPending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
 const koreaCurriculumRow = koreaDataModule.koreaCurriculumAdmissions2027.find((row) => row.id === "korea-seoul-ga-curriculum-business");
 assert.ok(koreaCurriculumRow);
 const koreaCurriculumPending = calculateRegularAdmission(koreaCurriculumRow, {
@@ -6787,13 +6794,14 @@ assert.ok(
   "6개 서울 주요 대학 한국사 필수 모집단위의 등급 1~9 환산표 누락 방지",
 );
 
-// Korea University 2027: official conversion-score/calculation notice is posted, but the attached workbook is not yet independently cross-checked.
+// Korea University 2027: official Excel conversion table and sample calculations have been cross-checked against the calculator engine.
 const koreaSource2027 = readFileSync(new URL("../lib/regular/data2027-korea.ts", import.meta.url), "utf8");
 const koreaRowsForSource2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url))).koreaAdmissions2027;
 assert.ok(koreaSource2027.includes('BBS_SEQ=1829'), "고려대 2027 공식 변환점수·점수산출 안내 출처 연결");
-assert.ok(koreaSource2027.includes("첨부 원본 대조 전까지 탐구 변환표 입력은 보류"), "고려대 첨부 엑셀 교차검증 전 보류 상태 기록");
+assert.ok(koreaSource2027.includes("공식 엑셀 원본의 101개 백분위 변환표"), "고려대 공식 엑셀 원본의 101개 백분위 변환표 검증 기록");
 assert.equal(koreaRowsForSource2027.length, 64, "고려대 서울 일반전형 64개 모집단위 유지");
-assert.ok(koreaRowsForSource2027.every((row) => row.inquiryConversionPending === true), "고려대 공식 변환표 원본 교차검증 전 탐구 계산 차단 유지");
+assert.ok(koreaRowsForSource2027.every((row) => row.inquiryConversionPending === false), "고려대 공식 변환표 대조 완료 후 탐구 계산 허용");
+assert.ok(koreaRowsForSource2027.every((row) => row.inquiryConversionSourceUrl?.includes("BBS_SEQ=1829")), "고려대 공식 엑셀 원본 다운로드 출처 연결");
 
 // Korea University 2027: English and Korean-history deductions are applied after the 1,000-point normalization.
 // Compare the official post-multiplier setting with a deliberately incorrect pre-multiplier variant.
