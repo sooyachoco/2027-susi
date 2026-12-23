@@ -6419,7 +6419,7 @@ const khuNoActionReadyScore2027 = {
 const khuNoActionReadyProbe2027 = calculateRegularAdmission(khuSocialRow2027, khuNoActionReadyScore2027);
 assert.equal(khuNoActionReadyProbe2027.formulaVerified, true, "경희대 사회계열 공식 환산식 검증 상태");
 assert.equal(khuNoActionReadyProbe2027.calculationVerified, true, "경희대 사회계열 필수 입력 완료 시 최종 환산 가능");
-assert.deepEqual(khuNoActionReadyProbe2027.missingRules, [], "경희대 사회계열 필수 조건 충족 시 미확정 규칙 없음");
+assert.equal(khuNoActionReadyProbe2027.missingRules.length, 0, "경희대 사회계열 필수 조건 충족 시 미확정 규칙 없음");
 
 const khuViolenceUnknownProbe2027 = calculateRegularAdmission(khuSocialRow2027, {
   ...khuNoActionReadyScore2027, schoolViolenceStatus:"미확인", schoolViolenceActionLevels:[],
