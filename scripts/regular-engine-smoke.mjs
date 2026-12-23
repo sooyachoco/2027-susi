@@ -4164,7 +4164,9 @@ assert.match(koreaData, /KOREA_HISTORY_80 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0[0,3
 assert.match(koreaData, /KOREA_HISTORY_70 = \{ 1: 0, 2: 0, 3: 0, 4: 0, 5: -0[0,30.71]14/);
 assert.match(koreaData, /englishGradeTable: cyber \? KOREA_ENGLISH_80 : practical \? KOREA_ENGLISH_70 : KOREA_ENGLISH/);
 assert.match(koreaData, /koreanHistoryGradePoints: cyber \? KOREA_HISTORY_80 : practical \? KOREA_HISTORY_70 : KOREA_HISTORY/);
-assert.match(koreaData, /2026-12-22 입학처 정시 공지목록 재확인 시 2027 탐구 변환점수표 미게시/);
+assert.ok(koreaData.includes("2026-12-22 공식 변환점수·점수산출 안내 재확인"), "고려대 공식 변환점수·점수산출 안내 게시 상태 반영");
+assert.ok(koreaData.includes("첨부 엑셀 원본의 변환표·계산기 교차검증은 별도 완료 전까지 보류"), "고려대 첨부 엑셀 교차검증 전 탐구 변환표 입력 보류");
+assert.match(koreaData, /inquiryConversionPending: true/);
 assert.ok(koreaData.includes("https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf"));
 assert.match(koreaData, /verifiedAt: "2026-12-22"/);
 const koreaDataModule = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-korea.ts", import.meta.url)));
