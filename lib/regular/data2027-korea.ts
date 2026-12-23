@@ -1,8 +1,12 @@
 import type { RegularAdmission, RegularTrackPolicy } from "./types";
 
-// 고려대학교 서울캠퍼스 2027 정시 모집요강(2026.09 수정) 및 2026-12-22 공식 변환점수·점수산출 안내 재확인. 모집요강 기반 모집단위·인원·반영식은 확인했으며, 첨부 엑셀 원본의 변환표·계산기 교차검증은 별도 완료 전까지 보류.
+// 고려대학교 서울캠퍼스 2027 정시 모집요강 및 2026-12-22 입학처 공식 점수산출 엑셀 원본 대조 완료. 일반·농어촌·사회배려·특수교육·특성화고 표 중 일반고 정시 일반전형에 해당하는 일반전형 점수식만 적용한다.
 const KOREA_SOURCE = "https://oku.korea.ac.kr/attach/202609/1790733929908_0.pdf";
 const KOREA_SCORE_SOURCE = "https://oku.korea.ac.kr/oku/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=1829&BOARD_SEQ=5&CONTENTS_NO=&MENU_ID=750&SITE_NO=2";
+const KOREA_SCORE_FILE_SOURCE = "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?BBS_SEQ=1829&BOARD_SEQ=5&FILE_SEQ=1&GBN=X01&SITE_NO=2";
+const KOREA_INQUIRY_TABLE = {
+"100": 69.23, "99": 68.44, "98": 67.43, "97": 66.78, "96": 66.24, "95": 65.72, "94": 65.26, "93": 64.81, "92": 64.35, "91": 63.89, "90": 63.52, "89": 63.13, "88": 62.76, "87": 62.43, "86": 62.13, "85": 61.81, "84": 61.49, "83": 61.18, "82": 60.85, "81": 60.56, "80": 60.27, "79": 59.97, "78": 59.68, "77": 59.39, "76": 59.11, "75": 58.82, "74": 58.51, "73": 58.17, "72": 57.8, "71": 57.45, "70": 57.09, "69": 56.75, "68": 56.42, "67": 56.07, "66": 55.72, "65": 55.37, "64": 55, "63": 54.66, "62": 54.27, "61": 53.89, "60": 53.53, "59": 53.13, "58": 52.74, "57": 52.29, "56": 51.89, "55": 51.48, "54": 51.07, "53": 50.69, "52": 50.31, "51": 49.92, "50": 49.57, "49": 49.15, "48": 48.8, "47": 48.44, "46": 48.09, "45": 47.75, "44": 47.4, "43": 47.04, "42": 46.68, "41": 46.3, "40": 45.94, "39": 45.57, "38": 45.24, "37": 44.93, "36": 44.61, "35": 44.3, "34": 43.97, "33": 43.64, "32": 43.33, "31": 43.04, "30": 42.76, "29": 42.47, "28": 42.19, "27": 41.88, "26": 41.55, "25": 41.24, "24": 40.93, "23": 40.65, "22": 40.36, "21": 40.1, "20": 39.83, "19": 39.56, "18": 39.31, "17": 39.05, "16": 38.8, "15": 38.55, "14": 38.26, "13": 37.98, "12": 37.7, "11": 37.4, "10": 37.09, "9": 36.78, "8": 36.45, "7": 36.1, "6": 35.71, "5": 35.29, "4": 34.84, "3": 34.19, "2": 33.5, "1": 32.47, "0": 31.64
+} as const;
 const KOREA_ENGLISH = { 1: 0, 2: -3, 3: -6, 4: -9, 5: -12, 6: -15, 7: -18, 8: -21, 9: -24 } as const;
 const KOREA_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -0.2, 6: -0.4, 7: -0.6, 8: -0.8, 9: -2 } as const;
 const KOREA_ENGLISH_80 = { 1: 0, 2: -2.4, 3: -4.8, 4: -7.2, 5: -9.6, 6: -12, 7: -14.4, 8: -16.8, 9: -19.2 } as const;
@@ -115,7 +119,9 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     finalScoreMultiplier: multiplier,
     gradeAdjustmentsAfterFinalMultiplier: true,
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionPending: false,
+    inquiryConversionTablesByType: { 사탐: KOREA_INQUIRY_TABLE, 과탐: KOREA_INQUIRY_TABLE },
+    inquiryConversionSourceUrl: KOREA_SCORE_FILE_SOURCE,
     inquiryTypeBonusRequired: Boolean(scienceBonus),
     inquiryTypeBonusRate: scienceBonus,
     englishGradeTable: cyber ? KOREA_ENGLISH_80 : practical ? KOREA_ENGLISH_70 : KOREA_ENGLISH,
@@ -130,9 +136,9 @@ export const koreaAdmissions2027: RegularAdmission[] = KOREA_ROWS.map((row) => {
     additionalEligibilityNote: medicine ? "의학과: 적성·인성 면접 필수(별도 배점 없음). 면접 미응시 또는 부적격 시 최종 판정 불가." : cyber ? "사이버국방학과: 수능 80%+군면접 등 기타 20%. 연령·임관 결격사유, 수능최저, 신원조회·인성검사·신체검사·체력검정 확인 필요. 기타 20% 점수 산출 엔진 미지원으로 최종 환산 보류." : contract ? "계약학과(반도체공학과·차세대통신학과·스마트모빌리티학부): 산학협력 계약 및 별도 지원자격·장학·취업연계 조건 확인 필요." : undefined,
     calculationVerified: !cyber,
     benchmarkComparable: false,
-    note: `2027 고려대 서울캠퍼스 정시 일반전형 가군 ${row.recruitmentCount}명. ${natural || medicine || cyber ? "자연·의학 계열: 국어 표준점수+수학 표준점수×1.2+탐구 변환점수 합, 1,000점 환산. 과탐 응시 과목별 변환점수 3% 가산." : design ? "예능계열: 국어 표준점수+탐구 변환점수 합, 1,000점 환산 후 수능 70% 반영." : "인문·체능·가정교육·간호: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.8, 1,000점 환산."} 영어·한국사 등급별 감점은 환산총점에서 차감. 2026-12-22 입학처가 변환점수 및 점수산출 안내와 엑셀을 공식 게시했으나, 첨부 원본 대조 전까지 탐구 변환표 입력은 보류(inquiryConversionPending). 실기·면접·학교폭력 입력 미지원으로 최종 판정 보류.`,
+    note: `2027 고려대 서울캠퍼스 정시 일반전형 가군 ${row.recruitmentCount}명. ${natural || medicine || cyber ? "자연·의학 계열: 국어 표준점수+수학 표준점수×1.2+탐구 변환점수 합, 1,000점 환산. 과탐 응시 과목별 변환점수 3% 가산." : design ? "예능계열: 국어 표준점수+탐구 변환점수 합, 1,000점 환산 후 수능 70% 반영." : "인문·체능·가정교육·간호: 국어 표준점수+수학 표준점수+탐구 변환점수 합×0.8, 1,000점 환산."} 영어·한국사 등급별 감점은 환산총점에서 차감. 2026-12-22 공식 엑셀 원본의 101개 백분위 변환표(0~100), 사탐·과탐 공통 변환점수, 과탐 과목별 3% 가산, 영어·한국사 감점 및 모집단위별 산식과 교차검증 완료. 실기·면접·학교폭력 입력 미지원으로 최종 판정은 해당 항목 입력 전 보류.`,
     sourceUrl: KOREA_SOURCE,
-    verifiedAt: "2026-12-22",
+    verifiedAt: "2026-12-23",
   };
 });
 
