@@ -4236,6 +4236,7 @@ const koreaDesignResult = calculateRegularAdmission({
   ...koreaDesignRow,
   inquiryConversionRequired: false,
   inquiryConversionPending: false,
+  inquiryConversionTablesByType: undefined,
   inquiryConversionTable: { "90": 70, "80": 60 },
   practicalEvaluationRequired: false,
   schoolViolencePenaltyRequired: false,
