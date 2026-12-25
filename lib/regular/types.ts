@@ -67,7 +67,7 @@ export type RegularAdmission = {
   englishWeight: number;
   inquiryWeight: number;
   inquirySubjects: 1 | 2;
-  inquiryAggregation?: "mean" | "sum" | "best";
+  inquiryAggregation?: "mean" | "sum" | "best" | "weighted-high-low";
   calculationMode?: "weighted-average" | "weighted-sum-with-additive-bonuses" | "normalized-standard-sum";
   subjectScoreMultiplier?: number;
   finalScoreMultiplier?: number;
