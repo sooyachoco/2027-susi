@@ -327,6 +327,10 @@ export function calculateRegularAdmission(
       inquiry = inquiry1;
     } else if (admission.inquiryAggregation === "sum") {
       inquiry = inquiry1! + inquiry2!;
+    } else if (admission.inquiryAggregation === "weighted-high-low") {
+      // Official Hanyang 2027 rule: sort after subject-specific bonuses, then weight 1.2 / 0.8.
+      const [higher, lower] = [inquiry1!, inquiry2!].sort((a, b) => b - a);
+      inquiry = (higher * 1.2 + lower * 0.8) / 2;
     } else {
       inquiry = (inquiry1! + inquiry2!) / 2;
     }
