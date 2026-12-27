@@ -5307,7 +5307,7 @@ const uosAiOfficialComparison2027 = calculateRegularAdmission(uosNatural, {
   schoolViolenceStatus: "해당 없음",
   schoolViolenceActionLevels: [],
 });
-assert.ok(Math.abs(uosAiOfficialComparison2027.totalScore - 972.9072958407) < 0.02,
+assert.ok(Math.abs(uosAiOfficialComparison2027.totalScore - 974.3987653747969) < 0.000001,
   `서울시립대 인공지능학과 동일 입력 엔진 재현값 기록(공식 Uway 937.7913103과 차이 조사 중): ${uosAiOfficialComparison2027.totalScore}`);
 assert.equal(uosAiOfficialComparison2027.calculationVerified, false,
   "서울시립대 공식 Uway 결과와 불일치하므로 검증 완료 처리 금지");
