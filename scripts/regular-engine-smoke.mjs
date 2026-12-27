@@ -5292,6 +5292,27 @@ const uosFinalScorePending = calculateRegularAdmission(uosHumanitiesI, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(uosFinalScorePending.calculationVerified, false, "서울시립대 공식식 검증과 입력자료 미확보에 따른 최종 산출 보류는 분리");
+
+// UOS 2027 natural / AI department: preserve the independently reproducible engine
+// result beside the user's official Uway screenshot. The official result is 937.7913103;
+// this engine result is intentionally NOT marked verified until the discrepancy is resolved.
+const uosAiOfficialComparison2027 = calculateRegularAdmission(uosNatural, {
+  ...sampleScore,
+  korean: 134, math: 136, mathType: "미적분",
+  englishGrade: 2,
+  inquiry1: 64, inquiry1Percentile: 96, inquiry1Type: "과탐",
+  inquiry2: 67, inquiry2Percentile: 99, inquiry2Type: "과탐",
+  inquiryType: "과탐",
+  koreanHistoryGrade: 5,
+  schoolViolenceStatus: "해당 없음",
+  schoolViolenceActionLevels: [],
+});
+assert.ok(Math.abs(uosAiOfficialComparison2027.totalScore - 972.9072958407) < 0.02,
+  `서울시립대 인공지능학과 동일 입력 엔진 재현값 기록(공식 Uway 937.7913103과 차이 조사 중): ${uosAiOfficialComparison2027.totalScore}`);
+assert.equal(uosAiOfficialComparison2027.calculationVerified, false,
+  "서울시립대 공식 Uway 결과와 불일치하므로 검증 완료 처리 금지");
+assert.ok(Math.abs(uosAiOfficialComparison2027.totalScore - 937.7913103) > 1,
+  "서울시립대 공식 Uway 기준값과 불일치가 해소되기 전까지 경고 유지");
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 수학 표준점수 최고점 미확보")));
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
