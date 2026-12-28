@@ -4831,23 +4831,23 @@ const cauSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.
 assert.match(cauSource, /inquiryTypeBonusRequired: weightType === "humanities" \|\| natural/);
 assert.match(cauSource, /"사탐":0[0,30.71]05, "과탐":0/);
 assert.match(cauSource, /"사탐":0, "과탐":0[0,30.71]05/);
-assert.match(cauSource, /inquiryConversionPending: true/);
+assert.match(cauSource, /inquiryConversionPending: false/);
 assert.match(cauSource, /inquiryConversionSourceUrl: "https:\/\/admission[0,30.71]cau[0,30.71]ac[0,30.71]kr\/submenu[0,30.71]do\?menuurl=veJEDRas9jPuZlc1XLA3Yg%3D%3D"/);
-assert.match(cauSource, /2026-12-18 공식 정시 공지 목록 재확인: 12\/15 입학상담 안내, 12\/09 학생부 제출 안내가 최신이며 2027 탐구 변환표 공지는 없어/);
+assert.match(cauSource, /2026-12-21 중앙대 입학처 공식 탐구영역 통합 변환표준점수 PDF p\.1/);
 assert.match(cauSource, /cauTotals[0,30.71]서울 !== 1444/);
 const cauRows = [...cauSource.matchAll(/^\s*\["([^"]+)","(서울|다빈치)","([가나다])",(\d+),"([^"]+)","([^"]+)","([^"]+)"\],?$/gm)];
 assert.equal(cauRows.length, 57, "중앙대 2027 수능 일반 모집단위 57개");
 assert.equal(cauRows.filter(row=>row[2] === "서울").length, 44, "중앙대 서울캠퍼스 44개 모집단위");
 assert.equal(cauRows.filter(row=>row[2] === "다빈치").length, 13, "중앙대 다빈치캠퍼스 기존 데이터 13개");
 assert.match(cauSource,/CAU_SOURCE = "https:\/\/admission[0,30.71]cau[0,30.71]ac[0,30.71]kr\/file\/pdfDown[0,30.71]pdf\?ofn=cau2027[0,30.71]pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2[0,30.71]pdf"/);
-assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-18" : "2026-12-01"/);
+assert.match(cauSource,/verifiedAt: campus === "서울" \? "2026-12-21" : "2026-12-01"/);
 const cauTotals = cauRows.reduce((totals,row)=>{totals[row[3]]+=Number(row[4]);totals[row[2]]+=Number(row[4]);totals.total+=Number(row[4]);return totals;},{가:0,나:0,다:0,서울:0,다빈치:0,total:0});
 assert.deepEqual(cauTotals,{가:601,나:670,다:447,서울:1444,다빈치:274,total:1718});
 assert.match(cauSource,/CAU_ENGLISH = \{ 1:100, 2:98, 3:95, 4:92, 5:86, 6:75, 7:64, 8:58, 9:50 \}/);
 assert.match(cauSource,/CAU_HISTORY_HUMANITIES_NATURAL = \{ 1:10, 2:10, 3:10, 4:10, 5:9[0,30.71]6, 6:9[0,30.71]2, 7:8[0,30.71]8, 8:8[0,30.71]4, 9:8 \}/);
 assert.match(cauSource,/CAU_HISTORY_ARTS = \{ 1:10, 2:10, 3:10, 4:10, 5:10, 6:9[0,30.71]6, 7:9[0,30.71]2, 8:8[0,30.71]8, 9:8[0,30.71]4 \}/);
 assert.match(cauSource,/inquiryConversionRequired: true/);
-assert.match(cauSource,/inquiryConversionPending: true/);
+assert.match(cauSource,/inquiryConversionPending: false/);
 assert.match(cauSource,/subjectScoreMultiplier: 5/);
 assert.match(cauSource,/finalScoreMultiplier: sportsDocument \? 0[0,30.71]8 : 0[0,30.71]9/);
 assert.match(cauSource,/studentRecordWeight: sportsDocument \? 20 : 10/);
@@ -4873,8 +4873,11 @@ const cauPendingScore2027 = calculateRegularAdmission(cauMappedHumanities2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5, unexcusedAbsenceDays: 0,
   schoolViolenceStatus: "해당 없음",
 });
-assert.equal(cauPendingScore2027.calculationVerified, false, "중앙대 탐구 변환표 미공개로 최종 계산은 보류");
-assert.ok(cauPendingScore2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표")));
+assert.equal(cauPendingScore2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표")), false, "중앙대 공식 탐구 변환표 미등록 사유 해소");
+assert.equal(cauMappedHumanities2027.inquiryConversionTable["100"], 71.06);
+assert.equal(cauMappedHumanities2027.inquiryConversionTable["99"], 70.16);
+assert.equal(cauMappedRows2027.find((row) => row.id === "cau-seoul-industrial-security").inquiryConversionTable["99"], 70.47);
+assert.ok(cauMappedRows2027.filter((row) => row.region === "서울").every((row) => row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "중앙대 서울 공식 탐구 변환표 2종 101개 전수 적용");
 const cauMappedBusiness2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-business");
 assert.ok(cauMappedBusiness2027);
 const cauFormulaFixture2027 = calculateRegularAdmission({
@@ -6808,9 +6811,6 @@ assert.ok(Math.abs(yonseiOfficialExample2027.totalScore - 658.4712) < 0.0001, "�
 // This prevents accidental use of prior-year values or another university's conversion table.
 const pendingInquiryGuardModules2027 = [
   {
-    name: "중앙대",
-    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-cau.ts", import.meta.url))).cauAdmissions2027,
-  },
   {
     name: "성균관대",
     rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url))).skkuAdmissions2027,
