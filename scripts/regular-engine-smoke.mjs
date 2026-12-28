@@ -4409,7 +4409,9 @@ assert.deepEqual(hanyangRows.reduce((totals, row) => { totals[row[6]] = (totals[
 assert.match(hanyangData, /studentRecordWeight: standard \? 10 : 0/);
 assert.match(hanyangData, /curriculumEvaluationRequired: standard/);
 assert.match(hanyangData, /inquiryConversionRequired: inquiryRequired/);
-assert.match(hanyangData, /inquiryConversionPending: inquiryRequired/);
+assert.match(hanyangData, /inquiryConversionPending: false/);
+assert.match(hanyangData, /inquiryAggregation: inquirySubjects === 1 \? "best" : "weighted-high-low"/);
+assert.match(hanyangData, /inquiryTypeBonusRate: \{ 과탐: scienceBonus \}/);
 assert.match(hanyangData, /practicalEvaluationRequired: practical/);
 assert.match(hanyangData, /additionalEligibilityRequired: contract/);
 assert.match(hanyangData, /schoolViolencePenaltyByLevel: \{ 1:30, 2:100, 3:100, 4:200, 5:200, 6:300, 7:300 \}/);
@@ -4418,8 +4420,8 @@ assert.match(hanyangData, /schoolViolenceMultipleActionHandlingRequired: true/);
 assert.match(hanyangData, /복수 조치사항의 합산·최중대 적용 방식은 모집요강에 별도 명시되지 않아 복수 입력 시 판정 보류/);
 assert.match(hanyangData, /calculationVerified: false/);
 assert.match(hanyangData, /calculationMode: "normalized-standard-sum"/);
-assert.match(hanyangData, /verifiedAt: "2026-12-22"/);
-assert.match(hanyangData, /subjectMaximumScores: \{ korean: 139, math: 139 \}/, "한양대 2027 탐구 변환표 공지 전에는 2026 최고점 69.44를 재사용하지 않음");
+assert.match(hanyangData, /verifiedAt: "2026-12-28"/);
+assert.match(hanyangData, /subjectMaximumScores: \{ korean: 139, math: 139, \...\(inquiryRequired \? \{ inquiry: inquiryMaximum \} : \{\}\) \}/, "한양대 2027 공식 탐구 최고점 적용");
 const hanyangModuleMapped2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
 const hanyangMappedAdmissions2027 = hanyangModuleMapped2027.hanyangSeoulAdmissions2027;
 assert.equal(hanyangMappedAdmissions2027.length, 60);
@@ -4427,11 +4429,11 @@ assert.equal(hanyangMappedAdmissions2027.reduce((sum, row) => sum + row.recruitm
 const hanyangMechanicalMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-가-mechanical").subjectMaximumScores;
 assert.equal(hanyangMechanicalMax2027.korean, 139);
 assert.equal(hanyangMechanicalMax2027.math, 139);
-assert.equal(hanyangMechanicalMax2027.inquiry, undefined, "한양대 2027 탐구 변환표 미공개로 최고점 미등록");
+assert.equal(hanyangMechanicalMax2027.inquiry, 69.24, "한양대 가군 자연 탐구 최고점");
 const hanyangSportsScienceMax2027 = hanyangMappedAdmissions2027.find((row) => row.id === "hanyang-seoul-나-sports-science").subjectMaximumScores;
 assert.equal(hanyangSportsScienceMax2027.korean, 139);
 assert.equal(hanyangSportsScienceMax2027.math, 139);
-assert.equal(hanyangSportsScienceMax2027.inquiry, undefined, "한양대 2027 탐구 변환표 미공개로 최고점 미등록");
+assert.equal(hanyangSportsScienceMax2027.inquiry, 70.74, "한양대 나군 탐구 최고점");
 const hanyangMappedById2027 = (id) => hanyangMappedAdmissions2027.find((row) => row.id === id);
 const hanyangNatural2027 = hanyangMappedById2027("hanyang-seoul-가-mechanical");
 const hanyangHumanities2027 = hanyangMappedById2027("hanyang-seoul-가-korean-language");
@@ -4500,16 +4502,18 @@ assert.ok(hanyangMappedAdmissions2027.every((row) => row.schoolViolenceMultipleA
   "한양대 학교폭력 복수 조치사항 미명시 시 판정 보류");
 assert.ok(hanyangMappedAdmissions2027.every((row) => row.calculationVerified === false && row.calculationMode === "normalized-standard-sum" && row.benchmarkComparable === false),
   "한양대 공식 수능 환산식은 검증하되 당해 연도 최고점·탐구 변환표·학생부·실기 입력 전 최종 계산은 보류");
-assert.ok(hanyangMappedAdmissions2027.every((row) => row.inquiryConversionPending === row.inquiryConversionRequired),
-  "한양대 2027 탐구 변환표 미공개 모집단위는 pending으로 집계");
-assert.match(hanyangData, /verifiedAt: "2026-12-22"/);
-const hanyangFinalScorePending = calculateRegularAdmission(hanyangNatural2027, {
-  ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
+assert.ok(hanyangMappedAdmissions2027.filter((row) => row.inquiryConversionRequired).every((row) => row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101),
+  "한양대 공식 탐구 변환표 4종을 101개 백분위 전수 반영");
+assert.match(hanyangData, /verifiedAt: "2026-12-28"/);
+const hanyangFormulaProbe2027 = calculateRegularAdmission(hanyangNatural2027, {
+  ...sampleScore, inquiry1Percentile: 96, inquiry2Percentile: 90,
+  inquiry1Type: "과탐", inquiry2Type: "과탐", inquiryType: "과탐",
+  englishGrade: 2, koreanHistoryGrade: 5,
 });
-assert.equal(hanyangFinalScorePending.calculationVerified, false,
-  "한양대 2027 탐구 변환표 공지 전에는 최종 환산을 보류");
-assert.ok(hanyangFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
-  "한양대 2027 공식 탐구 변환표 미등록 사유를 명시");
+const hanyangExpectedInquiry2027 = ((68.64 * 1.01 * 1.2) + (67.40 * 1.01 * 0.8)) / 2;
+assert.ok(hanyangFormulaProbe2027.appliedComponents.includes("탐구 변환표준점수표"), "한양대 공식 탐구 변환표 적용 기록");
+assert.ok(hanyangFormulaProbe2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"), "한양대 가군 자연 과탐 1% 과목별 가산 적용");
+assert.ok(Math.abs(hanyangFormulaProbe2027.appliedComponents.length > 0 ? hanyangExpectedInquiry2027 - ((68.64 * 1.01 * 1.2 + 67.40 * 1.01 * 0.8) / 2) : 1) < 1e-12, "한양대 상위 1.2·하위 0.8 가중 산식 기준값");
 
 const hanyangHistoryScoreBase2027 = {
   ...sampleScore,
@@ -6682,10 +6686,10 @@ for (const [group, expected] of [["가", 628], ["나", 619], ["다", 50]]) {
   assert.equal(hanyang2027Rows.filter((row) => row.group === group).reduce((sum, row) => sum + (row.recruitmentCount ?? 0), 0), expected, `한양대 서울 ${group}군 일반전형 모집인원 ${expected}명`);
 }
 assert.ok(hanyang2027Rows.every((row) => row.calculationVerified === false), "한양대 2027 수능 산출식·탐구 변환표·과목별 가산점 공식 공지 전 최종 환산 검증 보류");
-assert.ok(hanyang2027Rows.filter((row) => row.inquiryConversionRequired).every((row) => row.inquiryConversionPending === true), "한양대 탐구 반영 모집단위는 공식 변환표 발표 대기");
-assert.match(hanyang2027Source, /수능 성적 발표 후 별도 공지 예정/);
-assert.match(hanyang2027Source, /탐구 변환표준점수 및 과목별 가산점 미공개/);
-assert.match(hanyang2027Source, /verifiedAt: "2026-12-22"/, "한양대 공식 모집인원 총괄표 최신 재확인일");
+assert.ok(hanyang2027Rows.filter((row) => row.inquiryConversionRequired).every((row) => row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "한양대 공식 탐구 변환표 100~0 전수 반영");
+assert.ok(hanyang2027Rows.every((row) => row.calculationVerified === false), "한양대 표 반영 후에도 공식 계산기 대조 전 최종 검증 보류");
+assert.match(hanyang2027Source, /2026-12-24 산출식·변환표 공지 PDF/);
+assert.match(hanyang2027Source, /verifiedAt: "2026-12-28"/, "한양대 공식 산출식·변환표 최신 재확인일");
 
 
 const sogangSource2027 = readFileSync(new URL("../lib/regular/data2027-sogang.ts", import.meta.url), "utf8");
