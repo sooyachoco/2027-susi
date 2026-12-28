@@ -9,6 +9,12 @@ const CAU_ENGLISH = { 1:100, 2:98, 3:95, 4:92, 5:86, 6:75, 7:64, 8:58, 9:50 } as
 const CAU_HISTORY_HUMANITIES_NATURAL = { 1:10, 2:10, 3:10, 4:10, 5:9.6, 6:9.2, 7:8.8, 8:8.4, 9:8 } as const;
 const CAU_HISTORY_ARTS = { 1:10, 2:10, 3:10, 4:10, 5:10, 6:9.6, 7:9.2, 8:8.8, 9:8.4 } as const;
 const CAU_ATTENDANCE = [{maxDays:4,score:100},{maxDays:9,score:99.5},{maxDays:99999,score:99}] as const;
+
+// 2026-12-21 중앙대 입학처 공식 탐구영역 통합 변환표준점수 PDF p.1.
+// 일반 가군·나군(계약정원 제외) 및 다군/산업보안 계약정원 나군의 표를 분리해 백분위 100~0 전수 반영.
+const makeCauInquiryTable = (values: string) => Object.fromEntries(values.split(",").map((value,index)=>[String(100-index),Number(value)]));
+const CAU_INQUIRY_TABLE_GENERAL = makeCauInquiryTable("71.06,70.16,69.43,68.78,68.25,67.72,67.27,66.82,66.35,65.90,65.53,65.13,64.76,64.44,64.13,63.82,63.50,63.18,62.85,62.57,61.99,61.43,61.02,60.59,60.18,59.52,58.84,58.18,57.78,57.45,57.10,56.75,56.43,56.08,55.73,55.37,55.01,54.66,54.28,53.90,53.53,53.13,52.75,52.30,51.90,51.48,51.07,50.69,50.31,49.93,49.57,49.16,48.80,48.44,48.09,47.76,47.40,47.04,46.68,46.31,45.94,45.57,45.25,44.94,44.62,44.30,43.98,43.65,43.34,43.05,42.76,42.47,42.19,41.89,41.56,41.25,40.94,40.65,40.37,40.11,39.83,39.56,39.31,39.05,38.80,38.55,38.27,37.98,37.70,37.41,37.09,36.79,36.45,36.10,35.72,35.29,34.84,34.20,33.50,32.47,30.53");
+const CAU_INQUIRY_TABLE_CONTRACT = makeCauInquiryTable("71.06,70.47,69.88,69.35,69.06,68.80,68.53,68.32,68.13,67.90,67.67,67.47,67.16,66.85,66.54,66.08,65.62,65.18,64.77,64.17,63.58,63.00,62.44,62.03,61.60,61.14,60.43,59.70,58.99,58.29,57.81,57.33,56.83,56.32,55.73,55.37,55.01,54.66,54.28,53.90,53.53,53.13,52.75,52.30,51.90,51.48,51.07,50.69,50.31,49.93,49.57,49.16,48.80,48.44,48.09,47.76,47.40,47.04,46.68,46.31,45.94,45.57,45.25,44.94,44.62,44.30,43.98,43.65,43.34,43.05,42.76,42.47,42.19,41.89,41.56,41.25,40.94,40.65,40.37,40.11,39.83,39.56,39.31,39.05,38.80,38.55,38.27,37.98,37.70,37.41,37.09,36.79,36.45,36.10,35.72,35.29,34.84,34.20,33.50,32.47,30.53");
 const CAU_ROWS = [
   ["seoul-korean-literature","서울","가",14,"humanities","humanities","국어국문학부 - 국어국문학"],
   ["seoul-english-literature","서울","가",34,"humanities","humanities","영어영문학과"],
@@ -103,7 +109,8 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: arts || sportsDocument ? CAU_HISTORY_ARTS : CAU_HISTORY_HUMANITIES_NATURAL,
     inquiryConversionRequired: true,
-    inquiryConversionPending: true,
+    inquiryConversionPending: false,
+    inquiryConversionTable: key === "seoul-industrial-security" ? CAU_INQUIRY_TABLE_CONTRACT : CAU_INQUIRY_TABLE_GENERAL,
     inquiryConversionSourceUrl: "https://admission.cau.ac.kr/submenu.do?menuurl=veJEDRas9jPuZlc1XLA3Yg%3D%3D",
     inquiryTypeBonusRequired: weightType === "humanities" || natural,
     inquiryTypeBonusRate: weightType === "humanities"
@@ -119,10 +126,10 @@ export const cauAdmissions2027: RegularAdmission[] = CAU_ROWS.map(([key,campus,g
     schoolViolencePenaltyNote: "중앙대 2027 정시 학교폭력 조치: 1~3호 10점, 4~5호 50점, 6~7호 100점 감점(총점 1,000점 기준), 8~9호 부적격. 복수 조치는 높은 호수 기준 적용.",
     calculationVerified: campus === "서울",
     sourceUrl: CAU_SOURCE,
-    verifiedAt: campus === "서울" ? "2026-12-18" : "2026-12-01",
+    verifiedAt: campus === "서울" ? "2026-12-21" : "2026-12-01",
     note: sportsDocument
       ? "2027 중앙대 정시 수능(일반) 체육교육과 나군 15명. 수능 80%+서류평가 20%로 선발하며 서류평가 점수 미입력, 탐구 변환표준점수표 발표 대기, 학교폭력 조치사항 미입력으로 최종 판정 보류."
-      : "2027 중앙대 정시 수능(일반) " + campus + "캠퍼스 " + (arts ? "예체능" : natural ? "자연" : "인문") + "계열. 국어·수학 표준점수, 탐구 2과목 변환표준점수 합, 영어·한국사 등급별 가산점 적용 후 수능 90% 반영. " + (natural ? "과학탐구 과목별 5% 가산(탐구 변환표준점수표 확보 후 적용). " : weightType === "humanities" ? "인문대학·사범대학은 사회탐구 과목별 5% 가산(탐구 변환표준점수표 확보 후 적용). " : "") + "출결은 미인정 결석 4일 이하 100점, 5~9일 99.5점, 10일 이상 99점. 탐구 변환표준점수표 및 지원자별 학교폭력 감점 확인 전까지 최종 판정 보류."
+      : "2027 중앙대 정시 수능(일반) " + campus + "캠퍼스 " + (arts ? "예체능" : natural ? "자연" : "인문") + "계열. 국어·수학 표준점수, 탐구 2과목 변환표준점수 합, 영어·한국사 등급별 가산점 적용 후 수능 90% 반영. " + (natural ? "과학탐구 과목별 5% 가산(탐구 변환표준점수표 확보 후 적용). " : weightType === "humanities" ? "인문대학·사범대학은 사회탐구 과목별 5% 가산(탐구 변환표준점수표 확보 후 적용). " : "") + "출결은 미인정 결석 4일 이하 100점, 5~9일 99.5점, 10일 이상 99점. 2026-12-21 공식 탐구 변환표 반영 완료. 지원자별 학교폭력 감점 및 출결 등 미입력 요소 확인 전까지 최종 판정 보류."
   };
 });
 
