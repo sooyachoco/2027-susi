@@ -4411,7 +4411,7 @@ assert.match(hanyangData, /curriculumEvaluationRequired: standard/);
 assert.match(hanyangData, /inquiryConversionRequired: inquiryRequired/);
 assert.match(hanyangData, /inquiryConversionPending: false/);
 assert.match(hanyangData, /inquiryAggregation: inquirySubjects === 1 \? "best" : "weighted-high-low"/);
-assert.match(hanyangData, /inquiryTypeBonusRate: \{ 과탐: scienceBonus \}/);
+assert.match(hanyangData, /inquiryTypeBonusRequired: true, inquiryTypeBonusRate: \{ 과탐: scienceBonus \}/);
 assert.match(hanyangData, /practicalEvaluationRequired: practical/);
 assert.match(hanyangData, /additionalEligibilityRequired: contract/);
 assert.match(hanyangData, /schoolViolencePenaltyByLevel: \{ 1:30, 2:100, 3:100, 4:200, 5:200, 6:300, 7:300 \}/);
