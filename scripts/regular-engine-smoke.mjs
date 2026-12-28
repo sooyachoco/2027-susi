@@ -6189,9 +6189,21 @@ assert.ok(koreaPublishedInquiryRows2027.length > 0, "고려대 서울 탐구 변
 assert.ok(koreaPublishedInquiryRows2027.every((row) => row.inquiryConversionPending === false), "고려대 서울 2027 공식 탐구 변환표 확보 상태 표시");
 assert.ok(koreaPublishedInquiryRows2027.every((row) => Object.values(row.inquiryConversionTablesByType ?? {}).some((table) => Object.keys(table).length === 101)), "고려대 서울 공식 탐구 변환표 101개 백분위 연결");
 
+const publishedHanyangRows2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url))).hanyangSeoulAdmissions2027
+  .filter((row) => row.region === "서울" && row.inquiryConversionRequired === true);
+assert.equal(publishedHanyangRows2027.length, 56, "한양대 서울 탐구 변환표 적용 일반전형 모집단위 수");
+assert.ok(publishedHanyangRows2027.every((row) => row.inquiryConversionPending === false &&
+  Object.keys(row.inquiryConversionTable ?? {}).length === 101), "한양대 서울 공식 탐구 변환표 4종 반영 완료");
+const hanyangPublishedProbe2027 = calculateRegularAdmission(
+  publishedHanyangRows2027.find((row) => row.id === "hanyang-seoul-가-mechanical"),
+  { ...sampleScore, inquiry1Type: "과탐", inquiry2Type: "과탐" },
+);
+assert.equal(hanyangPublishedProbe2027.calculationVerified, false, "한양대 학생부·학교폭력 등 미확인 요소로 최종 점수 판정 보류");
+assert.ok(!hanyangPublishedProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
+  "한양대 공식 탐구 변환표 확보로 미등록 사유 해소");
+
 const unpublishedSeoulModules2027 = [
   ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
-  ["한양대 서울", "../lib/regular/data2027-hanyang.ts", "hanyangSeoulAdmissions2027"],
   ["중앙대 서울", "../lib/regular/data2027-cau.ts", "cauAdmissions2027"],
   ["서강대", "../lib/regular/data2027-sogang.ts", "sogangAdmissions2027"],
 ];
