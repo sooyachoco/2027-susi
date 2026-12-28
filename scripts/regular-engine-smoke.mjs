@@ -4861,7 +4861,7 @@ assert.equal(cauRows.filter((row) => row[2] === "서울").length, 44);
 assert.equal(cauRows.filter((row) => row[2] === "다빈치").length, 13);
 assert.match(cauSource,/attendanceScoreByAbsenceDays: sportsDocument \? undefined : CAU_ATTENDANCE/);
 assert.match(cauSource,/curriculumEvaluationRequired: sportsDocument/);
-assert.match(cauSource,/inquiryConversionPending: true/);
+assert.match(cauSource,/inquiryConversionPending: false/);
 const cauModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-cau.ts", import.meta.url)));
 const cauMappedRows2027 = cauModule2027.cauAdmissions2027;
 assert.equal(cauMappedRows2027.filter((row) => row.region === "서울" && row.calculationVerified === true).length, 44);
@@ -6207,7 +6207,6 @@ assert.ok(!hanyangPublishedProbe2027.missingRules.some((rule) => rule.includes("
 
 const unpublishedSeoulModules2027 = [
   ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
-  ["중앙대 서울", "../lib/regular/data2027-cau.ts", "cauAdmissions2027"],
   ["서강대", "../lib/regular/data2027-sogang.ts", "sogangAdmissions2027"],
 ];
 for (const [label, relativePath, exportName] of unpublishedSeoulModules2027) {
