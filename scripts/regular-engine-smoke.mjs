@@ -4436,6 +4436,14 @@ assert.equal(hanyangSportsScienceMax2027.math, 139);
 assert.equal(hanyangSportsScienceMax2027.inquiry, 70.74, "한양대 나군 탐구 최고점");
 const hanyangMappedById2027 = (id) => hanyangMappedAdmissions2027.find((row) => row.id === id);
 const hanyangNatural2027 = hanyangMappedById2027("hanyang-seoul-가-mechanical");
+const hanyangNaNatural2027 = hanyangMappedById2027("hanyang-seoul-나-electronic-engineering");
+assert.equal(Object.keys(hanyangNatural2027.inquiryConversionTable ?? {}).length, 101, "한양대 가군 자연 변환표 101개");
+assert.equal(hanyangNatural2027.inquiryConversionTable?.["96"], 68.64, "한양대 가군 자연 백분위 96");
+assert.equal(hanyangMappedById2027("hanyang-seoul-가-korean-language").inquiryConversionTable?.["96"], 68.05, "한양대 가군 자연 외 백분위 96");
+assert.equal(hanyangNaNatural2027.inquiryConversionTable?.["96"], 67.95, "한양대 나군 백분위 96");
+assert.equal(hanyangMappedById2027("hanyang-seoul-다-intercollege").inquiryConversionTable?.["96"], 66.85, "한양대 다군 백분위 96");
+assert.equal(hanyangNatural2027.inquiryTypeBonusRate?.["과탐"], 0.01, "한양대 가군 자연 과탐 1% 가산");
+assert.equal(hanyangNaNatural2027.inquiryTypeBonusRate?.["과탐"], 0.03, "한양대 나군 자연 과탐 3% 가산");
 const hanyangHumanities2027 = hanyangMappedById2027("hanyang-seoul-가-korean-language");
 const hanyangBusiness2027 = hanyangMappedById2027("hanyang-seoul-가-economics-finance");
 const hanyangContract2027 = hanyangMappedById2027("hanyang-seoul-나-semiconductor");
@@ -4515,6 +4523,13 @@ assert.ok(hanyangFormulaProbe2027.appliedComponents.includes("탐구 변환표�
 assert.ok(hanyangFormulaProbe2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"), "한양대 가군 자연 과탐 1% 과목별 가산 적용");
 assert.ok(Math.abs(hanyangFormulaProbe2027.baseScore - 880.9895502661997) < 1e-8, "한양대 가군 자연 공식 표·과탐 1%·상위 1.2/하위 0.8 산출값");
 assert.ok(Math.abs(hanyangFormulaProbe2027.bonus - (-0.09)) < 1e-9, "한양대 자연계 한국사 5등급 감점은 수능 90% 반영 후 -0.09점");
+const hanyangNaFormulaProbe2027 = calculateRegularAdmission(hanyangNaNatural2027, {
+  ...sampleScore, inquiry1Percentile: 96, inquiry2Percentile: 90,
+  inquiry1Type: "과탐", inquiry2Type: "과탐", inquiryType: "과탐",
+  englishGrade: 2, koreanHistoryGrade: 5,
+});
+assert.ok(Math.abs(hanyangNaFormulaProbe2027.baseScore - 875.4647440825966) < 1e-8,
+  "한양대 나군 자연 공식 변환표·과탐 3%·상위 1.2/하위 0.8 산출값");
 
 const hanyangHistoryScoreBase2027 = {
   ...sampleScore,
