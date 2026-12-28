@@ -151,7 +151,7 @@ export const hanyangSeoulAdmissions2027: RegularAdmission[] = HANYANG_ROWS.map((
     inquiryConversionRequired: inquiryRequired,
     inquiryConversionPending: false,
     ...(inquiryRequired ? { inquiryConversionTable: inquiryTable, inquiryConversionSourceUrl: HANYANG_INQUIRY_SOURCE } : {}),
-    ...(scienceBonus > 0 ? { inquiryTypeBonusRate: { 과탐: scienceBonus } } : {}),
+    ...(scienceBonus > 0 ? { inquiryTypeBonusRequired: true, inquiryTypeBonusRate: { 과탐: scienceBonus } } : {}),
     englishGradeTable: englishTable,
     koreanHistoryRequired: true,
     koreanHistoryGradePoints: scaledHistoryTable,
