@@ -5313,6 +5313,14 @@ assert.equal(uosAiOfficialComparison2027.calculationVerified, false,
   "서울시립대 공식 Uway 결과와 불일치하므로 검증 완료 처리 금지");
 assert.ok(Math.abs(uosAiOfficialComparison2027.totalScore - 937.7913103) > 1,
   "서울시립대 공식 Uway 기준값과 불일치가 해소되기 전까지 경고 유지");
+assert.ok(Math.abs(uosAiOfficialComparison2027.baseScore - 976.3987653747969) < 0.000001,
+  `서울시립대 인공지능학과 가산·감점 전 구성 점수 분리 검증: ${uosAiOfficialComparison2027.baseScore}`);
+assert.equal(uosAiOfficialComparison2027.bonus, -2,
+  "서울시립대 한국사 5등급 감점 -2점은 최종 총점에서 별도 반영");
+assert.ok(uosAiOfficialComparison2027.appliedComponents.includes("탐구 과목별 변환표준점수 최고점 정규화"),
+  "서울시립대 탐구 과목별 최고점 정규화가 실제 계산 경로에 적용됨");
+assert.ok(uosAiOfficialComparison2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
+  "서울시립대 과탐 2과목 3% 가산이 실제 계산 경로에 적용됨");
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("당해 연도 수학 표준점수 최고점 미확보")));
 assert.ok(!uosFinalScorePending.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
