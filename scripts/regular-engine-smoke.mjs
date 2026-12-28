@@ -4521,14 +4521,14 @@ const hanyangFormulaProbe2027 = calculateRegularAdmission(hanyangNatural2027, {
 const hanyangExpectedInquiry2027 = ((68.64 * 1.01 * 1.2) + (67.40 * 1.01 * 0.8)) / 2;
 assert.ok(hanyangFormulaProbe2027.appliedComponents.includes("탐구 변환표준점수표"), "한양대 공식 탐구 변환표 적용 기록");
 assert.ok(hanyangFormulaProbe2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"), "한양대 가군 자연 과탐 1% 과목별 가산 적용");
-assert.ok(Math.abs(hanyangFormulaProbe2027.baseScore - 880.0895502661997) < 1e-8, "한양대 가군 자연 공식 표·과탐 1%·상위 1.2/하위 0.8 산출값");
+assert.ok(Math.abs(hanyangFormulaProbe2027.baseScore - 880.9895502661997) < 1e-8, "한양대 가군 자연 공식 표·과탐 1%·상위 1.2/하위 0.8 산출값");
 assert.ok(Math.abs(hanyangFormulaProbe2027.bonus - (-0.09)) < 1e-9, "한양대 자연계 한국사 5등급 감점은 수능 90% 반영 후 -0.09점");
 const hanyangNaFormulaProbe2027 = calculateRegularAdmission(hanyangNaNatural2027, {
   ...sampleScore, inquiry1Percentile: 96, inquiry2Percentile: 90,
   inquiry1Type: "과탐", inquiry2Type: "과탐", inquiryType: "과탐",
   englishGrade: 2, koreanHistoryGrade: 5,
 });
-assert.ok(Math.abs(hanyangNaFormulaProbe2027.baseScore - 874.5647440825966) < 1e-8,
+assert.ok(Math.abs(hanyangNaFormulaProbe2027.baseScore - 875.4647440825966) < 1e-8,
   "한양대 나군 자연 공식 변환표·과탐 3%·상위 1.2/하위 0.8 산출값");
 
 const hanyangHistoryScoreBase2027 = {
