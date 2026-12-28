@@ -6705,7 +6705,7 @@ assert.match(uos2027StatusSource, /inquiryConversionPending: false/, "서울시�
 assert.match(uos2027StatusSource, /inquiryConversionTablesByType: UOS_INQUIRY_TABLES/, "서울시립대 과목 유형별 공식 탐구 변환표 연결");
 const cau2027StatusSource = readFileSync(new URL("../lib/regular/data2027-cau.ts", import.meta.url), "utf8");
 assert.match(cau2027StatusSource, /서울캠퍼스, 2026-12-21 탐구 변환표 추가 반영/);
-assert.match(cau2027StatusSource, /campus === "서울" \? "2026-12-18" : "2026-12-01"/);
+assert.match(cau2027StatusSource, /campus === "서울" \? "2026-12-21" : "2026-12-01"/);
 assert.match(cau2027StatusSource, /inquiryConversionPending: false/);
 const hanyang2027Source = readFileSync(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url), "utf8");
 const hanyang2027Module = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url)));
