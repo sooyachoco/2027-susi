@@ -6811,7 +6811,6 @@ assert.ok(Math.abs(yonseiOfficialExample2027.totalScore - 658.4712) < 0.0001, "�
 // This prevents accidental use of prior-year values or another university's conversion table.
 const pendingInquiryGuardModules2027 = [
   {
-  {
     name: "성균관대",
     rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url))).skkuAdmissions2027,
   },
