@@ -6005,7 +6005,7 @@ const skkuNGroupPending2027 = calculateRegularAdmission(skkuMappedBusinessBundle
 assert.equal(skkuNGroupPending2027.calculationVerified, false, "성균관대 나군도 영어 환산표 미공개로 최종 판정은 보류");
 assert.ok(!skkuNGroupPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
   "성균관대 나군 백분위 직접 반영에 탐구 변환표 미등록 사유를 부여하지 않음");
-assert.ok(skkuNGroupPending2027.missingRules.some((rule) => rule.includes("영어 등급 환산표 미등록")));
+assert.ok(!skkuNGroupPending2027.missingRules.some((rule) => rule.includes("영어 등급 환산표 미등록")), "성균관대 나군 공식 영어 환산표 등록 완료");
 
 assert.deepEqual([skkuMappedBusinessBundle2027.koreanWeight, skkuMappedBusinessBundle2027.mathWeight, skkuMappedBusinessBundle2027.englishWeight, skkuMappedBusinessBundle2027.inquiryWeight], [45,30,10,15]);
 assert.equal(skkuMappedBusinessBundle2027.mathChoiceBonusRate["미적분"], 0.03);
