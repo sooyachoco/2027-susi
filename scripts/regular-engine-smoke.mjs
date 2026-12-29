@@ -1135,7 +1135,7 @@ assert.equal(skkuNaRow2027.inquiryAggregation, "weighted-70-30", "성균관대 �
 assert.equal(skkuNaRow2027.englishGradeTable[2], 99, "성균관대 나군 영어 변환백분위 2등급");
 
 const skkuPendingCalculation2027 = calculateRegularAdmission(skkuFreeMajorPending2027, {
-  korean: 120, math: 125, englishGrade: 2,
+  korean: 120, koreanChoice: "화법과 작문", math: 125, englishGrade: 2,
   inquiry1: 60, inquiry1Percentile: 90, inquiry1Type: "과탐",
   inquiry2: 58, inquiry2Percentile: 85, inquiry2Type: "과탐",
   koreanHistoryGrade: 2, mathType: "미적분",
