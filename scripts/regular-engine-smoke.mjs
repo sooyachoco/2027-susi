@@ -6842,6 +6842,10 @@ for (const row of sogangAuditRows2027) {
   assert.ok(values.every((value, index) => index === 0 || value <= values[index - 1]), `서강대 ${row.department}: 백분위 하락에 따른 변환점수 비증가`);
 }
 
+const pendingInquiryGuardModules2027 = [
+  { name: "서강대", rows: sogangAuditRows2027 },
+];
+
 // SKKU's official 2027 English conversion tables are registered and verified above;
  // no unpublished-English guard applies to SKKU anymore.
 assert.ok(
