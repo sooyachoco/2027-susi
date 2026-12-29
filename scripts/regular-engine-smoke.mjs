@@ -6816,40 +6816,29 @@ const yonseiOfficialExample2027 = calculateRegularAdmission(yonseiOfficialExampl
 assert.ok(Math.abs(yonseiOfficialExample2027.totalScore - 658.4712) < 0.0001, "연세대 공식 유형 I 산출 예시 658.4712점 재현");
 
 
-// Universities awaiting their own 2027 inquiry conversion tables must stay explicitly pending.
-// This prevents accidental use of prior-year values or another university's conversion table.
-const pendingInquiryGuardModules2027 = [
-  // 성균관대는 2026-12-28 공식 탐구 변환표 등록 완료. 미공개 표 보호 검사는 서강대에만 적용한다.
-  {
-    name: "서강대",
-    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sogang.ts", import.meta.url))).sogangAdmissions2027,
-  },
-];
-for (const university of pendingInquiryGuardModules2027) {
-  const requiredRows = university.rows.filter((row) => row.inquiryConversionRequired === true);
-  assert.ok(requiredRows.length > 0, `${university.name}: 탐구 변환표 적용 모집단위 존재`);
-  assert.ok(requiredRows.every((row) => row.inquiryConversionPending === true), `${university.name}: 2027 공식 변환표 미공개 상태를 명시`);
-  assert.ok(requiredRows.every((row) => row.inquiryConversionTable == null && row.inquiryConversionTablesByType == null), `${university.name}: 미공개 상태에서 임의 변환표 미적용`);
-  const probeRow = requiredRows.find((row) => row.calculationVerified === true) ?? requiredRows[0];
-  const pendingProbe = calculateRegularAdmission(probeRow, {
-    ...sampleScore,
-    englishGrade: 2,
-    koreanHistoryGrade: 5,
-    schoolViolenceStatus: "해당 없음",
-    schoolViolenceActionLevels: [],
-  });
-  assert.equal(pendingProbe.calculationVerified, false, `${university.name}: 2027 탐구 변환표 미공개 상태에서 최종 점수 확정 차단`);
-  assert.ok(
-    pendingProbe.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
-    `${university.name}: 탐구 변환표 미확보 사유를 사용자에게 표시`,
-  );
-  const pendingRecommendation = recommendationModule.recommendRegular(syntheticProfile, [probeRow])
-    .find((item) => item.admissionId === probeRow.id);
-  assert.ok(pendingRecommendation, `${university.name}: 변환표 미공개 모집단위도 보류 상태로 추천 결과에 표시`);
-  assert.equal(pendingRecommendation.calculationVerified, false, `${university.name}: 추천 결과에 미검증 상태 전달`);
-  assert.equal(pendingRecommendation.hasComparableBenchmark, false, `${university.name}: 미검증 점수로 전년도 기준점 비교 금지`);
-  assert.equal(pendingRecommendation.tier, "판정 보류", `${university.name}: 변환표 미공개 모집단위의 안정·적정·소신 판정 금지`);
-  assert.match(pendingRecommendation.reason, /판정 보류.*탐구 변환표준점수표 미등록/, `${university.name}: 추천 사유에 보류 이유 표시`);
+// Sogang 2027 official inquiry conversion tables: verify all 303 values and department routing.
+const sogangAuditModule2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sogang.ts", import.meta.url)));
+const sogangAuditRows2027 = sogangAuditModule2027.sogangAdmissions2027;
+assert.ok(sogangAuditRows2027.every((row) => row.inquiryConversionPending === false), "서강대 공식 탐구 변환표 등록 후 미확보 상태 해제");
+assert.ok(sogangAuditRows2027.every((row) => Object.keys(row.inquiryConversionTable ?? {}).length === 101), "서강대 모집단위별 탐구 변환표 백분위 0~100 전수 등록");
+const sogangHumanitiesAudit2027 = sogangAuditRows2027.find((row) => row.id === "sogang-seoul-inmun");
+const sogangNaturalAudit2027 = sogangAuditRows2027.find((row) => row.id === "sogang-seoul-mathematics");
+const sogangFreeMajorAudit2027 = sogangAuditRows2027.find((row) => row.id === "sogang-seoul-free-major-humanities");
+assert.equal(sogangHumanitiesAudit2027.inquiryConversionTable["100"], 70.50, "서강대 나군 인문·인문/자연계열 백분위 100");
+assert.equal(sogangHumanitiesAudit2027.inquiryConversionTable["49"], 53.31, "서강대 나군 인문·인문/자연계열 백분위 49");
+assert.equal(sogangHumanitiesAudit2027.inquiryConversionTable["0"], 30.53, "서강대 나군 인문·인문/자연계열 백분위 0");
+assert.equal(sogangNaturalAudit2027.inquiryConversionTable["100"], 71.50, "서강대 나군 자연계열 백분위 100");
+assert.equal(sogangNaturalAudit2027.inquiryConversionTable["50"], 57.40, "서강대 나군 자연계열 백분위 50");
+assert.equal(sogangNaturalAudit2027.inquiryConversionTable["0"], 30.53, "서강대 나군 자연계열 백분위 0");
+assert.equal(sogangFreeMajorAudit2027.inquiryConversionTable["100"], 70.00, "서강대 다군 자유전공학부 백분위 100");
+assert.equal(sogangFreeMajorAudit2027.inquiryConversionTable["49"], 50.00, "서강대 다군 자유전공학부 백분위 49");
+assert.equal(sogangFreeMajorAudit2027.inquiryConversionTable["0"], 30.53, "서강대 다군 자유전공학부 백분위 0");
+assert.ok(sogangAuditRows2027.filter((row) => row.group === "다").every((row) => row.inquiryConversionTable["100"] === 70.00), "서강대 다군 자유전공학부 전용 변환표 연결");
+assert.ok(sogangAuditRows2027.filter((row) => ["mathematics","physics","chemistry","life-science","electronic-engineering","chemical-biomolecular-engineering","mechanical-engineering","semiconductor","computer-science","artificial-intelligence","system-semiconductor"].some((key) => row.id.endsWith(key))).every((row) => row.inquiryConversionTable["100"] === 71.50), "서강대 나군 자연계열 전용 변환표 연결");
+for (const row of sogangAuditRows2027) {
+  const values = Array.from({ length: 101 }, (_, index) => row.inquiryConversionTable[String(100 - index)]);
+  assert.ok(values.every(Number.isFinite), `서강대 ${row.department}: 탐구 변환점수 101개 유효성`);
+  assert.ok(values.every((value, index) => index === 0 || value <= values[index - 1]), `서강대 ${row.department}: 백분위 하락에 따른 변환점수 비증가`);
 }
 
 // SKKU's official 2027 English conversion tables are registered and verified above;
