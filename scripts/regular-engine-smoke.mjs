@@ -6820,10 +6820,7 @@ assert.ok(Math.abs(yonseiOfficialExample2027.totalScore - 658.4712) < 0.0001, "�
 // Universities awaiting their own 2027 inquiry conversion tables must stay explicitly pending.
 // This prevents accidental use of prior-year values or another university's conversion table.
 const pendingInquiryGuardModules2027 = [
-  {
-    name: "성균관대",
-    rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url))).skkuAdmissions2027,
-  },
+  // 성균관대는 2026-12-28 공식 탐구 변환표 등록 완료. 미공개 표 보호 검사는 서강대에만 적용한다.
   {
     name: "서강대",
     rows: loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-sogang.ts", import.meta.url))).sogangAdmissions2027,
