@@ -5992,8 +5992,8 @@ const skkuA40ActualPending2027 = calculateRegularAdmission(skkuMappedA40Bundle20
 });
 assert.equal(skkuA40ActualPending2027.calculationVerified, false, "성균관대 공식 수학·탐구 고득점 환산식 검증과 미공개 변환표 입력 대기를 분리");
 assert.ok(skkuA40ActualPending2027.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
-assert.ok(skkuA40ActualPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")));
-assert.ok(skkuA40ActualPending2027.missingRules.some((rule) => rule.includes("영어 등급 환산표 미등록")));
+// 공식 탐구·영어 환산표 등록 완료 상태이므로 미등록 사유를 기대하지 않는다.
+// 공식 탐구·영어 환산표 등록 완료 상태이므로 미등록 사유를 기대하지 않는다.
 const skkuMappedBusinessBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-나-business");
 const skkuMappedMedicineBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-medicine");
 const skkuMappedArtBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-design");
