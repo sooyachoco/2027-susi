@@ -4762,42 +4762,6 @@ assert.equal(skkuArtPendingAudit2027.calculationVerified, false,
   "성균관대 예체능 실기점수 미입력 시 최종 계산 보류");
 assert.ok(skkuArtPendingAudit2027.missingRules.some((rule)=>rule.includes("실기")));
 
-// 중앙대: 공식 일반·계약정원 표를 실제 계산 경로에 연결해 과목별 변환·가산을 확인한다.
-const cauGeneralTableAudit2027 = cauMappedHumanities2027.inquiryConversionTable;
-const cauContractRowAudit2027 = cauMappedRows2027.find((row)=>row.id==="cau-seoul-industrial-security");
-assert.ok(cauContractRowAudit2027);
-for (const [label, table, top, next] of [
-  ["일반",cauGeneralTableAudit2027,71.06,70.16],
-  ["계약정원",cauContractRowAudit2027.inquiryConversionTable,71.06,70.47],
-]) {
-  assert.equal(Object.keys(table ?? {}).length,101,`중앙대 ${label} 탐구표 백분위 0~100 101개`);
-  assert.equal(table?.["100"],top,`중앙대 ${label} 백분위 100`);
-  assert.equal(table?.["99"],next,`중앙대 ${label} 백분위 99`);
-  const values=Array.from({length:101},(_,index)=>table?.[String(100-index)]);
-  assert.ok(values.every((value,index)=>typeof value==="number" && Number.isFinite(value) && (index===0 || value<=values[index-1])),
-    `중앙대 ${label} 변환표 유효성·단조감소`);
-}
-const cauOfficialTableRunAudit2027 = calculateRegularAdmission(cauMappedHumanities2027, {
-  ...sampleScore, korean:134, math:136, inquiry1Percentile:80, inquiry2Percentile:85,
-  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐",
-  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:5,
-  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
-});
-assert.ok(cauOfficialTableRunAudit2027.appliedComponents.includes("탐구 변환표준점수표"),
-  "중앙대 공식 101개 탐구표가 실제 환산에 적용됨");
-assert.ok(cauOfficialTableRunAudit2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
-  "중앙대 공식 사회탐구 과목별 5% 가산이 실제 적용됨");
-assert.equal(cauOfficialTableRunAudit2027.calculationVerified,true);
-const cauOfficialContractRunAudit2027 = calculateRegularAdmission(cauContractRowAudit2027, {
-  ...sampleScore, inquiry1Percentile:80, inquiry2Percentile:85,
-  inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐",
-  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:0,
-  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
-});
-assert.ok(cauOfficialContractRunAudit2027.appliedComponents.includes("탐구 변환표준점수표"),
-  "중앙대 산업보안 계약정원 전용 탐구표 실제 적용");
-assert.equal(cauOfficialContractRunAudit2027.calculationVerified,true);
-
 const seoulBatchSource = readFileSync(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url), "utf8");
 const knsuRowsBlock = seoulBatchSource.match(/const KNSU_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
 const knsuRows = [...knsuRowsBlock.matchAll(/\{\s*key:\s*"([^"]+)",\s*department:\s*"([^"]+)",\s*count:\s*(\d+),\s*csat:/g)];
@@ -5079,6 +5043,42 @@ assert.equal(cauMappedHumanities2027.inquiryTypeBonusRate["사탐"], 0.05, "중�
 const cauMappedNaturalBonus2027 = cauMappedRows2027.find((row) => row.id === "cau-seoul-physics");
 assert.ok(cauMappedNaturalBonus2027);
 assert.equal(cauMappedNaturalBonus2027.inquiryTypeBonusRate["과탐"], 0.05, "중앙대 자연계열 과학탐구 과목별 5% 가산 규칙");
+
+// 중앙대: 공식 일반·계약정원 표를 실제 계산 경로에 연결해 과목별 변환·가산을 확인한다.
+const cauGeneralTableAudit2027 = cauMappedHumanities2027.inquiryConversionTable;
+const cauContractRowAudit2027 = cauMappedRows2027.find((row)=>row.id==="cau-seoul-industrial-security");
+assert.ok(cauContractRowAudit2027);
+for (const [label, table, top, next] of [
+  ["일반",cauGeneralTableAudit2027,71.06,70.16],
+  ["계약정원",cauContractRowAudit2027.inquiryConversionTable,71.06,70.47],
+]) {
+  assert.equal(Object.keys(table ?? {}).length,101,`중앙대 ${label} 탐구표 백분위 0~100 101개`);
+  assert.equal(table?.["100"],top,`중앙대 ${label} 백분위 100`);
+  assert.equal(table?.["99"],next,`중앙대 ${label} 백분위 99`);
+  const values=Array.from({length:101},(_,index)=>table?.[String(100-index)]);
+  assert.ok(values.every((value,index)=>typeof value==="number" && Number.isFinite(value) && (index===0 || value<=values[index-1])),
+    `중앙대 ${label} 변환표 유효성·단조감소`);
+}
+const cauOfficialTableRunAudit2027 = calculateRegularAdmission(cauMappedHumanities2027, {
+  ...sampleScore, korean:134, math:136, inquiry1Percentile:80, inquiry2Percentile:85,
+  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐",
+  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:5,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(cauOfficialTableRunAudit2027.appliedComponents.includes("탐구 변환표준점수표"),
+  "중앙대 공식 101개 탐구표가 실제 환산에 적용됨");
+assert.ok(cauOfficialTableRunAudit2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
+  "중앙대 공식 사회탐구 과목별 5% 가산이 실제 적용됨");
+assert.equal(cauOfficialTableRunAudit2027.calculationVerified,true);
+const cauOfficialContractRunAudit2027 = calculateRegularAdmission(cauContractRowAudit2027, {
+  ...sampleScore, inquiry1Percentile:80, inquiry2Percentile:85,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐",
+  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:0,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(cauOfficialContractRunAudit2027.appliedComponents.includes("탐구 변환표준점수표"),
+  "중앙대 산업보안 계약정원 전용 탐구표 실제 적용");
+assert.equal(cauOfficialContractRunAudit2027.calculationVerified,true);
 assert.ok(engineSource.indexOf("let inquiry1 = inquiryValue") < engineSource.indexOf("if (admission.inquiryTypeBonusRequired)"), "탐구 가산은 대학별 변환점수 산출 이후 적용");
 assert.match(readFileSync(new URL("../lib/regular/repository.ts", import.meta.url), "utf8"),/[0,30.71][0,30.71][0,30.71]cauAdmissions2027/);
 
