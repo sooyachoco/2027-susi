@@ -937,7 +937,7 @@ assert.deepEqual(sogangAdmissionsRows2027.reduce((totals, row) => {
   return totals;
 }, { 가: 0, 나: 0, 다: 0, total: 0 }), { 가: 0, 나: 513, 다: 110, total: 623 });
 assert.ok(sogangSource.includes('SOGANG_SOURCE = "https://admission3.sogang.ac.kr/upload/GUIDES/20261127091537FVYX5F.pdf"'), "서강대 2027 정시 공식 모집요강 출처");
-assert.ok(sogangAdmissionsRows2027.every((row) => row.inquiryConversionPending === true && row.calculationVerified === false), "서강대 탐구 변환표 미확보 시 최종 환산 보류");
+assert.ok(sogangAdmissionsRows2027.every((row) => row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101 && row.calculationVerified === false), "서강대 공식 탐구 변환표 101개 등록, 기타 검증 미완료로 최종 환산은 별도 보류");
 assert.ok(myongjiRowsMatch);
 const myongjiRows = JSON.parse(myongjiRowsMatch[1]);
 assert.equal(myongjiRows.length, 6);
@@ -6159,7 +6159,7 @@ for (const token of ["...skkuAdmissions2027","...ewhaAdmissions2027","...hufsAdm
 
 
 // Exercise mapped Seoul-campus datasets, not only their source-row literals.
-// The unresolved annual conversion tables remain explicitly pending.
+// Each university's own official conversion-table status is asserted independently.
 const seoulCoreMappedModule2027 = loadTsModule(
   fileURLToPath(new URL("../lib/regular/data2027.ts", import.meta.url)),
   { "./data2027-kookmin": { kookminAdmissions2027: [] }, "./data2027-sogang": { sogangAdmissions2027: sogangAdmissionsRows2027 } },
@@ -6169,7 +6169,7 @@ const sogangMappedRows2027 = seoulCoreMappedRows2027.filter((row) => row.univers
 assert.equal(sogangMappedRows2027.length, 23);
 assert.equal(sogangMappedRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 623);
 assert.deepEqual(["가","나","다"].map((group) => sogangMappedRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [0,513,110]);
-assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === true), "서강대 탐구 변환표 미공개 상태에서는 최종 환산 보류");
+assert.ok(sogangMappedRows2027.every((row) => row.calculationVerified === false && row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "서강대 공식 탐구 변환표 연결, 기타 계산 검증은 미완료 상태 유지");
 const sogangMappedBusiness2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-business");
 const sogangMappedNatural2027 = sogangMappedRows2027.find((row) => row.id === "sogang-seoul-computer-science");
 assert.ok(sogangMappedBusiness2027 && sogangMappedNatural2027);
@@ -6177,10 +6177,11 @@ assert.deepEqual([sogangMappedBusiness2027.koreanWeight, sogangMappedBusiness202
 assert.equal(sogangMappedBusiness2027.languageMathMode, "고득점 우선");
 assert.equal(sogangMappedBusiness2027.schoolViolenceMultipleActionHandlingRequired, true);
 assert.equal(Array.from(sogangMappedBusiness2027.schoolViolenceDisqualificationLevels).join(","), "2,3,4,5,6,7,8,9");
-assert.equal(sogangMappedNatural2027.inquiryConversionPending, true);
-const sogangPendingProbe2027 = calculateRegularAdmission(sogangMappedBusiness2027, sampleScore);
-assert.equal(sogangPendingProbe2027.calculationVerified, false, "서강대 2027 탐구 변환표 미발표 상태에서 최종 환산 보류");
-assert.ok(sogangPendingProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "서강대 탐구 변환표 미확보 사유 표시");
+assert.equal(sogangMappedNatural2027.inquiryConversionPending, false);
+assert.equal(sogangMappedNatural2027.inquiryConversionTable["100"], 71.50);
+const sogangTableProbe2027 = calculateRegularAdmission(sogangMappedBusiness2027, { ...sampleScore, inquiry1Percentile: 93, inquiry2Percentile: 98 });
+assert.equal(sogangTableProbe2027.calculationVerified, false, "서강대 학교폭력 복수조치 등 미완료 검증이 남아 최종 확정은 보류");
+assert.ok(!sogangTableProbe2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")), "서강대 공식 탐구 변환표 미등록 경고 해소");
 
 // Guard the major Seoul-campus datasets whose 2027 inquiry conversion tables are not yet published.
 // Formula coverage may be checked independently, but no final score may be presented as verified.
