@@ -6853,26 +6853,8 @@ for (const university of pendingInquiryGuardModules2027) {
   assert.match(pendingRecommendation.reason, /판정 보류.*탐구 변환표준점수표 미등록/, `${university.name}: 추천 사유에 보류 이유 표시`);
 }
 
-// An English table marked as unpublished must block final calculation even if a stale
-// or partially populated table object is accidentally present in the data row.
-const skkuEnglishPendingRow2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url)))
-  .skkuAdmissions2027.find((row) => row.englishConversionPending === true);
-assert.ok(skkuEnglishPendingRow2027, "성균관대 영어 환산표 발표 대기 모집단위 존재");
-const skkuEnglishPendingProbe2027 = calculateRegularAdmission({
-  ...skkuEnglishPendingRow2027,
-  englishGradeTable: { 1:100, 2:99, 3:98, 4:97, 5:96, 6:95, 7:94, 8:93, 9:92 },
-}, {
-  ...sampleScore,
-  englishGrade: 2,
-  koreanHistoryGrade: 5,
-  schoolViolenceStatus: "해당 없음",
-  schoolViolenceActionLevels: [],
-});
-assert.equal(skkuEnglishPendingProbe2027.calculationVerified, false, "성균관대 영어 환산표 공식 발표 전 최종 점수 확정 차단");
-assert.ok(
-  skkuEnglishPendingProbe2027.missingRules.includes("대학별 2027 영어 환산표 공식 발표 대기"),
-  "성균관대 영어 환산표 발표 대기 사유 표시",
-);
+// SKKU's official 2027 English conversion tables are registered and verified above;
+ // no unpublished-English guard applies to SKKU anymore.
 assert.ok(
   pendingInquiryGuardModules2027.every(({ rows }) => rows
     .filter((row) => row.koreanHistoryRequired === true)
