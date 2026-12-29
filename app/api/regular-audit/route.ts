@@ -118,6 +118,10 @@ export async function GET() {
       value != null && (!Number.isFinite(value) || value <= 0),
     ),
   );
+  const invalidFinalScoreBounds = admissions.filter((item) =>
+    (item.finalScoreCap != null && (!Number.isFinite(item.finalScoreCap) || item.finalScoreCap <= 0)) ||
+    (item.fixedBaseScore != null && !Number.isFinite(item.fixedBaseScore)),
+  );
   const invalidBonusRules = admissions.filter((item) => {
     const validRateMap = (map: Record<string, number> | undefined, allowedKeys: string[]) =>
       map != null && Object.entries(map).some(([key, rate]) =>
@@ -463,6 +467,7 @@ export async function GET() {
       invalidWeights: invalidWeights.length,
       invalidWeightTotals: invalidWeightTotals.length,
       invalidMultipliers: invalidMultipliers.length,
+      invalidFinalScoreBounds: invalidFinalScoreBounds.length,
       invalidBonusRules: invalidBonusRules.length,
       invalidSubjectContributionRounding: invalidSubjectContributionRounding.length,
       invalidConversionTables: invalidConversionTables.length,
@@ -497,6 +502,7 @@ export async function GET() {
       invalidWeights: summarize(invalidWeights),
       invalidWeightTotals: summarize(invalidWeightTotals),
       invalidMultipliers: summarize(invalidMultipliers),
+      invalidFinalScoreBounds: summarize(invalidFinalScoreBounds),
       invalidBonusRules: summarize(invalidBonusRules),
       invalidSubjectContributionRounding: summarize(invalidSubjectContributionRounding),
       invalidConversionTables: summarize(invalidConversionTables),
