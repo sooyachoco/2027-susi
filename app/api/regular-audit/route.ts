@@ -121,7 +121,8 @@ export async function GET() {
   // Type-specific inquiry maxima must agree with the 100th-percentile value
   // of the corresponding official table; otherwise normalization silently shifts every score.
   const invalidInquiryConversionMaxima = admissions.filter((item) => {
-    if (!item.inquiryConversionTablesByType || !item.inquiryConversionMaximaByType) return false;
+    if (!item.inquiryConversionTablesByType) return false;
+    if (!item.inquiryConversionMaximaByType) return true;
     return Object.entries(item.inquiryConversionTablesByType).some(([type, table]) => {
       const maximum = item.inquiryConversionMaximaByType?.[type as keyof typeof item.inquiryConversionMaximaByType];
       const tableMaximum = table?.["100"];
