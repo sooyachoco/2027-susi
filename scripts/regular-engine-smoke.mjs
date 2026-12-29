@@ -4611,7 +4611,57 @@ assert.match(uosData, /복수 조치사항은 중복 감점하되 최대 30점�
 assert.match(uosData, /입학전형위원회가 정량 감점과 별도로 불합격 또는 합격 취소 등을 결정할 수 있어/);
 assert.match(uosData, /calculationVerified: false/);
 
-// 2027 성균관대 정시 수능위주 일반전형: 모집단위별 가·나·다군 정원 검증
+// 서울시립대 탐구표는 사탐·과탐·직탐을 분리해 백분위 100~0 전체를 보유해야 한다.
+// 공개 점수 산출 프로그램과 직접 대조하기 전이므로 계산 검증 상태는 계속 false로 유지한다.
+const uosModuleAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-uos.ts", import.meta.url)));
+const uosRowsAudit2027 = uosModuleAudit2027.uosAdmissions2027;
+assert.equal(uosRowsAudit2027.length, 45, "서울시립대 실제 매핑 모집단위 45개");
+const uosHumanities1Audit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-가-korean-language");
+const uosNaturalAudit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-나-mathematics");
+const uosHumanities2Audit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-나-public-administration");
+assert.ok(uosHumanities1Audit2027 && uosNaturalAudit2027 && uosHumanities2Audit2027,
+  "서울시립대 인문Ⅰ·자연·인문Ⅱ 실제 매핑 모집단위 확인");
+for (const [type, top, bottom] of [["사탐",68.78,0],["과탐",69.75,0],["직탐",69.17,0]]) {
+  const table = uosHumanities1Audit2027.inquiryConversionTablesByType?.[type];
+  assert.equal(Object.keys(table ?? {}).length, 101, `서울시립대 ${type} 변환표 백분위 0~100 101개`);
+  assert.equal(table?.["100"], top, `서울시립대 ${type} 백분위 100`);
+  assert.equal(table?.["0"], bottom, `서울시립대 ${type} 백분위 0`);
+  const values = Array.from({length:101},(_,index)=>table?.[String(100-index)]);
+  assert.ok(values.every((value,index)=>typeof value==="number" && Number.isFinite(value) && (index===0 || value<=values[index-1])),
+    `서울시립대 ${type} 변환표 유효성·단조감소`);
+}
+assert.equal(uosHumanities1Audit2027.inquiryConversionRequired, true);
+assert.equal(uosHumanities1Audit2027.inquiryBonusRequiresSameType, "사탐");
+assert.equal(uosNaturalAudit2027.inquiryBonusRequiresSameType, "과탐");
+assert.equal(uosHumanities2Audit2027.inquiryBonusRequiresSameType, undefined);
+assert.ok(uosRowsAudit2027.filter((row)=>row.inquiryConversionRequired).every((row)=>
+  row.inquiryConversionPending===false && row.calculationVerified===false &&
+  row.inquiryConversionSourceUrl?.includes("seq=1322")),
+  "서울시립대 탐구표 등록과 산출 프로그램 교차검증 미완료 상태 분리");
+const uosTypeIRun2027 = calculateRegularAdmission(uosHumanities1Audit2027, {
+  ...sampleScore, inquiry1Percentile:93, inquiry2Percentile:96,
+  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐",
+  englishGrade:2, koreanHistoryGrade:3,
+});
+assert.ok(uosTypeIRun2027.appliedComponents.includes("탐구 변환표준점수표"),
+  "서울시립대 인문Ⅰ 실제 계산에서 사탐 변환표 적용");
+assert.ok(uosTypeIRun2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
+  "서울시립대 인문Ⅰ 사탐 3% 가산 적용");
+assert.equal(uosTypeIRun2027.calculationVerified, false,
+  "서울시립대 공식 산출 프로그램 대조 전 실제 계산 결과도 미검증 유지");
+const uosNaturalRun2027 = calculateRegularAdmission(uosNaturalAudit2027, {
+  ...sampleScore, inquiry1Percentile:89, inquiry2Percentile:95,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐",
+  englishGrade:2, koreanHistoryGrade:3,
+});
+assert.ok(uosNaturalRun2027.appliedComponents.includes("탐구 변환표준점수표"),
+  "서울시립대 자연계 실제 계산에서 과탐 변환표 적용");
+assert.ok(uosNaturalRun2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
+  "서울시립대 자연계 과탐 3% 가산 적용");
+assert.ok(uosNaturalRun2027.missingRules.some((rule)=>rule.includes("산출 프로그램") || rule.includes("공식 산식")),
+  "서울시립대 산출 프로그램 교차검증 미완료 안내 유지");
+
+ // 2027 성균관대 정시 수능위주 일반전형: 모집단위별 가·나·다군 정원 검증
 const skkuData = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
 const skkuRowsText = skkuData.slice(skkuData.indexOf("const SKKU_ROWS = ["), skkuData.indexOf("] as const;"));
 const skkuRows = [...skkuRowsText.matchAll(/\{ id: "([^"]+)", department: "([^"]+)", majorGroup: "([^"]+)", recruitmentCount: (\d+), kind: "([^"]+)", group: "([^"]+)" \}/g)];
