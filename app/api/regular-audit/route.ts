@@ -123,7 +123,6 @@ export async function GET() {
   const invalidInquiryConversionMaxima = admissions.filter((item) => {
     if (!item.inquiryConversionTablesByType) return false;
     if (!item.inquiryConversionMaximaByType) return true;
-    const tableTypes = Object.keys(item.inquiryConversionTablesByType);
     const maximumTypes = Object.keys(item.inquiryConversionMaximaByType);
     const hasOrphanMaximum = maximumTypes.some((type) =>
       !Object.hasOwn(item.inquiryConversionTablesByType ?? {}, type),
