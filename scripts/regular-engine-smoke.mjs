@@ -5990,9 +5990,8 @@ assert.equal(skkuMappedGlobalConvergence2027.inquiryTypeBonusRequired, false);
 const skkuA40ActualPending2027 = calculateRegularAdmission(skkuMappedA40Bundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
-assert.equal(skkuA40ActualPending2027.calculationVerified, false, "성균관대 공식 수학·탐구 고득점 환산식 검증과 미공개 변환표 입력 대기를 분리");
+assert.equal(skkuA40ActualPending2027.calculationVerified, false, "성균관대 수학·탐구 고득점 환산식 검증과 국어 표준점수 최고점 입력 요건을 분리");
 assert.ok(skkuA40ActualPending2027.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
-// 공식 탐구·영어 환산표 등록 완료 상태이므로 미등록 사유를 기대하지 않는다.
 // 공식 탐구·영어 환산표 등록 완료 상태이므로 미등록 사유를 기대하지 않는다.
 const skkuMappedBusinessBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-나-business");
 const skkuMappedMedicineBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-medicine");
@@ -6002,7 +6001,7 @@ assert.ok(skkuMappedBusinessBundle2027 && skkuMappedMedicineBundle2027 && skkuMa
 const skkuNGroupPending2027 = calculateRegularAdmission(skkuMappedBusinessBundle2027, {
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
-assert.equal(skkuNGroupPending2027.calculationVerified, false, "성균관대 나군도 영어 환산표 미공개로 최종 판정은 보류");
+assert.equal(skkuNGroupPending2027.calculationVerified, false, "성균관대 나군 필수 입력 미충족 시 최종 판정은 보류");
 assert.ok(!skkuNGroupPending2027.missingRules.some((rule) => rule.includes("탐구 변환표준점수표 미등록")),
   "성균관대 나군 백분위 직접 반영에 탐구 변환표 미등록 사유를 부여하지 않음");
 assert.ok(!skkuNGroupPending2027.missingRules.some((rule) => rule.includes("영어 등급 환산표 미등록")), "성균관대 나군 공식 영어 환산표 등록 완료");
