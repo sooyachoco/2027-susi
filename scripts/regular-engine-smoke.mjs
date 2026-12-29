@@ -467,9 +467,9 @@ const koreaPendingSource = readFileSync(new URL("../lib/regular/data2027-korea.t
 const skkuPendingSource = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
 assert.match(yonseiPendingSource, /inquiryConversionPending: false/);
 assert.match(koreaPendingSource, /inquiryConversionPending: false/);
-assert.match(skkuPendingSource, /inquiryConversionPending: !percentileGroup/);
+assert.match(skkuPendingSource, /inquiryConversionPending: false/);
 assert.match(skkuPendingSource, /inquiryConversionRequired: !percentileGroup/);
-assert.match(skkuPendingSource, /englishConversionPending: true/);
+assert.match(skkuPendingSource, /englishConversionPending: false/);
 const sejongViolenceSource = readFileSync(new URL("../lib/regular/data2027-sejong.ts", import.meta.url), "utf8");
 assert.match(sejongViolenceSource, /schoolViolencePenaltyByLevel: sports \|\| creative/);
 assert.match(sejongViolenceSource, /schoolViolenceDisqualificationLevels: sports \|\| creative \? \[6,7,8,9\] : undefined/);
@@ -1120,10 +1120,20 @@ assert.equal(skkuMappedRows2027.filter((row) => row.region === "경기").length,
 assert.equal(skkuMappedRows2027.filter((row) => row.region === "경기").reduce((sum, row) => sum + row.recruitmentCount, 0), 700, "성균관대 수원 캠퍼스 모집인원 700명");
 assert.equal(skkuMappedRows2027.filter((row) => row.region === "서울·경기").reduce((sum, row) => sum + row.recruitmentCount, 0), 110, "성균관대 통합 캠퍼스 모집인원 110명");
 
-assert.equal(skkuFreeMajorPending2027.englishConversionPending, true, "성균관대 2027 영어 변환표 발표 대기 유지");
-assert.equal(skkuFreeMajorPending2027.inquiryConversionPending, true, "성균관대 가군 탐구 변환표 발표 대기 유지");
-assert.equal(skkuFreeMajorPending2027.englishGradeTable, undefined, "성균관대 2027 영어 변환점수 임의 입력 금지");
-assert.equal(skkuFreeMajorPending2027.inquiryConversionTable, undefined, "성균관대 2027 탐구 변환점수 임의 입력 금지");
+assert.equal(skkuFreeMajorPending2027.englishConversionPending, false, "성균관대 12/28 공식 영어 변환표 반영");
+assert.equal(skkuFreeMajorPending2027.inquiryConversionPending, false, "성균관대 12/28 공식 탐구 변환표 반영");
+assert.equal(skkuFreeMajorPending2027.englishGradeTable[2], 127.5, "성균관대 가·다군 영어 2등급 공식 변환표");
+assert.equal(skkuFreeMajorPending2027.inquiryConversionTablesByType["사탐"]["100"], 67.90, "성균관대 가군 고정 탐구표 백분위 100");
+assert.equal(skkuFreeMajorPending2027.inquiryConversionTablesByType["과탐"]["100"], 69.94, "성균관대 가군 고정 과탐 3% 가산표 백분위 100");
+assert.equal(Object.keys(skkuFreeMajorPending2027.inquiryConversionTablesByType["사탐"]).length, 101, "성균관대 가군 탐구표 101개 구간");
+const skkuVariableRow2027 = skkuMappedRows2027.find((row) => row.id === "skku-seoul-가-natural-science");
+const skkuDaRow2027 = skkuMappedRows2027.find((row) => row.id === "skku-seoul-다-global-economics");
+const skkuNaRow2027 = skkuMappedRows2027.find((row) => row.id === "skku-seoul-나-engineering");
+assert.equal(skkuVariableRow2027.inquiryConversionTablesByType["사탐"]["100"], 70.00, "성균관대 가군 가변 탐구표 백분위 100");
+assert.equal(skkuDaRow2027.inquiryConversionTablesByType["사탐"]["100"], 69.24, "성균관대 다군 탐구표 백분위 100");
+assert.equal(skkuNaRow2027.inquiryAggregation, "weighted-70-30", "성균관대 나군 탐구 7:3 반영");
+assert.equal(skkuNaRow2027.englishGradeTable[2], 99, "성균관대 나군 영어 변환백분위 2등급");
+
 const skkuPendingCalculation2027 = calculateRegularAdmission(skkuFreeMajorPending2027, {
   korean: 120, math: 125, englishGrade: 2,
   inquiry1: 60, inquiry1Percentile: 90, inquiry1Type: "과탐",
@@ -1133,8 +1143,9 @@ const skkuPendingCalculation2027 = calculateRegularAdmission(skkuFreeMajorPendin
   additionalEligibilityStatus: "충족",
 });
 assert.equal(skkuPendingCalculation2027.formulaVerified, true, "성균관대 반영 구조 검토와 실제 점수 산출 가능 여부 분리");
-assert.equal(skkuPendingCalculation2027.calculationVerified, false, "성균관대 미공개 영어·탐구 변환표가 있으면 최종 점수 산출 차단");
-assert.ok(skkuPendingCalculation2027.missingRules.includes("대학별 영어 등급 환산표 미등록"), "성균관대 미공개 영어 변환표 누락 사유 노출");
+assert.equal(skkuPendingCalculation2027.calculationVerified, false, "성균관대는 학교폭력·지원자격 등 개인별 필수 조건 미확인 시 최종 판정 보류");
+assert.ok(!skkuPendingCalculation2027.missingRules.includes("대학별 영어 등급 환산표 미등록"), "성균관대 공식 영어 변환표 누락 없음");
+assert.ok(!skkuPendingCalculation2027.missingRules.some((rule) => rule.includes("탐구 변환표")), "성균관대 공식 탐구 변환표 누락 없음");
 const skkuInquiryOnlyAdmission2027 = {
   ...skkuFreeMajorPending2027,
   // Test-only English fixture isolates the separate inquiry-table guard; this value is never written to production data.
@@ -1148,8 +1159,8 @@ const skkuInquiryOnlyCalculation2027 = calculateRegularAdmission(skkuInquiryOnly
   schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
   additionalEligibilityStatus: "충족",
 });
-assert.equal(skkuInquiryOnlyCalculation2027.calculationVerified, false, "성균관대 미공개 탐구 변환표만 남아도 최종 점수 산출 차단");
-assert.ok(skkuInquiryOnlyCalculation2027.missingRules.some((rule) => rule.includes("탐구")), `성균관대 미공개 탐구 변환표 누락 사유 노출: ${JSON.stringify(skkuInquiryOnlyCalculation2027.missingRules)}`);
+assert.equal(skkuInquiryOnlyCalculation2027.calculationVerified, false, "성균관대 학교폭력 등 개인별 필수조건 미확인 시 최종 판정 보류");
+assert.ok(!skkuInquiryOnlyCalculation2027.missingRules.some((rule) => rule.includes("탐구 변환표")), "성균관대 공식 탐구 변환표 누락 사유 없음");
 
 
 const ewhaMappedHumanitiesOfficialExample2027 = calculateRegularAdmission(
