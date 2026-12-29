@@ -1,7 +1,7 @@
 import type { RegularAdmission } from "./types";
 
-// 성균관대학교 2027 정시 최종 공식 모집요강(2026-11-30 게시본) 및 정시 공지목록 재확인 (2026-12-18).
-const SKKU_SOURCE = "https://admission.skku.edu/common/download.php?fname=2027%ED%95%99%EB%85%84%EB%8F%84+%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91+%EC%88%98%EB%8A%A5%EC%84%B1%EC%A0%81+%EB%B0%98%EC%98%81%EB%B0%A9%EB%B2%95.pdf";
+// 2027 정시 최종 공식 모집요강 및 2026-12-28 입학처 「수능 성적 반영방법」 공지 PDF. 탐구표·영어표는 12/28 자료 기준.
+const SKKU_SOURCE = "https://admission.skku.edu/common/download.php?fname=%5B%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80%ED%95%99%EA%B5%90%5D+2027%ED%95%99%EB%85%84%EB%8F%84+%EC%A0%95%EC%8B%9C+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf&fpath=guide%2F2026121116164282B5CR.pdf";
 const SKKU_HISTORY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: -1, 6: -2, 7: -5, 8: -10, 9: -20 } as const;
 const SKKU_SCHOOL_VIOLENCE = "학교폭력 조치사항: 1호 100점 감점, 2~9호는 전형 총점 0점 처리. 지원자별 조치사항 입력 전 최종 판정 보류.";
 
