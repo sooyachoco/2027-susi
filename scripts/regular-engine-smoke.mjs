@@ -6758,7 +6758,7 @@ assert.ok(sogangRows2027.every((row) => row.calculationMode === "weighted-sum-wi
 assert.ok(sogangRows2027.every((row) => row.koreanWeight === 110 && row.mathWeight === 130 && row.inquiryWeight === 60 && row.inquirySubjects === 2 && row.inquiryAggregation === "sum"), "서강대 A/B 국어·수학·탐구 가중치와 탐구 2과목 합산");
 assert.ok(sogangRows2027.every((row) => row.englishGradeTable?.[1] === 100 && row.englishGradeTable?.[9] === 82 && row.koreanHistoryGradePoints?.[1] === 10 && row.koreanHistoryGradePoints?.[9] === 7.5), "서강대 영어·한국사 등급별 가산점");
 assert.ok(sogangRows2027.every((row) => row.schoolViolencePenaltyByLevel?.[1] === 100 && row.schoolViolenceDisqualificationLevels?.length === 8 && row.schoolViolenceMultipleActionHandlingRequired === true), "서강대 학교폭력 1호 감점·2~9호 과락 및 복수조치 보류");
-assert.ok(sogangRows2027.every((row) => row.calculationVerified === false), "서강대 탐구 변환표 공개 전 최종 환산 검증 보류");
+assert.ok(sogangRows2027.every((row) => row.calculationVerified === false), "서강대 공식 탐구 변환표 등록 후 기타 검증 미완료로 최종 환산 검증 보류");
 assert.match(sogangSource2027, /2027학년도 정시모집요강/);
 assert.ok(sogangSource2027.includes("https://admission3.sogang.ac.kr/upload/GUIDES/20261127091537FVYX5F.pdf"), "서강대 2027 공식 정시 모집요강 PDF 출처 연결");
 assert.match(sogangSource2027, /모집단위\/군\/인원은 2027 정시모집요강/);
