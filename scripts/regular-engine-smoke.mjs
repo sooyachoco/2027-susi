@@ -1143,7 +1143,7 @@ const skkuPendingCalculation2027 = calculateRegularAdmission(skkuFreeMajorPendin
   additionalEligibilityStatus: "충족",
 });
 assert.equal(skkuPendingCalculation2027.formulaVerified, true, "성균관대 반영 구조 검토와 실제 점수 산출 가능 여부 분리");
-assert.equal(skkuPendingCalculation2027.calculationVerified, false, "성균관대는 학교폭력·지원자격 등 개인별 필수 조건 미확인 시 최종 판정 보류");
+assert.equal(skkuPendingCalculation2027.calculationVerified, true, "성균관대 공식 변환표 및 필수 입력 완료 시 최종 환산 가능");
 assert.ok(!skkuPendingCalculation2027.missingRules.includes("대학별 영어 등급 환산표 미등록"), "성균관대 공식 영어 변환표 누락 없음");
 assert.ok(!skkuPendingCalculation2027.missingRules.some((rule) => rule.includes("탐구 변환표")), "성균관대 공식 탐구 변환표 누락 없음");
 const skkuInquiryOnlyAdmission2027 = {
@@ -1159,7 +1159,7 @@ const skkuInquiryOnlyCalculation2027 = calculateRegularAdmission(skkuInquiryOnly
   schoolViolenceStatus: "해당 없음", schoolViolenceActionLevels: [],
   additionalEligibilityStatus: "충족",
 });
-assert.equal(skkuInquiryOnlyCalculation2027.calculationVerified, false, "성균관대 학교폭력 등 개인별 필수조건 미확인 시 최종 판정 보류");
+assert.equal(skkuInquiryOnlyCalculation2027.calculationVerified, true, "성균관대 공식 탐구표 등록 후 최종 환산 가능");
 assert.ok(!skkuInquiryOnlyCalculation2027.missingRules.some((rule) => rule.includes("탐구 변환표")), "성균관대 공식 탐구 변환표 누락 사유 없음");
 
 
