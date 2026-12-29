@@ -119,9 +119,22 @@ export async function GET() {
     ),
   );
   const invalidConversionTables = admissions.filter((item) => {
-    const tables = [item.inquiryConversionTable, ...(item.inquiryConversionTablesByType ? Object.values(item.inquiryConversionTablesByType) : []), item.englishGradeTable, item.koreanHistoryGradePoints];
-    return tables.some((table) => table != null &&
+    const inquiryTables = [
+      item.inquiryConversionTable,
+      ...(item.inquiryConversionTablesByType ? Object.values(item.inquiryConversionTablesByType) : []),
+    ].filter((table): table is Record<string, number> => table != null);
+    const gradeTables = [item.englishGradeTable, item.koreanHistoryGradePoints];
+    const hasInvalidGradeValue = gradeTables.some((table) => table != null &&
       Object.values(table).some((value) => !Number.isFinite(value)));
+    const hasInvalidInquiryTable = inquiryTables.some((table) => {
+      const entries = Object.entries(table);
+      if (entries.length !== 101) return true;
+      const values = Array.from({ length: 101 }, (_, percentile) => table[String(percentile)]);
+      if (values.some((value) => typeof value !== "number" || !Number.isFinite(value))) return true;
+      // Percentile rises from 0 to 100, so an official converted score must never fall.
+      return values.some((value, index) => index > 0 && value < values[index - 1]);
+    });
+    return hasInvalidGradeValue || hasInvalidInquiryTable;
   });
   // Validate raw eligible rows so duplicate IDs and conditional zero-seat rows cannot hide bad provenance.
   const invalidSourceMetadata = sourceAudit.invalidSourceMetadataRows;
