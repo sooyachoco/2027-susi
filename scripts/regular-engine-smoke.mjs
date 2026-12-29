@@ -1707,6 +1707,7 @@ const cauNatural = {
 
 const sampleScore = {
   korean: 134,
+  koreanChoice: "언어와 매체",
   koreanPercentile: 99,
   math: 136,
   mathPercentile: 98,
