@@ -6353,7 +6353,7 @@ assert.ok(koreaPublishedInquiryRows2027.every((row) => Object.values(row.inquiry
 
 const publishedHanyangRows2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-hanyang.ts", import.meta.url))).hanyangSeoulAdmissions2027
   .filter((row) => row.region === "서울" && row.inquiryConversionRequired === true);
-assert.equal(publishedHanyangRows2027.length, 56, "한양대 서울 탐구 변환표 적용 일반전형 모집단위 수");
+assert.equal(publishedHanyangRows2027.length, 60, "한양대 서울 일반전형 60개 모집단위 — 공식 탐구 변환표 적용");
 assert.ok(publishedHanyangRows2027.every((row) => row.inquiryConversionPending === false &&
   Object.keys(row.inquiryConversionTable ?? {}).length === 101), "한양대 서울 공식 탐구 변환표 4종 반영 완료");
 const hanyangPublishedProbe2027 = calculateRegularAdmission(
