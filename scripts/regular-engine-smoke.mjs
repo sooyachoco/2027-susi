@@ -5972,15 +5972,15 @@ assert.equal(skkuMappedBundleRows2027.length, 30);
 assert.equal(skkuMappedBundleRows2027.reduce((sum, row) => sum + row.recruitmentCount, 0), 1463);
 assert.deepEqual(["가","나","다"].map((group) => skkuMappedBundleRows2027.filter((row) => row.group === group).reduce((sum, row) => sum + row.recruitmentCount, 0)), [615,673,175]);
 assert.ok(skkuMappedBundleRows2027.every((row) => row.calculationVerified === true && row.benchmarkComparable === false));
-assert.ok(skkuMappedBundleRows2027.filter((row) => row.inquiryConversionRequired === true).every((row) => row.inquiryConversionPending === true));
+assert.ok(skkuMappedBundleRows2027.filter((row) => row.inquiryConversionRequired === true).every((row) => row.inquiryConversionPending === false));
 const skkuMappedNGroupRows2027 = skkuMappedBundleRows2027.filter((row) => row.group === "나");
 assert.ok(skkuMappedNGroupRows2027.length > 0);
 assert.ok(skkuMappedNGroupRows2027.every((row) => row.inquiryConversionRequired === false && row.inquiryConversionPending === false && row.scoreMetric === "백분위" && row.calculationMode === "weighted-average"),
   "성균관대 나군은 탐구 변환표가 아니라 백분위 직접 반영");
 const skkuMappedAGroups2027 = skkuMappedBundleRows2027.filter((row) => row.group !== "나" && row.inquiryWeight > 0);
-assert.ok(skkuMappedAGroups2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === true),
-  "성균관대 가·다군은 탐구 변환표 발표 대기");
-assert.ok(skkuMappedBundleRows2027.every((row) => row.englishConversionPending === true));
+assert.ok(skkuMappedAGroups2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === false),
+  "성균관대 가·다군 공식 탐구 변환표 등록 완료");
+assert.ok(skkuMappedBundleRows2027.every((row) => row.englishConversionPending === false));
 const skkuMappedA40Bundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-natural-science");
 const skkuMappedGlobalConvergence2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-global-convergence");
 assert.ok(skkuMappedA40Bundle2027 && skkuMappedGlobalConvergence2027);
