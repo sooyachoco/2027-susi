@@ -4616,9 +4616,9 @@ assert.match(uosData, /calculationVerified: false/);
 const uosModuleAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-uos.ts", import.meta.url)));
 const uosRowsAudit2027 = uosModuleAudit2027.uosAdmissions2027;
 assert.equal(uosRowsAudit2027.length, 45, "서울시립대 실제 매핑 모집단위 45개");
-const uosHumanities1Audit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-가-korean-language");
+const uosHumanities1Audit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-가-city-administration");
 const uosNaturalAudit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-나-mathematics");
-const uosHumanities2Audit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-나-public-administration");
+const uosHumanities2Audit2027 = uosRowsAudit2027.find((row) => row.id === "uos-seoul-나-administration");
 assert.ok(uosHumanities1Audit2027 && uosNaturalAudit2027 && uosHumanities2Audit2027,
   "서울시립대 인문Ⅰ·자연·인문Ⅱ 실제 매핑 모집단위 확인");
 for (const [type, top, bottom] of [["사탐",68.78,0],["과탐",69.75,0],["직탐",69.17,0]]) {
@@ -4658,8 +4658,8 @@ assert.ok(uosNaturalRun2027.appliedComponents.includes("탐구 변환표준점�
   "서울시립대 자연계 실제 계산에서 과탐 변환표 적용");
 assert.ok(uosNaturalRun2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
   "서울시립대 자연계 과탐 3% 가산 적용");
-assert.ok(uosNaturalRun2027.missingRules.some((rule)=>rule.includes("산출 프로그램") || rule.includes("공식 산식")),
-  "서울시립대 산출 프로그램 교차검증 미완료 안내 유지");
+assert.equal(uosNaturalRun2027.calculationVerified, false,
+  "서울시립대 공식 산출 프로그램 직접 대조 전 자연계 최종 계산 미검증 유지");
 
  // 2027 성균관대 정시 수능위주 일반전형: 모집단위별 가·나·다군 정원 검증
 const skkuData = readFileSync(new URL("../lib/regular/data2027-skku.ts", import.meta.url), "utf8");
