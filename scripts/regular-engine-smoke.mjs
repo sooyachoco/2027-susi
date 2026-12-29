@@ -10,6 +10,8 @@ const enginePath = fileURLToPath(new URL("../lib/regular/engine2027.ts", import.
 const engineSource = readFileSync(enginePath, "utf8");
 const regularAuditSource = readFileSync(new URL("../app/api/regular-audit/route.ts", import.meta.url), "utf8");
 const regularAuditPageSource = readFileSync(new URL("../app/regular-audit/page.tsx", import.meta.url), "utf8");
+assert.match(regularAuditSource, /if \(!item\.inquiryConversionMaximaByType\) return true;/, "유형별 탐구 최고점 메타데이터 누락 탐지");
+assert.match(regularAuditSource, /maximumTypes\.some\(\(type\) =>\s*!Object\.hasOwn\(item\.inquiryConversionTablesByType \?\? \{\}, type\)/, "탐구 변환표에 없는 고아 최고점 메타데이터 탐지");
 const regularRecommendationSource = readFileSync(new URL("../lib/regular/recommend.ts", import.meta.url), "utf8");
 const regularProfileFormSource = readFileSync(new URL("../components/RegularProfileForm.tsx", import.meta.url), "utf8");
 assert.doesNotMatch(regularProfileFormSource, /성공적인 직업생활|농업 기초 기술|공업 일반|상업 경제|수산·해운 산업 기초|인간 발달|직업탐구/, "일반고 정시 입력 화면에서 직업탐구 과목 제외");
