@@ -123,7 +123,12 @@ export async function GET() {
   const invalidInquiryConversionMaxima = admissions.filter((item) => {
     if (!item.inquiryConversionTablesByType) return false;
     if (!item.inquiryConversionMaximaByType) return true;
-    return Object.entries(item.inquiryConversionTablesByType).some(([type, table]) => {
+    const tableTypes = Object.keys(item.inquiryConversionTablesByType);
+    const maximumTypes = Object.keys(item.inquiryConversionMaximaByType);
+    const hasOrphanMaximum = maximumTypes.some((type) =>
+      !Object.hasOwn(item.inquiryConversionTablesByType ?? {}, type),
+    );
+    return hasOrphanMaximum || Object.entries(item.inquiryConversionTablesByType).some(([type, table]) => {
       const maximum = item.inquiryConversionMaximaByType?.[type as keyof typeof item.inquiryConversionMaximaByType];
       const tableMaximum = table?.["100"];
       return typeof maximum !== "number" || !Number.isFinite(maximum) || maximum <= 0 ||
