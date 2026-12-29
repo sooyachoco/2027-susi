@@ -23,6 +23,7 @@ const LABELS: Record<string, string> = {
   invalidWeights: "영역별 반영비율 오류",
   invalidWeightTotals: "반영비율 합계 100% 불일치",
   invalidMultipliers: "환산 배율 오류",
+  invalidBonusRules: "가산점·가산율 설정 오류",
   invalidSubjectContributionRounding: "과목별 반올림 규칙 오류",
   invalidConversionTables: "환산표 값 오류",
   invalidInquiryConversionMaxima: "탐구 변환표 최고점·정규화 기준 불일치",
