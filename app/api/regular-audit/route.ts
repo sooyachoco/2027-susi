@@ -118,6 +118,30 @@ export async function GET() {
       value != null && (!Number.isFinite(value) || value <= 0),
     ),
   );
+  const invalidBonusRules = admissions.filter((item) => {
+    const validRateMap = (map: Record<string, number> | undefined, allowedKeys: string[]) =>
+      map != null && Object.entries(map).some(([key, rate]) =>
+        !allowedKeys.includes(key) || typeof rate !== "number" ||
+        !Number.isFinite(rate) || rate < 0 || rate > 1,
+      );
+    const validPointMap = (map: Record<string, number> | undefined, allowedKeys: string[]) =>
+      map != null && Object.entries(map).some(([key, points]) =>
+        !allowedKeys.includes(key) || typeof points !== "number" || !Number.isFinite(points),
+      );
+    const inquiryTypes = ["사탐", "과탐", "직탐"];
+    const mathChoices = ["미적분", "기하", "확률과통계"];
+    return (item.mathChoiceBonusRate != null && validRateMap(item.mathChoiceBonusRate, mathChoices)) ||
+      (item.inquiryTypeBonusRate != null && validRateMap(item.inquiryTypeBonusRate, inquiryTypes)) ||
+      (item.inquiryPercentileBonusRate != null && validRateMap(item.inquiryPercentileBonusRate, inquiryTypes)) ||
+      (item.alternateInquiryTypeBonusRate != null && validRateMap(item.alternateInquiryTypeBonusRate, inquiryTypes)) ||
+      (item.inquiryTypeBonusPoints != null && validPointMap(item.inquiryTypeBonusPoints, ["사탐", "과탐", "혼합"])) ||
+      (item.inquiryTypeBonusPerSubject != null && validPointMap(item.inquiryTypeBonusPerSubject, inquiryTypes)) ||
+      (item.mathScoreBonusRate != null && (!Number.isFinite(item.mathScoreBonusRate) || item.mathScoreBonusRate < 0 || item.mathScoreBonusRate > 1)) ||
+      (item.inquiryTopSubjectBonusRate != null && (!Number.isFinite(item.inquiryTopSubjectBonusRate) || item.inquiryTopSubjectBonusRate < 0 || item.inquiryTopSubjectBonusRate > 1)) ||
+      (item.scienceInquiryBonusRatesByCount != null &&
+        [item.scienceInquiryBonusRatesByCount.oneScience, item.scienceInquiryBonusRatesByCount.twoScience]
+          .some((rate) => !Number.isFinite(rate) || rate < 0 || rate > 1));
+  });
   // Type-specific inquiry maxima must agree with the 100th-percentile value
   // of the corresponding official table; otherwise normalization silently shifts every score.
   const invalidInquiryConversionMaxima = admissions.filter((item) => {
@@ -439,6 +463,7 @@ export async function GET() {
       invalidWeights: invalidWeights.length,
       invalidWeightTotals: invalidWeightTotals.length,
       invalidMultipliers: invalidMultipliers.length,
+      invalidBonusRules: invalidBonusRules.length,
       invalidSubjectContributionRounding: invalidSubjectContributionRounding.length,
       invalidConversionTables: invalidConversionTables.length,
       invalidInquiryConversionMaxima: invalidInquiryConversionMaxima.length,
@@ -472,6 +497,7 @@ export async function GET() {
       invalidWeights: summarize(invalidWeights),
       invalidWeightTotals: summarize(invalidWeightTotals),
       invalidMultipliers: summarize(invalidMultipliers),
+      invalidBonusRules: summarize(invalidBonusRules),
       invalidSubjectContributionRounding: summarize(invalidSubjectContributionRounding),
       invalidConversionTables: summarize(invalidConversionTables),
       invalidInquiryConversionMaxima: summarize(invalidInquiryConversionMaxima),
