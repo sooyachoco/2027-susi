@@ -98,6 +98,8 @@ assert.match(regularAuditSource, /invalidSchoolViolencePenaltyRates/);
 assert.match(regularAuditSource, /schoolViolencePenaltyCap < 0/);
 assert.match(regularAuditSource, /rate < 0 \|\| rate > 1/);
 assert.match(regularAuditSource, /schoolViolencePenaltyBaseScore <= 0/);
+assert.match(regularAuditSource, /entries\.length !== 101/, "탐구 변환표는 백분위 0~100의 101개 구간을 모두 포함");
+assert.match(regularAuditSource, /values\.some\(\(value, index\) => index > 0 && value < values\[index - 1\]\)/, "탐구 변환점수는 백분위 상승에 따라 역행하지 않음");
 assert.match(regularAuditSource, /const hasComparableBenchmark70/);
 assert.match(regularAuditSource, /const benchmarkComparisonScale/);
 assert.match(regularAuditSource, /Math[0,30.71]abs\(total - currentScale\) <= 1e-9/);
