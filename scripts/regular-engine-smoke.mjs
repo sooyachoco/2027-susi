@@ -4700,6 +4700,102 @@ assert.match(skkuData, /koreanWeight: 15, mathWeight: 40, englishWeight: 15, inq
 assert.match(skkuData, /department: "글로벌AI융합학부"/);
 assert.match(skkuData, /const scienceBonus = \[[^\]]*\][0,30.71]includes\(row[0,30.71]id\);/);
 
+// 성균관대: 실제 모집단위 매핑 후 가·나·다군의 서로 다른 탐구 계산 경로를 실행한다.
+const skkuModuleAudit2027 = loadTsModule(fileURLToPath(new URL("../lib/regular/data2027-skku.ts", import.meta.url)));
+const skkuMappedRowsAudit2027 = skkuModuleAudit2027.skkuAdmissions2027;
+assert.equal(skkuMappedRowsAudit2027.length, 30);
+const skkuByIdAudit2027 = (id) => skkuMappedRowsAudit2027.find((row) => row.id === id);
+const skkuA45Audit2027 = skkuByIdAudit2027("skku-seoul-가-social-science");
+const skkuA40Audit2027 = skkuByIdAudit2027("skku-seoul-가-natural-science");
+const skkuN45Audit2027 = skkuByIdAudit2027("skku-seoul-나-engineering");
+const skkuD45Audit2027 = skkuByIdAudit2027("skku-seoul-다-global-economics");
+assert.ok(skkuA45Audit2027 && skkuA40Audit2027 && skkuN45Audit2027 && skkuD45Audit2027,
+  "성균관대 가군 유형1·유형2, 나군 백분위, 다군 1과목 실제 매핑 확인");
+for (const row of [skkuA45Audit2027, skkuA40Audit2027, skkuD45Audit2027]) {
+  assert.equal(Object.keys(row.inquiryConversionTablesByType?.["사탐"] ?? {}).length, 101,
+    `성균관대 ${row.department} 사탐 변환표 101개`);
+  assert.equal(Object.keys(row.inquiryConversionTablesByType?.["과탐"] ?? {}).length, 101,
+    `성균관대 ${row.department} 과탐 변환표 101개`);
+  assert.ok(row.inquiryConversionMaximaByType?.["사탐"] > 0 && row.inquiryConversionMaximaByType?.["과탐"] > 0,
+    `성균관대 ${row.department} 과목유형별 최고점 등록`);
+}
+assert.equal(skkuA45Audit2027.inquiryConversionTable, undefined);
+assert.equal(skkuA40Audit2027.mathInquiryMode, "고득점 우선");
+assert.equal(skkuN45Audit2027.calculationMode, "weighted-average");
+assert.equal(skkuN45Audit2027.inquiryAggregation, "weighted-70-30");
+assert.equal(skkuD45Audit2027.inquirySubjects, 1);
+const skkuA45RunAudit2027 = calculateRegularAdmission(skkuA45Audit2027, {
+  ...sampleScore, inquiry1Percentile:93, inquiry2Percentile:89,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐",
+  englishGrade:2, koreanHistoryGrade:5,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(skkuA45RunAudit2027.appliedComponents.includes("탐구 변환표준점수표"));
+assert.ok(skkuA45RunAudit2027.appliedComponents.includes("탐구 과목별 변환표준점수 최고점 정규화"));
+assert.equal(skkuA45RunAudit2027.calculationVerified, true);
+const skkuN45RunAudit2027 = calculateRegularAdmission(skkuN45Audit2027, {
+  ...sampleScore, koreanPercentile:91, mathPercentile:96,
+  inquiry1Percentile:93, inquiry2Percentile:89,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐",
+  englishGrade:2, koreanHistoryGrade:5,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(skkuN45RunAudit2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"));
+assert.ok(skkuN45RunAudit2027.appliedComponents.includes("탐구 점수"));
+assert.equal(skkuN45RunAudit2027.calculationVerified, true);
+const skkuD45RunAudit2027 = calculateRegularAdmission(skkuD45Audit2027, {
+  ...sampleScore, inquiry1Percentile:96, inquiry2Percentile:70,
+  inquiry1Type:"과탐", inquiry2Type:"사탐", inquiryType:"혼합",
+  englishGrade:2, koreanHistoryGrade:5,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(skkuD45RunAudit2027.appliedComponents.includes("탐구 변환표준점수표"));
+assert.equal(skkuD45RunAudit2027.calculationVerified, true);
+const skkuArtAudit2027 = skkuByIdAudit2027("skku-seoul-가-design");
+assert.ok(skkuArtAudit2027?.practicalEvaluationRequired);
+const skkuArtPendingAudit2027 = calculateRegularAdmission(skkuArtAudit2027, {
+  ...sampleScore, englishGrade:2, koreanHistoryGrade:5,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.equal(skkuArtPendingAudit2027.calculationVerified, false,
+  "성균관대 예체능 실기점수 미입력 시 최종 계산 보류");
+assert.ok(skkuArtPendingAudit2027.missingRules.some((rule)=>rule.includes("실기")));
+
+// 중앙대: 공식 일반·계약정원 표를 실제 계산 경로에 연결해 과목별 변환·가산을 확인한다.
+const cauGeneralTableAudit2027 = cauMappedHumanities2027.inquiryConversionTable;
+const cauContractRowAudit2027 = cauMappedRows2027.find((row)=>row.id==="cau-seoul-industrial-security");
+assert.ok(cauContractRowAudit2027);
+for (const [label, table, top, next] of [
+  ["일반",cauGeneralTableAudit2027,71.06,70.16],
+  ["계약정원",cauContractRowAudit2027.inquiryConversionTable,71.06,70.47],
+]) {
+  assert.equal(Object.keys(table ?? {}).length,101,`중앙대 ${label} 탐구표 백분위 0~100 101개`);
+  assert.equal(table?.["100"],top,`중앙대 ${label} 백분위 100`);
+  assert.equal(table?.["99"],next,`중앙대 ${label} 백분위 99`);
+  const values=Array.from({length:101},(_,index)=>table?.[String(100-index)]);
+  assert.ok(values.every((value,index)=>typeof value==="number" && Number.isFinite(value) && (index===0 || value<=values[index-1])),
+    `중앙대 ${label} 변환표 유효성·단조감소`);
+}
+const cauOfficialTableRunAudit2027 = calculateRegularAdmission(cauMappedBusiness2027, {
+  ...sampleScore, korean:134, math:136, inquiry1Percentile:80, inquiry2Percentile:85,
+  inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐",
+  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:5,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(cauOfficialTableRunAudit2027.appliedComponents.includes("탐구 변환표준점수표"),
+  "중앙대 공식 101개 탐구표가 실제 환산에 적용됨");
+assert.ok(cauOfficialTableRunAudit2027.appliedComponents.includes("탐구 과목별 선택유형 가산율·과목별 고정 가산점"),
+  "중앙대 공식 사회탐구 과목별 5% 가산이 실제 적용됨");
+assert.equal(cauOfficialTableRunAudit2027.calculationVerified,true);
+const cauOfficialContractRunAudit2027 = calculateRegularAdmission(cauContractRowAudit2027, {
+  ...sampleScore, inquiry1Percentile:80, inquiry2Percentile:85,
+  inquiry1Type:"과탐", inquiry2Type:"과탐", inquiryType:"과탐",
+  englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:0,
+  schoolViolenceStatus:"해당 없음", schoolViolenceActionLevels:[],
+});
+assert.ok(cauOfficialContractRunAudit2027.appliedComponents.includes("탐구 변환표준점수표"),
+  "중앙대 산업보안 계약정원 전용 탐구표 실제 적용");
+assert.equal(cauOfficialContractRunAudit2027.calculationVerified,true);
 
 const seoulBatchSource = readFileSync(new URL("../lib/regular/data2027-seoul-batch.ts", import.meta.url), "utf8");
 const knsuRowsBlock = seoulBatchSource.match(/const KNSU_ROWS = \[([\s\S]*?)\n\] as const;/)?.[1] ?? "";
