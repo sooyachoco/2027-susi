@@ -6217,7 +6217,7 @@ assert.ok(!hanyangPublishedProbe2027.missingRules.some((rule) => rule.includes("
   "한양대 공식 탐구 변환표 확보로 미등록 사유 해소");
 
 const unpublishedSeoulModules2027 = [
-  ["성균관대", "../lib/regular/data2027-skku.ts", "skkuAdmissions2027"],
+  // 성균관대는 2026-12-28 공식 탐구 변환표가 등록되어 별도 회귀검사에서 검증한다.
   ["서강대", "../lib/regular/data2027-sogang.ts", "sogangAdmissions2027"],
 ];
 for (const [label, relativePath, exportName] of unpublishedSeoulModules2027) {
