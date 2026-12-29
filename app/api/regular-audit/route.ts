@@ -118,6 +118,18 @@ export async function GET() {
       value != null && (!Number.isFinite(value) || value <= 0),
     ),
   );
+  // Type-specific inquiry maxima must agree with the 100th-percentile value
+  // of the corresponding official table; otherwise normalization silently shifts every score.
+  const invalidInquiryConversionMaxima = admissions.filter((item) => {
+    if (!item.inquiryConversionTablesByType || !item.inquiryConversionMaximaByType) return false;
+    return Object.entries(item.inquiryConversionTablesByType).some(([type, table]) => {
+      const maximum = item.inquiryConversionMaximaByType?.[type as keyof typeof item.inquiryConversionMaximaByType];
+      const tableMaximum = table?.["100"];
+      return typeof maximum !== "number" || !Number.isFinite(maximum) || maximum <= 0 ||
+        typeof tableMaximum !== "number" || !Number.isFinite(tableMaximum) ||
+        Math.abs(maximum - tableMaximum) > 1e-9;
+    });
+  });
   const invalidConversionTables = admissions.filter((item) => {
     const inquiryTables = [
       item.inquiryConversionTable,
@@ -410,6 +422,7 @@ export async function GET() {
       invalidMultipliers: invalidMultipliers.length,
       invalidSubjectContributionRounding: invalidSubjectContributionRounding.length,
       invalidConversionTables: invalidConversionTables.length,
+      invalidInquiryConversionMaxima: invalidInquiryConversionMaxima.length,
       invalidSourceMetadata: invalidSourceMetadata.length,
       genericSourceUrl: genericSourceUrl.length,
       nonUniversitySourceDomain: nonUniversitySourceDomain.length,
@@ -442,6 +455,7 @@ export async function GET() {
       invalidMultipliers: summarize(invalidMultipliers),
       invalidSubjectContributionRounding: summarize(invalidSubjectContributionRounding),
       invalidConversionTables: summarize(invalidConversionTables),
+      invalidInquiryConversionMaxima: summarize(invalidInquiryConversionMaxima),
       invalidSourceMetadata: summarize(invalidSourceMetadata),
       genericSourceUrl: genericSourceUrl.map((item) => ({ ...summarize([item])[0], sourceUrl: item.sourceUrl })),
       nonUniversitySourceDomain: nonUniversitySourceDomain.map((item) => ({ ...summarize([item])[0], sourceUrl: item.sourceUrl })),
