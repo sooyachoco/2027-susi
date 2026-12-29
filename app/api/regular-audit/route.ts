@@ -290,9 +290,23 @@ export async function GET() {
     item.schoolViolencePenaltyRateByLevel != null && (
       (item.schoolViolencePenaltyBaseScore != null &&
         (!Number.isFinite(item.schoolViolencePenaltyBaseScore) || item.schoolViolencePenaltyBaseScore <= 0)) ||
-      Object.values(item.schoolViolencePenaltyRateByLevel).some((rate) =>
-        typeof rate !== "number" || !Number.isFinite(rate) || rate < 0 || rate > 1,
+      Object.entries(item.schoolViolencePenaltyRateByLevel).some(([level, rate]) =>
+        !/^[1-9]$/.test(level) || typeof rate !== "number" || !Number.isFinite(rate) || rate < 0 || rate > 1,
       )
+    ),
+  );
+  const invalidSchoolViolencePenaltyPoints = admissions.filter((item) =>
+    item.schoolViolencePenaltyByLevel != null &&
+    Object.entries(item.schoolViolencePenaltyByLevel).some(([level, points]) =>
+      !/^[1-9]$/.test(level) || typeof points !== "number" || !Number.isFinite(points) || points < 0,
+    ),
+  );
+  const invalidSchoolViolenceDisqualificationLevels = admissions.filter((item) =>
+    item.schoolViolenceDisqualificationLevels != null && (
+      item.schoolViolenceDisqualificationLevels.some((level) =>
+        !Number.isInteger(level) || level < 1 || level > 9,
+      ) ||
+      new Set(item.schoolViolenceDisqualificationLevels).size !== item.schoolViolenceDisqualificationLevels.length
     ),
   );
   const missingMethodNotes = admissions.filter((item) => !item.note?.trim());
