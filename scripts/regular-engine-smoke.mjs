@@ -1152,7 +1152,7 @@ const skkuInquiryOnlyAdmission2027 = {
   englishGradeTable: { 1:100, 2:98, 3:94, 4:88, 5:80, 6:70, 7:58, 8:44, 9:28 },
 };
 const skkuInquiryOnlyCalculation2027 = calculateRegularAdmission(skkuInquiryOnlyAdmission2027, {
-  korean: 120, math: 125, englishGrade: 2,
+  korean: 120, koreanChoice: "화법과 작문", math: 125, englishGrade: 2,
   inquiry1: 60, inquiry1Percentile: 90, inquiry1Type: "과탐",
   inquiry2: 58, inquiry2Percentile: 85, inquiry2Type: "과탐",
   koreanHistoryGrade: 2, mathType: "미적분",
