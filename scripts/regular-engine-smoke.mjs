@@ -6138,7 +6138,8 @@ const skkuA40ActualPending2027 = calculateRegularAdmission(skkuMappedA40Bundle20
   ...sampleScore, englishGrade: 2, koreanHistoryGrade: 5,
 });
 assert.equal(skkuA40ActualPending2027.calculationVerified, false, "성균관대 수학·탐구 고득점 환산식 검증과 국어 표준점수 최고점 입력 요건을 분리");
-assert.ok(skkuA40ActualPending2027.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")));
+assert.ok(!skkuA40ActualPending2027.missingRules.some((rule) => rule.includes("당해 연도 국어 표준점수 최고점 미확보")), "국어 선택과목이 입력되면 2027학년도 선택과목별 최고점을 정상 적용");
+assert.ok(skkuA40ActualPending2027.missingRules.length > 0, "성균관대 고득점 우선 환산의 미검증 요건이 남아 있으면 최종 판정을 보류");
 // 공식 탐구·영어 환산표 등록 완료 상태이므로 미등록 사유를 기대하지 않는다.
 const skkuMappedBusinessBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-나-business");
 const skkuMappedMedicineBundle2027 = skkuMappedBundleRows2027.find((row) => row.id === "skku-seoul-가-medicine");
