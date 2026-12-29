@@ -4732,7 +4732,7 @@ const skkuA45RunAudit2027 = calculateRegularAdmission(skkuA45Audit2027, {
 });
 assert.ok(skkuA45RunAudit2027.appliedComponents.includes("탐구 변환표준점수표"));
 assert.ok(skkuA45RunAudit2027.appliedComponents.includes("탐구 과목별 변환표준점수 최고점 정규화"));
-assert.equal(skkuA45RunAudit2027.calculationVerified, true);
+assert.equal(skkuA45RunAudit2027.calculationVerified, true, `성균관대 가군 유형1 계산 보류 원인: ${skkuA45RunAudit2027.missingRules.join(" / ")}`);
 const skkuN45RunAudit2027 = calculateRegularAdmission(skkuN45Audit2027, {
   ...sampleScore, koreanPercentile:91, mathPercentile:96,
   inquiry1Percentile:93, inquiry2Percentile:89,
