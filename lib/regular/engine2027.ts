@@ -435,15 +435,27 @@ export function calculateRegularAdmission(
     if (inquiryHasTypeSpecificMaxima) {
       const maximum1 = inquiryType1 ? admission.inquiryConversionMaximaByType?.[inquiryType1] : undefined;
       const maximum2 = inquiryType2 ? admission.inquiryConversionMaximaByType?.[inquiryType2] : undefined;
-      if (admission.inquirySubjects !== 2 || inquiry1 == null || inquiry2 == null ||
-          typeof maximum1 !== "number" || maximum1 <= 0 ||
-          typeof maximum2 !== "number" || maximum2 <= 0) {
-        missingRules.push("탐구 과목별 변환표준점수 최고점 또는 선택유형 확인 필요");
-      } else {
+      const normalized1 = inquiry1 != null && typeof maximum1 === "number" && maximum1 > 0
+        ? normalizeSubjectScore(inquiry1, maximum1) : undefined;
+      const normalized2 = inquiry2 != null && typeof maximum2 === "number" && maximum2 > 0
+        ? normalizeSubjectScore(inquiry2, maximum2) : undefined;
+      if (admission.inquirySubjects === 1 && admission.inquiryAggregation === "best") {
+        // One-subject admissions using "best" must normalize each entered subject
+        // against its own type's official maximum before selecting the higher one.
+        const candidates = [normalized1, normalized2].filter((value): value is number => value != null);
+        inquiryNormalized = candidates.length ? Math.max(...candidates) : undefined;
+        if (inquiryNormalized == null) {
+          missingRules.push("탐구 과목별 변환표준점수 최고점 또는 선택유형 확인 필요");
+        } else {
+          appliedComponents.push("탐구 상위 1과목 유형별 변환표준점수 최고점 정규화");
+        }
+      } else if (admission.inquirySubjects === 2 && normalized1 != null && normalized2 != null) {
         // Each subject is normalized against the maximum from its own official table,
         // then the two equally weighted subject ratios are averaged.
-        inquiryNormalized = (normalizeSubjectScore(inquiry1, maximum1) + normalizeSubjectScore(inquiry2, maximum2)) / 2;
+        inquiryNormalized = (normalized1 + normalized2) / 2;
         appliedComponents.push("탐구 과목별 변환표준점수 최고점 정규화");
+      } else {
+        missingRules.push("탐구 과목별 변환표준점수 최고점 또는 선택유형 확인 필요");
       }
     } else if (inquiryUsesRawStandard) {
       const normalizeInquirySubject = (value: number | undefined, subject: InquirySubject | undefined, fallbackMaximum: number | undefined) => {
