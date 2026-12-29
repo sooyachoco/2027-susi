@@ -4776,7 +4776,7 @@ for (const [label, table, top, next] of [
   assert.ok(values.every((value,index)=>typeof value==="number" && Number.isFinite(value) && (index===0 || value<=values[index-1])),
     `중앙대 ${label} 변환표 유효성·단조감소`);
 }
-const cauOfficialTableRunAudit2027 = calculateRegularAdmission(cauMappedBusiness2027, {
+const cauOfficialTableRunAudit2027 = calculateRegularAdmission(cauMappedHumanities2027, {
   ...sampleScore, korean:134, math:136, inquiry1Percentile:80, inquiry2Percentile:85,
   inquiry1Type:"사탐", inquiry2Type:"사탐", inquiryType:"사탐",
   englishGrade:2, koreanHistoryGrade:5, unexcusedAbsenceDays:5,
