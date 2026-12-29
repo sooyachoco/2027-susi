@@ -6752,7 +6752,7 @@ assert.deepEqual(
   },
   "서강대 2027 정시 모집단위별 인원 공식 재대조"
 );
-assert.ok(sogangRows2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === true), "서강대 2027 탐구 변환표 미공개 상태 표시");
+assert.ok(sogangRows2027.every((row) => row.inquiryConversionRequired === true && row.inquiryConversionPending === false && Object.keys(row.inquiryConversionTable ?? {}).length === 101), "서강대 2027 공식 탐구 변환표 모집단위별 101개 백분위 등록");
 assert.ok(sogangRows2027.every((row) => row.calculationMode === "weighted-sum-with-additive-bonuses" && row.languageMathMode === "고득점 우선"), "서강대 A/B 가중치 중 고득점 산식 적용");
 assert.ok(sogangRows2027.every((row) => row.koreanWeight === 110 && row.mathWeight === 130 && row.inquiryWeight === 60 && row.inquirySubjects === 2 && row.inquiryAggregation === "sum"), "서강대 A/B 국어·수학·탐구 가중치와 탐구 2과목 합산");
 assert.ok(sogangRows2027.every((row) => row.englishGradeTable?.[1] === 100 && row.englishGradeTable?.[9] === 82 && row.koreanHistoryGradePoints?.[1] === 10 && row.koreanHistoryGradePoints?.[9] === 7.5), "서강대 영어·한국사 등급별 가산점");
