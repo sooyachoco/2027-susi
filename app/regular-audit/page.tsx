@@ -25,6 +25,7 @@ const LABELS: Record<string, string> = {
   invalidMultipliers: "환산 배율 오류",
   invalidSubjectContributionRounding: "과목별 반올림 규칙 오류",
   invalidConversionTables: "환산표 값 오류",
+  invalidInquiryConversionMaxima: "탐구 변환표 최고점·정규화 기준 불일치",
   invalidSourceMetadata: "출처 URL·검증일 오류",
   genericSourceUrl: "입학처 메인 주소만 등록됨 · 모집요강 직접 연결 필요",
   nonUniversitySourceDomain: "대학 입학처 외부 도메인 출처 · 공식 원문 재확인",
